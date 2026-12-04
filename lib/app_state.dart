@@ -1,0 +1,763 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'logic/badges.dart';
+import 'logic/companion.dart';
+import 'logic/groups.dart';
+import 'logic/picker.dart';
+import 'logic/srs.dart';
+import 'logic/stats.dart';
+import 'models/pack.dart';
+import 'models/settings.dart';
+import 'models/word.dart';
+import 'platform/lock_bridge.dart';
+import 'services/online.dart';
+import 'services/reminders.dart';
+
+/// Uygulamanın tüm durumu. Her şey cihazda saklanır, internet gerekmez.
+class AppState extends ChangeNotifier {
+  AppState({DateTime Function()? clock}) : _clock = clock ?? DateTime.now;
+
+  final DateTime Function() _clock;
+  DateTime get now => _clock();
+
+  late SharedPreferences _prefs;
+  bool loaded = false;
+
+  /// Varsayılan paket sunucusu. Proje GitHub'a yüklenince buraya
+  /// `https://raw.githubusercontent.com/<kullanıcı>/<repo>/main/packs/` yazılır.
+  /// Paketlerin internetteki adresi (mehmetsahin.store üzerinde).
+  /// Web sürümünde uygulamanın kendi klasöründeki packs/ kullanılır (aynı site).
+  static const siteUrl = 'https://mehmetsahin.store/oyunlar/kelime-kilidi/';
+  static String get defaultPackBaseUrl =>
+      kIsWeb ? Uri.base.resolve('packs/').toString() : '${siteUrl}packs/';
+
+  List<Word> builtinWords = [];
+  List<Word> customWords = [];
+  Map<String, InstalledPack> installedPacks = {};
+  List<PackInfo> packIndex = [];
+  List<Word> _allWords = [];
+  List<Word> get words => _allWords;
+  Map<String, Word> _byId = {};
+  Map<String, CardState> cards = {};
+  Stats stats = Stats();
+  AppSettings settings = AppSettings();
+  Map<String, int> _newByDay = {};
+
+  /// Bubu'nun evi ve günün görevi.
+  House house = House();
+  DailyTask? _task;
+
+  /// Yeni açılan rozetler (arayüz gösterince temizler).
+  final List<Achievement> freshBadges = [];
+
+  Word? wordById(String id) => _byId[id];
+
+  // ---------- Yükleme / kaydetme ----------
+  Future<void> load({String? assetJson}) async {
+    _prefs = await SharedPreferences.getInstance();
+    final raw =
+        assetJson ?? await rootBundle.loadString('assets/words/core.json');
+    builtinWords = (jsonDecode(raw) as List)
+        .map((e) => Word.fromJson(e as Map<String, dynamic>))
+        .toList();
+    customWords = (_decode('custom_words') as List? ?? [])
+        .map((e) => Word.fromJson(e as Map<String, dynamic>, custom: true))
+        .toList();
+    await _loadPacks();
+    _reindex();
+    cards = {
+      for (final e in (_decode('cards') as List? ?? []))
+        (e['w'] as String): CardState.fromJson(e as Map<String, dynamic>),
+    };
+    final s = _decode('stats');
+    if (s is Map<String, dynamic>) stats = Stats.fromJson(s);
+    final st = _decode('settings');
+    if (st is Map<String, dynamic>) settings = AppSettings.fromJson(st);
+    await _prefs.remove('ai_key');
+    final nb = _decode('new_by_day');
+    if (nb is Map) {
+      _newByDay = nb.map((k, v) => MapEntry(k as String, v as int));
+    }
+    _loadProgress(_decode('progress'));
+
+    await LockBridge.init();
+    await syncFromLockScreen(push: false);
+    loaded = true;
+    notifyListeners();
+    unawaited(pushQueue());
+    unawaited(rescheduleReminders());
+    // İnternet varsa paket listesini arka planda tazele.
+    if (settings.online) unawaited(refreshPackIndex());
+  }
+
+  // ---------- Kelime paketleri ----------
+  String get packBaseUrl {
+    var u = settings.packBaseUrl.trim();
+    if (u.isEmpty) u = defaultPackBaseUrl;
+    if (u.isNotEmpty && !u.endsWith('/')) u = '$u/';
+    return u;
+  }
+
+  bool get packServerConfigured => packBaseUrl.isNotEmpty;
+
+  Future<void> _loadPacks() async {
+    // Uygulamayla gelen paket listesi
+    final bundled = jsonDecode(
+      await rootBundle.loadString('assets/packs/index.json'),
+    ) as Map<String, dynamic>;
+    final byId = <String, PackInfo>{
+      for (final p in (bundled['packs'] as List))
+        (p['id'] as String): PackInfo.fromJson(p as Map<String, dynamic>),
+    };
+    // Sunucudan daha önce alınmış liste (yeni paketler / sürümler)
+    final remote = _decode('pack_index_remote');
+    if (remote is Map<String, dynamic>) {
+      for (final p in (remote['packs'] as List? ?? [])) {
+        final info = PackInfo.fromJson(p as Map<String, dynamic>);
+        final old = byId[info.id];
+        byId[info.id] = PackInfo(
+          id: info.id,
+          title: info.title,
+          lvl: info.lvl,
+          desc: info.desc,
+          count: info.count,
+          version: info.version,
+          offline: old?.offline ?? false,
+          bytes: info.bytes,
+        );
+      }
+    }
+    packIndex = byId.values.toList();
+
+    installedPacks = {};
+    for (final p in packIndex) {
+      try {
+        final stored = _prefs.getString('pack:${p.id}');
+        if (stored != null) {
+          installedPacks[p.id] = InstalledPack.fromJson(jsonDecode(stored));
+        } else if (p.offline) {
+          final raw = await rootBundle.loadString('assets/packs/${p.id}.json');
+          installedPacks[p.id] = InstalledPack.fromJson(jsonDecode(raw));
+        }
+      } catch (e) {
+        debugPrint('pack ${p.id}: $e');
+      }
+    }
+  }
+
+  PackInfo? packInfo(String id) =>
+      packIndex.where((p) => p.id == id).firstOrNull;
+
+  bool packHasUpdate(PackInfo p) {
+    final inst = installedPacks[p.id];
+    return inst != null && inst.version < p.version;
+  }
+
+  /// Sunucudaki paket listesini indirir. Hata mesajı ya da null döner.
+  Future<String?> refreshPackIndex() async {
+    if (!packServerConfigured) return 'Paket sunucusu ayarlanmadı.';
+    try {
+      final j = await Online.fetchJson('${packBaseUrl}index.json');
+      if (j['packs'] is! List) return 'Sunucudaki paket listesi bozuk.';
+      await _prefs.setString('pack_index_remote', jsonEncode(j));
+      await _loadPacks();
+      _reindex();
+      notifyListeners();
+      return null;
+    } catch (e) {
+      return 'Paket listesi alınamadı: internet bağlantını kontrol et.';
+    }
+  }
+
+  /// Paketi indirir ve kurar. Hata mesajı ya da null döner.
+  Future<String?> downloadPack(
+    String id, {
+    bool activate = true,
+    bool notify = true,
+  }) async {
+    if (!packServerConfigured) return 'Paket sunucusu ayarlanmadı.';
+    try {
+      final j = await Online.fetchJson('$packBaseUrl$id.json');
+      final pack = InstalledPack.fromJson(j);
+      if (pack.id != id) return 'Paket kimliği uyuşmuyor.';
+      await _prefs.setString('pack:$id', jsonEncode(j));
+      installedPacks[id] = pack;
+      // Paketin seviyesini çalışma listesine ekle.
+      if (activate) {
+        settings.levels.add(packInfo(id)?.lvl ?? pack.words.first.lvl);
+      }
+      if (notify) {
+        _reindex();
+        await _save();
+        notifyListeners();
+        _schedulePush();
+      }
+      return null;
+    } on FormatException {
+      return 'Paket dosyası bozuk.';
+    } catch (e) {
+      return 'İndirilemedi: internet bağlantını kontrol et.';
+    }
+  }
+
+  /// Birden çok paketi sırayla indirir. [onProgress] (biten, toplam).
+  /// Dönüş: indirilemeyen paket sayısı.
+  Future<int> downloadPacks(
+    List<String> ids, {
+    bool activate = false,
+    void Function(int done, int total)? onProgress,
+  }) async {
+    var failed = 0;
+    bulkProgress = (0, ids.length);
+    notifyListeners();
+    for (var i = 0; i < ids.length; i++) {
+      final err = await downloadPack(ids[i], activate: activate, notify: false);
+      if (err != null) failed++;
+      onProgress?.call(i + 1, ids.length);
+      bulkProgress = (i + 1, ids.length);
+      notifyListeners();
+    }
+    bulkProgress = null;
+    _reindex();
+    await _save();
+    notifyListeners();
+    _schedulePush();
+    return failed;
+  }
+
+  /// Toplu indirme sürerken (biten, toplam); yoksa null.
+  (int, int)? bulkProgress;
+
+  /// Hedefe göre önerilen ama henüz yüklü olmayan paketler.
+  List<String> get missingRecommended {
+    final lvl = AppSettings.cefrLevels.firstWhere(
+      settings.levels.contains,
+      orElse: () => 'B1',
+    );
+    return AppSettings.recommendedPacks(settings.goal, lvl)
+        .where((id) => packInfo(id) != null && !installedPacks.containsKey(id))
+        .toList();
+  }
+
+  /// Henüz yüklü olmayan (veya güncellemesi olan) paketler.
+  List<PackInfo> get missingPacks => packIndex
+      .where((p) => !installedPacks.containsKey(p.id) || packHasUpdate(p))
+      .toList();
+
+  /// Bir paketin uygulamada kullanılan kelimeleri.
+  List<Word> packWords(String id) {
+    final p = installedPacks[id];
+    if (p == null) return const [];
+    final ids = {for (final w in p.words) w.id};
+    return _allWords.where((w) => ids.contains(w.id)).toList();
+  }
+
+  /// Zorlandığın kelimeler: en az iki kez bilinemeyen, henüz öğrenilmemiş.
+  List<Word> get hardWords {
+    final byId = {for (final w in _allWords) w.id: w};
+    final list =
+        cards.values
+            .where(
+              (c) =>
+                  !c.isMastered && c.wrong >= 2 && byId.containsKey(c.wordId),
+            )
+            .toList()
+          ..sort((a, b) => b.wrong.compareTo(a.wrong));
+    return [for (final c in list) byId[c.wordId]!];
+  }
+
+  /// Bir çalışma grubunun kelimeleri (çalışma sırasıyla).
+  List<Word> groupWords(WordGroup g) => wordsInGroup(
+    g,
+    words: words,
+    cards: cards,
+    active: _active,
+    nowMs: now.millisecondsSinceEpoch,
+  );
+
+  /// Ana sayfada seçili çalışma grubu.
+  WordGroup get studyGroup =>
+      WordGroup.byId(settings.studyGroup) ?? WordGroup.fresh;
+
+  /// Şimdiye kadar görülen kelime sayısı.
+  int get seenCount =>
+      cards.values.where((c) => !c.isNew && _byId.containsKey(c.wordId)).length;
+
+  // ---------- Bubu, günün görevi ve ev ----------
+  void _loadProgress(dynamic j) {
+    if (j is! Map) {
+      house = House();
+      _task = null;
+      return;
+    }
+    house = House.fromJson(j['house'] as List?);
+    final t = j['task'];
+    _task = t is Map<String, dynamic> ? DailyTask.fromJson(t) : null;
+  }
+
+  Map<String, dynamic> _progressJson() => {
+    'house': house.toJson(),
+    if (_task != null) 'task': _task!.toJson(),
+  };
+
+  double get ghostVitality => companionVitality(stats, now);
+  int get ghostDaysMissed => daysMissed(stats, now);
+  int get ghostStage => companionStage(seenCount);
+  Set<Accessory> get accessories => earnedAccessories(
+    bestStreak: stats.bestStreak,
+    seenWords: seenCount,
+    roomsDone: house.roomsDone,
+  );
+
+  /// Bugünün görevi (gün değişince yeni 5 kelime seçilir).
+  DailyTask get todayTask {
+    final today = dayKey(now);
+    if (_task?.day == today && _task!.ids.every(_byId.containsKey)) {
+      return _task!;
+    }
+    List<String> ids(WordGroup g) => [for (final w in groupWords(g)) w.id];
+    _task = DailyTask(
+      day: today,
+      ids: pickTaskWords(
+        struggling: ids(WordGroup.struggling),
+        fresh: ids(WordGroup.fresh),
+        review: ids(WordGroup.review),
+        inHouse: house.tiles.toSet(),
+      ),
+    );
+    unawaited(_save());
+    return _task!;
+  }
+
+  List<Word> get taskWords => [
+    for (final id in todayTask.ids)
+      if (_byId[id] != null) _byId[id]!,
+  ];
+
+  /// Görevde verilen cevap. O gün ilk kez soruluyorsa aralıklı tekrara da
+  /// işlenir; sonraki turlar yalnızca günlük hedefe ve göreve sayılır.
+  ({List<StatEvent> stats, List<TaskEvent> task}) taskAnswer(
+    String wordId,
+    Grade g,
+  ) {
+    final task = todayTask;
+    final c = cards[wordId];
+    final seenToday =
+        c != null &&
+        !c.isNew &&
+        dayKey(DateTime.fromMillisecondsSinceEpoch(c.lastSeen)) == task.day;
+    final List<StatEvent> ev;
+    if (!seenToday) {
+      ev = answer(wordId, g, persist: false);
+    } else {
+      ev = stats.record(g, now, dailyGoal: settings.dailyGoal);
+      _checkBadges();
+      // Aralıklı tekrar takvimi aynı gün ikinci kez oynatılmaz, ama son cevap
+      // güncellenir: görevde bilinen kelime "Zorlandıklarım"dan çıkar.
+      cards[wordId] = CardState(
+        wordId: c.wordId,
+        box: c.box,
+        dueAt: c.dueAt,
+        seen: c.seen,
+        correct: c.correct,
+        wrong: c.wrong,
+        lastSeen: now.millisecondsSinceEpoch,
+        lastGrade: g.index,
+      );
+    }
+    final out = <TaskEvent>[];
+    if (g == Grade.know && !task.isDone(wordId)) {
+      task.correct[wordId] = task.countOf(wordId) + 1;
+      if (task.isDone(wordId)) {
+        final wasComplete = house.complete;
+        house.tiles.add(wordId);
+        if (wasComplete) {
+          out.add(TaskEvent.tileStored);
+        } else {
+          out.add(TaskEvent.tilePlaced);
+          if (house.complete) {
+            out.add(TaskEvent.houseDone);
+          } else if (house.tilesInRoom == 0) {
+            out.add(TaskEvent.roomDone);
+          }
+        }
+        if (task.complete) out.add(TaskEvent.taskDone);
+      }
+    }
+    _save();
+    notifyListeners();
+    _schedulePush();
+    if (stats.answersOn(dayKey(now)) == 1) unawaited(rescheduleReminders());
+    return (stats: ev, task: out);
+  }
+
+  /// Sınava kalan gün (tarih yoksa null).
+  int? get daysToExam {
+    if (settings.examDay.isEmpty) return null;
+    final d = daysBetween(dayKey(now), settings.examDay);
+    return d < 0 ? null : d;
+  }
+
+  Future<void> removePack(String id) async {
+    final info = packInfo(id);
+    await _prefs.remove('pack:$id');
+    if (info != null && info.offline) {
+      // Uygulamayla gelen paket kaldırılamaz, yalnızca güncellemesi silinir.
+      await _loadPacks();
+    } else {
+      installedPacks.remove(id);
+    }
+    _reindex();
+    notifyListeners();
+    _schedulePush();
+  }
+
+  /// (öğrenildi, görüldü, toplam)
+  (int, int, int) packProgress(String id) {
+    final p = installedPacks[id];
+    if (p == null) return (0, 0, packInfo(id)?.count ?? 0);
+    var learned = 0, seen = 0;
+    for (final w in p.words) {
+      final c = cards[w.id];
+      if (c == null || c.isNew) continue;
+      seen++;
+      if (c.isMastered) learned++;
+    }
+    return (learned, seen, p.words.length);
+  }
+
+  int countForLevel(String lvl) => words.where((w) => w.lvl == lvl).length;
+
+  // ---------- Hatırlatıcı ----------
+  Future<void> rescheduleReminders() => Reminders.reschedule(
+    enabled: settings.reminders,
+    studiedToday: todayCount > 0,
+    streak: streak,
+    hour: settings.reminderHour,
+    minute: settings.reminderMinute,
+    missedBeforeToday: ghostDaysMissed,
+  );
+
+  dynamic _decode(String key) {
+    final v = _prefs.getString(key);
+    if (v == null) return null;
+    try {
+      return jsonDecode(v);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  void _reindex() {
+    // Aynı İngilizce kelime + tür birden fazla kaynakta varsa ilki kalır.
+    final seen = <String>{};
+    _allWords = [
+      for (final w in [
+        ...customWords,
+        ...builtinWords,
+        for (final p in packIndex)
+          if (installedPacks[p.id] != null) ...installedPacks[p.id]!.words,
+      ])
+        if (seen.add(w.custom ? w.id : '${w.en.toLowerCase()}|${w.pos}')) w,
+    ];
+    _byId = {for (final w in _allWords) w.id: w};
+  }
+
+  Future<void> _save() async {
+    await Future.wait([
+      _prefs.setString(
+        'cards',
+        jsonEncode(cards.values.map((c) => c.toJson()).toList()),
+      ),
+      _prefs.setString('stats', jsonEncode(stats.toJson())),
+      _prefs.setString('settings', jsonEncode(settings.toJson())),
+      _prefs.setString(
+        'custom_words',
+        jsonEncode(customWords.map((w) => w.toJson()).toList()),
+      ),
+      _prefs.setString('new_by_day', jsonEncode(_newByDay)),
+      _prefs.setString('progress', jsonEncode(_progressJson())),
+    ]);
+  }
+
+  // ---------- Sayılar ----------
+  bool _active(Word w) => w.custom || settings.levels.contains(w.lvl);
+  int get learnedCount => cards.values.where((c) => c.isMastered).length;
+  int get learningCount => cards.values.where((c) => c.isLearning).length;
+  int get dueCount {
+    final t = now.millisecondsSinceEpoch;
+    return cards.values
+        .where((c) => c.isDue(t) && _byId.containsKey(c.wordId))
+        .length;
+  }
+
+  int get unseenCount =>
+      words.where((w) => _active(w) && (cards[w.id]?.isNew ?? true)).length;
+  int get newToday => _newByDay[dayKey(now)] ?? 0;
+  int get newAllowance => (settings.newPerDay - newToday).clamp(0, 1000);
+  int get todayCount => stats.answersOn(dayKey(now));
+  int get streak => stats.currentStreak(now);
+  CardState stateOf(String id) => cards[id] ?? CardState(wordId: id);
+
+  // ---------- Çalışma ----------
+  List<Word> nextCards(
+    int n, {
+    Set<String> exclude = const {},
+    bool extra = false,
+    List<Word>? pool,
+  }) => pickQueue(
+    words: pool ?? words,
+    cards: cards,
+    levels: pool == null ? settings.levels : {for (final w in pool) w.lvl},
+    nowMs: now.millisecondsSinceEpoch,
+    newAllowance: extra ? (newAllowance == 0 ? 5 : newAllowance) : newAllowance,
+    n: n,
+    fillWithUpcoming: extra,
+    exclude: exclude,
+  );
+
+  /// Quiz için şık havuzu: aktif seviyeler + bilinen kelimeler.
+  List<Word> get optionPool {
+    final pool = words.where(_active).toList();
+    return pool.length >= 4 ? pool : words;
+  }
+
+  List<StatEvent> answer(
+    String wordId,
+    Grade g, {
+    DateTime? at,
+    bool persist = true,
+  }) {
+    final when = at ?? now;
+    final before = stateOf(wordId);
+    if (before.isNew) {
+      final k = dayKey(when);
+      _newByDay[k] = (_newByDay[k] ?? 0) + 1;
+      if (_newByDay.length > 60) {
+        final keys = _newByDay.keys.toList()..sort();
+        for (final k in keys.take(_newByDay.length - 60)) {
+          _newByDay.remove(k);
+        }
+      }
+    }
+    cards[wordId] = Srs.apply(before, g, when.millisecondsSinceEpoch);
+    final events = stats.record(g, when, dailyGoal: settings.dailyGoal);
+    _checkBadges();
+    if (persist) {
+      _save();
+      notifyListeners();
+      _schedulePush();
+      // Günün ilk cevabı: bugünkü "serin tehlikede" bildirimi iptal olur.
+      if (stats.answersOn(dayKey(when)) == 1) unawaited(rescheduleReminders());
+    }
+    return events;
+  }
+
+  void _checkBadges() {
+    final ctx = BadgeContext(
+      stats,
+      learnedCount,
+      stats.bestStreak,
+      customWords.length,
+    );
+    for (final b in allBadges) {
+      if (!stats.badges.contains(b.id) && b.test(ctx)) {
+        stats.badges.add(b.id);
+        freshBadges.add(b);
+      }
+    }
+  }
+
+  // ---------- Kilit ekranı senkronu ----------
+  Timer? _pushTimer;
+  void _schedulePush() {
+    _pushTimer?.cancel();
+    _pushTimer = Timer(const Duration(seconds: 2), pushQueue);
+  }
+
+  Future<void> pushQueue() async {
+    if (!LockBridge.widgetSupported) return;
+    // Kilit ekranı / widget: ayarlardaki gruptan, yoksa akıllı sıradan.
+    final g = WordGroup.byId(settings.widgetGroup);
+    var q = g == null ? <Word>[] : groupWords(g).take(40).toList();
+    if (q.isEmpty) q = nextCards(40, extra: true);
+    if (q.isEmpty) q = words.where(_active).take(40).toList();
+    await LockBridge.pushQueue(
+      q,
+      streak: streak,
+      todayCount: todayCount,
+      goal: settings.dailyGoal,
+      intervalMinutes: settings.widgetMinutes,
+      ghostVitality: (ghostVitality * 100).round(),
+      lastActiveDay: stats.lastActiveDay,
+    );
+  }
+
+  /// Kilit ekranında verilen cevapları uygulamaya işler.
+  Future<int> syncFromLockScreen({bool push = true}) async {
+    final answers = await LockBridge.takeAnswers();
+    if (answers.isEmpty) return 0;
+    answers.sort((a, b) => a.at.compareTo(b.at));
+    for (final a in answers) {
+      if (!_byId.containsKey(a.id)) continue;
+      answer(
+        a.id,
+        gradeFromInt(a.grade),
+        at: DateTime.fromMillisecondsSinceEpoch(a.at),
+        persist: false,
+      );
+    }
+    await _save();
+    notifyListeners();
+    if (push) {
+      await pushQueue();
+      await rescheduleReminders();
+    }
+    return answers.length;
+  }
+
+  // ---------- Ayarlar ----------
+  Future<void> updateSettings(void Function(AppSettings s) f) async {
+    final wasLock = (settings.lockEnabled, settings.lockEveryN);
+    f(settings);
+    await _save();
+    notifyListeners();
+    if (wasLock != (settings.lockEnabled, settings.lockEveryN)) {
+      await LockBridge.configureLock(
+        enabled: settings.lockEnabled,
+        everyN: settings.lockEveryN,
+      );
+    }
+    await pushQueue();
+    await rescheduleReminders();
+  }
+
+  // ---------- Kendi kelimelerim ----------
+  Future<int> addCustomWords(
+    List<({String en, String tr, String ex})> items,
+  ) async {
+    final existing = {for (final w in words) w.en.toLowerCase()};
+    var added = 0;
+    for (final it in items) {
+      final en = it.en.trim(), tr = it.tr.trim();
+      if (en.isEmpty || tr.isEmpty || existing.contains(en.toLowerCase())) {
+        continue;
+      }
+      existing.add(en.toLowerCase());
+      customWords.insert(
+        0,
+        Word(
+          id: 'my_${now.microsecondsSinceEpoch}_$added',
+          en: en,
+          tr: tr,
+          ex: it.ex.trim(),
+          custom: true,
+        ),
+      );
+      added++;
+    }
+    _reindex();
+    _checkBadges();
+    await _save();
+    notifyListeners();
+    _schedulePush();
+    return added;
+  }
+
+  Future<void> deleteCustom(String id) async {
+    customWords.removeWhere((w) => w.id == id);
+    cards.remove(id);
+    _reindex();
+    await _save();
+    notifyListeners();
+    _schedulePush();
+  }
+
+  Future<void> resetWord(String id) async {
+    cards.remove(id);
+    await _save();
+    notifyListeners();
+  }
+
+  Future<void> markKnown(String id) async {
+    final s = stateOf(id);
+    cards[id] = CardState(
+      wordId: id,
+      box: Srs.masteredBox,
+      dueAt: now.add(Srs.interval(Srs.masteredBox)).millisecondsSinceEpoch,
+      seen: s.seen + 1,
+      correct: s.correct + 1,
+      wrong: s.wrong,
+      lastSeen: now.millisecondsSinceEpoch,
+    );
+    await _save();
+    notifyListeners();
+    _schedulePush();
+  }
+
+  Future<void> resetAll() async {
+    cards = {};
+    stats = Stats();
+    _newByDay = {};
+    house = House();
+    _task = null;
+    await _save();
+    notifyListeners();
+    await pushQueue();
+  }
+
+  /// Yedekleme: tüm ilerlemeyi tek bir metin olarak dışa aktar.
+  String exportBackup() => jsonEncode({
+    'v': 1,
+    'cards': cards.values.map((c) => c.toJson()).toList(),
+    'stats': stats.toJson(),
+    'settings': settings.toJson(),
+    'custom_words': customWords.map((w) => w.toJson()).toList(),
+    'new_by_day': _newByDay,
+    'progress': _progressJson(),
+  });
+
+  Future<bool> importBackup(String text) async {
+    try {
+      final j = jsonDecode(text) as Map<String, dynamic>;
+      if (j['v'] != 1) return false;
+      customWords = (j['custom_words'] as List)
+          .map((e) => Word.fromJson(e as Map<String, dynamic>, custom: true))
+          .toList();
+      cards = {
+        for (final e in (j['cards'] as List))
+          (e['w'] as String): CardState.fromJson(e as Map<String, dynamic>),
+      };
+      stats = Stats.fromJson(j['stats'] as Map<String, dynamic>);
+      settings = AppSettings.fromJson(j['settings'] as Map<String, dynamic>);
+      _newByDay = (j['new_by_day'] as Map? ?? {}).map(
+        (k, v) => MapEntry(k as String, v as int),
+      );
+      _loadProgress(j['progress']);
+      _reindex();
+      await _save();
+      notifyListeners();
+      await pushQueue();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+}
+
+/// Widget ağacında AppState'e erişim.
+class AppScope extends InheritedNotifier<AppState> {
+  const AppScope({super.key, required AppState state, required super.child})
+    : super(notifier: state);
+
+  static AppState of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
+  static AppState read(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<AppScope>()!.notifier!;
+}

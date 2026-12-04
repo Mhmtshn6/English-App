@@ -1,0 +1,162 @@
+# id: a2_plus | A2 Günlük Hayat | A2 | Alışveriş, seyahat, iş ve duygular
+accept|kabul etmek|v|I accept your offer.|Teklifini kabul ediyorum.
+agree|katılmak, aynı fikirde olmak|v|I agree with you.|Sana katılıyorum.
+allow|izin vermek|v|My parents don't allow me to stay out late.|Ailem geç saate kadar dışarıda kalmama izin vermiyor.
+appear|görünmek, ortaya çıkmak|v|A cat appeared at the door.|Kapıda bir kedi belirdi.
+book|rezervasyon yapmak|v|I booked a table for two.|İki kişilik masa ayırttım.
+break|kırmak|v|Be careful, don't break the glass.|Dikkat et, bardağı kırma.
+bring|getirmek|v|Bring your passport.|Pasaportunu getir.
+build|inşa etmek|v|They are building a new bridge.|Yeni bir köprü inşa ediyorlar.
+call|aramak, çağırmak|v|I'll call you tonight.|Bu akşam seni ararım.
+change|değiştirmek|v|I want to change my job.|İşimi değiştirmek istiyorum.
+check|kontrol etmek|v|Check your answers.|Cevaplarını kontrol et.
+clean|temizlemek|v|I clean my room every Saturday.|Her cumartesi odamı temizlerim.
+cost|tutmak, mal olmak|v|How much does it cost?|Bu ne kadar tutar?
+cry|ağlamak|v|The film made me cry.|Film beni ağlattı.
+dance|dans etmek|v|Do you like to dance?|Dans etmeyi sever misin?
+die|ölmek|v|My plants died in winter.|Bitkilerim kışın öldü.
+draw|çizmek|v|My son loves to draw animals.|Oğlum hayvan çizmeyi çok sever.
+drive|araba sürmek|v|Can you drive?|Araba kullanabilir misin?
+drop|düşürmek|v|I dropped my phone.|Telefonumu düşürdüm.
+earn|kazanmak (para)|v|She earns a good salary.|İyi bir maaş kazanıyor.
+enjoy|keyif almak|v|Enjoy your meal!|Afiyet olsun!
+fail|başarısız olmak|v|He failed the exam.|Sınavdan kaldı.
+fall|düşmek|v|Leaves fall in autumn.|Sonbaharda yapraklar düşer.
+feel|hissetmek|v|I feel much better today.|Bugün kendimi çok daha iyi hissediyorum.
+fill|doldurmak|v|Fill in the form, please.|Formu doldurun, lütfen.
+fix|tamir etmek|v|Can you fix my bike?|Bisikletimi tamir edebilir misin?
+fly|uçmak|v|We fly to London tomorrow.|Yarın Londra'ya uçuyoruz.
+follow|takip etmek|v|Follow me, please.|Beni takip edin, lütfen.
+grow|büyümek, yetiştirmek|v|We grow tomatoes in the garden.|Bahçede domates yetiştiriyoruz.
+guess|tahmin etmek|v|Guess what happened!|Bil bakalım ne oldu!
+happen|olmak, meydana gelmek|v|What happened?|Ne oldu?
+hate|nefret etmek|v|I hate waiting.|Beklemekten nefret ederim.
+hear|duymak|v|Did you hear that noise?|O sesi duydun mu?
+hope|umut etmek|v|I hope you feel better.|Umarım daha iyi hissedersin.
+hurry|acele etmek|v|Hurry up, we are late!|Acele et, geç kaldık!
+hurt|acıtmak, incitmek|v|My back hurts.|Sırtım ağrıyor.
+join|katılmak|v|Do you want to join us?|Bize katılmak ister misin?
+keep|tutmak, saklamak|v|Keep the change.|Para üstü kalsın.
+kill|öldürmek|v|Smoking kills.|Sigara öldürür.
+laugh|gülmek|v|Everyone laughed at his joke.|Herkes onun şakasına güldü.
+marry|evlenmek|v|They married last year.|Geçen yıl evlendiler.
+meet|tanışmak, buluşmak|v|Nice to meet you.|Tanıştığıma memnun oldum.
+miss|özlemek, kaçırmak|v|I missed the bus.|Otobüsü kaçırdım.
+move|taşınmak, hareket etmek|v|We moved to a new flat.|Yeni bir daireye taşındık.
+order|sipariş vermek|v|Let's order a pizza.|Hadi pizza sipariş edelim.
+pass|geçmek|v|I passed my driving test.|Ehliyet sınavını geçtim.
+pay|ödemek|v|Can I pay by card?|Kartla ödeyebilir miyim?
+plan|planlamak|v|We are planning a trip.|Bir gezi planlıyoruz.
+prefer|tercih etmek|v|I prefer tea to coffee.|Çayı kahveye tercih ederim.
+prepare|hazırlamak|v|She prepared breakfast for us.|Bize kahvaltı hazırladı.
+promise|söz vermek|v|I promise I'll call you.|Seni arayacağıma söz veriyorum.
+protect|korumak|v|Sunglasses protect your eyes.|Güneş gözlüğü gözlerini korur.
+pull|çekmek|v|Pull the door to open it.|Açmak için kapıyı çek.
+push|itmek|v|Don't push me!|Beni itme!
+rent|kiralamak|v|We rented a car on holiday.|Tatilde araba kiraladık.
+repeat|tekrar etmek|v|Can you repeat that, please?|Tekrar eder misiniz, lütfen?
+return|geri dönmek, iade etmek|v|I need to return this book.|Bu kitabı iade etmem lazım.
+save|kurtarmak, biriktirmek|v|I'm saving money for a car.|Araba için para biriktiriyorum.
+send|göndermek|v|Send me a message.|Bana mesaj gönder.
+share|paylaşmak|v|Let's share the cake.|Pastayı paylaşalım.
+shout|bağırmak|v|Please don't shout.|Lütfen bağırma.
+sell|satmak|v|They sell fresh fruit here.|Burada taze meyve satıyorlar.
+smile|gülümsemek|v|She always smiles.|O her zaman gülümser.
+spend|harcamak, geçirmek|v|I spent all my money.|Bütün paramı harcadım.
+steal|çalmak (hırsızlık)|v|Someone stole my bike.|Biri bisikletimi çaldı.
+stay|kalmak|v|We stayed at a small hotel.|Küçük bir otelde kaldık.
+stop|durmak, durdurmak|v|Stop the car!|Arabayı durdur!
+study|ders çalışmak|v|I study every evening.|Her akşam ders çalışırım.
+travel|seyahat etmek|v|I love to travel.|Seyahat etmeyi çok severim.
+try|denemek|v|Try this cake.|Bu pastayı dene.
+turn|dönmek, çevirmek|v|Turn left at the corner.|Köşeden sola dön.
+visit|ziyaret etmek|v|We visited our grandparents.|Büyükanne ve büyükbabamızı ziyaret ettik.
+wake|uyanmak|v|I wake at seven every day.|Her gün yedide uyanırım.
+worry|endişelenmek|v|Don't worry, it's fine.|Endişelenme, sorun yok.
+airport|havalimanı|n|We arrived at the airport early.|Havalimanına erken vardık.
+appointment|randevu|n|I have a doctor's appointment.|Doktor randevum var.
+bill|fatura, hesap|n|Can we have the bill, please?|Hesabı alabilir miyiz, lütfen?
+bridge|köprü|n|We walked across the bridge.|Köprünün üzerinden yürüdük.
+career|kariyer|n|She has a successful career.|Başarılı bir kariyeri var.
+change|değişiklik; para üstü|n|Here is your change.|İşte para üstünüz.
+competition|yarışma|n|He won the competition.|Yarışmayı kazandı.
+customer|müşteri|n|The customer is always right.|Müşteri her zaman haklıdır.
+danger|tehlike|n|Danger! Do not enter.|Tehlike! Girmeyin.
+dream|rüya, hayal|n|I had a strange dream.|Garip bir rüya gördüm.
+event|etkinlik, olay|n|The event starts at six.|Etkinlik altıda başlıyor.
+fear|korku|n|He has a fear of heights.|Yükseklik korkusu var.
+future|gelecek|n|Nobody knows the future.|Geleceği kimse bilemez.
+gift|hediye|n|Thank you for the gift.|Hediye için teşekkürler.
+goal|hedef; gol|n|My goal is to speak English fluently.|Hedefim akıcı İngilizce konuşmak.
+guest|misafir|n|We have guests tonight.|Bu akşam misafirimiz var.
+habit|alışkanlık|n|Reading is a good habit.|Okumak iyi bir alışkanlıktır.
+health|sağlık|n|Health is more important than money.|Sağlık paradan daha önemlidir.
+idea|fikir|n|That's a great idea!|Bu harika bir fikir!
+information|bilgi|n|I need more information.|Daha fazla bilgiye ihtiyacım var.
+interview|mülakat, röportaj|n|I have a job interview tomorrow.|Yarın iş görüşmem var.
+journey|yolculuk|n|Have a safe journey!|İyi yolculuklar!
+law|kanun, hukuk|n|Everyone must obey the law.|Herkes kanuna uymalı.
+message|mesaj|n|I got your message.|Mesajını aldım.
+noise|gürültü|n|Stop making noise!|Gürültü yapmayı kes!
+opinion|fikir, görüş|n|In my opinion, it's too expensive.|Bence çok pahalı.
+pain|acı, ağrı|n|I have a pain in my leg.|Bacağımda bir ağrı var.
+passenger|yolcu|n|The bus has forty passengers.|Otobüste kırk yolcu var.
+plan|plan|n|What's the plan for tonight?|Bu akşam için plan ne?
+problem|sorun|n|No problem!|Sorun değil!
+reason|sebep|n|What's the reason for the delay?|Gecikmenin sebebi ne?
+rule|kural|n|You must follow the rules.|Kurallara uymalısın.
+salary|maaş|n|His salary is quite high.|Maaşı oldukça yüksek.
+secret|sır|n|Can you keep a secret?|Sır tutabilir misin?
+skill|beceri|n|Typing is a useful skill.|Hızlı yazmak faydalı bir beceridir.
+success|başarı|n|Hard work is the key to success.|Çok çalışmak başarının anahtarıdır.
+ticket|bilet|n|I bought two tickets for the concert.|Konser için iki bilet aldım.
+traffic|trafik|n|The traffic is terrible today.|Bugün trafik berbat.
+village|köy|n|My grandmother lives in a village.|Babaannem bir köyde yaşıyor.
+weekend|hafta sonu|n|What are you doing this weekend?|Bu hafta sonu ne yapıyorsun?
+accident|kaza|n|He had a car accident.|Araba kazası geçirdi.
+abroad|yurt dışında|adv|She wants to study abroad.|Yurt dışında okumak istiyor.
+alone|yalnız|adj|I live alone.|Yalnız yaşıyorum.
+boring|sıkıcı|adj|The lesson was boring.|Ders sıkıcıydı.
+bored|sıkılmış|adj|I'm bored, let's go out.|Sıkıldım, hadi dışarı çıkalım.
+careful|dikkatli|adj|Be careful on the road.|Yolda dikkatli ol.
+clever|zeki|adj|She is a clever girl.|O zeki bir kız.
+comfortable|rahat|adj|This sofa is very comfortable.|Bu kanepe çok rahat.
+crowded|kalabalık|adj|The bus was crowded.|Otobüs kalabalıktı.
+delicious|lezzetli|adj|This soup is delicious.|Bu çorba çok lezzetli.
+different|farklı|adj|We have different ideas.|Farklı fikirlerimiz var.
+early|erken|adj|I'm an early riser.|Erken kalkan biriyim.
+excited|heyecanlı|adj|I'm excited about the trip.|Gezi için heyecanlıyım.
+famous|ünlü|adj|He is a famous singer.|O ünlü bir şarkıcı.
+favorite|en sevilen|adj|What's your favorite film?|En sevdiğin film ne?
+free|serbest; ücretsiz|adj|Entry is free.|Giriş ücretsiz.
+friendly|arkadaş canlısı|adj|The people here are friendly.|Buradaki insanlar cana yakın.
+funny|komik|adj|That was a funny story.|Komik bir hikâyeydi.
+heavy|ağır|adj|This box is heavy.|Bu kutu ağır.
+important|önemli|adj|This is an important meeting.|Bu önemli bir toplantı.
+interesting|ilginç|adj|What an interesting idea!|Ne ilginç bir fikir!
+kind|nazik|adj|It's very kind of you.|Çok naziksiniz.
+late|geç|adj|Sorry, I'm late.|Üzgünüm, geç kaldım.
+lazy|tembel|adj|Don't be lazy!|Tembellik etme!
+lucky|şanslı|adj|You are so lucky!|Çok şanslısın!
+modern|modern|adj|They live in a modern flat.|Modern bir dairede yaşıyorlar.
+nervous|gergin|adj|I'm nervous about the exam.|Sınav için gerginim.
+polite|kibar|adj|Be polite to everyone.|Herkese karşı kibar ol.
+possible|mümkün|adj|Is it possible to change the date?|Tarihi değiştirmek mümkün mü?
+quiet|sessiz|adj|The library is quiet.|Kütüphane sessiz.
+ready|hazır|adj|Are you ready?|Hazır mısın?
+safe|güvenli|adj|Is this area safe?|Bu bölge güvenli mi?
+serious|ciddi|adj|Are you serious?|Ciddi misin?
+strange|garip|adj|That's strange.|Bu garip.
+strong|güçlü|adj|He is very strong.|O çok güçlü.
+sure|emin|adj|Are you sure?|Emin misin?
+surprised|şaşırmış|adj|I was surprised to see him.|Onu gördüğüme şaşırdım.
+terrible|berbat, korkunç|adj|The food was terrible.|Yemek berbattı.
+useful|faydalı|adj|This app is very useful.|Bu uygulama çok faydalı.
+worried|endişeli|adj|She looks worried.|Endişeli görünüyor.
+almost|neredeyse|adv|I almost forgot!|Neredeyse unutuyordum!
+especially|özellikle|adv|I like fruit, especially apples.|Meyveyi severim, özellikle elmayı.
+finally|sonunda|adv|Finally, the bus arrived.|Sonunda otobüs geldi.
+quickly|hızlıca|adv|Come here quickly!|Çabuk buraya gel!
+really|gerçekten|adv|I really like it.|Bunu gerçekten beğendim.
+soon|yakında|adv|See you soon!|Yakında görüşürüz!
+unfortunately|maalesef|adv|Unfortunately, I can't come.|Maalesef gelemem.

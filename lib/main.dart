@@ -1,0 +1,184 @@
+import 'package:flutter/material.dart';
+
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'app_state.dart';
+import 'services/speech.dart';
+import 'ui/home_screen.dart';
+import 'ui/intro_screen.dart';
+import 'ui/onboarding_screen.dart';
+import 'ui/settings_screen.dart';
+import 'ui/theme.dart';
+import 'ui/stats_screen.dart';
+import 'ui/words_screen.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final state = AppState();
+  await state.load();
+  await Speech.init(await SharedPreferences.getInstance());
+  runApp(KelimeApp(state: state));
+}
+
+class KelimeApp extends StatefulWidget {
+  final AppState state;
+  const KelimeApp({super.key, required this.state});
+  @override
+  State<KelimeApp> createState() => _KelimeAppState();
+}
+
+/// MaterialApp yalnızca tema modu veya karşılama durumu değişince yeniden kurulur;
+/// her cevapta tüm ağaç baştan çizilmez (ekranlar AppScope üzerinden kendileri dinler).
+class _KelimeAppState extends State<KelimeApp> {
+  late ThemeMode _mode = widget.state.settings.themeMode;
+  late bool _onboarded = widget.state.settings.onboarded;
+  late bool _intro = widget.state.settings.introSeen;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.state.addListener(_sync);
+  }
+
+  @override
+  void dispose() {
+    widget.state.removeListener(_sync);
+    super.dispose();
+  }
+
+  void _sync() {
+    final st = widget.state.settings;
+    if (st.themeMode != _mode ||
+        st.onboarded != _onboarded ||
+        st.introSeen != _intro) {
+      setState(() {
+        _mode = st.themeMode;
+        _onboarded = st.onboarded;
+        _intro = st.introSeen;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AppScope(
+      state: widget.state,
+      child: MaterialApp(
+        title: 'Bi Bak',
+        debugShowCheckedModeBanner: false,
+        themeMode: _mode,
+        theme: lightTheme,
+        darkTheme: darkTheme,
+        home: !_intro
+            ? const IntroScreen()
+            : _onboarded
+            ? const RootShell()
+            : const OnboardingScreen(),
+      ),
+    );
+  }
+}
+
+class RootShell extends StatefulWidget {
+  const RootShell({super.key});
+  @override
+  State<RootShell> createState() => _RootShellState();
+}
+
+class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
+  int _tab = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState s) async {
+    if (s == AppLifecycleState.resumed) {
+      final n = await AppScope.read(context).syncFromLockScreen();
+      if (n > 0 && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Kilit ekranından $n cevap işlendi')),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pages = [
+      HomeScreen(openSettings: () => setState(() => _tab = 3)),
+      const WordsScreen(),
+      const StatsScreen(),
+      const SettingsScreen(),
+    ];
+    const dests = [
+      (Icons.home_outlined, Icons.home_rounded, 'Ana sayfa'),
+      (Icons.style_outlined, Icons.style_rounded, 'Kelimeler'),
+      (Icons.grid_view_outlined, Icons.grid_view_rounded, 'İlerleme'),
+      (Icons.tune_outlined, Icons.tune_rounded, 'Ayarlar'),
+    ];
+    final body = IndexedStack(index: _tab, children: pages);
+    final wide = MediaQuery.sizeOf(context).width >= 600;
+    // Sistem Geri tuşu önce Ana sayfa sekmesine döner, sonra uygulamadan çıkar.
+    return PopScope(
+      canPop: _tab == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) setState(() => _tab = 0);
+      },
+      child: wide ? _railLayout(dests, body) : _barLayout(dests, body),
+    );
+  }
+
+  Widget _railLayout(List<(IconData, IconData, String)> dests, Widget body) {
+    {
+      return Scaffold(
+        body: Row(
+          children: [
+            NavigationRail(
+              selectedIndex: _tab,
+              onDestinationSelected: (i) => setState(() => _tab = i),
+              labelType: NavigationRailLabelType.all,
+              destinations: [
+                for (final d in dests)
+                  NavigationRailDestination(
+                    icon: Icon(d.$1),
+                    selectedIcon: Icon(d.$2),
+                    label: Text(d.$3),
+                  ),
+              ],
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(child: body),
+          ],
+        ),
+      );
+    }
+  }
+
+  Widget _barLayout(List<(IconData, IconData, String)> dests, Widget body) {
+    return Scaffold(
+      body: body,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _tab,
+        onDestinationSelected: (i) => setState(() => _tab = i),
+        destinations: [
+          for (final d in dests)
+            NavigationDestination(
+              icon: Icon(d.$1),
+              selectedIcon: Icon(d.$2),
+              label: d.$3,
+            ),
+        ],
+      ),
+    );
+  }
+}

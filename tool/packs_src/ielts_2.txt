@@ -1,0 +1,136 @@
+# id: ielts_2 | IELTS Konu Kelimeleri | IELTS | Çevre, sağlık, eğitim, teknoloji, toplum ve iş konularında Writing/Speaking kelimeleri
+acid rain|asit yağmuru|n|Acid rain damages forests and lakes.|Asit yağmuru ormanlara ve göllere zarar verir.
+affordable housing|uygun fiyatlı konut|n|Cities need more affordable housing.|Şehirlerin daha fazla uygun fiyatlı konuta ihtiyacı var.
+ageing population|yaşlanan nüfus|n|An ageing population puts pressure on healthcare.|Yaşlanan nüfus sağlık sistemine baskı yapıyor.
+air quality|hava kalitesi|n|Air quality is poor in big cities.|Büyük şehirlerde hava kalitesi kötü.
+anti-social behaviour|toplum dışı davranış|n|Anti-social behaviour is rising in some areas.|Bazı bölgelerde toplum dışı davranışlar artıyor.
+artificial intelligence|yapay zekâ|n|Artificial intelligence is changing many jobs.|Yapay zekâ birçok mesleği değiştiriyor.
+balanced diet|dengeli beslenme|n|A balanced diet includes fruit and vegetables.|Dengeli beslenme meyve ve sebze içerir.
+birth rate|doğum oranı|n|The birth rate is falling in Europe.|Avrupa'da doğum oranı düşüyor.
+blended learning|karma öğrenme|n|Many schools now use blended learning.|Artık birçok okul karma öğrenme kullanıyor.
+bullying|zorbalık|n|Schools must take bullying seriously.|Okullar zorbalığı ciddiye almalı.
+carbon emissions|karbon salımı|n|We must cut carbon emissions.|Karbon salımını azaltmalıyız.
+child labour|çocuk işçiliği|n|Child labour is still common in some countries.|Bazı ülkelerde çocuk işçiliği hâlâ yaygın.
+climate change|iklim değişikliği|n|Climate change affects everyone.|İklim değişikliği herkesi etkiler.
+compulsory education|zorunlu eğitim|n|Compulsory education lasts twelve years in Turkey.|Türkiye'de zorunlu eğitim on iki yıl sürer.
+critical thinking|eleştirel düşünme|n|Schools should teach critical thinking.|Okullar eleştirel düşünmeyi öğretmeli.
+cyberbullying|siber zorbalık|n|Cyberbullying can harm young people.|Siber zorbalık gençlere zarar verebilir.
+cybersecurity|siber güvenlik|n|Banks invest heavily in cybersecurity.|Bankalar siber güvenliğe büyük yatırım yapıyor.
+data privacy|veri gizliliği|n|Many users worry about data privacy.|Birçok kullanıcı veri gizliliğinden endişe ediyor.
+desertification|çölleşme|n|Desertification threatens farmland.|Çölleşme tarım arazilerini tehdit ediyor.
+developing country|gelişmekte olan ülke|n|Developing countries need investment.|Gelişmekte olan ülkelerin yatırıma ihtiyacı var.
+digital divide|dijital uçurum|n|The digital divide affects poor families.|Dijital uçurum yoksul aileleri etkiliyor.
+distance learning|uzaktan eğitim|n|Distance learning became popular during the pandemic.|Pandemide uzaktan eğitim yaygınlaştı.
+eco-friendly|çevre dostu|adj|We should buy eco-friendly products.|Çevre dostu ürünler almalıyız.
+endangered species|nesli tükenmekte olan tür|n|The panda is an endangered species.|Panda nesli tükenmekte olan bir türdür.
+energy consumption|enerji tüketimi|n|LED bulbs reduce energy consumption.|LED ampuller enerji tüketimini azaltır.
+equal opportunity|fırsat eşitliği|n|Everyone deserves equal opportunity.|Herkes fırsat eşitliğini hak eder.
+extracurricular|ders dışı|adj|Extracurricular activities build confidence.|Ders dışı etkinlikler özgüven kazandırır.
+fast food|hazır yemek, fast food|n|Fast food is linked to obesity.|Fast food obeziteyle bağlantılıdır.
+fossil fuel|fosil yakıt|n|Fossil fuels cause air pollution.|Fosil yakıtlar hava kirliliğine neden olur.
+free trade|serbest ticaret|n|Free trade can lower prices.|Serbest ticaret fiyatları düşürebilir.
+gender equality|toplumsal cinsiyet eşitliği|n|Gender equality is a basic human right.|Toplumsal cinsiyet eşitliği temel bir insan hakkıdır.
+gap year|ara yıl|n|She took a gap year before university.|Üniversiteden önce bir ara yıl verdi.
+global warming|küresel ısınma|n|Global warming is melting the ice caps.|Küresel ısınma kutup buzullarını eritiyor.
+greenhouse gas|sera gazı|n|Methane is a powerful greenhouse gas.|Metan güçlü bir sera gazıdır.
+gross domestic product|gayrisafi yurt içi hasıla|n|Gross domestic product grew by 3%.|Gayrisafi yurt içi hasıla %3 büyüdü.
+healthcare|sağlık hizmetleri|n|Healthcare should be free for all.|Sağlık hizmetleri herkes için ücretsiz olmalı.
+higher education|yükseköğretim|n|Higher education is expensive in many countries.|Birçok ülkede yükseköğretim pahalı.
+homelessness|evsizlik|n|Homelessness is a growing problem.|Evsizlik giderek büyüyen bir sorun.
+human rights|insan hakları|n|The group fights for human rights.|Grup insan hakları için mücadele ediyor.
+hydroelectric|hidroelektrik|adj|The dam produces hydroelectric power.|Baraj hidroelektrik enerji üretiyor.
+illiteracy|okuma yazma bilmeme|n|Illiteracy limits job opportunities.|Okuma yazma bilmemek iş olanaklarını kısıtlar.
+immigration|göç (ülkeye)|n|Immigration has changed the city.|Göç şehri değiştirdi.
+inequality|eşitsizlik|n|Income inequality is increasing.|Gelir eşitsizliği artıyor.
+job security|iş güvencesi|n|Young workers have little job security.|Genç çalışanların pek iş güvencesi yok.
+landfill|çöp sahası|n|Most plastic ends up in landfill.|Plastiğin çoğu çöp sahalarına gidiyor.
+life expectancy|ortalama yaşam süresi|n|Life expectancy has risen worldwide.|Dünya genelinde ortalama yaşam süresi arttı.
+lifelong learning|yaşam boyu öğrenme|n|Lifelong learning keeps the mind active.|Yaşam boyu öğrenme zihni aktif tutar.
+mass media|kitle iletişim araçları|n|Mass media shapes public opinion.|Kitle iletişim araçları kamuoyunu şekillendirir.
+mental health|ruh sağlığı|n|Exercise is good for mental health.|Egzersiz ruh sağlığı için iyidir.
+minimum wage|asgari ücret|n|The government raised the minimum wage.|Hükümet asgari ücreti artırdı.
+natural disaster|doğal afet|n|Earthquakes are common natural disasters here.|Burada depremler sık görülen doğal afetlerdir.
+natural resources|doğal kaynaklar|n|We must protect natural resources.|Doğal kaynakları korumalıyız.
+nuclear power|nükleer enerji|n|Nuclear power is controversial.|Nükleer enerji tartışmalı bir konu.
+online learning|çevrimiçi öğrenme|n|Online learning offers flexibility.|Çevrimiçi öğrenme esneklik sunar.
+organic food|organik gıda|n|Organic food is more expensive.|Organik gıda daha pahalı.
+physical activity|fiziksel aktivite|n|Children need daily physical activity.|Çocukların günlük fiziksel aktiviteye ihtiyacı var.
+plastic waste|plastik atık|n|Plastic waste pollutes the oceans.|Plastik atıklar okyanusları kirletiyor.
+preventive|önleyici|adj|Preventive medicine saves money.|Koruyucu hekimlik para tasarrufu sağlar.
+processed food|işlenmiş gıda|n|Processed food contains a lot of salt.|İşlenmiş gıdalar çok tuz içerir.
+public health|halk sağlığı|n|Smoking is a public health issue.|Sigara bir halk sağlığı sorunudur.
+quality of life|yaşam kalitesi|n|Green spaces improve quality of life.|Yeşil alanlar yaşam kalitesini artırır.
+recycling|geri dönüşüm|n|Recycling reduces waste.|Geri dönüşüm atığı azaltır.
+remote work|uzaktan çalışma|n|Remote work saves commuting time.|Uzaktan çalışma yolda geçen zamanı azaltır.
+renewable energy|yenilenebilir enerji|n|Solar power is a form of renewable energy.|Güneş enerjisi bir yenilenebilir enerji türüdür.
+rising sea levels|yükselen deniz seviyeleri|n|Rising sea levels threaten coastal cities.|Yükselen deniz seviyeleri kıyı şehirlerini tehdit ediyor.
+road safety|trafik güvenliği|n|Road safety campaigns save lives.|Trafik güvenliği kampanyaları hayat kurtarır.
+role model|rol model, örnek kişi|n|Parents are role models for their children.|Ebeveynler çocukları için rol modeldir.
+screen time|ekran süresi|n|Limit children's screen time.|Çocukların ekran süresini sınırlayın.
+single-use plastic|tek kullanımlık plastik|n|Many countries ban single-use plastic.|Birçok ülke tek kullanımlık plastiği yasaklıyor.
+social media|sosyal medya|n|Social media can spread false news.|Sosyal medya yanlış haberleri yayabilir.
+solar panel|güneş paneli|n|We installed solar panels on the roof.|Çatıya güneş panelleri taktık.
+standardized test|standart sınav|n|Students take many standardized tests.|Öğrenciler birçok standart sınava giriyor.
+tertiary education|yükseköğretim|n|Tertiary education includes universities and colleges.|Yükseköğretim üniversiteleri ve yüksekokulları kapsar.
+traffic congestion|trafik sıkışıklığı|n|Traffic congestion wastes time and fuel.|Trafik sıkışıklığı zaman ve yakıt israfına yol açar.
+urbanization|kentleşme|n|Rapid urbanization creates new problems.|Hızlı kentleşme yeni sorunlar yaratıyor.
+vocational training|meslek eğitimi|n|Vocational training prepares students for work.|Meslek eğitimi öğrencileri iş hayatına hazırlar.
+waste management|atık yönetimi|n|The city needs better waste management.|Şehrin daha iyi bir atık yönetimine ihtiyacı var.
+wildlife|yaban hayatı|n|Pollution harms wildlife.|Kirlilik yaban hayatına zarar verir.
+wind farm|rüzgâr çiftliği|n|A new wind farm was built offshore.|Açık denizde yeni bir rüzgâr çiftliği kuruldu.
+youth unemployment|genç işsizliği|n|Youth unemployment is very high.|Genç işsizliği çok yüksek.
+accessibility|erişilebilirlik|n|Accessibility is important for disabled people.|Erişilebilirlik engelli bireyler için önemlidir.
+acquaint|tanıştırmak, bilgilendirmek|v|Students should acquaint themselves with the rules.|Öğrenciler kurallar hakkında bilgi edinmeli.
+adverse effect|olumsuz etki|n|Stress can have adverse effects on health.|Stresin sağlık üzerinde olumsuz etkileri olabilir.
+affordability|satın alınabilirlik|n|Housing affordability is a major concern.|Konutların satın alınabilirliği büyük bir endişe kaynağı.
+alleviation|hafifletme|n|Poverty alleviation is a key goal.|Yoksulluğu azaltmak temel bir hedeftir.
+attainment|başarı, edinim|n|Educational attainment affects income.|Eğitim düzeyi geliri etkiler.
+automation|otomasyon|n|Automation may replace many jobs.|Otomasyon pek çok işin yerini alabilir.
+biodegradable|biyolojik olarak parçalanabilen|adj|Use biodegradable bags.|Doğada çözünebilen poşetler kullanın.
+censorship|sansür|n|Internet censorship limits free speech.|İnternet sansürü ifade özgürlüğünü kısıtlar.
+conserve|korumak, tasarruf etmek|v|We need to conserve water.|Su tasarrufu yapmamız gerek.
+counterargument|karşı argüman|n|Address the counterargument in your essay.|Kompozisyonunda karşı argümana değin.
+crime rate|suç oranı|n|The crime rate has dropped.|Suç oranı düştü.
+deprivation|yoksunluk|n|Sleep deprivation affects concentration.|Uykusuzluk konsantrasyonu etkiler.
+detrimental effect|zararlı etki|n|Pollution has a detrimental effect on health.|Kirliliğin sağlık üzerinde zararlı bir etkisi var.
+disposable|tek kullanımlık|adj|Avoid disposable cups.|Tek kullanımlık bardaklardan kaçının.
+e-commerce|e-ticaret|n|E-commerce has grown rapidly.|E-ticaret hızla büyüdü.
+emerging|yükselen, gelişmekte olan|adj|India is an emerging economy.|Hindistan yükselen bir ekonomidir.
+emigrate|göç etmek (ülkeden)|v|Many doctors emigrate to Europe.|Birçok doktor Avrupa'ya göç ediyor.
+employability|istihdam edilebilirlik|n|Internships improve employability.|Stajlar iş bulma şansını artırır.
+exploitation|sömürü|n|Workers suffer from exploitation.|İşçiler sömürüye maruz kalıyor.
+famine|kıtlık|n|Millions died in the famine.|Kıtlıkta milyonlarca kişi öldü.
+fitness|zindelik, form|n|Swimming improves fitness.|Yüzme zindeliği artırır.
+gadget|alet, cihaz|n|Teenagers love new gadgets.|Gençler yeni cihazlara bayılır.
+hygiene|hijyen|n|Good hygiene prevents disease.|İyi hijyen hastalıkları önler.
+inclusive|kapsayıcı|adj|Schools should be inclusive.|Okullar kapsayıcı olmalı.
+innovative|yenilikçi|adj|The company has innovative ideas.|Şirketin yenilikçi fikirleri var.
+literate|okuryazar|adj|Most adults here are literate.|Buradaki yetişkinlerin çoğu okuryazar.
+malnourished|yetersiz beslenmiş|adj|Many children are malnourished.|Birçok çocuk yetersiz besleniyor.
+metropolis|büyük şehir, metropol|n|Istanbul is a huge metropolis.|İstanbul devasa bir metropoldür.
+multicultural|çok kültürlü|adj|London is a multicultural city.|Londra çok kültürlü bir şehirdir.
+nutrition|beslenme|n|Good nutrition is vital for children.|İyi beslenme çocuklar için hayati önemdedir.
+obese|obez, aşırı şişman|adj|Many children are obese today.|Bugün birçok çocuk obez.
+overcrowded|aşırı kalabalık|adj|The classrooms are overcrowded.|Sınıflar aşırı kalabalık.
+overfishing|aşırı avlanma|n|Overfishing has reduced fish stocks.|Aşırı avlanma balık stoklarını azalttı.
+pandemic|pandemi, salgın|n|The pandemic changed how we work.|Pandemi çalışma şeklimizi değiştirdi.
+pedestrian|yaya|n|This street is for pedestrians only.|Bu sokak yalnızca yayalar için.
+pesticide|tarım ilacı, pestisit|n|Pesticides can harm bees.|Tarım ilaçları arılara zarar verebilir.
+philanthropy|hayırseverlik|n|He is known for his philanthropy.|Hayırseverliğiyle tanınır.
+plagiarism|intihal|n|Plagiarism is a serious offence.|İntihal ciddi bir suçtur.
+poaching|kaçak avcılık|n|Poaching threatens elephants.|Kaçak avcılık filleri tehdit ediyor.
+pollutant|kirletici madde|n|Factories release pollutants into rivers.|Fabrikalar nehirlere kirletici madde bırakıyor.
+productivity|verimlilik|n|Breaks can increase productivity.|Molalar verimliliği artırabilir.
+rehabilitation|rehabilitasyon, ıslah|n|Prisons should focus on rehabilitation.|Cezaevleri ıslaha odaklanmalı.
+reliance|bağımlılık, güvenme|n|Our reliance on cars is growing.|Arabalara bağımlılığımız artıyor.
+reusable|yeniden kullanılabilir|adj|Bring a reusable bag.|Yeniden kullanılabilir bir çanta getir.
+sanitation|sağlık koşulları, kanalizasyon|n|Poor sanitation spreads disease.|Kötü sağlık koşulları hastalık yayar.
+scholarship|burs|n|She won a scholarship to study abroad.|Yurt dışında okumak için burs kazandı.
+sedentary lifestyle|hareketsiz yaşam tarzı|n|A sedentary lifestyle causes health problems.|Hareketsiz yaşam tarzı sağlık sorunlarına yol açar.
+smog|duman ve sis karışımı, hava kirliliği|n|The city was covered in smog.|Şehir kirli bir sisle kaplanmıştı.
+stereotype|kalıp yargı, klişe|n|We should avoid gender stereotypes.|Cinsiyet kalıp yargılarından kaçınmalıyız.
+surveillance|gözetim|n|Surveillance cameras are everywhere.|Güvenlik kameraları her yerde.
+telecommute|evden çalışmak|v|She telecommutes three days a week.|Haftada üç gün evden çalışıyor.
+tourism|turizm|n|Tourism is vital for the economy.|Turizm ekonomi için hayati önemde.
+vaccination|aşılama|n|Vaccination protects children.|Aşılama çocukları korur.
+wasteful|savurgan, israfçı|adj|It's wasteful to leave lights on.|Işıkları açık bırakmak israftır.

@@ -1,0 +1,154 @@
+# id: b2_plus | B2 İyi Seviye | B2 | Haber, iş dünyası ve tartışma dili
+abandon|terk etmek, vazgeçmek|v|They abandoned the project.|Projeden vazgeçtiler.
+absorb|emmek, özümsemek|v|Plants absorb water through their roots.|Bitkiler suyu kökleriyle emer.
+accomplish|başarmak, tamamlamak|v|We accomplished our goal.|Hedefimize ulaştık.
+accuse|suçlamak|v|He was accused of theft.|Hırsızlıkla suçlandı.
+adapt|uyum sağlamak|v|Children adapt quickly.|Çocuklar çabuk uyum sağlar.
+adopt|benimsemek; evlat edinmek|v|The company adopted a new policy.|Şirket yeni bir politika benimsedi.
+affect|etkilemek|v|Stress affects your health.|Stres sağlığını etkiler.
+analyze|analiz etmek|v|We need to analyze the data.|Verileri analiz etmemiz gerekiyor.
+appoint|atamak|v|She was appointed manager.|Müdür olarak atandı.
+approve|onaylamak|v|The plan was approved.|Plan onaylandı.
+attempt|denemek, girişmek|v|He attempted to climb the mountain.|Dağa tırmanmaya girişti.
+cease|sona ermek, durdurmak|v|The company ceased production.|Şirket üretimi durdurdu.
+claim|iddia etmek|v|He claims he is innocent.|Masum olduğunu iddia ediyor.
+collapse|çökmek|v|The building collapsed in the earthquake.|Bina depremde çöktü.
+commit|işlemek (suç); bağlanmak|v|He committed a crime.|Bir suç işledi.
+conclude|sonuca varmak|v|We concluded that he was right.|Onun haklı olduğu sonucuna vardık.
+confirm|onaylamak, doğrulamak|v|Please confirm your booking.|Lütfen rezervasyonunuzu onaylayın.
+confront|yüzleşmek|v|She confronted her fears.|Korkularıyla yüzleşti.
+consume|tüketmek|v|This car consumes a lot of fuel.|Bu araba çok yakıt tüketiyor.
+convert|dönüştürmek|v|They converted the barn into a house.|Ahırı eve dönüştürdüler.
+criticize|eleştirmek|v|He was criticized for his decision.|Kararı yüzünden eleştirildi.
+decline|azalmak; reddetmek|v|Sales declined last year.|Geçen yıl satışlar düştü.
+demonstrate|göstermek, kanıtlamak|v|The study demonstrates the risks.|Çalışma riskleri gösteriyor.
+deny|inkâr etmek|v|He denied everything.|Her şeyi inkâr etti.
+distinguish|ayırt etmek|v|Can you distinguish between the twins?|İkizleri ayırt edebiliyor musun?
+eliminate|ortadan kaldırmak|v|We must eliminate poverty.|Yoksulluğu ortadan kaldırmalıyız.
+emerge|ortaya çıkmak|v|New problems emerged.|Yeni sorunlar ortaya çıktı.
+enable|olanak sağlamak|v|The internet enables us to work from home.|İnternet evden çalışmamıza olanak sağlıyor.
+ensure|garanti etmek, sağlamak|v|Please ensure the door is locked.|Lütfen kapının kilitli olduğundan emin olun.
+establish|kurmak|v|The company was established in 1990.|Şirket 1990'da kuruldu.
+estimate|tahmin etmek|v|We estimate the cost at 5,000 lira.|Maliyeti 5.000 lira olarak tahmin ediyoruz.
+expand|genişletmek|v|The business is expanding fast.|İşletme hızla büyüyor.
+exploit|sömürmek; yararlanmak|v|Workers were exploited.|İşçiler sömürüldü.
+expose|maruz bırakmak; ifşa etmek|v|Don't expose your skin to the sun too long.|Cildini güneşe uzun süre maruz bırakma.
+focus|odaklanmak|v|Focus on your goals.|Hedeflerine odaklan.
+generate|üretmek|v|Wind turbines generate electricity.|Rüzgâr türbinleri elektrik üretir.
+highlight|vurgulamak|v|The report highlights the problem.|Rapor sorunu vurguluyor.
+identify|tanımlamak, tespit etmek|v|Police identified the suspect.|Polis şüpheliyi tespit etti.
+implement|uygulamak|v|The new system will be implemented next year.|Yeni sistem gelecek yıl uygulanacak.
+imply|ima etmek|v|What are you implying?|Ne ima ediyorsun?
+impose|dayatmak, uygulamak|v|The government imposed new taxes.|Hükümet yeni vergiler getirdi.
+indicate|göstermek, işaret etmek|v|The results indicate a problem.|Sonuçlar bir soruna işaret ediyor.
+interfere|karışmak, müdahale etmek|v|Don't interfere in my life.|Hayatıma karışma.
+interpret|yorumlamak|v|How do you interpret this poem?|Bu şiiri nasıl yorumluyorsun?
+justify|haklı çıkarmak|v|Nothing can justify violence.|Hiçbir şey şiddeti haklı çıkaramaz.
+maintain|sürdürmek, korumak|v|It's hard to maintain a healthy diet.|Sağlıklı beslenmeyi sürdürmek zor.
+monitor|izlemek, takip etmek|v|Doctors monitor his condition.|Doktorlar durumunu takip ediyor.
+negotiate|müzakere etmek|v|We negotiated a better price.|Daha iyi bir fiyat için pazarlık yaptık.
+obtain|elde etmek|v|You must obtain a visa.|Vize almalısın.
+occur|meydana gelmek|v|The accident occurred at night.|Kaza gece meydana geldi.
+participate|katılmak|v|Everyone participated in the discussion.|Herkes tartışmaya katıldı.
+perceive|algılamak|v|How do others perceive you?|Başkaları seni nasıl algılıyor?
+postpone|ertelemek|v|The match was postponed.|Maç ertelendi.
+promote|terfi ettirmek; tanıtmak|v|She was promoted to director.|Direktörlüğe terfi etti.
+pursue|peşinden koşmak|v|Pursue your dreams.|Hayallerinin peşinden git.
+recover|iyileşmek|v|He recovered from the illness.|Hastalıktan iyileşti.
+reject|reddetmek|v|They rejected my application.|Başvurumu reddettiler.
+release|serbest bırakmak; yayımlamak|v|The band released a new album.|Grup yeni bir albüm çıkardı.
+remove|kaldırmak|v|Please remove your shoes.|Lütfen ayakkabılarınızı çıkarın.
+resign|istifa etmek|v|The minister resigned.|Bakan istifa etti.
+resist|direnmek|v|I couldn't resist the chocolate.|Çikolataya karşı koyamadım.
+restore|eski haline getirmek|v|They restored the old building.|Eski binayı restore ettiler.
+reveal|açığa çıkarmak|v|The study revealed surprising results.|Çalışma şaşırtıcı sonuçlar ortaya koydu.
+seek|aramak, peşinde olmak|v|He is seeking a new job.|Yeni bir iş arıyor.
+select|seçmek|v|Select one option.|Bir seçenek seç.
+struggle|mücadele etmek|v|Many families struggle to pay rent.|Birçok aile kira ödemekte zorlanıyor.
+sustain|sürdürmek|v|We can't sustain this growth.|Bu büyümeyi sürdüremeyiz.
+threaten|tehdit etmek|v|He threatened to leave.|Gitmekle tehdit etti.
+transform|dönüştürmek|v|Technology has transformed our lives.|Teknoloji hayatlarımızı dönüştürdü.
+accommodation|konaklama|n|The price includes accommodation.|Fiyata konaklama dahil.
+agreement|anlaşma|n|We reached an agreement.|Bir anlaşmaya vardık.
+alternative|alternatif|n|Is there an alternative?|Bir alternatif var mı?
+ambition|hırs, tutku|n|Her ambition is to become a doctor.|Hayali doktor olmak.
+assessment|değerlendirme|n|We need a risk assessment.|Bir risk değerlendirmesine ihtiyacımız var.
+authority|yetki; otorite|n|He has no authority here.|Burada hiçbir yetkisi yok.
+budget|bütçe|n|We are on a tight budget.|Bütçemiz kısıtlı.
+campaign|kampanya|n|They launched an advertising campaign.|Bir reklam kampanyası başlattılar.
+capacity|kapasite|n|The stadium has a capacity of 50,000.|Stadyumun kapasitesi 50.000.
+circumstance|durum, koşul|n|Under no circumstances open this door.|Hiçbir koşulda bu kapıyı açma.
+commitment|bağlılık, taahhüt|n|Marriage is a big commitment.|Evlilik büyük bir bağlılıktır.
+conflict|çatışma|n|The conflict lasted for years.|Çatışma yıllarca sürdü.
+contract|sözleşme|n|Read the contract carefully.|Sözleşmeyi dikkatlice oku.
+crisis|kriz|n|The country is in an economic crisis.|Ülke ekonomik kriz içinde.
+debt|borç|n|He is in debt.|Borç içinde.
+decade|on yıl|n|Prices have doubled in a decade.|Fiyatlar on yılda iki katına çıktı.
+demand|talep|n|There is a high demand for nurses.|Hemşirelere yüksek talep var.
+disease|hastalık|n|Heart disease is common.|Kalp hastalığı yaygındır.
+emphasis|vurgu|n|The emphasis is on quality.|Vurgu kalite üzerinde.
+estimate|tahmin|n|This is just an estimate.|Bu sadece bir tahmin.
+feature|özellik|n|The phone has many new features.|Telefonun birçok yeni özelliği var.
+framework|çerçeve|n|We need a legal framework.|Yasal bir çerçeveye ihtiyacımız var.
+generation|nesil|n|The younger generation uses social media.|Genç nesil sosyal medya kullanıyor.
+guarantee|garanti|n|The TV has a two-year guarantee.|Televizyonun iki yıllık garantisi var.
+impact|etki|n|The new law had a big impact.|Yeni yasanın büyük etkisi oldu.
+initiative|girişim, inisiyatif|n|She took the initiative.|İnisiyatif aldı.
+investigation|soruşturma|n|The police started an investigation.|Polis soruşturma başlattı.
+majority|çoğunluk|n|The majority agreed.|Çoğunluk kabul etti.
+measure|önlem|n|The government took measures against inflation.|Hükümet enflasyona karşı önlem aldı.
+obstacle|engel|n|Language can be an obstacle.|Dil bir engel olabilir.
+perspective|bakış açısı|n|Try to see it from my perspective.|Benim bakış açımdan görmeye çalış.
+phenomenon|olgu, fenomen|n|Climate change is a global phenomenon.|İklim değişikliği küresel bir olgudur.
+policy|politika|n|The company has a no-smoking policy.|Şirketin sigara içmeme politikası var.
+priority|öncelik|n|Safety is our first priority.|Güvenlik ilk önceliğimiz.
+procedure|prosedür|n|Follow the safety procedure.|Güvenlik prosedürünü izleyin.
+proportion|oran|n|A large proportion of students passed.|Öğrencilerin büyük bir kısmı geçti.
+prospect|olasılık, beklenti|n|The job prospects are good.|İş olanakları iyi.
+recession|durgunluk|n|The economy is in recession.|Ekonomi durgunlukta.
+reputation|itibar|n|The hotel has a good reputation.|Otelin iyi bir itibarı var.
+resource|kaynak|n|Water is a precious resource.|Su değerli bir kaynaktır.
+shortage|kıtlık, eksiklik|n|There is a shortage of doctors.|Doktor eksikliği var.
+strategy|strateji|n|We need a new strategy.|Yeni bir stratejiye ihtiyacımız var.
+survey|anket|n|We conducted a survey.|Bir anket yaptık.
+symptom|belirti|n|Fever is a symptom of flu.|Ateş gribin belirtisidir.
+trend|eğilim, trend|n|It's the latest fashion trend.|En son moda trendi.
+welfare|refah|n|The government is responsible for public welfare.|Hükümet halkın refahından sorumludur.
+adequate|yeterli|adj|The salary is adequate.|Maaş yeterli.
+aggressive|saldırgan|adj|The dog is aggressive.|Köpek saldırgan.
+apparent|belli, açık|adj|For no apparent reason, he left.|Görünür bir sebep olmadan gitti.
+appropriate|uygun|adj|Wear appropriate clothes.|Uygun kıyafetler giyin.
+complex|karmaşık|adj|It's a complex issue.|Bu karmaşık bir mesele.
+considerable|hatırı sayılır|adj|It costs a considerable amount.|Hatırı sayılır bir miktar tutuyor.
+consistent|tutarlı|adj|Be consistent in your work.|İşinde tutarlı ol.
+contemporary|çağdaş|adj|I love contemporary art.|Çağdaş sanatı çok severim.
+controversial|tartışmalı|adj|It's a controversial topic.|Tartışmalı bir konu.
+desperate|çaresiz|adj|They were desperate for help.|Yardıma çaresizce ihtiyaçları vardı.
+domestic|yerli; ev içi|adj|Domestic flights are cheaper.|İç hat uçuşları daha ucuz.
+eager|hevesli|adj|The students were eager to learn.|Öğrenciler öğrenmeye hevesliydi.
+evident|açık, belli|adj|It was evident that she was tired.|Yorgun olduğu belliydi.
+excessive|aşırı|adj|Excessive drinking is dangerous.|Aşırı alkol tüketimi tehlikelidir.
+fundamental|temel|adj|This is a fundamental change.|Bu temel bir değişiklik.
+harmful|zararlı|adj|Smoking is harmful to health.|Sigara sağlığa zararlıdır.
+immense|muazzam|adj|It was an immense task.|Muazzam bir görevdi.
+inadequate|yetersiz|adj|The facilities are inadequate.|Tesisler yetersiz.
+mutual|karşılıklı|adj|Mutual respect is important.|Karşılıklı saygı önemlidir.
+objective|nesnel|adj|Try to be objective.|Nesnel olmaya çalış.
+outstanding|olağanüstü|adj|Her performance was outstanding.|Performansı olağanüstüydü.
+potential|potansiyel|adj|There are potential risks.|Potansiyel riskler var.
+precise|kesin, tam|adj|Give me the precise time.|Bana tam saati söyle.
+relevant|ilgili, alakalı|adj|That's not relevant.|Bu konuyla alakalı değil.
+reliable|güvenilir|adj|This car is very reliable.|Bu araba çok güvenilir.
+severe|şiddetli, ciddi|adj|He has severe back pain.|Şiddetli sırt ağrısı var.
+sophisticated|gelişmiş, sofistike|adj|It's a sophisticated system.|Gelişmiş bir sistem.
+stable|istikrarlı|adj|The patient is stable.|Hastanın durumu stabil.
+temporary|geçici|adj|This is a temporary job.|Bu geçici bir iş.
+widespread|yaygın|adj|The disease is widespread.|Hastalık yaygın.
+accordingly|buna göre|adv|Read the rules and act accordingly.|Kuralları oku ve buna göre davran.
+consequently|sonuç olarak|adv|He was ill and consequently missed the exam.|Hastaydı, bu yüzden sınavı kaçırdı.
+gradually|yavaş yavaş|adv|The weather gradually improved.|Hava yavaş yavaş düzeldi.
+moreover|üstelik|adv|It's cheap; moreover, it's good.|Ucuz; üstelik iyi.
+nonetheless|yine de|adv|It was risky; nonetheless, we tried.|Riskliydi; yine de denedik.
+relatively|nispeten|adv|The test was relatively easy.|Sınav nispeten kolaydı.
+thereby|böylece|adv|He trained hard, thereby improving his score.|Çok çalıştı, böylece puanını artırdı.
+despite|-e rağmen|prep|Despite the rain, we went out.|Yağmura rağmen dışarı çıktık.

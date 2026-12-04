@@ -1,0 +1,402 @@
+# id: b1_2 | B1 Orta Seviye 2 | B1 | Günlük ve iş hayatında sık kullanılan kelimeler
+absence|yokluk, devamsızlık|n|Nobody noticed his absence.|Kimse onun yokluğunu fark etmedi.
+absolutely|kesinlikle, tamamen|adv|You're absolutely right.|Kesinlikle haklısın.
+accidentally|yanlışlıkla, kazara|adv|I accidentally deleted the file.|Dosyayı yanlışlıkla sildim.
+according to|-e göre|prep|According to the news, it will snow.|Haberlere göre kar yağacak.
+active|aktif, hareketli|adj|My grandmother is still very active.|Büyükannem hâlâ çok hareketli.
+activity|etkinlik, faaliyet|n|The school offers many activities.|Okul birçok etkinlik sunuyor.
+add|eklemek|v|Add some milk to the coffee.|Kahveye biraz süt ekle.
+addition|ekleme, ilave|n|The new room is a nice addition.|Yeni oda güzel bir ilave oldu.
+admire|hayran olmak|v|I admire her courage.|Onun cesaretine hayranım.
+adventure|macera|n|The trip was a real adventure.|Yolculuk gerçek bir maceraydı.
+advertise|reklamını yapmak|v|They advertise on social media.|Sosyal medyada reklam veriyorlar.
+advise|tavsiye etmek|v|The doctor advised me to rest.|Doktor bana dinlenmemi tavsiye etti.
+afterwards|sonra, daha sonra|adv|We had dinner and afterwards went for a walk.|Yemek yedik, sonra yürüyüşe çıktık.
+aim|amaç, hedef|n|Our aim is to help people.|Amacımız insanlara yardım etmek.
+allowance|harçlık; ödenek|n|My parents give me a weekly allowance.|Ailem bana haftalık harçlık veriyor.
+amazing|harika, inanılmaz|adj|The view was amazing.|Manzara harikaydı.
+ancient|antik, çok eski|adj|We visited an ancient city.|Antik bir şehri gezdik.
+anger|öfke|n|He couldn't hide his anger.|Öfkesini gizleyemedi.
+anniversary|yıl dönümü|n|Today is our wedding anniversary.|Bugün evlilik yıl dönümümüz.
+annoy|sinirlendirmek, rahatsız etmek|v|His loud music annoys me.|Yüksek sesli müziği beni sinir ediyor.
+annual|yıllık|adj|The annual meeting is in May.|Yıllık toplantı mayısta.
+anxiety|kaygı, endişe|n|Exams cause a lot of anxiety.|Sınavlar çok kaygıya neden olur.
+apart|ayrı, uzakta|adv|They live two kilometres apart.|Birbirlerinden iki kilometre uzakta yaşıyorlar.
+apartment|daire, apartman dairesi|n|They rent a small apartment.|Küçük bir daire kiralıyorlar.
+appearance|görünüş, dış görünüm|n|Don't judge people by their appearance.|İnsanları görünüşlerine göre yargılama.
+application|başvuru; uygulama|n|I sent my application yesterday.|Başvurumu dün gönderdim.
+approval|onay|n|We need the manager's approval.|Müdürün onayına ihtiyacımız var.
+army|ordu|n|He joined the army at eighteen.|On sekizinde orduya katıldı.
+arrest|tutuklamak|v|The police arrested two men.|Polis iki adamı tutukladı.
+article|makale, yazı|n|I read an interesting article.|İlginç bir makale okudum.
+ashamed of|-den utanmak|phr|He was ashamed of his behaviour.|Davranışından utandı.
+assistant|asistan, yardımcı|n|My assistant will call you.|Asistanım sizi arayacak.
+atmosphere|atmosfer, ortam|n|The café has a friendly atmosphere.|Kafenin samimi bir havası var.
+attach|eklemek, iliştirmek|v|I attached the photos to the email.|Fotoğrafları e-postaya ekledim.
+attack|saldırmak|v|The dog attacked the postman.|Köpek postacıya saldırdı.
+attention|dikkat|n|Please pay attention.|Lütfen dikkat edin.
+average|ortalama|adj|The average age is thirty.|Ortalama yaş otuz.
+award|ödül|n|She won an award for her book.|Kitabıyla bir ödül kazandı.
+background|geçmiş; arka plan|n|He has a background in finance.|Finans alanında geçmişi var.
+balance|denge|n|I lost my balance and fell.|Dengemi kaybedip düştüm.
+ban|yasaklamak|v|Smoking is banned in restaurants.|Restoranlarda sigara yasak.
+bargain|kelepir, ucuz alışveriş|n|This jacket was a real bargain.|Bu ceket tam bir kelepirdi.
+basic|temel|adj|I have basic computer skills.|Temel bilgisayar becerilerim var.
+battle|savaş, mücadele|n|His battle with illness lasted years.|Hastalıkla mücadelesi yıllarca sürdü.
+bear|katlanmak, dayanmak|v|I can't bear this noise.|Bu gürültüye dayanamıyorum.
+beat|yenmek; dövmek|v|We beat them three nil.|Onları üç sıfır yendik.
+beg|yalvarmak; dilenmek|v|He begged her to stay.|Kalması için ona yalvardı.
+beginner|acemi, yeni başlayan|n|This course is for beginners.|Bu kurs yeni başlayanlar için.
+belong|ait olmak|v|This book belongs to me.|Bu kitap bana ait.
+bend|eğilmek, bükmek|v|Bend your knees slowly.|Dizlerini yavaşça bük.
+besides|ayrıca, bunun yanı sıra|adv|I'm tired. Besides, it's late.|Yorgunum. Ayrıca geç oldu.
+bet|bahse girmek|v|I bet he will be late.|Bahse girerim geç kalacak.
+bite|ısırmak|v|Does your dog bite?|Köpeğin ısırır mı?
+blind|kör|adj|The old man is blind.|Yaşlı adam kör.
+board|tahta; kurul|n|Write it on the board.|Onu tahtaya yaz.
+border|sınır|n|We crossed the border at night.|Sınırı gece geçtik.
+bother|rahatsız etmek|v|Sorry to bother you.|Rahatsız ettiğim için özür dilerim.
+branch|şube; dal|n|The bank has a branch near here.|Bankanın buraya yakın bir şubesi var.
+breathe|nefes almak|v|Breathe deeply and relax.|Derin nefes al ve rahatla.
+brief|kısa|adj|He gave a brief speech.|Kısa bir konuşma yaptı.
+bright|parlak; zeki|adj|She is a bright student.|Zeki bir öğrenci.
+broadcast|yayınlamak|v|The match will be broadcast live.|Maç canlı yayınlanacak.
+bury|gömmek|v|The dog buried the bone.|Köpek kemiği gömdü.
+calculate|hesaplamak|v|Calculate the total cost.|Toplam maliyeti hesapla.
+cancel|iptal etmek|v|They cancelled the concert.|Konseri iptal ettiler.
+candidate|aday|n|There are three candidates for the job.|İş için üç aday var.
+capable|yetenekli, muktedir|adj|She is capable of doing it alone.|Bunu tek başına yapabilecek yetenekte.
+care|önemsemek, umursamak|v|I don't care what they say.|Ne dedikleri umurumda değil.
+cause|neden olmak, yol açmak|v|The storm caused a lot of damage.|Fırtına büyük hasara neden oldu.
+ceremony|tören|n|The wedding ceremony was beautiful.|Düğün töreni çok güzeldi.
+chance|şans, fırsat|n|Give me one more chance.|Bana bir şans daha ver.
+channel|kanal|n|What's on the other channel?|Diğer kanalda ne var?
+charge|ücret almak; şarj etmek|v|They charge ten lira for delivery.|Teslimat için on lira alıyorlar.
+chat|sohbet etmek|v|We chatted for hours.|Saatlerce sohbet ettik.
+cheat|kopya çekmek; aldatmak|v|He cheated in the exam.|Sınavda kopya çekti.
+chemical|kimyasal|n|Wear gloves when using chemicals.|Kimyasal kullanırken eldiven giy.
+citizen|vatandaş|n|She became a British citizen.|İngiliz vatandaşı oldu.
+clear|açık, net|adj|Is everything clear?|Her şey açık mı?
+climate|iklim|n|The climate here is mild.|Buranın iklimi ılıman.
+code|kod, şifre|n|Enter the code to open the door.|Kapıyı açmak için kodu gir.
+colleague|iş arkadaşı|n|My colleagues are very helpful.|İş arkadaşlarım çok yardımsever.
+combine|birleştirmek|v|Combine the two lists.|İki listeyi birleştir.
+comment|yorum|n|Thanks for your comments.|Yorumların için teşekkürler.
+communicate|iletişim kurmak|v|We communicate by email.|E-postayla iletişim kuruyoruz.
+compete|yarışmak, rekabet etmek|v|Ten teams will compete in the final.|Finalde on takım yarışacak.
+complaint|şikâyet|n|We received many complaints.|Birçok şikâyet aldık.
+concern|endişe, kaygı|n|Safety is our main concern.|Güvenlik bizim ana endişemiz.
+confuse|kafasını karıştırmak|v|These instructions confuse me.|Bu talimatlar kafamı karıştırıyor.
+connect|bağlamak, bağlanmak|v|I can't connect to the internet.|İnternete bağlanamıyorum.
+conscious|bilinçli, farkında|adj|She is conscious of the risks.|Risklerin farkında.
+contact|iletişime geçmek|v|Please contact us for details.|Ayrıntılar için lütfen bizimle iletişime geçin.
+content|içerik|n|The content of the course is great.|Kursun içeriği harika.
+contest|yarışma|n|He entered a photo contest.|Bir fotoğraf yarışmasına katıldı.
+control|kontrol etmek|v|Try to control your temper.|Öfkeni kontrol etmeye çalış.
+convenient|uygun, elverişli|adj|Is Monday convenient for you?|Pazartesi senin için uygun mu?
+conversation|sohbet, konuşma|n|We had a long conversation.|Uzun bir sohbet ettik.
+copy|kopyalamak|v|Copy the text into your notebook.|Metni defterine kopyala.
+correct|doğru, yanlışsız|adj|Your answer is correct.|Cevabın doğru.
+couch|kanepe|n|He watched TV on the couch.|Kanepede televizyon izledi.
+courage|cesaret|n|It takes courage to say no.|Hayır demek cesaret ister.
+crash|çarpmak, kaza yapmak|v|The car crashed into a tree.|Araba bir ağaca çarptı.
+creative|yaratıcı|adj|She is very creative.|Çok yaratıcıdır.
+credit card|kredi kartı|n|Can I pay by credit card?|Kredi kartıyla ödeyebilir miyim?
+crew|mürettebat, ekip|n|The crew welcomed us on board.|Mürettebat bizi gemide karşıladı.
+criminal|suçlu|n|The criminal was caught.|Suçlu yakalandı.
+crowd|kalabalık|n|A large crowd watched the parade.|Kalabalık bir topluluk geçit törenini izledi.
+cure|tedavi, çare|n|There is no cure for this disease.|Bu hastalığın tedavisi yok.
+currency|para birimi|n|The local currency is the lira.|Yerel para birimi lira.
+current|şimdiki, güncel|adj|What is your current address?|Şu anki adresiniz nedir?
+damage|zarar, hasar|n|The fire caused serious damage.|Yangın ciddi hasara yol açtı.
+deadline|son teslim tarihi|n|The deadline is next Friday.|Son teslim tarihi gelecek cuma.
+deal|anlaşma|n|We made a deal.|Bir anlaşma yaptık.
+debate|tartışma, münazara|n|There was a debate on TV.|Televizyonda bir tartışma programı vardı.
+decorate|süslemek, dekore etmek|v|We decorated the room with balloons.|Odayı balonlarla süsledik.
+defeat|yenilgi|n|It was a painful defeat.|Acı bir yenilgiydi.
+defend|savunmak|v|He defended his friend.|Arkadaşını savundu.
+definitely|kesinlikle|adv|I'll definitely come.|Kesinlikle geleceğim.
+delay|gecikme, rötar|n|There was a two-hour delay.|İki saatlik bir gecikme oldu.
+delete|silmek|v|Delete the old messages.|Eski mesajları sil.
+department|bölüm, departman|n|She works in the sales department.|Satış departmanında çalışıyor.
+departure|kalkış, ayrılış|n|Check the departure time.|Kalkış saatini kontrol et.
+deposit|depozito, kapora|n|We paid a deposit for the flat.|Daire için depozito ödedik.
+design|tasarlamak|v|She designs clothes.|Kıyafet tasarlıyor.
+destination|varış yeri, hedef|n|Antalya is a popular destination.|Antalya popüler bir tatil yeri.
+determined|kararlı|adj|She is determined to win.|Kazanmaya kararlı.
+device|cihaz|n|Turn off all electronic devices.|Tüm elektronik cihazları kapatın.
+diet|diyet, beslenme|n|I'm on a diet.|Diyetteyim.
+direction|yön|n|We walked in the wrong direction.|Yanlış yöne yürüdük.
+disagree|katılmamak|v|I disagree with you.|Sana katılmıyorum.
+disaster|felaket|n|The party was a disaster.|Parti tam bir felaketti.
+discount|indirim|n|Students get a ten percent discount.|Öğrenciler yüzde on indirim alır.
+distance|mesafe, uzaklık|n|The distance is about five kilometres.|Mesafe yaklaşık beş kilometre.
+disturb|rahatsız etmek|v|Please do not disturb.|Lütfen rahatsız etmeyin.
+divide|bölmek|v|Divide the cake into eight pieces.|Pastayı sekiz parçaya böl.
+divorce|boşanma|n|Their divorce was difficult.|Boşanmaları zor oldu.
+document|belge|n|Please sign this document.|Lütfen bu belgeyi imzalayın.
+doubt|şüphe|n|There is no doubt about it.|Bundan hiç şüphe yok.
+duty|görev; vergi|n|It's my duty to help.|Yardım etmek benim görevim.
+earthquake|deprem|n|The earthquake shook the whole city.|Deprem bütün şehri salladı.
+edge|kenar|n|Don't stand near the edge.|Kenara yakın durma.
+effect|etki|n|The medicine had no effect.|İlacın hiçbir etkisi olmadı.
+elderly|yaşlı|adj|She looks after her elderly parents.|Yaşlı anne babasına bakıyor.
+elect|seçmek (oyla)|v|They elected a new mayor.|Yeni bir belediye başkanı seçtiler.
+element|öğe, unsur|n|Trust is an important element.|Güven önemli bir unsurdur.
+emotion|duygu|n|He doesn't show his emotions.|Duygularını göstermez.
+employ|istihdam etmek, işe almak|v|The company employs 500 people.|Şirket 500 kişi çalıştırıyor.
+employer|işveren|n|My employer pays well.|İşverenim iyi maaş veriyor.
+engaged|nişanlı; meşgul|adj|They got engaged last month.|Geçen ay nişanlandılar.
+engine|motor|n|The engine won't start.|Motor çalışmıyor.
+entertainment|eğlence|n|There is live entertainment every night.|Her gece canlı eğlence var.
+entrance|giriş|n|Meet me at the main entrance.|Benimle ana girişte buluş.
+envy|kıskanmak, imrenmek|v|I envy your free time.|Boş vaktine imreniyorum.
+equal|eşit|adj|All people are equal.|Bütün insanlar eşittir.
+error|hata|n|There is an error in the report.|Raporda bir hata var.
+exactly|tam olarak|adv|That's exactly what I mean.|Tam olarak bunu kastediyorum.
+exchange|değiştirmek, takas etmek|v|Can I exchange this shirt?|Bu gömleği değiştirebilir miyim?
+exhausted|bitkin, çok yorgun|adj|I was exhausted after work.|İşten sonra bitkin düşmüştüm.
+exhibition|sergi|n|We saw a photo exhibition.|Bir fotoğraf sergisi gördük.
+expert|uzman|n|He is an expert in history.|Tarih konusunda uzman.
+express|ifade etmek|v|She expressed her thanks.|Teşekkürlerini ifade etti.
+extra|ekstra, fazladan|adj|We need an extra chair.|Fazladan bir sandalyeye ihtiyacımız var.
+extremely|son derece|adv|The film was extremely long.|Film son derece uzundu.
+failure|başarısızlık|n|The plan was a failure.|Plan başarısızlıkla sonuçlandı.
+faith|inanç, güven|n|I have faith in you.|Sana güveniyorum.
+fame|şöhret|n|Fame changed him.|Şöhret onu değiştirdi.
+fashion|moda|n|She follows fashion closely.|Modayı yakından takip eder.
+fault|kusur, hata|n|It's not your fault.|Senin suçun değil.
+fee|ücret|n|The entrance fee is twenty lira.|Giriş ücreti yirmi lira.
+fence|çit|n|The dog jumped over the fence.|Köpek çitin üzerinden atladı.
+festival|festival, bayram|n|The film festival starts tomorrow.|Film festivali yarın başlıyor.
+fight|kavga etmek, savaşmak|v|The boys were fighting in the street.|Çocuklar sokakta kavga ediyordu.
+figure|rakam; şekil|n|The sales figures are good.|Satış rakamları iyi.
+fine|para cezası|n|He paid a fine for speeding.|Hız yaptığı için ceza ödedi.
+firm|şirket, firma|n|He works for a law firm.|Bir hukuk firmasında çalışıyor.
+flat|düz|adj|The land here is flat.|Buradaki arazi düz.
+flight|uçuş|n|Our flight was delayed.|Uçuşumuz rötar yaptı.
+float|yüzmek (su üstünde), süzülmek|v|Wood floats on water.|Tahta suyun üstünde yüzer.
+flood|sel|n|The flood destroyed many homes.|Sel birçok evi yıktı.
+fluent|akıcı|adj|She is fluent in German.|Akıcı Almanca konuşuyor.
+force|zorlamak|v|Nobody forced you to come.|Kimse seni gelmeye zorlamadı.
+forecast|tahmin (hava durumu)|n|The forecast says it will rain.|Hava tahminine göre yağmur yağacak.
+forgive|affetmek|v|Please forgive me.|Lütfen beni affet.
+form|form; biçim|n|Fill in this form.|Bu formu doldurun.
+fortunately|neyse ki|adv|Fortunately, nobody was hurt.|Neyse ki kimse yaralanmadı.
+freedom|özgürlük|n|Freedom of speech is important.|İfade özgürlüğü önemlidir.
+freeze|donmak, dondurmak|v|Water freezes at zero degrees.|Su sıfır derecede donar.
+frighten|korkutmak|v|The noise frightened the children.|Gürültü çocukları korkuttu.
+fuel|yakıt|n|We're running low on fuel.|Yakıtımız azalıyor.
+fun|eğlence|n|We had a lot of fun.|Çok eğlendik.
+gap|boşluk, açık|n|Mind the gap.|Boşluğa dikkat edin.
+gather|toplanmak, toplamak|v|People gathered in the square.|İnsanlar meydanda toplandı.
+general|genel|adj|This is a general rule.|Bu genel bir kural.
+gentle|nazik, yumuşak|adj|Be gentle with the baby.|Bebeğe karşı nazik ol.
+goods|mallar, eşya|n|The goods arrived on time.|Mallar zamanında geldi.
+graduate|mezun olmak|v|She graduated from university last year.|Geçen yıl üniversiteden mezun oldu.
+greet|selamlamak|v|He greeted us at the door.|Bizi kapıda karşıladı.
+guide|rehber|n|Our guide spoke three languages.|Rehberimiz üç dil konuşuyordu.
+guilty|suçlu|adj|I feel guilty about it.|Bu konuda kendimi suçlu hissediyorum.
+handle|başa çıkmak, halletmek|v|Can you handle this problem?|Bu sorunun üstesinden gelebilir misin?
+harm|zarar|n|A little rest won't do any harm.|Biraz dinlenmenin zararı olmaz.
+heal|iyileşmek, iyileştirmek|v|The wound healed quickly.|Yara çabuk iyileşti.
+hire|kiralamak; işe almak|v|We hired a car for a week.|Bir haftalığına araba kiraladık.
+honour|onur, şeref|n|It's an honour to meet you.|Sizinle tanışmak bir onur.
+host|ev sahibi; sunucu|n|Our host made us dinner.|Ev sahibimiz bize akşam yemeği yaptı.
+hug|sarılmak|v|She hugged her mother.|Annesine sarıldı.
+humour|mizah|n|He has a great sense of humour.|Harika bir mizah anlayışı var.
+hunt|avlamak|v|Lions hunt at night.|Aslanlar geceleri avlanır.
+ideal|ideal|adj|This is an ideal place for a picnic.|Burası piknik için ideal bir yer.
+illegal|yasa dışı|adj|Parking here is illegal.|Buraya park etmek yasa dışı.
+impress|etkilemek|v|Her speech impressed everyone.|Konuşması herkesi etkiledi.
+improvement|gelişme, iyileşme|n|There is a big improvement in your English.|İngilizcende büyük bir gelişme var.
+indeed|gerçekten, hakikaten|adv|It was indeed a great day.|Gerçekten harika bir gündü.
+injure|yaralamak|v|Two people were injured in the accident.|Kazada iki kişi yaralandı.
+injury|yaralanma, sakatlık|n|He missed the game because of an injury.|Sakatlığı yüzünden maçı kaçırdı.
+insect|böcek|n|This insect can fly.|Bu böcek uçabiliyor.
+insist|ısrar etmek|v|She insisted on paying.|Ödemekte ısrar etti.
+instruction|talimat|n|Read the instructions carefully.|Talimatları dikkatlice okuyun.
+insurance|sigorta|n|Do you have travel insurance?|Seyahat sigortan var mı?
+intelligent|zeki|adj|Dolphins are intelligent animals.|Yunuslar zeki hayvanlardır.
+interrupt|sözünü kesmek, bölmek|v|Sorry to interrupt you.|Sözünü kestiğim için özür dilerim.
+invent|icat etmek|v|Who invented the telephone?|Telefonu kim icat etti?
+invitation|davet|n|Thanks for the invitation.|Davet için teşekkürler.
+item|öğe, ürün|n|This item is on sale.|Bu ürün indirimde.
+jealous|kıskanç|adj|He is jealous of his brother.|Kardeşini kıskanıyor.
+judge|yargıç, hâkim|n|The judge gave him two years.|Yargıç ona iki yıl verdi.
+junior|alt düzey, kıdemsiz|adj|She is a junior designer.|Kıdemsiz bir tasarımcı.
+kick|tekmelemek|v|He kicked the ball hard.|Topa sertçe vurdu.
+label|etiket|n|Read the label before you buy.|Satın almadan önce etiketi oku.
+lack|eksiklik, yokluk|n|The problem is a lack of time.|Sorun zaman eksikliği.
+landscape|manzara|n|The landscape here is beautiful.|Buradaki manzara çok güzel.
+lawyer|avukat|n|I need to talk to my lawyer.|Avukatımla konuşmam lazım.
+lead|yönetmek, önderlik etmek|v|She leads a team of ten.|On kişilik bir ekibi yönetiyor.
+leader|lider|n|He is a natural leader.|Doğuştan liderdir.
+license|ehliyet, ruhsat|n|Do you have a driving license?|Ehliyetin var mı?
+lie|yalan söylemek|v|Don't lie to me.|Bana yalan söyleme.
+limit|sınır|n|The speed limit is 50.|Hız sınırı 50.
+link|bağlantı|n|Click on this link.|Bu bağlantıya tıkla.
+load|yüklemek|v|They loaded the truck.|Kamyonu yüklediler.
+loan|kredi, borç|n|He took out a loan to buy a car.|Araba almak için kredi çekti.
+lonely|yalnız (hisseden)|adj|She feels lonely in the big city.|Büyük şehirde kendini yalnız hissediyor.
+loud|yüksek sesli|adj|The music is too loud.|Müzik çok yüksek.
+manner|tavır, tarz|n|I don't like his manner.|Onun tavrını sevmiyorum.
+manners|görgü, terbiye|n|It's bad manners to talk while eating.|Yemek yerken konuşmak terbiyesizliktir.
+master|ustalaşmak|v|It takes years to master a language.|Bir dilde ustalaşmak yıllar alır.
+material|malzeme, materyal|n|What material is this made of?|Bu hangi malzemeden yapılmış?
+meanwhile|bu arada|adv|Meanwhile, I'll make some tea.|Bu arada ben biraz çay yapayım.
+member|üye|n|She is a member of the club.|Kulübün üyesi.
+mess|dağınıklık|n|Your room is a mess!|Odan darmadağın!
+mild|ılıman, hafif|adj|We had a mild winter.|Ilık bir kış geçirdik.
+mind|aldırmak, sakıncası olmak|v|I don't mind waiting.|Beklemekten rahatsız olmam.
+mobile phone|cep telefonu|n|Turn off your mobile phone.|Cep telefonunu kapat.
+nation|ulus, millet|n|The whole nation watched the match.|Bütün millet maçı izledi.
+nature|doğa|n|I love being in nature.|Doğada olmayı severim.
+nearly|neredeyse|adv|I nearly missed the bus.|Neredeyse otobüsü kaçırıyordum.
+neat|düzenli, derli toplu|adj|His room is always neat.|Odası her zaman derli topludur.
+nod|başını sallamak (onay)|v|She nodded and smiled.|Başını salladı ve gülümsedi.
+none|hiçbiri|n|None of my friends came.|Arkadaşlarımın hiçbiri gelmedi.
+novel|roman|n|I'm reading a novel by Orhan Pamuk.|Orhan Pamuk'un bir romanını okuyorum.
+nowadays|günümüzde|adv|Nowadays, everyone has a phone.|Günümüzde herkesin telefonu var.
+occasion|durum, vesile; özel gün|n|This dress is for special occasions.|Bu elbise özel günler için.
+occasionally|ara sıra|adv|I occasionally eat meat.|Ara sıra et yerim.
+original|orijinal, özgün|adj|This is the original painting.|Bu orijinal tablo.
+ought to|-meli, -malı|phr|You ought to see a doctor.|Bir doktora görünmelisin.
+owe|borçlu olmak|v|I owe you ten lira.|Sana on lira borçluyum.
+owner|sahip|n|Who is the owner of this car?|Bu arabanın sahibi kim?
+painkiller|ağrı kesici|n|Take a painkiller for your headache.|Baş ağrın için bir ağrı kesici al.
+particular|belirli, özel|adj|Is there a particular reason?|Belirli bir nedeni var mı?
+partner|ortak; eş, partner|n|She is my business partner.|O benim iş ortağım.
+pattern|desen; örüntü|n|I like the pattern on your shirt.|Gömleğindeki deseni sevdim.
+permission|izin|n|You need permission to enter.|Girmek için izin gerekiyor.
+personality|kişilik|n|She has a strong personality.|Güçlü bir kişiliği var.
+pleasure|zevk, memnuniyet|n|It's a pleasure to meet you.|Tanıştığımıza memnun oldum.
+plenty|bol, çok|n|We have plenty of time.|Bol vaktimiz var.
+poison|zehir|n|This plant contains poison.|Bu bitki zehir içerir.
+pollute|kirletmek|v|Factories pollute the river.|Fabrikalar nehri kirletiyor.
+poverty|yoksulluk|n|Millions live in poverty.|Milyonlarca kişi yoksulluk içinde yaşıyor.
+powerful|güçlü|adj|He is a powerful man.|Güçlü bir adam.
+praise|övmek|v|The teacher praised her work.|Öğretmen çalışmasını övdü.
+pregnant|hamile|adj|My sister is pregnant.|Kız kardeşim hamile.
+prescription|reçete|n|You need a prescription for this medicine.|Bu ilaç için reçete gerekir.
+president|başkan, cumhurbaşkanı|n|The president gave a speech.|Başkan bir konuşma yaptı.
+pretty|oldukça|adv|The test was pretty easy.|Sınav oldukça kolaydı.
+process|süreç|n|Learning is a slow process.|Öğrenme yavaş bir süreçtir.
+profit|kâr|n|The company made a big profit.|Şirket büyük kâr elde etti.
+pronounce|telaffuz etmek|v|How do you pronounce this word?|Bu kelimeyi nasıl telaffuz ediyorsun?
+proof|kanıt|n|Do you have any proof?|Herhangi bir kanıtın var mı?
+property|mülk; özellik|n|This property is for sale.|Bu mülk satılık.
+protest|protesto etmek|v|Students protested against the fees.|Öğrenciler harçları protesto etti.
+punish|cezalandırmak|v|He was punished for lying.|Yalan söylediği için cezalandırıldı.
+purchase|satın almak|v|You can purchase tickets online.|Biletleri internetten satın alabilirsiniz.
+qualification|yeterlilik, nitelik, diploma|n|What qualifications do you have?|Hangi niteliklere sahipsiniz?
+range|yelpaze, çeşit|n|We sell a wide range of products.|Geniş bir ürün yelpazesi satıyoruz.
+rate|oran; fiyat|n|The unemployment rate is rising.|İşsizlik oranı artıyor.
+reaction|tepki|n|What was his reaction?|Tepkisi ne oldu?
+receive|almak (gelen bir şeyi)|v|Did you receive my email?|E-postamı aldın mı?
+reception|resepsiyon; karşılama|n|Leave your key at reception.|Anahtarınızı resepsiyona bırakın.
+refund|para iadesi|n|I'd like a refund, please.|Paramı geri istiyorum lütfen.
+region|bölge|n|This region is famous for its wine.|Bu bölge şarabıyla ünlü.
+relative|akraba|n|We visited relatives during the holiday.|Bayramda akrabaları ziyaret ettik.
+relief|rahatlama|n|What a relief!|Ne büyük rahatlama!
+religion|din|n|Respect other people's religion.|Başkalarının dinine saygı göster.
+remind|hatırlatmak|v|Remind me to call her.|Onu aramamı bana hatırlat.
+request|rica, talep|n|I have a small request.|Küçük bir ricam var.
+rescue|kurtarmak|v|Firefighters rescued the cat.|İtfaiyeciler kediyi kurtardı.
+reserve|ayırtmak, rezervasyon yapmak|v|I reserved a table for four.|Dört kişilik bir masa ayırttım.
+respond|cevap vermek, tepki vermek|v|He didn't respond to my message.|Mesajıma cevap vermedi.
+rest|dinlenmek|v|You should rest for a few days.|Birkaç gün dinlenmelisin.
+retire|emekli olmak|v|My father retired last year.|Babam geçen yıl emekli oldu.
+reward|ödül|n|There is a reward for the lost dog.|Kayıp köpek için ödül var.
+rob|soymak|v|Two men robbed the bank.|İki adam bankayı soydu.
+role|rol|n|She played an important role.|Önemli bir rol oynadı.
+romantic|romantik|adj|We had a romantic dinner.|Romantik bir akşam yemeği yedik.
+rough|pürüzlü; kaba; zorlu|adj|I had a rough day.|Zor bir gün geçirdim.
+route|güzergâh, rota|n|What's the fastest route to the airport?|Havalimanına en hızlı güzergâh hangisi?
+rush|acele etmek|v|Don't rush, we have time.|Acele etme, vaktimiz var.
+satisfied|memnun, tatmin olmuş|adj|Are you satisfied with the service?|Hizmetten memnun musunuz?
+scare|korkutmak|v|You scared me!|Beni korkuttun!
+schedule|program, takvim|n|My schedule is full this week.|Bu hafta programım dolu.
+scientist|bilim insanı|n|She wants to be a scientist.|Bilim insanı olmak istiyor.
+score|skor, puan|n|What's the score?|Skor ne?
+search|aramak|v|The police searched the house.|Polis evi aradı.
+secure|güvenli|adj|Keep your password secure.|Şifreni güvende tut.
+senior|kıdemli, üst düzey|adj|He is a senior manager.|Üst düzey bir yönetici.
+sense|duyu; his|n|Dogs have a strong sense of smell.|Köpeklerin koku alma duyusu güçlüdür.
+sensitive|hassas, duyarlı|adj|My teeth are sensitive to cold.|Dişlerim soğuğa hassas.
+separate|ayrı|adj|We sleep in separate rooms.|Ayrı odalarda uyuyoruz.
+shake|sallamak, titremek|v|Shake the bottle before use.|Kullanmadan önce şişeyi çalkalayın.
+shame|utanç; yazık|n|What a shame!|Ne yazık!
+shape|şekil|n|The cake is in the shape of a heart.|Pasta kalp şeklinde.
+shy|utangaç|adj|He is too shy to speak.|Konuşamayacak kadar utangaç.
+silence|sessizlik|n|There was a long silence.|Uzun bir sessizlik oldu.
+silly|aptalca, saçma|adj|Don't be silly.|Saçmalama.
+sink in|anlaşılmak, kafaya dank etmek|phr|The news hasn't sunk in yet.|Haber henüz tam olarak kafama dank etmedi.
+slip|kaymak|v|She slipped on the ice.|Buzda kaydı.
+smoke|sigara içmek|v|Do you smoke?|Sigara içer misin?
+solid|katı; sağlam|adj|The ice was solid.|Buz katıydı.
+spare|yedek, boş|adj|Do you have a spare key?|Yedek anahtarın var mı?
+speech|konuşma, nutuk|n|He gave a speech at the wedding.|Düğünde bir konuşma yaptı.
+spirit|ruh; moral|n|The team has a great spirit.|Takımın harika bir ruhu var.
+split|bölmek, paylaşmak|v|Let's split the bill.|Hesabı bölüşelim.
+staff|personel|n|The hotel staff were very helpful.|Otel personeli çok yardımseverdi.
+stare|dik dik bakmak|v|Don't stare at people.|İnsanlara dik dik bakma.
+state|devlet; durum|n|It's a state school.|Burası bir devlet okulu.
+steady|sabit, istikrarlı|adj|She has a steady job.|Sabit bir işi var.
+stick|yapıştırmak|v|Stick the photo on the page.|Fotoğrafı sayfaya yapıştır.
+strength|güç, kuvvet|n|I don't have the strength to argue.|Tartışacak gücüm yok.
+stretch|esnemek, germek|v|Stretch before you run.|Koşmadan önce esneme hareketleri yap.
+strict|katı, sıkı|adj|My parents were very strict.|Annemle babam çok katıydı.
+suffer from|-den muzdarip olmak, çekmek|phr|She suffers from headaches.|Baş ağrısı çekiyor.
+suggestion|öneri|n|Do you have any suggestions?|Herhangi bir önerin var mı?
+suit|takım elbise|n|He wore a dark suit.|Koyu renk bir takım elbise giydi.
+surface|yüzey|n|The surface of the table is smooth.|Masanın yüzeyi pürüzsüz.
+surgery|ameliyat|n|She needs surgery on her knee.|Dizinden ameliyat olması gerekiyor.
+surround|çevrelemek|v|The house is surrounded by trees.|Ev ağaçlarla çevrili.
+suspect|şüphelenmek|v|I suspect he is lying.|Yalan söylediğinden şüpheleniyorum.
+sweat|terlemek|v|I sweat a lot in summer.|Yazın çok terlerim.
+target|hedef|n|We reached our sales target.|Satış hedefimize ulaştık.
+task|görev, iş|n|This task is very easy.|Bu görev çok kolay.
+taste|tadı olmak, tadına bakmak|v|This soup tastes great.|Bu çorbanın tadı harika.
+tax|vergi|n|We pay a lot of tax.|Çok vergi ödüyoruz.
+tear|yırtmak|v|Be careful not to tear the paper.|Kâğıdı yırtmamaya dikkat et.
+technique|teknik|n|He learned a new technique.|Yeni bir teknik öğrendi.
+temperature|sıcaklık; ateş|n|The temperature dropped at night.|Gece sıcaklık düştü.
+tend to|-me eğiliminde olmak|phr|I tend to eat too much.|Fazla yeme eğilimindeyim.
+theory|teori, kuram|n|It's just a theory.|Bu sadece bir teori.
+tidy|derli toplu, düzenli|adj|Keep your room tidy.|Odanı derli toplu tut.
+tie|bağlamak|v|Tie your shoes.|Ayakkabılarını bağla.
+tight|dar, sıkı|adj|These shoes are too tight.|Bu ayakkabılar çok dar.
+tip|bahşiş; ipucu|n|We left a tip for the waiter.|Garsona bahşiş bıraktık.
+tool|alet|n|You need the right tools.|Doğru aletlere ihtiyacın var.
+total|toplam|n|The total is fifty lira.|Toplam elli lira.
+tough|zor, sert|adj|It was a tough decision.|Zor bir karardı.
+tour|tur, gezi|n|We took a tour of the city.|Şehir turuna katıldık.
+tourist|turist|n|The city is full of tourists.|Şehir turist dolu.
+trade|ticaret|n|Trade between the countries increased.|Ülkeler arasındaki ticaret arttı.
+training|eğitim, antrenman|n|New staff get two weeks of training.|Yeni personel iki hafta eğitim alır.
+translate|çevirmek|v|Can you translate this letter?|Bu mektubu çevirebilir misin?
+treat|davranmak; tedavi etmek|v|Treat others with respect.|Başkalarına saygıyla davran.
+trip|gezi, yolculuk|n|How was your trip?|Gezin nasıldı?
+trouble|sıkıntı, dert|n|I had trouble finding the house.|Evi bulmakta zorlandım.
+typical|tipik|adj|This is typical Turkish food.|Bu tipik bir Türk yemeği.
+unique|eşsiz, benzersiz|adj|Every person is unique.|Her insan eşsizdir.
+unit|birim, ünite|n|We are on unit five.|Beşinci ünitedeyiz.
+valuable|değerli|adj|This ring is very valuable.|Bu yüzük çok değerli.
+value|değer|n|The value of the house has risen.|Evin değeri arttı.
+victim|kurban, mağdur|n|The victims received help.|Mağdurlara yardım ulaştı.
+view|manzara; görüş|n|The room has a sea view.|Odanın deniz manzarası var.
+vote|oy vermek|v|Who did you vote for?|Kime oy verdin?
+wage|ücret, gündelik|n|The minimum wage went up.|Asgari ücret arttı.
+warm up|ısınmak|phr|Warm up before exercise.|Egzersizden önce ısın.
+wealth|zenginlik, servet|n|He gained his wealth from trade.|Servetini ticaretten kazandı.
+weapon|silah|n|The police found a weapon.|Polis bir silah buldu.
+wedding|düğün|n|We were invited to their wedding.|Düğünlerine davet edildik.
+weigh|tartmak; ağırlığında olmak|v|How much do you weigh?|Kaç kilosun?
+wild|vahşi, yabani|adj|We saw wild horses.|Yabani atlar gördük.
+wise|bilge, akıllıca|adj|That was a wise decision.|Bu akıllıca bir karardı.
+witness|tanık|n|The police are looking for witnesses.|Polis tanık arıyor.
+wonder|merak etmek|v|I wonder where she is.|Nerede olduğunu merak ediyorum.
+worth|-e değer, değerinde|adj|The film is worth seeing.|Film görülmeye değer.
+wound|yara|n|The wound is not deep.|Yara derin değil.
+youth|gençlik|n|In his youth, he was a good runner.|Gençliğinde iyi bir koşucuydu.

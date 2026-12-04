@@ -1,0 +1,119 @@
+# id: yds_2 | YDS / YÖKDİL Akademik 2 | YDS | Bilim, sağlık, ekonomi ve sosyal bilim metinlerinin kelimeleri
+abrupt|ani, beklenmedik|adj|The meeting came to an abrupt end.|Toplantı aniden sona erdi.
+accelerate|hızlandırmak|v|Heat accelerates the reaction.|Isı tepkimeyi hızlandırır.
+accumulate|birikmek, biriktirmek|v|Dust accumulates quickly.|Toz çabuk birikir.
+acute|şiddetli, akut|adj|He suffers from acute pain.|Şiddetli ağrı çekiyor.
+adhere to|bağlı kalmak, uymak|phr|All members must adhere to the rules.|Tüm üyeler kurallara uymalıdır.
+adverse|olumsuz|adj|The drug has adverse side effects.|İlacın olumsuz yan etkileri var.
+affluence|zenginlik, refah|n|Affluence changed their lifestyle.|Zenginlik yaşam tarzlarını değiştirdi.
+alleged|iddia edilen|adj|The alleged thief was arrested.|İddia edilen hırsız tutuklandı.
+amend|değiştirmek, düzeltmek (yasa)|v|The law was amended last year.|Yasa geçen yıl değiştirildi.
+anticipate|öngörmek|v|We anticipate a rise in demand.|Talepte artış öngörüyoruz.
+apparatus|aygıt, düzenek|n|The apparatus measures pressure.|Aygıt basıncı ölçer.
+assert|ileri sürmek|v|She asserted that she was innocent.|Masum olduğunu ileri sürdü.
+assumption|varsayım|n|This is based on a false assumption.|Bu yanlış bir varsayıma dayanıyor.
+attain|ulaşmak, erişmek|v|She attained her goals.|Hedeflerine ulaştı.
+bias|önyargı|n|The study shows clear bias.|Çalışma açık bir önyargı gösteriyor.
+bulk|büyük kısım|n|The bulk of the work is done.|İşin büyük kısmı bitti.
+capability|yetenek, kapasite|n|The robot has many capabilities.|Robotun birçok yeteneği var.
+coherent|tutarlı|adj|He gave a coherent explanation.|Tutarlı bir açıklama yaptı.
+collaborate|iş birliği yapmak|v|Scientists collaborate across borders.|Bilim insanları sınırlar ötesinde iş birliği yapar.
+commence|başlamak|v|The ceremony will commence at noon.|Tören öğlen başlayacak.
+compatible|uyumlu|adj|The software is compatible with Windows.|Yazılım Windows ile uyumlu.
+compound|bileşik|n|Water is a compound of hydrogen and oxygen.|Su hidrojen ve oksijen bileşiğidir.
+concurrent|eş zamanlı|adj|There were three concurrent projects.|Eş zamanlı üç proje vardı.
+condemn|kınamak|v|The world condemned the attack.|Dünya saldırıyı kınadı.
+confine|sınırlamak|v|Please confine your answer to the topic.|Lütfen cevabını konuyla sınırla.
+consecutive|art arda|adj|It rained for five consecutive days.|Art arda beş gün yağmur yağdı.
+constraint|kısıtlama|n|Time is our main constraint.|Zaman asıl kısıtımız.
+contaminate|kirletmek, bulaştırmak|v|Chemicals contaminated the river.|Kimyasallar nehri kirletti.
+correlation|bağıntı, ilişki|n|There is a correlation between diet and health.|Beslenme ile sağlık arasında bir ilişki var.
+counteract|etkisini gidermek|v|This drug counteracts the poison.|Bu ilaç zehrin etkisini giderir.
+decay|çürümek|v|Sugar makes teeth decay.|Şeker dişleri çürütür.
+deliberate|kasıtlı|adj|It was a deliberate act.|Kasıtlı bir hareketti.
+designate|belirlemek, atamak|v|The area was designated a national park.|Bölge milli park ilan edildi.
+dimension|boyut|n|The problem has a social dimension.|Sorunun sosyal bir boyutu var.
+discard|atmak, çöpe atmak|v|Discard any unused medicine.|Kullanılmayan ilaçları atın.
+disperse|dağıtmak, dağılmak|v|The crowd dispersed slowly.|Kalabalık yavaşça dağıldı.
+dissolve|çözünmek|v|Salt dissolves in water.|Tuz suda çözünür.
+duration|süre|n|The duration of the course is six weeks.|Kursun süresi altı hafta.
+embrace|benimsemek|v|Young people embrace new technology.|Gençler yeni teknolojiyi benimser.
+empirical|deneysel, gözleme dayalı|adj|There is no empirical evidence.|Gözleme dayalı bir kanıt yok.
+encounter|karşılaşmak|v|We encountered many problems.|Birçok sorunla karşılaştık.
+enrich|zenginleştirmek|v|Reading enriches the mind.|Okumak zihni zenginleştirir.
+entail|gerektirmek|v|The job entails long hours.|İş uzun saatler gerektiriyor.
+equivalent|eşdeğer|adj|One mile is equivalent to 1.6 km.|Bir mil 1,6 km'ye eşdeğerdir.
+evaporate|buharlaşmak|v|Water evaporates in the sun.|Su güneşte buharlaşır.
+exaggerate|abartmak|v|Don't exaggerate the problem.|Sorunu abartma.
+exert|uygulamak (güç, baskı)|v|The moon exerts a force on the oceans.|Ay okyanuslara bir kuvvet uygular.
+explicit|açık, net|adj|Give explicit instructions.|Açık talimatlar verin.
+extract|çıkarmak, elde etmek|v|Oil is extracted from olives.|Zeytinden yağ elde edilir.
+fatigue|yorgunluk|n|Fatigue is a common symptom.|Yorgunluk yaygın bir belirtidir.
+fluid|sıvı|n|Drink plenty of fluids.|Bol sıvı tüketin.
+formulate|formüle etmek, oluşturmak|v|They formulated a new plan.|Yeni bir plan oluşturdular.
+fragment|parça|n|They found fragments of pottery.|Çanak çömlek parçaları buldular.
+hereditary|kalıtsal|adj|The disease is hereditary.|Hastalık kalıtsaldır.
+hostile|düşmanca|adj|The crowd was hostile.|Kalabalık düşmancaydı.
+illuminate|aydınlatmak|v|The lamps illuminate the street.|Lambalar sokağı aydınlatır.
+impair|zayıflatmak, bozmak|v|Alcohol impairs judgment.|Alkol muhakemeyi bozar.
+incidence|görülme sıklığı|n|The incidence of the disease is rising.|Hastalığın görülme sıklığı artıyor.
+incorporate|dahil etmek|v|The design incorporates new ideas.|Tasarım yeni fikirleri içeriyor.
+induce|neden olmak, teşvik etmek|v|The drug may induce sleep.|İlaç uykuya neden olabilir.
+infection|enfeksiyon|n|Wash your hands to prevent infection.|Enfeksiyonu önlemek için ellerini yıka.
+ingredient|malzeme, bileşen|n|Mix all the ingredients.|Tüm malzemeleri karıştır.
+initial|ilk, başlangıçtaki|adj|The initial results are promising.|İlk sonuçlar umut verici.
+insight|içgörü|n|The study offers new insights.|Çalışma yeni içgörüler sunuyor.
+intact|sağlam, bozulmamış|adj|The vase arrived intact.|Vazo sağlam geldi.
+intervene|müdahale etmek|v|The police intervened in the fight.|Polis kavgaya müdahale etti.
+intrinsic|içsel, özünde olan|adj|Intrinsic motivation is powerful.|İçsel motivasyon güçlüdür.
+invariably|her zaman, değişmeden|adv|He is invariably late.|Değişmez şekilde hep geç kalır.
+isolate|izole etmek, ayırmak|v|The patient was isolated.|Hasta izole edildi.
+legitimate|meşru, yasal|adj|It's a legitimate business.|Yasal bir işletme.
+magnitude|büyüklük|n|The earthquake had a magnitude of 7.|Depremin büyüklüğü 7'ydi.
+marginal|küçük, önemsiz|adj|There was a marginal increase.|Küçük bir artış oldu.
+merely|sadece, yalnızca|adv|It was merely a mistake.|Sadece bir hataydı.
+moderate|ılımlı, orta|adj|Do moderate exercise every day.|Her gün orta düzeyde egzersiz yap.
+neutral|tarafsız|adj|Switzerland stayed neutral.|İsviçre tarafsız kaldı.
+nutrient|besin maddesi|n|Plants need nutrients from the soil.|Bitkiler topraktan besin alır.
+offset|dengelemek, telafi etmek|v|Higher prices offset the losses.|Yüksek fiyatlar kayıpları dengeledi.
+ongoing|devam eden|adj|The investigation is ongoing.|Soruşturma devam ediyor.
+oppose|karşı çıkmak|v|Many people oppose the plan.|Birçok kişi plana karşı çıkıyor.
+optimal|en uygun|adj|Find the optimal solution.|En uygun çözümü bul.
+outbreak|salgın, patlak verme|n|There was an outbreak of flu.|Grip salgını çıktı.
+overlap|örtüşmek|v|Our interests overlap.|İlgi alanlarımız örtüşüyor.
+partial|kısmi|adj|It was only a partial success.|Sadece kısmi bir başarıydı.
+persist|sürmek, ısrar etmek|v|If symptoms persist, see a doctor.|Belirtiler sürerse doktora git.
+predecessor|selef, önceki|n|The new model is faster than its predecessor.|Yeni model öncekinden daha hızlı.
+predominant|baskın|adj|Blue is the predominant colour.|Baskın renk mavi.
+preliminary|ön, hazırlık niteliğinde|adj|These are preliminary results.|Bunlar ön sonuçlar.
+prevail|üstün gelmek, hâkim olmak|v|Justice will prevail.|Adalet galip gelecek.
+prohibit|yasaklamak|v|Smoking is prohibited here.|Burada sigara içmek yasak.
+pronounced|belirgin|adj|There was a pronounced change.|Belirgin bir değişiklik vardı.
+propagate|yaymak, çoğaltmak|v|Plants propagate by seeds.|Bitkiler tohumla çoğalır.
+proponent|savunucu|n|He is a proponent of free trade.|Serbest ticaretin savunucusu.
+quantify|ölçmek, sayısallaştırmak|v|It's hard to quantify the damage.|Hasarı ölçmek zor.
+rapid|hızlı|adj|There was a rapid increase.|Hızlı bir artış oldu.
+regulate|düzenlemek|v|The body regulates its temperature.|Vücut sıcaklığını düzenler.
+reinforce|güçlendirmek|v|The wall was reinforced with steel.|Duvar çelikle güçlendirildi.
+render|kılmak, hale getirmek|v|The injury rendered him unable to walk.|Yaralanma onu yürüyemez hale getirdi.
+reside|ikamet etmek|v|She resides in Ankara.|Ankara'da ikamet ediyor.
+restrain|engellemek, zapt etmek|v|He couldn't restrain his anger.|Öfkesini zapt edemedi.
+reverse|tersine çevirmek|v|Can we reverse the damage?|Hasarı geri çevirebilir miyiz?
+scope|kapsam|n|This is beyond the scope of the study.|Bu, çalışmanın kapsamı dışında.
+sequence|sıra, dizi|n|Follow the sequence of steps.|Adımların sırasını takip edin.
+sole|tek, yegâne|adj|He was the sole survivor.|Tek hayatta kalan oydu.
+spontaneous|kendiliğinden|adj|It was a spontaneous reaction.|Kendiliğinden bir tepkiydi.
+stimulate|uyarmak, teşvik etmek|v|Coffee stimulates the brain.|Kahve beyni uyarır.
+subsidy|sübvansiyon, devlet desteği|n|Farmers receive subsidies.|Çiftçiler devlet desteği alıyor.
+supplement|takviye|n|She takes vitamin supplements.|Vitamin takviyesi alıyor.
+suppress|bastırmak|v|The drug suppresses the immune system.|İlaç bağışıklık sistemini baskılar.
+terminate|sonlandırmak|v|The contract was terminated.|Sözleşme feshedildi.
+toxic|zehirli|adj|These chemicals are toxic.|Bu kimyasallar zehirlidir.
+transmit|iletmek, bulaştırmak|v|Mosquitoes transmit malaria.|Sivrisinekler sıtma bulaştırır.
+undertake|üstlenmek|v|They undertook a major study.|Büyük bir çalışma üstlendiler.
+uniform|tekdüze, aynı|adj|The rooms are uniform in size.|Odalar aynı boyutta.
+valid|geçerli|adj|Your passport is no longer valid.|Pasaportun artık geçerli değil.
+verify|doğrulamak|v|Please verify your email address.|Lütfen e-posta adresinizi doğrulayın.
+viable|uygulanabilir|adj|Solar power is a viable alternative.|Güneş enerjisi uygulanabilir bir alternatif.
+virtually|neredeyse|adv|It's virtually impossible.|Neredeyse imkânsız.
+withdraw|geri çekmek; para çekmek|v|I need to withdraw some money.|Biraz para çekmem lazım.

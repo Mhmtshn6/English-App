@@ -1,0 +1,1202 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T10:27:56Z",
+  "title": "Design System: Kelime Kilidi",
+  "extensions": {
+    "colorMeta": {
+      "cobalt": {
+        "role": "primary",
+        "displayName": "İznik Cobalt",
+        "canonical": "#1C3D8F",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.021 264.2)",
+          "oklch(26.4% 0.052 264.2)",
+          "oklch(37.9% 0.088 264.2)",
+          "oklch(49.3% 0.124 264.2)",
+          "oklch(60.7% 0.124 264.2)",
+          "oklch(72.1% 0.088 264.2)",
+          "oklch(83.6% 0.052 264.2)",
+          "oklch(95.0% 0.021 264.2)"
+        ]
+      },
+      "cobalt-night": {
+        "role": "primary",
+        "displayName": "İznik Cobalt (Night)",
+        "canonical": "#9DB4FF",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.017 270.6)",
+          "oklch(26.4% 0.040 270.6)",
+          "oklch(37.9% 0.068 270.6)",
+          "oklch(49.3% 0.096 270.6)",
+          "oklch(60.7% 0.096 270.6)",
+          "oklch(72.1% 0.068 270.6)",
+          "oklch(83.6% 0.040 270.6)",
+          "oklch(95.0% 0.017 270.6)"
+        ]
+      },
+      "field": {
+        "role": "primary",
+        "displayName": "Cobalt Field",
+        "canonical": "#17337C",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.019 264.6)",
+          "oklch(26.4% 0.047 264.6)",
+          "oklch(37.9% 0.080 264.6)",
+          "oklch(49.3% 0.112 264.6)",
+          "oklch(60.7% 0.112 264.6)",
+          "oklch(72.1% 0.080 264.6)",
+          "oklch(83.6% 0.047 264.6)",
+          "oklch(95.0% 0.019 264.6)"
+        ]
+      },
+      "field-night": {
+        "role": "primary",
+        "displayName": "Cobalt Field (Night)",
+        "canonical": "#15214A",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.012 268.4)",
+          "oklch(26.4% 0.028 268.4)",
+          "oklch(37.9% 0.048 268.4)",
+          "oklch(49.3% 0.068 268.4)",
+          "oklch(60.7% 0.068 268.4)",
+          "oklch(72.1% 0.048 268.4)",
+          "oklch(83.6% 0.028 268.4)",
+          "oklch(95.0% 0.012 268.4)"
+        ]
+      },
+      "on-primary": {
+        "role": "primary",
+        "displayName": "On Cobalt",
+        "canonical": "#FFFFFF",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "on-primary-night": {
+        "role": "primary",
+        "displayName": "On Cobalt (Night)",
+        "canonical": "#0B1638",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.010 267.0)",
+          "oklch(26.4% 0.025 267.0)",
+          "oklch(37.9% 0.042 267.0)",
+          "oklch(49.3% 0.059 267.0)",
+          "oklch(60.7% 0.059 267.0)",
+          "oklch(72.1% 0.042 267.0)",
+          "oklch(83.6% 0.025 267.0)",
+          "oklch(95.0% 0.010 267.0)"
+        ]
+      },
+      "primary-container": {
+        "role": "primary",
+        "displayName": "Cobalt Wash",
+        "canonical": "#DCE4FA",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 269.8)",
+          "oklch(26.4% 0.011 269.8)",
+          "oklch(37.9% 0.019 269.8)",
+          "oklch(49.3% 0.027 269.8)",
+          "oklch(60.7% 0.027 269.8)",
+          "oklch(72.1% 0.019 269.8)",
+          "oklch(83.6% 0.011 269.8)",
+          "oklch(95.0% 0.005 269.8)"
+        ]
+      },
+      "primary-container-night": {
+        "role": "primary",
+        "displayName": "Cobalt Wash (Night)",
+        "canonical": "#233670",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.015 267.3)",
+          "oklch(26.4% 0.038 267.3)",
+          "oklch(37.9% 0.064 267.3)",
+          "oklch(49.3% 0.090 267.3)",
+          "oklch(60.7% 0.090 267.3)",
+          "oklch(72.1% 0.064 267.3)",
+          "oklch(83.6% 0.038 267.3)",
+          "oklch(95.0% 0.015 267.3)"
+        ]
+      },
+      "on-primary-container": {
+        "role": "primary",
+        "displayName": "On Cobalt Wash",
+        "canonical": "#0F2360",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.017 265.7)",
+          "oklch(26.4% 0.041 265.7)",
+          "oklch(37.9% 0.069 265.7)",
+          "oklch(49.3% 0.097 265.7)",
+          "oklch(60.7% 0.097 265.7)",
+          "oklch(72.1% 0.069 265.7)",
+          "oklch(83.6% 0.041 265.7)",
+          "oklch(95.0% 0.017 265.7)"
+        ]
+      },
+      "on-primary-container-night": {
+        "role": "primary",
+        "displayName": "On Cobalt Wash (Night)",
+        "canonical": "#DCE4FA",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 269.8)",
+          "oklch(26.4% 0.011 269.8)",
+          "oklch(37.9% 0.019 269.8)",
+          "oklch(49.3% 0.027 269.8)",
+          "oklch(60.7% 0.027 269.8)",
+          "oklch(72.1% 0.019 269.8)",
+          "oklch(83.6% 0.011 269.8)",
+          "oklch(95.0% 0.005 269.8)"
+        ]
+      },
+      "turquoise": {
+        "role": "secondary",
+        "displayName": "Reveal Turquoise",
+        "canonical": "#0E7A7B",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.013 195.9)",
+          "oklch(26.4% 0.032 195.9)",
+          "oklch(37.9% 0.054 195.9)",
+          "oklch(49.3% 0.076 195.9)",
+          "oklch(60.7% 0.076 195.9)",
+          "oklch(72.1% 0.054 195.9)",
+          "oklch(83.6% 0.032 195.9)",
+          "oklch(95.0% 0.013 195.9)"
+        ]
+      },
+      "turquoise-night": {
+        "role": "secondary",
+        "displayName": "Reveal Turquoise (Night)",
+        "canonical": "#5CD0CB",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.016 191.4)",
+          "oklch(26.4% 0.038 191.4)",
+          "oklch(37.9% 0.065 191.4)",
+          "oklch(49.3% 0.092 191.4)",
+          "oklch(60.7% 0.092 191.4)",
+          "oklch(72.1% 0.065 191.4)",
+          "oklch(83.6% 0.038 191.4)",
+          "oklch(95.0% 0.016 191.4)"
+        ]
+      },
+      "secondary-container": {
+        "role": "secondary",
+        "displayName": "Turquoise Wash",
+        "canonical": "#D3F0EE",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 191.6)",
+          "oklch(26.4% 0.011 191.6)",
+          "oklch(37.9% 0.019 191.6)",
+          "oklch(49.3% 0.027 191.6)",
+          "oklch(60.7% 0.027 191.6)",
+          "oklch(72.1% 0.019 191.6)",
+          "oklch(83.6% 0.011 191.6)",
+          "oklch(95.0% 0.005 191.6)"
+        ]
+      },
+      "secondary-container-night": {
+        "role": "secondary",
+        "displayName": "Turquoise Wash (Night)",
+        "canonical": "#0E4746",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 193.2)",
+          "oklch(26.4% 0.020 193.2)",
+          "oklch(37.9% 0.035 193.2)",
+          "oklch(49.3% 0.049 193.2)",
+          "oklch(60.7% 0.049 193.2)",
+          "oklch(72.1% 0.035 193.2)",
+          "oklch(83.6% 0.020 193.2)",
+          "oklch(95.0% 0.008 193.2)"
+        ]
+      },
+      "on-secondary-container": {
+        "role": "secondary",
+        "displayName": "On Turquoise Wash",
+        "canonical": "#00403F",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.009 193.0)",
+          "oklch(26.4% 0.021 193.0)",
+          "oklch(37.9% 0.036 193.0)",
+          "oklch(49.3% 0.050 193.0)",
+          "oklch(60.7% 0.050 193.0)",
+          "oklch(72.1% 0.036 193.0)",
+          "oklch(83.6% 0.021 193.0)",
+          "oklch(95.0% 0.009 193.0)"
+        ]
+      },
+      "on-secondary-container-night": {
+        "role": "secondary",
+        "displayName": "On Turquoise Wash (Night)",
+        "canonical": "#C8F3F0",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 191.2)",
+          "oklch(26.4% 0.016 191.2)",
+          "oklch(37.9% 0.027 191.2)",
+          "oklch(49.3% 0.039 191.2)",
+          "oklch(60.7% 0.039 191.2)",
+          "oklch(72.1% 0.027 191.2)",
+          "oklch(83.6% 0.016 191.2)",
+          "oklch(95.0% 0.007 191.2)"
+        ]
+      },
+      "bole": {
+        "role": "tertiary",
+        "displayName": "Bole Red",
+        "canonical": "#BF3026",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.027 28.8)",
+          "oklch(26.4% 0.066 28.8)",
+          "oklch(37.9% 0.112 28.8)",
+          "oklch(49.3% 0.158 28.8)",
+          "oklch(60.7% 0.158 28.8)",
+          "oklch(72.1% 0.112 28.8)",
+          "oklch(83.6% 0.066 28.8)",
+          "oklch(95.0% 0.027 28.8)"
+        ]
+      },
+      "bole-night": {
+        "role": "tertiary",
+        "displayName": "Bole Red (Night)",
+        "canonical": "#FF8A7A",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.022 29.0)",
+          "oklch(26.4% 0.053 29.0)",
+          "oklch(37.9% 0.090 29.0)",
+          "oklch(49.3% 0.126 29.0)",
+          "oklch(60.7% 0.126 29.0)",
+          "oklch(72.1% 0.090 29.0)",
+          "oklch(83.6% 0.053 29.0)",
+          "oklch(95.0% 0.022 29.0)"
+        ]
+      },
+      "on-bole-night": {
+        "role": "tertiary",
+        "displayName": "On Bole (Night)",
+        "canonical": "#4A0700",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.015 32.4)",
+          "oklch(26.4% 0.036 32.4)",
+          "oklch(37.9% 0.061 32.4)",
+          "oklch(49.3% 0.086 32.4)",
+          "oklch(60.7% 0.086 32.4)",
+          "oklch(72.1% 0.061 32.4)",
+          "oklch(83.6% 0.036 32.4)",
+          "oklch(95.0% 0.015 32.4)"
+        ]
+      },
+      "green": {
+        "role": "status",
+        "displayName": "İznik Green",
+        "canonical": "#26734A",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.015 156.3)",
+          "oklch(26.4% 0.037 156.3)",
+          "oklch(37.9% 0.062 156.3)",
+          "oklch(49.3% 0.087 156.3)",
+          "oklch(60.7% 0.087 156.3)",
+          "oklch(72.1% 0.062 156.3)",
+          "oklch(83.6% 0.037 156.3)",
+          "oklch(95.0% 0.015 156.3)"
+        ]
+      },
+      "green-night": {
+        "role": "status",
+        "displayName": "İznik Green (Night)",
+        "canonical": "#6FD69A",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.020 156.3)",
+          "oklch(26.4% 0.047 156.3)",
+          "oklch(37.9% 0.080 156.3)",
+          "oklch(49.3% 0.113 156.3)",
+          "oklch(60.7% 0.113 156.3)",
+          "oklch(72.1% 0.080 156.3)",
+          "oklch(83.6% 0.047 156.3)",
+          "oklch(95.0% 0.020 156.3)"
+        ]
+      },
+      "unsure": {
+        "role": "status",
+        "displayName": "Kiln Amber",
+        "canonical": "#9A5B00",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.018 65.1)",
+          "oklch(26.4% 0.043 65.1)",
+          "oklch(37.9% 0.074 65.1)",
+          "oklch(49.3% 0.104 65.1)",
+          "oklch(60.7% 0.104 65.1)",
+          "oklch(72.1% 0.074 65.1)",
+          "oklch(83.6% 0.043 65.1)",
+          "oklch(95.0% 0.018 65.1)"
+        ]
+      },
+      "unsure-night": {
+        "role": "status",
+        "displayName": "Kiln Amber (Night)",
+        "canonical": "#F2B65A",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.019 75.8)",
+          "oklch(26.4% 0.047 75.8)",
+          "oklch(37.9% 0.080 75.8)",
+          "oklch(49.3% 0.113 75.8)",
+          "oklch(60.7% 0.113 75.8)",
+          "oklch(72.1% 0.080 75.8)",
+          "oklch(83.6% 0.047 75.8)",
+          "oklch(95.0% 0.019 75.8)"
+        ]
+      },
+      "on-grade": {
+        "role": "status",
+        "displayName": "On Grade",
+        "canonical": "#FFFFFF",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "on-grade-night": {
+        "role": "status",
+        "displayName": "On Grade (Night)",
+        "canonical": "#0B1020",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 269.6)",
+          "oklch(26.4% 0.012 269.6)",
+          "oklch(37.9% 0.021 269.6)",
+          "oklch(49.3% 0.030 269.6)",
+          "oklch(60.7% 0.030 269.6)",
+          "oklch(72.1% 0.021 269.6)",
+          "oklch(83.6% 0.012 269.6)",
+          "oklch(95.0% 0.005 269.6)"
+        ]
+      },
+      "on-field": {
+        "role": "on-field",
+        "displayName": "Field White",
+        "canonical": "#FFFFFF",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "on-field-night": {
+        "role": "on-field",
+        "displayName": "Field White (Night)",
+        "canonical": "#F1F4FC",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 269.6)",
+          "oklch(26.4% 0.004 269.6)",
+          "oklch(37.9% 0.007 269.6)",
+          "oklch(49.3% 0.010 269.6)",
+          "oklch(60.7% 0.010 269.6)",
+          "oklch(72.1% 0.007 269.6)",
+          "oklch(83.6% 0.004 269.6)",
+          "oklch(95.0% 0.002 269.6)"
+        ]
+      },
+      "on-field-muted": {
+        "role": "on-field",
+        "displayName": "Field Haze",
+        "canonical": "#C9D5F5",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 269.2)",
+          "oklch(26.4% 0.017 269.2)",
+          "oklch(37.9% 0.029 269.2)",
+          "oklch(49.3% 0.040 269.2)",
+          "oklch(60.7% 0.040 269.2)",
+          "oklch(72.1% 0.029 269.2)",
+          "oklch(83.6% 0.017 269.2)",
+          "oklch(95.0% 0.007 269.2)"
+        ]
+      },
+      "on-field-muted-night": {
+        "role": "on-field",
+        "displayName": "Field Haze (Night)",
+        "canonical": "#B5C2E8",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 270.3)",
+          "oklch(26.4% 0.020 270.3)",
+          "oklch(37.9% 0.034 270.3)",
+          "oklch(49.3% 0.048 270.3)",
+          "oklch(60.7% 0.048 270.3)",
+          "oklch(72.1% 0.034 270.3)",
+          "oklch(83.6% 0.020 270.3)",
+          "oklch(95.0% 0.008 270.3)"
+        ]
+      },
+      "on-field-bole": {
+        "role": "on-field",
+        "displayName": "Ember",
+        "canonical": "#FF9C8C",
+        "theme": "both",
+        "tonalRamp": [
+          "oklch(15.0% 0.018 29.9)",
+          "oklch(26.4% 0.044 29.9)",
+          "oklch(37.9% 0.075 29.9)",
+          "oklch(49.3% 0.106 29.9)",
+          "oklch(60.7% 0.106 29.9)",
+          "oklch(72.1% 0.075 29.9)",
+          "oklch(83.6% 0.044 29.9)",
+          "oklch(95.0% 0.018 29.9)"
+        ]
+      },
+      "on-field-turquoise": {
+        "role": "on-field",
+        "displayName": "Ice",
+        "canonical": "#9EE7E3",
+        "theme": "both",
+        "tonalRamp": [
+          "oklch(15.0% 0.011 191.6)",
+          "oklch(26.4% 0.027 191.6)",
+          "oklch(37.9% 0.045 191.6)",
+          "oklch(49.3% 0.063 191.6)",
+          "oklch(60.7% 0.063 191.6)",
+          "oklch(72.1% 0.045 191.6)",
+          "oklch(83.6% 0.027 191.6)",
+          "oklch(95.0% 0.011 191.6)"
+        ]
+      },
+      "on-field-warn": {
+        "role": "on-field",
+        "displayName": "Warning Blush",
+        "canonical": "#FFC9C0",
+        "theme": "both",
+        "tonalRamp": [
+          "oklch(15.0% 0.009 29.3)",
+          "oklch(26.4% 0.023 29.3)",
+          "oklch(37.9% 0.039 29.3)",
+          "oklch(49.3% 0.055 29.3)",
+          "oklch(60.7% 0.055 29.3)",
+          "oklch(72.1% 0.039 29.3)",
+          "oklch(83.6% 0.023 29.3)",
+          "oklch(95.0% 0.009 29.3)"
+        ]
+      },
+      "pigment-cobalt": {
+        "role": "pigment",
+        "displayName": "Tile Cobalt",
+        "canonical": "#1F4AA8",
+        "theme": "both",
+        "tonalRamp": [
+          "oklch(15.0% 0.024 263.0)",
+          "oklch(26.4% 0.058 263.0)",
+          "oklch(37.9% 0.098 263.0)",
+          "oklch(49.3% 0.139 263.0)",
+          "oklch(60.7% 0.139 263.0)",
+          "oklch(72.1% 0.098 263.0)",
+          "oklch(83.6% 0.058 263.0)",
+          "oklch(95.0% 0.024 263.0)"
+        ]
+      },
+      "pigment-turquoise": {
+        "role": "pigment",
+        "displayName": "Tile Turquoise",
+        "canonical": "#1497A0",
+        "theme": "both",
+        "tonalRamp": [
+          "oklch(15.0% 0.015 202.5)",
+          "oklch(26.4% 0.037 202.5)",
+          "oklch(37.9% 0.063 202.5)",
+          "oklch(49.3% 0.089 202.5)",
+          "oklch(60.7% 0.089 202.5)",
+          "oklch(72.1% 0.063 202.5)",
+          "oklch(83.6% 0.037 202.5)",
+          "oklch(95.0% 0.015 202.5)"
+        ]
+      },
+      "pigment-bole": {
+        "role": "pigment",
+        "displayName": "Tile Bole",
+        "canonical": "#C8372D",
+        "theme": "both",
+        "tonalRamp": [
+          "oklch(15.0% 0.028 28.5)",
+          "oklch(26.4% 0.067 28.5)",
+          "oklch(37.9% 0.114 28.5)",
+          "oklch(49.3% 0.160 28.5)",
+          "oklch(60.7% 0.160 28.5)",
+          "oklch(72.1% 0.114 28.5)",
+          "oklch(83.6% 0.067 28.5)",
+          "oklch(95.0% 0.028 28.5)"
+        ]
+      },
+      "pigment-green": {
+        "role": "pigment",
+        "displayName": "Tile Green",
+        "canonical": "#2E8552",
+        "theme": "both",
+        "tonalRamp": [
+          "oklch(15.0% 0.017 154.1)",
+          "oklch(26.4% 0.042 154.1)",
+          "oklch(37.9% 0.071 154.1)",
+          "oklch(49.3% 0.100 154.1)",
+          "oklch(60.7% 0.100 154.1)",
+          "oklch(72.1% 0.071 154.1)",
+          "oklch(83.6% 0.042 154.1)",
+          "oklch(95.0% 0.017 154.1)"
+        ]
+      },
+      "pigment-ochre": {
+        "role": "pigment",
+        "displayName": "Tile Ochre",
+        "canonical": "#D08A1E",
+        "theme": "both",
+        "tonalRamp": [
+          "oklch(15.0% 0.021 71.2)",
+          "oklch(26.4% 0.051 71.2)",
+          "oklch(37.9% 0.087 71.2)",
+          "oklch(49.3% 0.122 71.2)",
+          "oklch(60.7% 0.122 71.2)",
+          "oklch(72.1% 0.087 71.2)",
+          "oklch(83.6% 0.051 71.2)",
+          "oklch(95.0% 0.021 71.2)"
+        ]
+      },
+      "frit": {
+        "role": "neutral",
+        "displayName": "Frit",
+        "canonical": "#FFFFFF",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "frit-night": {
+        "role": "neutral",
+        "displayName": "Frit (Night)",
+        "canonical": "#EEF2FA",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 264.5)",
+          "oklch(26.4% 0.004 264.5)",
+          "oklch(37.9% 0.007 264.5)",
+          "oklch(49.3% 0.010 264.5)",
+          "oklch(60.7% 0.010 264.5)",
+          "oklch(72.1% 0.007 264.5)",
+          "oklch(83.6% 0.004 264.5)",
+          "oklch(95.0% 0.002 264.5)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tile Ink",
+        "canonical": "#1A2233",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 264.7)",
+          "oklch(26.4% 0.013 264.7)",
+          "oklch(37.9% 0.021 264.7)",
+          "oklch(49.3% 0.030 264.7)",
+          "oklch(60.7% 0.030 264.7)",
+          "oklch(72.1% 0.021 264.7)",
+          "oklch(83.6% 0.013 264.7)",
+          "oklch(95.0% 0.005 264.7)"
+        ]
+      },
+      "ink-night": {
+        "role": "neutral",
+        "displayName": "Tile Ink (Night)",
+        "canonical": "#0B1020",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 269.6)",
+          "oklch(26.4% 0.012 269.6)",
+          "oklch(37.9% 0.021 269.6)",
+          "oklch(49.3% 0.030 269.6)",
+          "oklch(60.7% 0.030 269.6)",
+          "oklch(72.1% 0.021 269.6)",
+          "oklch(83.6% 0.012 269.6)",
+          "oklch(95.0% 0.005 269.6)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#F3F5F9",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 264.5)",
+          "oklch(26.4% 0.006 264.5)",
+          "oklch(37.9% 0.006 264.5)",
+          "oklch(49.3% 0.006 264.5)",
+          "oklch(60.7% 0.006 264.5)",
+          "oklch(72.1% 0.006 264.5)",
+          "oklch(83.6% 0.006 264.5)",
+          "oklch(95.0% 0.006 264.5)"
+        ]
+      },
+      "surface-night": {
+        "role": "neutral",
+        "displayName": "Cool Paper (Night)",
+        "canonical": "#0D1324",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 268.2)",
+          "oklch(26.4% 0.013 268.2)",
+          "oklch(37.9% 0.022 268.2)",
+          "oklch(49.3% 0.031 268.2)",
+          "oklch(60.7% 0.031 268.2)",
+          "oklch(72.1% 0.022 268.2)",
+          "oklch(83.6% 0.013 268.2)",
+          "oklch(95.0% 0.005 268.2)"
+        ]
+      },
+      "on-surface": {
+        "role": "neutral",
+        "displayName": "Deep Ink Text",
+        "canonical": "#151C2B",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 264.8)",
+          "oklch(26.4% 0.011 264.8)",
+          "oklch(37.9% 0.019 264.8)",
+          "oklch(49.3% 0.027 264.8)",
+          "oklch(60.7% 0.027 264.8)",
+          "oklch(72.1% 0.019 264.8)",
+          "oklch(83.6% 0.011 264.8)",
+          "oklch(95.0% 0.005 264.8)"
+        ]
+      },
+      "on-surface-night": {
+        "role": "neutral",
+        "displayName": "Deep Ink Text (Night)",
+        "canonical": "#E7ECF7",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 266.3)",
+          "oklch(26.4% 0.006 266.3)",
+          "oklch(37.9% 0.010 266.3)",
+          "oklch(49.3% 0.014 266.3)",
+          "oklch(60.7% 0.014 266.3)",
+          "oklch(72.1% 0.010 266.3)",
+          "oklch(83.6% 0.006 266.3)",
+          "oklch(95.0% 0.002 266.3)"
+        ]
+      },
+      "on-surface-variant": {
+        "role": "neutral",
+        "displayName": "Slate Text",
+        "canonical": "#4A5468",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 264.1)",
+          "oklch(26.4% 0.013 264.1)",
+          "oklch(37.9% 0.022 264.1)",
+          "oklch(49.3% 0.031 264.1)",
+          "oklch(60.7% 0.031 264.1)",
+          "oklch(72.1% 0.022 264.1)",
+          "oklch(83.6% 0.013 264.1)",
+          "oklch(95.0% 0.005 264.1)"
+        ]
+      },
+      "on-surface-variant-night": {
+        "role": "neutral",
+        "displayName": "Slate Text (Night)",
+        "canonical": "#B2BCD3",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 266.9)",
+          "oklch(26.4% 0.013 266.9)",
+          "oklch(37.9% 0.021 266.9)",
+          "oklch(49.3% 0.030 266.9)",
+          "oklch(60.7% 0.030 266.9)",
+          "oklch(72.1% 0.021 266.9)",
+          "oklch(83.6% 0.013 266.9)",
+          "oklch(95.0% 0.005 266.9)"
+        ]
+      },
+      "surface-container": {
+        "role": "neutral",
+        "displayName": "Slip White",
+        "canonical": "#FFFFFF",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "surface-container-night": {
+        "role": "neutral",
+        "displayName": "Slip White (Night)",
+        "canonical": "#162036",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 264.8)",
+          "oklch(26.4% 0.016 264.8)",
+          "oklch(37.9% 0.028 264.8)",
+          "oklch(49.3% 0.039 264.8)",
+          "oklch(60.7% 0.039 264.8)",
+          "oklch(72.1% 0.028 264.8)",
+          "oklch(83.6% 0.016 264.8)",
+          "oklch(95.0% 0.007 264.8)"
+        ]
+      },
+      "surface-container-high": {
+        "role": "neutral",
+        "displayName": "Slip Grey",
+        "canonical": "#E9EDF5",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 264.5)",
+          "oklch(26.4% 0.004 264.5)",
+          "oklch(37.9% 0.007 264.5)",
+          "oklch(49.3% 0.010 264.5)",
+          "oklch(60.7% 0.010 264.5)",
+          "oklch(72.1% 0.007 264.5)",
+          "oklch(83.6% 0.004 264.5)",
+          "oklch(95.0% 0.002 264.5)"
+        ]
+      },
+      "surface-container-high-night": {
+        "role": "neutral",
+        "displayName": "Slip Grey (Night)",
+        "canonical": "#1C2742",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 266.2)",
+          "oklch(26.4% 0.019 266.2)",
+          "oklch(37.9% 0.033 266.2)",
+          "oklch(49.3% 0.046 266.2)",
+          "oklch(60.7% 0.046 266.2)",
+          "oklch(72.1% 0.033 266.2)",
+          "oklch(83.6% 0.019 266.2)",
+          "oklch(95.0% 0.008 266.2)"
+        ]
+      },
+      "surface-container-highest": {
+        "role": "neutral",
+        "displayName": "Slip Grey Deep",
+        "canonical": "#DDE3EE",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 262.8)",
+          "oklch(26.4% 0.006 262.8)",
+          "oklch(37.9% 0.010 262.8)",
+          "oklch(49.3% 0.014 262.8)",
+          "oklch(60.7% 0.014 262.8)",
+          "oklch(72.1% 0.010 262.8)",
+          "oklch(83.6% 0.006 262.8)",
+          "oklch(95.0% 0.002 262.8)"
+        ]
+      },
+      "surface-container-highest-night": {
+        "role": "neutral",
+        "displayName": "Slip Grey Deep (Night)",
+        "canonical": "#243150",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.009 265.9)",
+          "oklch(26.4% 0.021 265.9)",
+          "oklch(37.9% 0.036 265.9)",
+          "oklch(49.3% 0.051 265.9)",
+          "oklch(60.7% 0.051 265.9)",
+          "oklch(72.1% 0.036 265.9)",
+          "oklch(83.6% 0.021 265.9)",
+          "oklch(95.0% 0.009 265.9)"
+        ]
+      },
+      "nav-surface": {
+        "role": "neutral",
+        "displayName": "Bar White",
+        "canonical": "#FFFFFF",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "nav-surface-night": {
+        "role": "neutral",
+        "displayName": "Bar White (Night)",
+        "canonical": "#111A2D",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 264.1)",
+          "oklch(26.4% 0.015 264.1)",
+          "oklch(37.9% 0.025 264.1)",
+          "oklch(49.3% 0.035 264.1)",
+          "oklch(60.7% 0.035 264.1)",
+          "oklch(72.1% 0.025 264.1)",
+          "oklch(83.6% 0.015 264.1)",
+          "oklch(95.0% 0.006 264.1)"
+        ]
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Outline",
+        "canonical": "#8A94A8",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 264.3)",
+          "oklch(26.4% 0.012 264.3)",
+          "oklch(37.9% 0.020 264.3)",
+          "oklch(49.3% 0.028 264.3)",
+          "oklch(60.7% 0.028 264.3)",
+          "oklch(72.1% 0.020 264.3)",
+          "oklch(83.6% 0.012 264.3)",
+          "oklch(95.0% 0.005 264.3)"
+        ]
+      },
+      "outline-night": {
+        "role": "neutral",
+        "displayName": "Outline (Night)",
+        "canonical": "#5B6684",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 269.0)",
+          "oklch(26.4% 0.018 269.0)",
+          "oklch(37.9% 0.031 269.0)",
+          "oklch(49.3% 0.043 269.0)",
+          "oklch(60.7% 0.043 269.0)",
+          "oklch(72.1% 0.031 269.0)",
+          "oklch(83.6% 0.018 269.0)",
+          "oklch(95.0% 0.007 269.0)"
+        ]
+      },
+      "outline-variant": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#D3D9E5",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 264.5)",
+          "oklch(26.4% 0.006 264.5)",
+          "oklch(37.9% 0.011 264.5)",
+          "oklch(49.3% 0.015 264.5)",
+          "oklch(60.7% 0.015 264.5)",
+          "oklch(72.1% 0.011 264.5)",
+          "oklch(83.6% 0.006 264.5)",
+          "oklch(95.0% 0.003 264.5)"
+        ]
+      },
+      "outline-variant-night": {
+        "role": "neutral",
+        "displayName": "Hairline (Night)",
+        "canonical": "#2C3756",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 268.4)",
+          "oklch(26.4% 0.021 268.4)",
+          "oklch(37.9% 0.035 268.4)",
+          "oklch(49.3% 0.049 268.4)",
+          "oklch(60.7% 0.049 268.4)",
+          "oklch(72.1% 0.035 268.4)",
+          "oklch(83.6% 0.021 268.4)",
+          "oklch(95.0% 0.008 268.4)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headword-hero": {
+        "displayName": "Headword Hero",
+        "purpose": "English word on the study card and the Android lock card."
+      },
+      "headword": {
+        "displayName": "Headword",
+        "purpose": "Default English headword (quiz); also set at 38, 30 and 26."
+      },
+      "headword-inline": {
+        "displayName": "Headword Inline",
+        "purpose": "English options in the reverse quiz."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Daily count on the cobalt field."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Turkish prompts in reverse quiz and typing; stats level."
+      },
+      "headline-small": {
+        "displayName": "Headline Small",
+        "purpose": "Revealed Turkish meaning, in turquoise."
+      },
+      "title-large": {
+        "displayName": "Title Large",
+        "purpose": "App bar titles, greeting, fact numbers."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "List titles, options, button labels, section titles."
+      },
+      "body-large": {
+        "displayName": "Body Large",
+        "purpose": "Example sentences (italic), hints."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Subtitles and secondary copy."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Fact captions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Part of speech, grade button labels."
+      },
+      "label-medium": {
+        "displayName": "Label Medium",
+        "purpose": "Navigation labels, level chip."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-flat",
+        "value": "elevation 0; 1px outline-variant border",
+        "purpose": "All cards and containers; depth comes from tone and hairlines."
+      },
+      {
+        "name": "app-bar-scrolled",
+        "value": "scrolledUnderElevation 1; surfaceTintColor transparent",
+        "purpose": "App bar only while content scrolls beneath it."
+      }
+    ],
+    "motion": [
+      {
+        "name": "glaze-in",
+        "value": "420ms Curves.easeOutExpo; scale 0.6 to 1, opacity 0.3 to 1",
+        "purpose": "One-time entrance of the newest glazed tile in the daily panel."
+      },
+      {
+        "name": "reveal-crossfade",
+        "value": "260ms; size curve Curves.easeOutExpo",
+        "purpose": "Meaning cross-fades in under the fixed headword."
+      },
+      {
+        "name": "action-swap",
+        "value": "180ms AnimatedSwitcher",
+        "purpose": "Reveal button swaps to grade buttons inside the fixed 72px action area."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "Duration.zero",
+        "purpose": "Every animation above drops to zero when the platform disables animations."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "rail",
+        "value": "600px",
+        "purpose": "NavigationBar below, NavigationRail at and above."
+      },
+      {
+        "name": "badge-grid-4",
+        "value": "520px",
+        "purpose": "Badge grid switches from 3 to 4 columns above this content width."
+      },
+      {
+        "name": "readable-max",
+        "value": "640px",
+        "purpose": "Max content width, centred (560px on onboarding)."
+      }
+    ],
+    "tile": {
+      "cornerRadius": "12% of side",
+      "outline": "1px ink at 40-55% alpha",
+      "rosette": "corner quarter circles r=20% at 55% glaze alpha, four 20%x30% oval petals, bole centre dot r=8.5%",
+      "simplifiedBelow": "14px (inset square)",
+      "unglazed": "1.2px outline only"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled cobalt action, 52 px minimum; the one main action per screen is full width at 60 px.",
+      "html": "<button class=\"ds-btn-primary\">Çalışmaya başla</button>",
+      "css": ".ds-btn-primary { background: #1C3D8F; color: #FFFFFF; font: 700 16px/1.5 Roboto, sans-serif; letter-spacing: 0.15px; min-height: 52px; padding: 0 24px; border: none; border-radius: 14px; cursor: pointer; transition: background 0.15s; } .ds-btn-primary:hover { background-image: linear-gradient(rgba(255,255,255,0.08), rgba(255,255,255,0.08)); } .ds-btn-primary:active { background-image: linear-gradient(rgba(255,255,255,0.10), rgba(255,255,255,0.10)); } .ds-btn-primary:focus-visible { outline: 3px solid #9DB4FF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Tonal Button",
+      "kind": "button",
+      "refersTo": "button-tonal",
+      "description": "Turquoise-wash reveal action, 64 px tall, under the word frame.",
+      "html": "<button class=\"ds-btn-tonal\">Anlamını göster</button>",
+      "css": ".ds-btn-tonal { background: #D3F0EE; color: #00403F; font: 500 14px/1.43 Roboto, sans-serif; letter-spacing: 0.1px; min-height: 64px; width: 100%; border: none; border-radius: 14px; cursor: pointer; } .ds-btn-tonal:hover { background-image: linear-gradient(rgba(0,64,63,0.08), rgba(0,64,63,0.08)); } .ds-btn-tonal:focus-visible { outline: 3px solid #0E7A7B; outline-offset: 2px; }"
+    },
+    {
+      "name": "Outlined Button",
+      "kind": "button",
+      "refersTo": "button-outlined",
+      "description": "Quiet partner action, 52 px, cobalt label with outline border.",
+      "html": "<button class=\"ds-btn-outlined\">Bilmiyorum</button>",
+      "css": ".ds-btn-outlined { background: transparent; color: #1C3D8F; font: 500 14px/1.43 Roboto, sans-serif; letter-spacing: 0.1px; min-height: 52px; padding: 0 24px; border: 1px solid #8A94A8; border-radius: 14px; cursor: pointer; } .ds-btn-outlined:hover { background: rgba(28,61,143,0.08); } .ds-btn-outlined:focus-visible { outline: 3px solid #9DB4FF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Grade Buttons",
+      "kind": "custom",
+      "refersTo": "grade-know",
+      "description": "Three equal 64 px grade buttons: bole, amber, green, each with an icon over its label.",
+      "html": "<div class=\"ds-grades\"><button class=\"ds-grade ds-grade-no\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg>Bilmiyorum</button><button class=\"ds-grade ds-grade-unsure\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01\"/></svg>Emin değilim</button><button class=\"ds-grade ds-grade-yes\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>Biliyorum</button></div>",
+      "css": ".ds-grades { display: flex; gap: 8px; } .ds-grade { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 64px; padding: 8px 4px; color: #FFFFFF; font: 700 14px/1.43 Roboto, sans-serif; letter-spacing: 0.1px; border: none; border-radius: 14px; cursor: pointer; transition: filter 0.15s; } .ds-grade:hover { filter: brightness(1.08); } .ds-grade:active { filter: brightness(0.92); } .ds-grade:focus-visible { outline: 3px solid #1A2233; outline-offset: 2px; } .ds-grade-no { background: #BF3026; } .ds-grade-unsure { background: #9A5B00; } .ds-grade-yes { background: #26734A; }"
+    },
+    {
+      "name": "Level Chip",
+      "kind": "chip",
+      "refersTo": "level-chip",
+      "description": "6 px tag with an 8 px swatch and the level name; colour never stands alone.",
+      "html": "<span class=\"ds-level\"><i class=\"ds-level-dot\"></i>B1 Orta</span>",
+      "css": ".ds-level { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px 3px 4px; border-radius: 6px; border: 1px solid rgba(28,61,143,0.45); background: rgba(28,61,143,0.08); color: #1C3D8F; font: 700 12px/1.33 Roboto, sans-serif; letter-spacing: 0.5px; } .ds-level-dot { width: 8px; height: 8px; border-radius: 2px; background: #1C3D8F; }"
+    },
+    {
+      "name": "Word Frame",
+      "kind": "card",
+      "refersTo": "tile-frame",
+      "description": "The framed word card: 20 px corners, cobalt double rule, a glazed tile in each corner, Alegreya headword.",
+      "html": "<div class=\"ds-frame\" tabindex=\"0\"><span class=\"ds-corner ds-tl\"></span><span class=\"ds-corner ds-tr\"></span><span class=\"ds-corner ds-bl\"></span><span class=\"ds-corner ds-br\"></span><div class=\"ds-hw\">reluctant</div><div class=\"ds-hint\">Anlamını biliyor musun?</div></div>",
+      "css": ".ds-frame { position: relative; background: #FFFFFF; border: 1.5px solid rgba(28,61,143,0.4); border-radius: 20px; padding: 24px 24px 28px 32px; cursor: pointer; transition: background 0.15s; } .ds-frame:hover { background-image: linear-gradient(rgba(21,28,43,0.08), rgba(21,28,43,0.08)); } .ds-frame:focus-visible { outline: 3px solid #1C3D8F; outline-offset: 2px; } .ds-corner { position: absolute; width: 14px; height: 14px; border-radius: 1.7px; background: radial-gradient(circle, #C8372D 0 17%, #1F4AA8 18% 46%, #FFFFFF 47%); box-shadow: inset 0 0 0 1px rgba(26,34,51,0.55); } .ds-tl { top: 8px; left: 8px; } .ds-tr { top: 8px; right: 8px; } .ds-bl { bottom: 8px; left: 8px; } .ds-br { bottom: 8px; right: 8px; } .ds-hw { font: 700 38px/1.1 Alegreya, serif; color: #151C2B; } .ds-hint { margin-top: 12px; font: 400 14px/1.43 Roboto, sans-serif; color: #4A5468; }"
+    },
+    {
+      "name": "Header Field with Tile Panel",
+      "kind": "custom",
+      "refersTo": "header-field",
+      "description": "The cobalt field holding the greeting, counters, daily count and the tile panel.",
+      "html": "<section class=\"ds-field\"><div class=\"ds-field-top\"><span>Günaydın</span><span class=\"ds-counter\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"#FF9C8C\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>12</span></div><div class=\"ds-count\">Bugün 3 / 10</div><div class=\"ds-sub\">Her cevap bir karoyu sırlar. 7 karo kaldı.</div><div class=\"ds-panel\"><i class=\"ds-t ds-c\"></i><i class=\"ds-t ds-q\"></i><i class=\"ds-t ds-c\"></i><i class=\"ds-t\"></i><i class=\"ds-t\"></i><i class=\"ds-t\"></i><i class=\"ds-t\"></i><i class=\"ds-t\"></i><i class=\"ds-t\"></i><i class=\"ds-t\"></i></div></section>",
+      "css": ".ds-field { background: #17337C; color: #FFFFFF; padding: 12px 20px 22px; font-family: Roboto, sans-serif; } .ds-field-top { display: flex; justify-content: space-between; align-items: center; font: 700 22px/1.27 Roboto, sans-serif; } .ds-counter { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(201,213,245,0.35); font: 800 16px/1.5 Roboto, sans-serif; } .ds-count { margin-top: 18px; font: 800 36px/1.22 Roboto, sans-serif; } .ds-sub { margin-top: 4px; font: 400 14px/1.43 Roboto, sans-serif; color: #C9D5F5; } .ds-panel { margin-top: 16px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 376px; } .ds-t { aspect-ratio: 1; border-radius: 12%; box-shadow: inset 0 0 0 1.2px rgba(201,213,245,0.55); } .ds-c, .ds-q { box-shadow: inset 0 0 0 1px rgba(26,34,51,0.4); } .ds-c { background: radial-gradient(circle, #C8372D 0 17%, #1F4AA8 18% 46%, #FFFFFF 47%); } .ds-q { background: radial-gradient(circle, #C8372D 0 17%, #1497A0 18% 46%, #FFFFFF 47%); }"
+    },
+    {
+      "name": "Quiz Option",
+      "kind": "custom",
+      "refersTo": "option-tile",
+      "description": "56 px answer row; turns green or bole with an icon after answering.",
+      "html": "<button class=\"ds-opt\">isteksiz</button><button class=\"ds-opt ds-opt-right\">isteksiz, gönülsüz<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"#26734A\" aria-label=\"Doğru\"><path d=\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 14.5L6 12l1.4-1.4 3.1 3.1 6.1-6.1L18 9z\"/></svg></button>",
+      "css": ".ds-opt { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 56px; margin-bottom: 8px; padding: 12px 16px; background: #FFFFFF; color: #151C2B; text-align: left; font: 600 16px/1.5 Roboto, sans-serif; letter-spacing: 0.15px; border: 1px solid #D3D9E5; border-radius: 14px; cursor: pointer; } .ds-opt:hover { background-image: linear-gradient(rgba(21,28,43,0.08), rgba(21,28,43,0.08)); } .ds-opt:focus-visible { outline: 3px solid #1C3D8F; outline-offset: 2px; } .ds-opt-right { background: rgba(38,115,74,0.12); border: 2px solid #26734A; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Material outlined field, 12 px radius, cobalt focus.",
+      "html": "<label class=\"ds-input\"><input placeholder=\"Ara (İngilizce veya Türkçe)\"></label>",
+      "css": ".ds-input input { width: 100%; min-height: 56px; padding: 0 16px; font: 400 16px/1.5 Roboto, sans-serif; color: #151C2B; background: transparent; border: 1px solid #8A94A8; border-radius: 12px; caret-color: #1C3D8F; } .ds-input input:hover { border-color: #151C2B; } .ds-input input:focus-visible { outline: none; border: 2px solid #1C3D8F; } .ds-input input::selection { background: rgba(14,122,123,0.3); }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Four-destination bottom bar under 600 dp; cobalt-wash indicator, bold selected label.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item ds-on\" href=\"#\"><span class=\"ds-pill\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"#0F2360\"><path d=\"M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z\"/></svg></span>Ana sayfa</a><a class=\"ds-nav-item\" href=\"#\"><span class=\"ds-pill\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#4A5468\" stroke-width=\"1.8\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1\"/></svg></span>İlerleme</a></nav>",
+      "css": ".ds-nav { display: flex; background: #FFFFFF; padding: 12px 0 16px; } .ds-nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #4A5468; text-decoration: none; font: 500 12px/1.33 Roboto, sans-serif; letter-spacing: 0.5px; } .ds-pill { display: flex; justify-content: center; width: 64px; padding: 4px 0; border-radius: 16px; transition: background 0.2s; } .ds-nav-item:hover .ds-pill { background: rgba(28,61,143,0.08); } .ds-nav-item:focus-visible { outline: 3px solid #1C3D8F; outline-offset: 2px; } .ds-on { color: #151C2B; font-weight: 700; } .ds-on .ds-pill { background: #DCE4FA; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Glazing Panel",
+    "overview": "Every answer lays a tile. The app is an İznik çini panel that the learner glazes one word at a time: a cobalt header field holds today's goal as a grid of square tiles, and each answer fires one more tile from bare outline to glazed cobalt or turquoise. Everything outside that panel is plain, quiet Material 3 on a cool frit-white ground, so the tile is the only ornament and it always means progress.\n\nThe system is dense in the way a phone study tool must be: one big action per screen, a framed word card, compact lists. Layout is built like a split-flap board. The word sits in the same place in every card state, the meaning area is reserved before it is revealed, and the action area under the card has a fixed height, so only the contents change. Dark mode is a night glaze, not an inversion: a cobalt-black ground with every glaze colour lifted, while the tile pigments themselves stay exactly the same, because a real tile is the same colour at night.\n\nThe build rejects the category default it was briefed against: a purple seed-colour dashboard of equal cards with a progress ring and emoji tiles. Status always pairs colour with an icon or a label.",
+    "keyCharacteristics": [
+      "Committed cobalt shell (header field, primary actions, lock screen card) on a cool frit-white or cobalt-black ground.",
+      "One ornament: the square tile with a hairline ink outline and a four-petal rosette, used for progress and as the corner mark of the word frame.",
+      "English headwords in Alegreya; all Turkish UI in Roboto.",
+      "Flat surfaces with hairline borders; depth comes from tone, not shadow.",
+      "Fixed layout across card states; motion is short, one-shot and removed under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Pigment Is Not Themed Rule",
+        "body": "Tile glazes come from the pigment set and never change with brightness. Only the surrounding UI colours switch between light and night.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bole Means Now Rule",
+        "body": "Bole red marks the streak, wrong answers, the goal line and today. It is never decoration and never a neutral category colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Never Colour Alone Rule",
+        "body": "Every coloured status carries an icon, a label or a shape: the level chip has its name, grade buttons have icons, quiz options get a check or cross icon with a semantic label.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Languages Rule",
+        "body": "English content is Alegreya, Turkish UI is Roboto. Never set a Turkish label in Alegreya, never set an English headword in Roboto. The one exception in the build is the \"Kelime Kilidi\" wordmark on onboarding (Alegreya 800, 42).",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Not Shadow Rule",
+        "body": "A container is separated by a 1 px hairline or by tone, never by a custom drop shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the cobalt field as the only full-bleed saturated surface on a screen; everything else sits on cool paper or slip white.",
+      "Do use the pigment set for every tile, and keep tile colours identical in light and dark.",
+      "Do keep layout fixed between card states: reserve the meaning space and keep the 72 px action area constant.",
+      "Do give every main action at least 52 px height (60 px for the screen's primary action, 64 px for grade and reveal buttons).",
+      "Do pair every status colour with an icon or a label, and give every tile grid a single screen-reader sentence.",
+      "Do centre content in a 640 px readable column and switch to the navigation rail at 600 dp.",
+      "Do drop every animation to zero duration when the system asks for reduced motion."
+    ],
+    "donts": [
+      "Don't use emoji as icons; the build uses Material rounded and outlined icons only.",
+      "Don't set Turkish UI text in Alegreya or English headwords in Roboto.",
+      "Don't use bole red for decoration or as a neutral category colour.",
+      "Don't add drop shadows to cards or containers; separate them with a hairline or tone.",
+      "Don't add a second ornament beside the tile and its rosette.",
+      "Don't convey status by colour alone."
+    ]
+  }
+}

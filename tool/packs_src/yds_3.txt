@@ -1,0 +1,204 @@
+# id: yds_3 | YDS / YÖKDİL Akademik 3 | YDS | Bilimsel makale ve akademik metinlerde sık geçen kelimeler
+abnormality|anormallik|n|The scan revealed no abnormality.|Taramada herhangi bir anormallik görülmedi.
+absorption|emilim|n|Vitamin C helps iron absorption.|C vitamini demir emilimine yardımcı olur.
+abstract|soyut|adj|Mathematics deals with abstract ideas.|Matematik soyut kavramlarla ilgilenir.
+accumulation|birikim|n|Fat accumulation increases health risks.|Yağ birikimi sağlık risklerini artırır.
+acidic|asidik|adj|Lemon juice is highly acidic.|Limon suyu oldukça asidiktir.
+adaptation|uyum, adaptasyon|n|The thick fur is an adaptation to cold.|Kalın kürk soğuğa karşı bir uyumdur.
+adhesion|yapışma|n|The glue improves adhesion.|Yapıştırıcı yapışmayı artırır.
+administer|uygulamak, vermek (ilaç)|v|The nurse administered the vaccine.|Hemşire aşıyı uyguladı.
+aggregate|toplam, bütün|n|The aggregate score decides the winner.|Kazananı toplam puan belirler.
+algorithm|algoritma|n|The algorithm sorts the data quickly.|Algoritma verileri hızla sıralar.
+allele|alel|n|Each parent passes on one allele.|Her ebeveyn bir alel aktarır.
+analogous|benzer, kıyaslanabilir|adj|The heart is analogous to a pump.|Kalp bir pompaya benzetilebilir.
+analogy|benzetme, analoji|n|He used an analogy to explain the idea.|Fikri açıklamak için bir benzetme kullandı.
+anatomy|anatomi|n|Medical students study human anatomy.|Tıp öğrencileri insan anatomisini inceler.
+antibiotic|antibiyotik|n|Antibiotics do not work against viruses.|Antibiyotikler virüslere karşı etkili değildir.
+antibody|antikor|n|The body produces antibodies after infection.|Vücut enfeksiyondan sonra antikor üretir.
+appendix|ek (kitap); apandis|n|The data are listed in the appendix.|Veriler ekte listelenmiştir.
+approximation|yaklaşık değer|n|This figure is only an approximation.|Bu rakam yalnızca yaklaşık bir değerdir.
+aquatic|suda yaşayan|adj|Frogs live in aquatic habitats.|Kurbağalar suda yaşam alanlarında yaşar.
+arid|kurak|adj|Few plants grow in arid regions.|Kurak bölgelerde az bitki yetişir.
+assimilate|özümsemek; asimile etmek|v|Children assimilate new languages quickly.|Çocuklar yeni dilleri hızla özümser.
+asymmetry|asimetri|n|The study found asymmetry in brain activity.|Çalışma beyin etkinliğinde asimetri buldu.
+atom|atom|n|Water contains two hydrogen atoms.|Su iki hidrojen atomu içerir.
+attenuate|zayıflatmak, azaltmak|v|The walls attenuate the noise.|Duvarlar gürültüyü azaltır.
+autonomous|özerk, bağımsız|adj|The region became autonomous in 1990.|Bölge 1990'da özerk oldu.
+axis|eksen|n|The Earth rotates on its axis.|Dünya kendi ekseni etrafında döner.
+bacteria|bakteriler|n|Some bacteria are beneficial.|Bazı bakteriler faydalıdır.
+baseline|başlangıç değeri, temel çizgi|n|We measured baseline blood pressure.|Başlangıç tansiyon değerini ölçtük.
+benchmark|ölçüt, kıyas noktası|n|These results set a new benchmark.|Bu sonuçlar yeni bir ölçüt belirledi.
+binary|ikili|adj|Computers use a binary system.|Bilgisayarlar ikili sistem kullanır.
+biomass|biyokütle|n|Biomass can be used as fuel.|Biyokütle yakıt olarak kullanılabilir.
+calibrate|ayarlamak, kalibre etmek|v|Calibrate the scale before use.|Kullanmadan önce teraziyi kalibre edin.
+carbohydrate|karbonhidrat|n|Bread is rich in carbohydrates.|Ekmek karbonhidrat bakımından zengindir.
+carcinogen|kanserojen madde|n|Tobacco smoke contains carcinogens.|Tütün dumanı kanserojen maddeler içerir.
+catalyst|katalizör|n|The enzyme acts as a catalyst.|Enzim bir katalizör görevi görür.
+categorize|sınıflandırmak|v|The responses were categorized by age.|Yanıtlar yaşa göre sınıflandırıldı.
+cellular|hücresel|adj|The drug acts at the cellular level.|İlaç hücresel düzeyde etki eder.
+chronological|kronolojik|adj|List the events in chronological order.|Olayları kronolojik sırayla listeleyin.
+circulation|dolaşım; tiraj|n|Exercise improves blood circulation.|Egzersiz kan dolaşımını iyileştirir.
+classification|sınıflandırma|n|The classification of plants is complex.|Bitkilerin sınıflandırılması karmaşıktır.
+cluster|küme, öbek|n|A cluster of cases was reported.|Bir vaka kümesi bildirildi.
+cognition|biliş|n|Sleep affects cognition.|Uyku bilişi etkiler.
+cohort|grup, kohort|n|The study followed a cohort of 500 children.|Çalışma 500 çocuktan oluşan bir grubu izledi.
+coincidence|tesadüf|n|It was a coincidence that we met.|Karşılaşmamız bir tesadüftü.
+collision|çarpışma|n|The collision damaged both cars.|Çarpışma iki araca da zarar verdi.
+combustion|yanma|n|Combustion releases carbon dioxide.|Yanma karbondioksit açığa çıkarır.
+commodity|emtia, ticari mal|n|Oil is a valuable commodity.|Petrol değerli bir emtiadır.
+compartment|bölme|n|The cell has several compartments.|Hücrenin birkaç bölmesi vardır.
+compression|sıkıştırma|n|File compression saves space.|Dosya sıkıştırma yer kazandırır.
+computation|hesaplama|n|The computation took several hours.|Hesaplama birkaç saat sürdü.
+concentration|yoğunluk, derişim; konsantrasyon|n|The concentration of salt is high.|Tuz yoğunluğu yüksek.
+configuration|yapılandırma, düzen|n|Check the network configuration.|Ağ yapılandırmasını kontrol edin.
+conformity|uygunluk, uyum|n|Social pressure leads to conformity.|Toplumsal baskı uyumculuğa yol açar.
+consolidate|pekiştirmek, birleştirmek|v|Sleep helps consolidate memories.|Uyku anıların pekişmesine yardımcı olur.
+contamination|kirlenme, bulaşma|n|Water contamination caused the illness.|Hastalığa suyun kirlenmesi neden oldu.
+continuum|süreklilik, yelpaze|n|Health and illness exist on a continuum.|Sağlık ve hastalık bir süreklilik üzerinde yer alır.
+contraction|kasılma; daralma|n|Muscle contraction requires energy.|Kas kasılması enerji gerektirir.
+correlate|ilişkili olmak|v|Income correlates with education.|Gelir eğitimle ilişkilidir.
+corrosion|aşınma, korozyon|n|Salt water causes corrosion.|Tuzlu su korozyona neden olur.
+criterion|ölçüt|n|Cost is the main criterion.|Maliyet ana ölçüttür.
+cumulative|birikimli, kümülatif|adj|The effects of stress are cumulative.|Stresin etkileri birikimlidir.
+decompose|çürümek, ayrışmak|v|Leaves decompose in the soil.|Yapraklar toprakta çürür.
+deduction|çıkarım; kesinti|n|His deduction proved correct.|Çıkarımı doğru çıktı.
+degradation|bozulma, tahribat|n|Land degradation threatens farming.|Arazi bozulması tarımı tehdit ediyor.
+dehydration|susuzluk, dehidrasyon|n|Dehydration can cause headaches.|Susuzluk baş ağrısına neden olabilir.
+demographic|demografik|adj|Demographic changes affect the economy.|Demografik değişimler ekonomiyi etkiler.
+density|yoğunluk|n|The population density is very high.|Nüfus yoğunluğu çok yüksek.
+dependency|bağımlılık|n|Oil dependency is a major risk.|Petrole bağımlılık büyük bir risk.
+deposition|birikme, çökelme|n|Sediment deposition forms new land.|Tortu birikmesi yeni kara parçaları oluşturur.
+diagnose|teşhis koymak|v|He was diagnosed with diabetes.|Ona diyabet teşhisi kondu.
+diagnosis|teşhis, tanı|n|Early diagnosis saves lives.|Erken teşhis hayat kurtarır.
+diameter|çap|n|The pipe has a diameter of 5 cm.|Borunun çapı 5 cm.
+differentiate|ayırt etmek, farklılaşmak|v|Children learn to differentiate colours.|Çocuklar renkleri ayırt etmeyi öğrenir.
+diffusion|yayılma, difüzyon|n|Oxygen enters cells by diffusion.|Oksijen hücrelere difüzyonla girer.
+digestion|sindirim|n|Fibre helps digestion.|Lif sindirime yardımcı olur.
+dilute|seyreltmek|v|Dilute the juice with water.|Meyve suyunu suyla seyreltin.
+discourse|söylem|n|Political discourse has become hostile.|Siyasi söylem düşmanca bir hal aldı.
+dispersal|dağılma, yayılma|n|Birds help seed dispersal.|Kuşlar tohumların yayılmasına yardımcı olur.
+displacement|yerinden etme|n|War caused mass displacement.|Savaş kitlesel yerinden edilmeye yol açtı.
+dissemination|yayma, yaygınlaştırma|n|The dissemination of research is essential.|Araştırmaların yayılması çok önemlidir.
+distortion|çarpıtma, bozulma|n|The report contains distortions of the facts.|Rapor gerçeklerin çarpıtılmasını içeriyor.
+dosage|doz, dozaj|n|Do not exceed the recommended dosage.|Önerilen dozu aşmayın.
+ecosystem|ekosistem|n|Coral reefs are fragile ecosystems.|Mercan resifleri hassas ekosistemlerdir.
+elasticity|esneklik|n|Skin loses elasticity with age.|Cilt yaşla esnekliğini kaybeder.
+electron|elektron|n|An electron has a negative charge.|Elektronun negatif yükü vardır.
+emit|yaymak, salmak|v|Cars emit harmful gases.|Arabalar zararlı gazlar salar.
+encode|kodlamak|v|DNA encodes genetic information.|DNA genetik bilgiyi kodlar.
+enzyme|enzim|n|Enzymes speed up chemical reactions.|Enzimler kimyasal tepkimeleri hızlandırır.
+equilibrium|denge|n|The market will reach equilibrium.|Piyasa dengeye ulaşacak.
+erosion|erozyon, aşınma|n|Trees prevent soil erosion.|Ağaçlar toprak erozyonunu önler.
+ethnic|etnik|adj|The city has many ethnic groups.|Şehirde birçok etnik grup var.
+evolution|evrim|n|Darwin developed the theory of evolution.|Darwin evrim teorisini geliştirdi.
+excavation|kazı|n|The excavation uncovered ancient coins.|Kazıda antik sikkeler ortaya çıkarıldı.
+excrete|boşaltmak (vücuttan)|v|The kidneys excrete waste.|Böbrekler atıkları vücuttan atar.
+exponential|üstel, katlanarak artan|adj|The virus showed exponential growth.|Virüs katlanarak arttı.
+extinction|yok olma, nesli tükenme|n|Many species face extinction.|Pek çok türün nesli tükenme tehlikesiyle karşı karşıya.
+fertilizer|gübre|n|Farmers use chemical fertilizers.|Çiftçiler kimyasal gübre kullanır.
+fluctuation|dalgalanma|n|Price fluctuations worry investors.|Fiyat dalgalanmaları yatırımcıları endişelendiriyor.
+friction|sürtünme; anlaşmazlık|n|Friction produces heat.|Sürtünme ısı üretir.
+genome|genom|n|Scientists mapped the human genome.|Bilim insanları insan genomunun haritasını çıkardı.
+geology|jeoloji|n|She studies geology at university.|Üniversitede jeoloji okuyor.
+germinate|filizlenmek|v|The seeds germinate in spring.|Tohumlar ilkbaharda filizlenir.
+glacier|buzul|n|The glacier is melting fast.|Buzul hızla eriyor.
+gravity|yer çekimi; ciddiyet|n|Gravity keeps us on the ground.|Yer çekimi bizi yerde tutar.
+heterogeneous|heterojen, çeşitli|adj|The sample was heterogeneous.|Örneklem heterojendi.
+homogeneous|homojen, türdeş|adj|The mixture is homogeneous.|Karışım homojendir.
+hormone|hormon|n|Stress hormones affect sleep.|Stres hormonları uykuyu etkiler.
+hydrogen|hidrojen|n|Hydrogen is the lightest element.|Hidrojen en hafif elementtir.
+hypothesize|varsaymak, hipotez kurmak|v|We hypothesize that diet affects mood.|Beslenmenin ruh halini etkilediğini varsayıyoruz.
+immunity|bağışıklık|n|Vaccines provide immunity.|Aşılar bağışıklık sağlar.
+incubation|kuluçka|n|The incubation period is two weeks.|Kuluçka süresi iki haftadır.
+inference|çıkarım|n|We can draw an inference from the data.|Verilerden bir çıkarım yapabiliriz.
+inflammation|iltihap, enflamasyon|n|Ice reduces inflammation.|Buz iltihabı azaltır.
+inhabitant|sakin, yaşayan|n|The island has 3,000 inhabitants.|Adanın 3.000 sakini var.
+inorganic|inorganik|adj|Rocks are inorganic materials.|Kayalar inorganik maddelerdir.
+insulation|yalıtım|n|Good insulation saves energy.|İyi yalıtım enerji tasarrufu sağlar.
+intake|alım, tüketim|n|Reduce your salt intake.|Tuz tüketiminizi azaltın.
+intensify|yoğunlaştırmak, şiddetlenmek|v|The storm intensified overnight.|Fırtına gece boyunca şiddetlendi.
+interval|aralık|n|Take the pills at regular intervals.|Hapları düzenli aralıklarla alın.
+invertebrate|omurgasız|n|Insects are invertebrates.|Böcekler omurgasızdır.
+ion|iyon|n|Salt breaks down into ions in water.|Tuz suda iyonlarına ayrışır.
+irreversible|geri döndürülemez|adj|The damage may be irreversible.|Hasar geri döndürülemez olabilir.
+latitude|enlem|n|The city lies at a high latitude.|Şehir yüksek bir enlemde yer alır.
+lesion|lezyon, doku hasarı|n|The scan showed a small lesion.|Taramada küçük bir lezyon görüldü.
+linear|doğrusal|adj|There is a linear relationship between them.|Aralarında doğrusal bir ilişki var.
+longitude|boylam|n|Find the longitude on the map.|Haritada boylamı bulun.
+longitudinal|uzun soluklu (çalışma); boylamsal|adj|It was a ten-year longitudinal study.|On yıllık uzun soluklu bir çalışmaydı.
+malnutrition|yetersiz beslenme|n|Malnutrition affects millions of children.|Yetersiz beslenme milyonlarca çocuğu etkiliyor.
+mammal|memeli|n|Whales are mammals.|Balinalar memelidir.
+matrix|matris, yapı|n|The cells sit in a protein matrix.|Hücreler bir protein yapısı içinde yer alır.
+membrane|zar|n|The cell membrane controls what enters.|Hücre zarı içeri gireni kontrol eder.
+metabolism|metabolizma|n|Exercise speeds up metabolism.|Egzersiz metabolizmayı hızlandırır.
+microbe|mikrop|n|Soap kills most microbes.|Sabun çoğu mikrobu öldürür.
+molecule|molekül|n|A water molecule is very small.|Bir su molekülü çok küçüktür.
+mortality|ölüm oranı; ölümlülük|n|Infant mortality has fallen.|Bebek ölüm oranı düştü.
+mutation|mutasyon|n|The mutation causes a rare disease.|Mutasyon nadir bir hastalığa neden oluyor.
+neuron|nöron, sinir hücresi|n|The brain has billions of neurons.|Beyinde milyarlarca nöron vardır.
+nitrogen|azot, nitrojen|n|Plants need nitrogen to grow.|Bitkilerin büyümek için azota ihtiyacı vardır.
+nucleus|çekirdek|n|The nucleus contains DNA.|Çekirdek DNA içerir.
+offspring|yavru, döl|n|The birds feed their offspring.|Kuşlar yavrularını besler.
+optimize|en iyi hale getirmek|v|We optimized the website for mobile.|Web sitesini mobil için optimize ettik.
+orbit|yörünge|n|The satellite is in orbit.|Uydu yörüngede.
+oxidation|oksitlenme|n|Oxidation causes iron to rust.|Oksitlenme demirin paslanmasına neden olur.
+parameter|parametre, ölçüt|n|We set the parameters of the study.|Çalışmanın parametrelerini belirledik.
+particle|parçacık|n|Dust particles float in the air.|Toz parçacıkları havada süzülür.
+pathogen|patojen, hastalık etkeni|n|The pathogen spreads through water.|Patojen su yoluyla yayılır.
+peripheral|çevresel, ikincil|adj|These are peripheral issues.|Bunlar ikincil meseleler.
+permeable|geçirgen|adj|The membrane is permeable to water.|Zar suya karşı geçirgendir.
+photosynthesis|fotosentez|n|Plants make food through photosynthesis.|Bitkiler besinlerini fotosentezle üretir.
+placebo|plasebo|n|Half the patients received a placebo.|Hastaların yarısı plasebo aldı.
+polar|kutupsal|adj|Polar ice is melting.|Kutuplardaki buzlar eriyor.
+predator|yırtıcı hayvan, avcı|n|The lion is a top predator.|Aslan en tepedeki avcıdır.
+predisposition|yatkınlık|n|He has a genetic predisposition to diabetes.|Diyabete genetik yatkınlığı var.
+prey|av|n|The eagle caught its prey.|Kartal avını yakaladı.
+probability|olasılık|n|The probability of rain is low.|Yağmur olasılığı düşük.
+prognosis|prognoz, hastalığın seyri|n|The prognosis is good.|Hastalığın seyri iyi görünüyor.
+projection|tahmin, öngörü|n|Sales projections are positive.|Satış tahminleri olumlu.
+protein|protein|n|Eggs are a good source of protein.|Yumurta iyi bir protein kaynağıdır.
+quantitative|nicel|adj|We used quantitative methods.|Nicel yöntemler kullandık.
+qualitative|nitel|adj|Interviews provide qualitative data.|Görüşmeler nitel veri sağlar.
+questionable|şüpheli, tartışmalı|adj|The results are questionable.|Sonuçlar tartışmalı.
+randomly|rastgele|adv|Participants were randomly selected.|Katılımcılar rastgele seçildi.
+ratio|oran|n|The ratio of boys to girls is equal.|Erkeklerin kızlara oranı eşit.
+receptor|reseptör, alıcı|n|The drug binds to receptors in the brain.|İlaç beyindeki reseptörlere bağlanır.
+regenerate|yenilemek, yenilenmek|v|Some animals can regenerate lost limbs.|Bazı hayvanlar kaybettikleri uzuvları yenileyebilir.
+replicate|tekrarlamak, kopyalamak|v|Other scientists replicated the study.|Diğer bilim insanları çalışmayı tekrarladı.
+reproduce|üremek; yeniden üretmek|v|Bacteria reproduce very quickly.|Bakteriler çok hızlı ürer.
+residue|kalıntı|n|Pesticide residue was found on fruit.|Meyvelerde tarım ilacı kalıntısı bulundu.
+respiration|solunum|n|Plants also carry out respiration.|Bitkiler de solunum yapar.
+saturation|doygunluk|n|The market has reached saturation.|Piyasa doygunluğa ulaştı.
+sediment|tortu|n|Sediment collects at the bottom of the river.|Tortu nehrin dibinde birikir.
+segment|bölüm, kesim|n|This segment of the market is growing.|Piyasanın bu kesimi büyüyor.
+simulation|benzetim, simülasyon|n|Pilots train using flight simulations.|Pilotlar uçuş simülasyonlarıyla eğitim alır.
+solvent|çözücü|n|Water is a common solvent.|Su yaygın bir çözücüdür.
+spatial|uzamsal, mekânsal|adj|The test measures spatial skills.|Test uzamsal becerileri ölçer.
+specimen|örnek, numune|n|They collected blood specimens.|Kan numuneleri topladılar.
+spectrum|yelpaze, tayf|n|The policy has support across the political spectrum.|Politika siyasi yelpazenin her yerinden destek görüyor.
+stimulus|uyaran|n|The eye responds to light stimuli.|Göz ışık uyaranlarına tepki verir.
+strain|tür, suş; zorlanma|n|A new strain of the virus appeared.|Virüsün yeni bir türü ortaya çıktı.
+stratum|katman, tabaka|n|Each stratum of rock is millions of years old.|Kayanın her katmanı milyonlarca yaşındadır.
+subsequently|daha sonra, ardından|adv|He was subsequently released.|Daha sonra serbest bırakıldı.
+subsidize|sübvanse etmek|v|The state subsidizes public transport.|Devlet toplu taşımayı sübvanse ediyor.
+substance|madde|n|Avoid harmful substances.|Zararlı maddelerden kaçının.
+synthesis|sentez|n|The synthesis of new drugs takes years.|Yeni ilaçların sentezi yıllar alır.
+synthetic|sentetik, yapay|adj|This shirt is made of synthetic fibre.|Bu gömlek sentetik elyaftan yapılmış.
+terrain|arazi|n|The terrain is rough and rocky.|Arazi engebeli ve kayalık.
+thermal|ısıl, termal|adj|The region has thermal springs.|Bölgede termal kaynaklar var.
+tissue|doku|n|The injury damaged soft tissue.|Yaralanma yumuşak dokuya zarar verdi.
+trait|özellik, nitelik|n|Kindness is a common trait in her family.|İyilik ailesinde ortak bir özellik.
+trajectory|yörünge, gidişat|n|The trajectory of the economy is uncertain.|Ekonominin gidişatı belirsiz.
+transcribe|yazıya dökmek|v|The interviews were transcribed.|Görüşmeler yazıya döküldü.
+transmission|iletim, bulaşma|n|Masks reduce virus transmission.|Maskeler virüs bulaşmasını azaltır.
+tropical|tropikal|adj|Tropical forests are rich in species.|Tropikal ormanlar türler açısından zengindir.
+tumour|tümör|n|The surgeon removed the tumour.|Cerrah tümörü aldı.
+uptake|alım, benimseme|n|The uptake of electric cars is slow.|Elektrikli arabaların benimsenmesi yavaş.
+validity|geçerlilik|n|Some questioned the validity of the test.|Bazıları testin geçerliliğini sorguladı.
+variable|değişken|n|Age is an important variable.|Yaş önemli bir değişkendir.
+velocity|hız|n|The velocity of the wind increased.|Rüzgârın hızı arttı.
+vertebrate|omurgalı|n|Fish are vertebrates.|Balıklar omurgalıdır.
+virus|virüs|n|The virus spread across the world.|Virüs tüm dünyaya yayıldı.
+viscosity|akışkanlık direnci, viskozite|n|Honey has a high viscosity.|Balın viskozitesi yüksektir.
+wavelength|dalga boyu|n|Each colour has a different wavelength.|Her rengin farklı bir dalga boyu vardır.
+yield to|-e boyun eğmek, yol vermek|phr|The government yielded to public pressure.|Hükümet kamuoyu baskısına boyun eğdi.

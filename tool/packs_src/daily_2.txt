@@ -1,0 +1,143 @@
+# id: daily_2 | Günlük Konuşma Kalıpları 2 | DAY | Selamlaşma, rica, özür, fikir bildirme ve gündelik hazır ifadeler
+nice to meet you|tanıştığıma memnun oldum|phr|Hi, I'm Ece. Nice to meet you.|Merhaba, ben Ece. Tanıştığıma memnun oldum.
+how have you been|nasılsın, ne var ne yok (uzun aradan sonra)|phr|Hey! How have you been?|Selam! Nasılsın, ne var ne yok?
+not bad|fena değil|phr|How are you? Not bad, thanks.|Nasılsın? Fena değil, teşekkürler.
+pretty good|gayet iyi|phr|The food here is pretty good.|Buranın yemekleri gayet iyi.
+same here|bende de öyle, ben de|phr|I'm so tired. Same here.|Çok yorgunum. Ben de.
+take care|kendine iyi bak|phr|Bye, take care!|Hoşça kal, kendine iyi bak!
+have a nice day|iyi günler|phr|Thanks for your help. Have a nice day!|Yardımınız için teşekkürler. İyi günler!
+you too|sana da, size de|phr|Have a good weekend! You too.|İyi hafta sonları! Sana da.
+see you soon|yakında görüşürüz|phr|Bye! See you soon.|Hoşça kal! Yakında görüşürüz.
+catch you later|sonra görüşürüz|phr|I have to go. Catch you later!|Gitmem lazım. Sonra görüşürüz!
+thanks a lot|çok teşekkürler|phr|Thanks a lot for the lift.|Beni bıraktığın için çok teşekkürler.
+no problem|sorun değil|phr|Can you help me? No problem.|Bana yardım eder misin? Sorun değil.
+my pleasure|rica ederim, ne demek|phr|Thank you so much! My pleasure.|Çok teşekkür ederim! Ne demek.
+don't mention it|lafı bile olmaz|phr|Thanks for dinner. Don't mention it.|Yemek için teşekkürler. Lafı bile olmaz.
+sorry I'm late|geç kaldığım için özür dilerim|phr|Sorry I'm late, the traffic was terrible.|Geç kaldığım için özür dilerim, trafik berbattı.
+my bad|benim hatam, pardon|phr|Oops, my bad. I'll fix it.|Hay aksi, benim hatam. Düzeltirim.
+it's my fault|benim suçum|phr|Don't blame him, it's my fault.|Onu suçlama, benim suçum.
+no harm done|bir şey olmadı, sorun yok|phr|Sorry I bumped into you. No harm done.|Sana çarptığım için özür dilerim. Bir şey olmadı.
+don't worry about it|dert etme, boş ver|phr|I broke your cup. Don't worry about it.|Fincanını kırdım. Dert etme.
+excuse me for a moment|bir dakika izninizle|phr|Excuse me for a moment, I need to take this call.|Bir dakika izninizle, bu aramayı açmam lazım.
+pardon|efendim? (anlamadım)|phr|Pardon? Could you repeat that?|Efendim? Tekrar eder misiniz?
+could you speak more slowly|daha yavaş konuşabilir misiniz|phr|Sorry, could you speak more slowly?|Pardon, daha yavaş konuşabilir misiniz?
+how do you spell that|nasıl yazılıyor|phr|Your surname is Yıldız? How do you spell that?|Soyadınız Yıldız mı? Nasıl yazılıyor?
+what does this mean|bu ne demek|phr|What does this word mean?|Bu kelime ne demek?
+I didn't catch that|anlayamadım, duyamadım|phr|Sorry, I didn't catch that.|Kusura bakma, anlayamadım.
+let me think|bir düşüneyim|phr|Which one? Let me think.|Hangisi? Bir düşüneyim.
+I'm not sure|emin değilim|phr|I'm not sure what time it starts.|Kaçta başladığından emin değilim.
+I guess so|sanırım öyle|phr|Is it going to rain? I guess so.|Yağmur yağacak mı? Sanırım öyle.
+I don't think so|sanmıyorum|phr|Is he coming? I don't think so.|Geliyor mu? Sanmıyorum.
+of course|tabii ki|phr|Can I sit here? Of course.|Buraya oturabilir miyim? Tabii ki.
+sure thing|tabii, elbette|phr|Can you send me the file? Sure thing.|Dosyayı bana gönderir misin? Tabii.
+why not|neden olmasın|phr|Shall we get pizza? Why not?|Pizza alalım mı? Neden olmasın?
+sounds good|iyi fikir, olur|phr|Let's meet at six. Sounds good.|Altıda buluşalım. Olur.
+good idea|iyi fikir|phr|Let's take a taxi. Good idea.|Taksiye binelim. İyi fikir.
+I agree|katılıyorum|phr|I agree, it's too expensive.|Katılıyorum, çok pahalı.
+I'm afraid not|maalesef hayır|phr|Is there any cake left? I'm afraid not.|Hiç pasta kaldı mı? Maalesef hayır.
+I'm in|ben varım|phr|A football match on Sunday? I'm in!|Pazar günü futbol maçı mı? Ben varım!
+count me out|beni saymayın, ben yokum|phr|Swimming in this cold? Count me out.|Bu soğukta yüzmek mi? Ben yokum.
+it depends|duruma göre değişir|phr|Will you come? It depends on the weather.|Gelecek misin? Havaya bağlı.
+fair enough|haklısın, makul|phr|I'm too tired to go out. Fair enough.|Dışarı çıkamayacak kadar yorgunum. Haklısın.
+good point|haklısın, iyi bir nokta|phr|We should book early. Good point.|Erken rezervasyon yapmalıyız. Doğru söylüyorsun.
+you're right|haklısın|phr|You're right, I should apologize.|Haklısın, özür dilemeliyim.
+I see what you mean|ne demek istediğini anlıyorum|phr|I see what you mean, but I disagree.|Ne demek istediğini anlıyorum ama katılmıyorum.
+not at all|hiç de değil; rica ederim|phr|Am I disturbing you? Not at all.|Rahatsız ediyor muyum? Hiç de değil.
+no way|olamaz, imkânı yok|phr|No way! You won the lottery?|Olamaz! Piyangoyu mu kazandın?
+you're kidding|şaka yapıyorsun|phr|You're kidding! Is she really married?|Şaka yapıyorsun! Gerçekten evli mi?
+what a surprise|ne sürpriz|phr|What a surprise to see you here!|Seni burada görmek ne sürpriz!
+that's great|harika|phr|You got the job? That's great!|İşi aldın mı? Harika!
+well done|aferin, tebrikler|phr|Well done! You passed the exam.|Aferin! Sınavı geçtin.
+good for you|helal olsun, sevindim|phr|You quit smoking? Good for you!|Sigarayı bıraktın mı? Helal olsun!
+what a pity|ne yazık|phr|You can't come? What a pity.|Gelemiyor musun? Ne yazık.
+bless you|çok yaşa|phr|Achoo! Bless you!|Hapşu! Çok yaşa!
+hang in there|dayan, pes etme|phr|Hang in there, the exams are almost over.|Dayan, sınavlar neredeyse bitti.
+take it easy|sakin ol; kendini yorma|phr|Take it easy, everything will be fine.|Sakin ol, her şey yoluna girecek.
+don't give up|pes etme|phr|Don't give up, you're almost there.|Pes etme, az kaldı.
+I'm proud of you|seninle gurur duyuyorum|phr|You did it! I'm proud of you.|Başardın! Seninle gurur duyuyorum.
+I miss you|seni özledim|phr|Come back soon, I miss you.|Çabuk dön, seni özledim.
+happy birthday|doğum günün kutlu olsun|phr|Happy birthday! Here's a small gift.|Doğum günün kutlu olsun! İşte küçük bir hediye.
+enjoy your meal|afiyet olsun|phr|Here's your soup. Enjoy your meal!|Çorbanız. Afiyet olsun!
+help yourself|buyur, kendin al|phr|There's cake in the kitchen. Help yourself.|Mutfakta pasta var. Kendin al.
+make yourself at home|kendi evin gibi rahat ol|phr|Come in and make yourself at home.|Gel ve kendi evin gibi rahat ol.
+after you|önce siz buyurun|phr|After you, please.|Önce siz buyurun lütfen.
+here you are|buyurun (bir şey verirken)|phr|Here you are, your coffee.|Buyurun, kahveniz.
+just a moment|bir saniye|phr|Just a moment, I'll check.|Bir saniye, kontrol edeyim.
+I'll be right back|hemen döneceğim|phr|Wait here, I'll be right back.|Burada bekle, hemen döneceğim.
+I'm running late|geç kalıyorum|phr|I'm running late, start without me.|Geç kalıyorum, bensiz başlayın.
+what's the matter|ne oldu, sorun ne|phr|You look sad. What's the matter?|Üzgün görünüyorsun. Ne oldu?
+what happened|ne oldu|phr|Your arm is bleeding! What happened?|Kolun kanıyor! Ne oldu?
+are you okay|iyi misin|phr|You fell! Are you okay?|Düştün! İyi misin?
+is everything all right|her şey yolunda mı|phr|Is everything all right with your meal?|Yemeğinizle ilgili her şey yolunda mı?
+what do you think|sence|phr|What do you think of my new haircut?|Yeni saç kesimim hakkında ne düşünüyorsun?
+how about you|ya sen|phr|I'm from Izmir. How about you?|Ben İzmirliyim. Ya sen?
+what do you do|ne iş yapıyorsun|phr|What do you do? I'm a nurse.|Ne iş yapıyorsun? Hemşireyim.
+where are you from|nerelisin|phr|Where are you from? I'm from Bursa.|Nerelisin? Bursalıyım.
+what time is it|saat kaç|phr|Excuse me, what time is it?|Affedersiniz, saat kaç?
+how long does it take|ne kadar sürer|phr|How long does it take to get there?|Oraya gitmek ne kadar sürer?
+how far is it|ne kadar uzakta|phr|How far is it to the station?|İstasyon ne kadar uzakta?
+can I get the bill|hesabı alabilir miyim|phr|Excuse me, can I get the bill?|Affedersiniz, hesabı alabilir miyim?
+is this seat taken|bu koltuk dolu mu|phr|Excuse me, is this seat taken?|Affedersiniz, bu koltuk dolu mu?
+I'm just looking|sadece bakıyorum|phr|Can I help you? I'm just looking, thanks.|Yardımcı olabilir miyim? Sadece bakıyorum, teşekkürler.
+do you have this in a smaller size|bunun daha küçük bedeni var mı|phr|Do you have this in a smaller size?|Bunun daha küçük bedeni var mı?
+can I pay by card|kartla ödeyebilir miyim|phr|Can I pay by card here?|Burada kartla ödeyebilir miyim?
+keep the change|üstü kalsın|phr|Here's twenty lira. Keep the change.|Buyurun yirmi lira. Üstü kalsın.
+a table for two|iki kişilik masa|phr|A table for two, please.|İki kişilik bir masa, lütfen.
+I'll have the same|ben de aynısından alayım|phr|That looks good. I'll have the same.|Güzel görünüyor. Ben de aynısından alayım.
+I'm full|doydum|phr|No more for me, thanks. I'm full.|Bana daha koyma, teşekkürler. Doydum.
+it's on me|benden, ben ısmarlıyorum|phr|Put your wallet away, it's on me.|Cüzdanını kaldır, benden.
+let's split it|hesabı bölüşelim|phr|The bill is high. Let's split it.|Hesap yüksek. Bölüşelim.
+I can't wait|sabırsızlanıyorum|phr|The holiday starts tomorrow. I can't wait!|Tatil yarın başlıyor. Sabırsızlanıyorum!
+it's not a big deal|önemli bir şey değil|phr|Don't apologize, it's not a big deal.|Özür dileme, önemli bir şey değil.
+it's up in the air|henüz belli değil|phr|Our travel plans are still up in the air.|Seyahat planlarımız hâlâ belli değil.
+it's worth it|değer, buna değer|phr|The hike is long, but it's worth it.|Yürüyüş uzun ama değer.
+it's too bad|çok kötü, yazık|phr|It's too bad you missed the party.|Partiyi kaçırman çok yazık.
+it's about time|tam zamanı, nihayet|phr|You've arrived! It's about time.|Geldin! Nihayet.
+just in case|ne olur ne olmaz|phr|Take an umbrella, just in case.|Ne olur ne olmaz, şemsiye al.
+just kidding|şaka yapıyorum|phr|You're fired! Just kidding.|Kovuldun! Şaka yapıyorum.
+for real|cidden, gerçekten|phr|Are you leaving the company? For real?|Şirketten ayrılıyor musun? Cidden mi?
+believe it or not|ister inan ister inanma|phr|Believe it or not, I've never seen the sea.|İster inan ister inanma, denizi hiç görmedim.
+as far as I know|bildiğim kadarıyla|phr|As far as I know, the shop is closed.|Bildiğim kadarıyla dükkan kapalı.
+if I were you|senin yerinde olsam|phr|If I were you, I'd take the job.|Senin yerinde olsam işi kabul ederdim.
+to tell you the truth|doğrusunu söylemek gerekirse|phr|To tell you the truth, I forgot.|Doğrusunu söylemek gerekirse, unuttum.
+by any chance|acaba, bir ihtimal|phr|Do you have a pen, by any chance?|Acaba kalemin var mı?
+at the end of the day|sonuçta, nihayetinde|phr|At the end of the day, it's your decision.|Sonuçta karar senin.
+all of a sudden|birdenbire|phr|All of a sudden, the lights went out.|Birdenbire ışıklar söndü.
+on the way|yolda|phr|Don't worry, the pizza is on the way.|Merak etme, pizza yolda.
+in a minute|birazdan, bir dakikaya|phr|I'll be ready in a minute.|Bir dakikaya hazır olurum.
+from time to time|zaman zaman|phr|I visit my old school from time to time.|Zaman zaman eski okulumu ziyaret ederim.
+every now and then|arada bir|phr|We eat out every now and then.|Arada bir dışarıda yemek yeriz.
+so far so good|şimdilik her şey yolunda|phr|How's the new job? So far so good.|Yeni iş nasıl? Şimdilik her şey yolunda.
+better safe than sorry|tedbirli olmak iyidir|phr|Lock the door twice. Better safe than sorry.|Kapıyı iki kez kilitle. Tedbirli olmak iyidir.
+easier said than done|söylemesi kolay|phr|Just relax? That's easier said than done.|Rahatla mı? Söylemesi kolay.
+practice makes perfect|işleyen demir pas tutmaz|phr|Keep playing every day. Practice makes perfect.|Her gün çalmaya devam et. İşleyen demir pas tutmaz.
+time flies|zaman su gibi akıyor|phr|It's already December? Time flies!|Şimdiden aralık mı oldu? Zaman su gibi akıyor!
+it's a small world|dünya küçük|phr|You know my cousin? It's a small world!|Kuzenimi tanıyor musun? Dünya küçük!
+what a mess|ne dağınıklık, ne karmaşa|phr|What a mess! Who did this?|Ne dağınıklık! Bunu kim yaptı?
+I'm starving|açlıktan ölüyorum|phr|Let's eat now, I'm starving.|Hadi şimdi yiyelim, açlıktan ölüyorum.
+I'm exhausted|çok yorgunum, bittim|phr|I worked twelve hours. I'm exhausted.|On iki saat çalıştım. Bittim.
+I'm in a hurry|acelem var|phr|Sorry, I can't talk now. I'm in a hurry.|Kusura bakma, şimdi konuşamam. Acelem var.
+I'm all ears|seni dinliyorum, can kulağıyla|phr|Tell me everything. I'm all ears.|Bana her şeyi anlat. Seni dinliyorum.
+I'm on it|hallediyorum, ilgileniyorum|phr|The report? Don't worry, I'm on it.|Rapor mu? Merak etme, hallediyorum.
+I've got it|anladım; ben hallederim|phr|Don't worry about the door, I've got it.|Kapıyı dert etme, ben hallederim.
+I owe you one|sana bir borçluyum|phr|Thanks for covering for me. I owe you one.|Beni idare ettiğin için sağ ol. Sana bir borçluyum.
+it's none of your business|seni ilgilendirmez|phr|How much do I earn? It's none of your business.|Ne kadar mı kazanıyorum? Seni ilgilendirmez.
+mind your own business|kendi işine bak|phr|Mind your own business, please.|Lütfen kendi işine bak.
+leave me alone|beni rahat bırak|phr|I'm tired. Please leave me alone.|Yorgunum. Lütfen beni rahat bırak.
+give me a hand|bana yardım et|phr|Can you give me a hand with these boxes?|Bu kutular için bana yardım eder misin?
+keep it up|böyle devam et|phr|Your English is improving. Keep it up!|İngilizcen gelişiyor. Böyle devam et!
+let's call it a night|bu gecelik bu kadar|phr|It's late. Let's call it a night.|Geç oldu. Bu gecelik bu kadar.
+let me know|haber ver|phr|Let me know if you need anything.|Bir şeye ihtiyacın olursa haber ver.
+it slipped my mind|aklımdan çıktı|phr|Sorry, your birthday slipped my mind.|Kusura bakma, doğum günün aklımdan çıktı.
+I'm getting there|yavaş yavaş oluyor|phr|Is the essay finished? I'm getting there.|Kompozisyon bitti mi? Yavaş yavaş oluyor.
+that's a relief|oh be, içim rahatladı|phr|Nobody was hurt? That's a relief.|Kimse yaralanmadı mı? Oh be, içim rahatladı.
+that's not fair|bu haksızlık|phr|He got a bigger piece. That's not fair!|Ona daha büyük parça düştü. Bu haksızlık!
+suit yourself|sen bilirsin|phr|You don't want dessert? Suit yourself.|Tatlı istemiyor musun? Sen bilirsin.
+whatever you say|nasıl istersen, sen ne dersen|phr|OK, whatever you say.|Tamam, sen ne dersen.
+you never know|belli olmaz|phr|Buy a ticket. You never know!|Bir bilet al. Belli olmaz!
+here we go again|yine başlıyoruz|phr|Another delay? Here we go again.|Yine mi gecikme? Yine başlıyoruz.
+how come|nasıl oluyor da, neden|phr|How come you're always late?|Nasıl oluyor da hep geç kalıyorsun?
+so what|ne olmuş yani|phr|I'm older than you. So what?|Senden büyüğüm. Ne olmuş yani?
+what's new|ne var ne yok|phr|Hi Ayşe! What's new?|Selam Ayşe! Ne var ne yok?
+nothing much|pek bir şey yok|phr|What's new? Nothing much.|Ne var ne yok? Pek bir şey yok.
+sort of|bir bakıma, sayılır|phr|Are you tired? Sort of.|Yorgun musun? Sayılır.

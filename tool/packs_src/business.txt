@@ -1,0 +1,118 @@
+# id: business | İş İngilizcesi | B2 | Ofis, toplantı, e-posta, satış ve finans kelimeleri (TOEIC odaklı)
+account manager|müşteri temsilcisi, hesap yöneticisi|n|Your account manager will contact you.|Müşteri temsilciniz sizinle iletişime geçecek.
+accountant|muhasebeci|n|Our accountant handles the taxes.|Vergileri muhasebecimiz hallediyor.
+accounting|muhasebe|n|She works in the accounting department.|Muhasebe departmanında çalışıyor.
+accounts payable|borç hesapları, ödenecek hesaplar|n|Send the invoice to accounts payable.|Faturayı borç hesapları birimine gönderin.
+annual report|faaliyet raporu, yıllık rapor|n|The annual report shows strong growth.|Yıllık rapor güçlü bir büyüme gösteriyor.
+appraisal|değerlendirme (performans)|n|My annual appraisal is next week.|Yıllık performans değerlendirmem gelecek hafta.
+asset|varlık; değerli kişi/şey|n|Our staff are our greatest asset.|Çalışanlarımız en büyük varlığımız.
+attachment|ek (e-posta)|n|Please see the attachment for details.|Ayrıntılar için lütfen eke bakın.
+audit|denetim|n|The company passed its annual audit.|Şirket yıllık denetimden geçti.
+authorize|yetki vermek, onaylamak|v|The manager authorized the payment.|Müdür ödemeyi onayladı.
+backlog|birikmiş iş|n|We have a backlog of orders.|Birikmiş siparişlerimiz var.
+balance sheet|bilanço|n|The balance sheet looks healthy.|Bilanço sağlıklı görünüyor.
+bid|teklif (ihale)|n|Three firms submitted bids.|Üç firma teklif verdi.
+board of directors|yönetim kurulu|n|The board of directors approved the merger.|Yönetim kurulu birleşmeyi onayladı.
+bonus|ikramiye, prim|n|Everyone got a bonus this year.|Bu yıl herkes ikramiye aldı.
+bottom line|net kâr; işin özü|n|The bottom line is that we need more sales.|İşin özü, daha fazla satışa ihtiyacımız var.
+brand|marka|n|They built a strong brand.|Güçlü bir marka oluşturdular.
+brochure|broşür|n|Take a brochure on your way out.|Çıkarken bir broşür alın.
+business card|kartvizit|n|Here's my business card.|Kartvizitim burada.
+business trip|iş seyahati|n|He's on a business trip in Berlin.|Berlin'de iş seyahatinde.
+cash flow|nakit akışı|n|Cash flow is a problem for small firms.|Nakit akışı küçük firmalar için bir sorun.
+CEO|genel müdür, CEO|n|The CEO announced new plans.|Genel müdür yeni planlar açıkladı.
+client|müşteri (hizmet alan)|n|I have a meeting with a client.|Bir müşteriyle toplantım var.
+conference call|konferans görüşmesi|n|We have a conference call at ten.|Saat onda bir konferans görüşmemiz var.
+contractor|yüklenici, müteahhit|n|We hired a contractor to build the office.|Ofisi inşa etmesi için bir yüklenici tuttuk.
+cost-effective|uygun maliyetli|adj|This is a cost-effective solution.|Bu uygun maliyetli bir çözüm.
+coworker|iş arkadaşı|n|My coworkers are very friendly.|İş arkadaşlarım çok samimi.
+CV|özgeçmiş|n|Send your CV to the HR department.|Özgeçmişinizi İK departmanına gönderin.
+customer service|müşteri hizmetleri|n|Call customer service for help.|Yardım için müşteri hizmetlerini arayın.
+day off|izin günü|n|I'm taking a day off tomorrow.|Yarın izin alıyorum.
+dealer|bayi, satıcı|n|Ask your local dealer.|Yerel bayinize danışın.
+delegate tasks|görev dağıtmak|phr|Good managers delegate tasks.|İyi yöneticiler görev dağıtır.
+delivery|teslimat|n|Delivery takes three working days.|Teslimat üç iş günü sürer.
+discount code|indirim kodu|n|Enter the discount code at checkout.|Ödeme sırasında indirim kodunu girin.
+dividend|temettü, kâr payı|n|Shareholders received a dividend.|Hissedarlar kâr payı aldı.
+downsize|küçülmek (şirket)|v|The firm plans to downsize next year.|Firma gelecek yıl küçülmeyi planlıyor.
+due date|vade tarihi, son tarih|n|The due date for payment is May 1.|Ödemenin son tarihi 1 Mayıs.
+earnings|kazanç|n|Quarterly earnings rose by 10%.|Üç aylık kazanç %10 arttı.
+entrepreneur|girişimci|n|She is a young entrepreneur.|Genç bir girişimci.
+executive|yönetici|n|She is a senior executive.|Üst düzey bir yönetici.
+expense report|masraf raporu|n|Submit your expense report by Friday.|Masraf raporunuzu cumaya kadar teslim edin.
+feedback|geri bildirim|n|Thanks for your feedback.|Geri bildiriminiz için teşekkürler.
+forward|iletmek (e-posta)|v|I'll forward you the email.|E-postayı sana iletirim.
+franchise|bayilik, franchise|n|He owns a coffee franchise.|Bir kahve zincirinin bayiliğine sahip.
+freelance|serbest çalışan|adj|She works as a freelance designer.|Serbest tasarımcı olarak çalışıyor.
+full-time|tam zamanlı|adj|I have a full-time job.|Tam zamanlı bir işim var.
+handout|dağıtılan doküman|n|Please read the handout.|Lütfen dağıtılan dokümanı okuyun.
+headquarters|genel merkez|n|Our headquarters are in Istanbul.|Genel merkezimiz İstanbul'da.
+human resources|insan kaynakları|n|Contact human resources about your leave.|İzniniz için insan kaynaklarıyla görüşün.
+in charge of|-den sorumlu|phr|Who is in charge of marketing?|Pazarlamadan kim sorumlu?
+in stock|stokta|phr|This model is not in stock.|Bu model stokta yok.
+inventory|envanter, stok|n|We check the inventory every month.|Stoku her ay kontrol ediyoruz.
+invoice|fatura|n|I'll send you the invoice today.|Faturayı size bugün göndereceğim.
+itinerary|seyahat programı|n|Here is your travel itinerary.|İşte seyahat programınız.
+job description|iş tanımı|n|Read the job description carefully.|İş tanımını dikkatlice okuyun.
+job interview|iş görüşmesi|n|I have a job interview tomorrow.|Yarın bir iş görüşmem var.
+launch|piyasaya sürmek|v|They will launch the product in June.|Ürünü haziranda piyasaya sürecekler.
+lead time|teslim süresi|n|The lead time is six weeks.|Teslim süresi altı hafta.
+lease|kira sözleşmesi|n|We signed a five-year lease.|Beş yıllık bir kira sözleşmesi imzaladık.
+liability|yükümlülük, sorumluluk|n|The company accepted liability.|Şirket sorumluluğu kabul etti.
+logistics|lojistik|n|He works in logistics.|Lojistikte çalışıyor.
+maternity leave|doğum izni|n|She is on maternity leave.|Doğum iznine çıktı.
+meeting room|toplantı odası|n|The meeting room is booked.|Toplantı odası rezerve edilmiş.
+memo|iç yazışma, duyuru notu|n|Did you read the memo?|Duyuru notunu okudun mu?
+merger|birleşme (şirket)|n|The merger created a giant company.|Birleşme dev bir şirket oluşturdu.
+milestone|kilometre taşı, önemli aşama|n|We reached an important milestone.|Önemli bir aşamaya ulaştık.
+minutes|toplantı tutanağı|n|Who is taking the minutes?|Tutanağı kim tutuyor?
+mission statement|misyon bildirgesi|n|Our mission statement is on the website.|Misyon bildirgemiz web sitesinde.
+negotiate a deal|anlaşma için pazarlık etmek|phr|They negotiated a deal with suppliers.|Tedarikçilerle bir anlaşma için pazarlık yaptılar.
+networking|iş ağı kurma|n|Networking is key to finding a job.|İş ağı kurmak iş bulmanın anahtarıdır.
+notice period|ihbar süresi|n|My notice period is one month.|İhbar sürem bir ay.
+on behalf of|adına|phr|I'm writing on behalf of my manager.|Müdürüm adına yazıyorum.
+outsource|dış kaynak kullanmak|v|We outsource our IT services.|BT hizmetlerimizi dışarıdan alıyoruz.
+overtime|fazla mesai|n|I worked overtime last week.|Geçen hafta fazla mesai yaptım.
+part-time|yarı zamanlı|adj|She has a part-time job.|Yarı zamanlı bir işi var.
+payroll|bordro, maaş listesi|n|There are 300 people on the payroll.|Bordroda 300 kişi var.
+pitch|sunum, satış konuşması|n|Her pitch impressed the investors.|Sunumu yatırımcıları etkiledi.
+presentation|sunum|n|I'm giving a presentation tomorrow.|Yarın bir sunum yapıyorum.
+promotion|terfi; promosyon|n|She got a promotion last month.|Geçen ay terfi aldı.
+proposal|teklif, öneri|n|We sent them a proposal.|Onlara bir teklif gönderdik.
+prospective|olası, muhtemel|adj|We met prospective clients.|Olası müşterilerle görüştük.
+quarter|çeyrek (üç aylık dönem)|n|Sales rose in the first quarter.|İlk çeyrekte satışlar arttı.
+quote|fiyat teklifi|n|Can you send me a quote?|Bana bir fiyat teklifi gönderebilir misiniz?
+recruitment|işe alım|n|Recruitment takes a lot of time.|İşe alım çok zaman alıyor.
+reimburse|masrafı geri ödemek|v|The company will reimburse your travel costs.|Şirket yol masraflarınızı geri ödeyecek.
+remuneration|ücret, maaş|n|The remuneration package is attractive.|Ücret paketi cazip.
+resignation|istifa|n|He handed in his resignation.|İstifasını verdi.
+résumé|özgeçmiş|n|Update your résumé before applying.|Başvurmadan önce özgeçmişini güncelle.
+retailer|perakendeci|n|The retailer opened ten new stores.|Perakendeci on yeni mağaza açtı.
+salesperson|satış elemanı|n|The salesperson was very helpful.|Satış elemanı çok yardımcı oldu.
+shareholder|hissedar|n|Shareholders voted for the plan.|Hissedarlar plan için oy verdi.
+shift|vardiya|n|I work the night shift.|Gece vardiyasında çalışıyorum.
+shipment|sevkiyat|n|The shipment arrived yesterday.|Sevkiyat dün geldi.
+sick leave|hastalık izni|n|She is on sick leave this week.|Bu hafta hastalık iznine çıktı.
+spreadsheet|elektronik tablo|n|Put the figures in a spreadsheet.|Rakamları bir tabloya koy.
+stakeholder|paydaş|n|We consulted all stakeholders.|Tüm paydaşlara danıştık.
+start-up|yeni kurulan şirket, girişim|n|He works for a tech start-up.|Bir teknoloji girişiminde çalışıyor.
+stock market|borsa|n|The stock market fell today.|Borsa bugün düştü.
+subcontract|taşerona vermek|v|They subcontracted the cleaning work.|Temizlik işini taşerona verdiler.
+subscription|abonelik|n|I cancelled my subscription.|Aboneliğimi iptal ettim.
+supervisor|amir, gözetmen|n|Ask your supervisor for permission.|İzin için amirine sor.
+supplier|tedarikçi|n|We changed our supplier.|Tedarikçimizi değiştirdik.
+team building|takım ruhu oluşturma|n|We had a team building day.|Bir takım ruhu etkinliği günü yaptık.
+terms and conditions|şartlar ve koşullar|n|Read the terms and conditions.|Şartları ve koşulları okuyun.
+trade fair|ticaret fuarı|n|We met them at a trade fair.|Onlarla bir ticaret fuarında tanıştık.
+trainee|stajyer, kursiyer|n|The trainee is learning fast.|Stajyer hızlı öğreniyor.
+turnover|ciro; personel devir oranı|n|The company has a turnover of ten million.|Şirketin cirosu on milyon.
+unpaid leave|ücretsiz izin|n|He took unpaid leave for a month.|Bir ay ücretsiz izin aldı.
+upgrade|yükseltmek, iyileştirmek|v|We upgraded our software.|Yazılımımızı güncelledik.
+vacancy|açık pozisyon; boş oda|n|We have a vacancy for an engineer.|Bir mühendis için açık pozisyonumuz var.
+vendor|satıcı|n|The vendor delivered late.|Satıcı teslimatı geç yaptı.
+warehouse|depo, ambar|n|The goods are stored in a warehouse.|Mallar bir depoda saklanıyor.
+warranty|garanti|n|The laptop has a two-year warranty.|Dizüstü bilgisayarın iki yıllık garantisi var.
+wholesale|toptan|adj|We buy at wholesale prices.|Toptan fiyattan alıyoruz.
+workload|iş yükü|n|My workload is heavy this month.|Bu ay iş yüküm ağır.
+workplace|iş yeri|n|Safety in the workplace is important.|İş yerinde güvenlik önemlidir.
+workshop|atölye çalışması|n|I attended a writing workshop.|Bir yazarlık atölyesine katıldım.

@@ -1,0 +1,143 @@
+# id: yds | YDS / YÖKDİL Akademik | YDS | Sınavlarda sık çıkan akademik kelimeler ve bağlaçlar
+albeit|-se de, olmakla birlikte|conj|The plan worked, albeit slowly.|Plan, yavaş da olsa işe yaradı.
+notwithstanding|-e rağmen|prep|Notwithstanding the cost, they continued.|Maliyete rağmen devam ettiler.
+hence|bu yüzden|adv|The road was closed, hence the delay.|Yol kapalıydı, gecikme bu yüzden.
+thus|böylece, bu nedenle|adv|He saved money and thus bought a house.|Para biriktirdi ve böylece bir ev aldı.
+therefore|bu nedenle|adv|He was ill; therefore, he stayed home.|Hastaydı; bu nedenle evde kaldı.
+whereby|vasıtasıyla, ki bununla|conj|a system whereby users can vote online|kullanıcıların çevrimiçi oy verebildiği bir sistem
+provided that|şartıyla|conj|You can go, provided that you finish your work.|İşini bitirmen şartıyla gidebilirsin.
+in spite of|-e rağmen|prep|In spite of the rain, they played.|Yağmura rağmen oynadılar.
+owing to|-den dolayı|prep|The flight was cancelled owing to fog.|Uçuş sis nedeniyle iptal edildi.
+due to|-den dolayı|prep|The delay was due to bad weather.|Gecikme kötü havadan kaynaklandı.
+as long as|-dığı sürece|conj|You can stay as long as you like.|İstediğin sürece kalabilirsin.
+in addition to|-e ek olarak|prep|In addition to English, he speaks French.|İngilizceye ek olarak Fransızca konuşuyor.
+by contrast|aksine, buna karşın|adv|By contrast, the north is cold.|Buna karşın kuzey soğuktur.
+on the contrary|tam tersine|adv|It's not boring; on the contrary, it's exciting.|Sıkıcı değil; tam tersine heyecan verici.
+in contrast to|-in aksine|prep|In contrast to his brother, he is quiet.|Kardeşinin aksine sessizdir.
+as a result|sonuç olarak|adv|As a result, prices increased.|Sonuç olarak fiyatlar arttı.
+in terms of|açısından|prep|In terms of price, it's the best.|Fiyat açısından en iyisi.
+with regard to|ile ilgili olarak|prep|With regard to your question, I agree.|Sorunla ilgili olarak katılıyorum.
+so as to|-mek için|conj|He left early so as to catch the train.|Treni yakalamak için erken çıktı.
+even though|-e rağmen|conj|Even though it was cold, we swam.|Hava soğuk olmasına rağmen yüzdük.
+abundance|bolluk|n|There is an abundance of fruit here.|Burada meyve bolluğu var.
+acquire|edinmek|v|Children acquire language naturally.|Çocuklar dili doğal olarak edinir.
+adjacent|bitişik|adj|The school is adjacent to the park.|Okul parka bitişik.
+advent|ortaya çıkış, geliş|n|The advent of the internet changed everything.|İnternetin ortaya çıkışı her şeyi değiştirdi.
+aggravate|ağırlaştırmak|v|Stress aggravates the condition.|Stres durumu ağırlaştırır.
+alter|değiştirmek|v|The plan was altered.|Plan değiştirildi.
+ample|bol, yeterli|adj|There is ample evidence.|Bolca kanıt var.
+ancestor|ata|n|Our ancestors lived in caves.|Atalarımız mağaralarda yaşardı.
+apparently|görünüşe göre|adv|Apparently, he left the country.|Görünüşe göre ülkeyi terk etmiş.
+assess|değerlendirmek|v|Teachers assess students' progress.|Öğretmenler öğrencilerin ilerlemesini değerlendirir.
+attribute|atfetmek|v|He attributes his success to hard work.|Başarısını sıkı çalışmaya bağlıyor.
+boost|artırmak|v|The campaign boosted sales.|Kampanya satışları artırdı.
+breakthrough|çığır açan buluş|n|Scientists made a breakthrough in cancer research.|Bilim insanları kanser araştırmalarında çığır açtı.
+compensate|telafi etmek|v|Nothing can compensate for the loss.|Hiçbir şey kaybı telafi edemez.
+comprise|oluşmak, içermek|v|The team comprises five members.|Ekip beş üyeden oluşuyor.
+conceal|gizlemek|v|He concealed the truth.|Gerçeği gizledi.
+concept|kavram|n|It's a difficult concept to understand.|Anlaşılması zor bir kavram.
+considerably|önemli ölçüde|adv|Prices rose considerably.|Fiyatlar önemli ölçüde yükseldi.
+contradict|çelişmek|v|The results contradict the theory.|Sonuçlar teoriyle çelişiyor.
+conventional|geleneksel|adj|Conventional methods didn't work.|Geleneksel yöntemler işe yaramadı.
+crucial|hayati|adj|Timing is crucial.|Zamanlama hayati önemde.
+deficiency|eksiklik|n|Vitamin deficiency causes illness.|Vitamin eksikliği hastalığa yol açar.
+derive|türemek, elde etmek|v|The word derives from Latin.|Kelime Latinceden türemiştir.
+detect|tespit etmek|v|The test can detect the virus.|Test virüsü tespit edebilir.
+devastating|yıkıcı|adj|The earthquake was devastating.|Deprem yıkıcıydı.
+devote|adamak|v|She devoted her life to science.|Hayatını bilime adadı.
+dispute|anlaşmazlık|n|There is a border dispute.|Bir sınır anlaşmazlığı var.
+distribute|dağıtmak|v|They distributed food to the poor.|Yoksullara yiyecek dağıttılar.
+diverse|çeşitli|adj|The city has a diverse population.|Şehrin çeşitli bir nüfusu var.
+dominant|baskın|adj|English is the dominant language online.|İnternette baskın dil İngilizce.
+drastic|sert, köklü|adj|We need drastic changes.|Köklü değişikliklere ihtiyacımız var.
+durable|dayanıklı|adj|This material is very durable.|Bu malzeme çok dayanıklı.
+emission|salınım, emisyon|n|We must reduce carbon emissions.|Karbon salınımını azaltmalıyız.
+enormous|devasa|adj|They spent an enormous amount of money.|Devasa miktarda para harcadılar.
+entire|bütün|adj|He ate the entire cake.|Bütün pastayı yedi.
+erode|aşınmak, aşındırmak|v|The sea erodes the coast.|Deniz kıyıyı aşındırır.
+exceed|aşmak|v|Don't exceed the speed limit.|Hız sınırını aşma.
+exclude|hariç tutmak|v|The price excludes tax.|Fiyata vergi dahil değil.
+extinct|soyu tükenmiş|adj|Dinosaurs are extinct.|Dinozorların soyu tükenmiş.
+facility|tesis|n|The hotel has excellent facilities.|Otelin mükemmel tesisleri var.
+fertile|verimli|adj|The soil is very fertile.|Toprak çok verimli.
+flourish|gelişmek, serpilmek|v|The business is flourishing.|İşletme gelişiyor.
+fragile|kırılgan|adj|The glass is fragile.|Cam kırılgan.
+frequently|sık sık|adv|He frequently travels abroad.|Sık sık yurt dışına gider.
+hazardous|tehlikeli|adj|Hazardous waste must be handled carefully.|Tehlikeli atıklar dikkatle taşınmalı.
+hypothesis|hipotez|n|The data supports the hypothesis.|Veriler hipotezi destekliyor.
+inevitably|kaçınılmaz olarak|adv|Inevitably, prices went up.|Kaçınılmaz olarak fiyatlar arttı.
+inherit|miras almak|v|She inherited a house.|Bir ev miras aldı.
+innovation|yenilik|n|Innovation drives growth.|Yenilik büyümeyi sağlar.
+insufficient|yetersiz|adj|The evidence is insufficient.|Kanıt yetersiz.
+intense|yoğun|adj|The heat was intense.|Sıcaklık yoğundu.
+interact|etkileşmek|v|Children interact with each other.|Çocuklar birbirleriyle etkileşir.
+irrigation|sulama|n|Farmers depend on irrigation.|Çiftçiler sulamaya bağımlı.
+mandatory|zorunlu|adj|Wearing a seatbelt is mandatory.|Emniyet kemeri takmak zorunludur.
+migrate|göç etmek|v|Birds migrate south in winter.|Kuşlar kışın güneye göç eder.
+modify|değiştirmek|v|We modified the design.|Tasarımı değiştirdik.
+nevertheless|yine de|adv|It was hard; nevertheless, they succeeded.|Zordu; yine de başardılar.
+numerous|çok sayıda|adj|There are numerous examples.|Çok sayıda örnek var.
+obligation|yükümlülük|n|You have no obligation to buy.|Satın alma yükümlülüğünüz yok.
+obvious|apaçık|adj|It's obvious that he's lying.|Yalan söylediği apaçık.
+originate|kaynaklanmak|v|The disease originated in Asia.|Hastalık Asya'da ortaya çıktı.
+overwhelming|ezici, çok büyük|adj|The response was overwhelming.|Tepki çok büyüktü.
+particularly|özellikle|adv|I particularly like this song.|Özellikle bu şarkıyı seviyorum.
+pervasive|her yere yayılmış|adj|Corruption is pervasive.|Yolsuzluk her yere yayılmış.
+pose|oluşturmak (tehdit vb.)|v|Smoking poses a serious risk.|Sigara ciddi bir risk oluşturur.
+precaution|önlem|n|Take precautions against fire.|Yangına karşı önlem alın.
+preserve|korumak|v|We must preserve our heritage.|Mirasımızı korumalıyız.
+presumably|muhtemelen|adv|Presumably, he forgot.|Muhtemelen unuttu.
+prior to|-den önce|prep|Prior to the meeting, read the report.|Toplantıdan önce raporu okuyun.
+prominent|önde gelen|adj|He is a prominent politician.|Önde gelen bir siyasetçi.
+prone|eğilimli, yatkın|adj|He is prone to colds.|Soğuk algınlığına yatkın.
+radical|köklü, radikal|adj|The plan needs radical changes.|Planın köklü değişikliklere ihtiyacı var.
+readily|kolayca, seve seve|adv|The information is readily available.|Bilgiye kolayca ulaşılabilir.
+reluctant|isteksiz|adj|She was reluctant to speak.|Konuşmaya isteksizdi.
+remarkable|dikkate değer|adj|It was a remarkable achievement.|Dikkate değer bir başarıydı.
+remedy|çare|n|There is no simple remedy.|Basit bir çaresi yok.
+resemble|benzemek|v|She resembles her mother.|Annesine benziyor.
+retain|elde tutmak, korumak|v|The town retains its charm.|Kasaba cazibesini koruyor.
+shrink|küçülmek|v|My shirt shrank in the wash.|Gömleğim yıkamada küçüldü.
+simultaneously|eş zamanlı olarak|adv|Two things happened simultaneously.|İki şey eş zamanlı oldu.
+spread|yaymak, yayılmak|v|The fire spread quickly.|Yangın hızla yayıldı.
+subsequent|sonraki|adj|Subsequent studies confirmed this.|Sonraki çalışmalar bunu doğruladı.
+substitute|yerine koymak|v|You can substitute honey for sugar.|Şeker yerine bal kullanabilirsin.
+sufficient|yeterli|adj|We have sufficient food.|Yeterli yiyeceğimiz var.
+surpass|geçmek, aşmak|v|Sales surpassed expectations.|Satışlar beklentileri aştı.
+susceptible|duyarlı, açık|adj|Children are susceptible to infection.|Çocuklar enfeksiyona karşı hassastır.
+thrive|gelişmek, büyümek|v|Plants thrive in sunlight.|Bitkiler güneş ışığında gelişir.
+trigger|tetiklemek|v|Stress can trigger headaches.|Stres baş ağrısını tetikleyebilir.
+ultimately|nihayetinde|adv|Ultimately, it's your decision.|Nihayetinde karar senin.
+undergo|geçirmek (ameliyat, değişim)|v|He underwent surgery.|Ameliyat geçirdi.
+unprecedented|eşi görülmemiş|adj|The crisis is unprecedented.|Kriz eşi görülmemiş türden.
+utilize|kullanmak, yararlanmak|v|We utilize solar energy.|Güneş enerjisinden yararlanıyoruz.
+vary|değişmek, farklılık göstermek|v|Prices vary from shop to shop.|Fiyatlar dükkândan dükkâna değişir.
+vast|geniş, uçsuz bucaksız|adj|The desert is vast.|Çöl uçsuz bucaksız.
+yield|vermek, sağlamak; ürün|v|The research yielded important results.|Araştırma önemli sonuçlar verdi.
+consist of|-den oluşmak|phr|The book consists of ten chapters.|Kitap on bölümden oluşuyor.
+account for|açıklamak; oluşturmak|phr|Women account for 60% of students.|Öğrencilerin %60'ını kadınlar oluşturuyor.
+result in|ile sonuçlanmak|phr|The storm resulted in floods.|Fırtına sellerle sonuçlandı.
+stem from|-den kaynaklanmak|phr|His problems stem from childhood.|Sorunları çocukluğundan kaynaklanıyor.
+be attributed to|-e atfedilmek|phr|The decline is attributed to the crisis.|Düşüş krize bağlanıyor.
+contribute to|-e katkıda bulunmak|phr|Pollution contributes to climate change.|Kirlilik iklim değişikliğine katkıda bulunur.
+cope with|başa çıkmak|phr|How do you cope with stress?|Stresle nasıl başa çıkıyorsun?
+lead to|yol açmak|phr|Poor diet can lead to illness.|Kötü beslenme hastalığa yol açabilir.
+adolescent|ergen|n|Adolescents need more sleep.|Ergenlerin daha çok uykuya ihtiyacı var.
+agriculture|tarım|n|Agriculture is important for the economy.|Tarım ekonomi için önemlidir.
+archaeology|arkeoloji|n|She studies archaeology.|Arkeoloji okuyor.
+artificial|yapay|adj|It contains artificial colours.|Yapay renklendirici içeriyor.
+biodiversity|biyoçeşitlilik|n|Forests are rich in biodiversity.|Ormanlar biyoçeşitlilik açısından zengindir.
+cognitive|bilişsel|adj|Sleep improves cognitive performance.|Uyku bilişsel performansı artırır.
+deforestation|ormansızlaşma|n|Deforestation threatens wildlife.|Ormansızlaşma yaban hayatını tehdit ediyor.
+drought|kuraklık|n|The drought destroyed the crops.|Kuraklık mahsulleri yok etti.
+epidemic|salgın|n|The flu epidemic spread fast.|Grip salgını hızla yayıldı.
+fossil|fosil|n|They found dinosaur fossils.|Dinozor fosilleri buldular.
+gene|gen|n|Eye colour is determined by genes.|Göz rengi genlerle belirlenir.
+habitat|yaşam alanı|n|Pollution destroys natural habitats.|Kirlilik doğal yaşam alanlarını yok ediyor.
+immune|bağışık|adj|She is immune to the disease.|Hastalığa karşı bağışık.
+inflation|enflasyon|n|Inflation is rising.|Enflasyon yükseliyor.
+organism|organizma|n|Bacteria are tiny organisms.|Bakteriler minik organizmalardır.
+species|tür|n|Many species are endangered.|Birçok türün nesli tehlikede.
+urban|kentsel|adj|Urban areas are crowded.|Kentsel alanlar kalabalıktır.
+rural|kırsal|adj|They live in a rural area.|Kırsal bir bölgede yaşıyorlar.
+vaccine|aşı|n|The vaccine is effective.|Aşı etkili.

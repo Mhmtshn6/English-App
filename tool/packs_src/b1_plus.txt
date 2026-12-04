@@ -1,0 +1,170 @@
+# id: b1_plus | B1 Orta Seviye | B1 | İş, eğitim, toplum ve sık kullanılan fiiller
+admit|itiraf etmek, kabul etmek|v|He admitted his mistake.|Hatasını itiraf etti.
+afford|(parası) yetmek|v|I can't afford a new car.|Yeni bir arabaya param yetmez.
+announce|duyurmak|v|They announced the winner.|Kazananı duyurdular.
+apologize|özür dilemek|v|You should apologize to her.|Ondan özür dilemelisin.
+apply|başvurmak|v|I applied for the job.|İşe başvurdum.
+appreciate|takdir etmek, minnettar olmak|v|I appreciate your help.|Yardımın için minnettarım.
+argue|tartışmak|v|They always argue about money.|Hep para yüzünden tartışırlar.
+arrange|düzenlemek, ayarlamak|v|I'll arrange a meeting.|Bir toplantı ayarlayacağım.
+attend|katılmak (bir etkinliğe)|v|She attended the conference.|Konferansa katıldı.
+attract|çekmek, cezbetmek|v|The city attracts many tourists.|Şehir pek çok turist çekiyor.
+behave|davranmak|v|Behave yourself!|Uslu dur!
+blame|suçlamak|v|Don't blame me!|Beni suçlama!
+celebrate|kutlamak|v|We celebrated her birthday.|Doğum gününü kutladık.
+complain|şikâyet etmek|v|He always complains about the food.|Hep yemekten şikâyet eder.
+concentrate|konsantre olmak|v|I can't concentrate with this noise.|Bu gürültüyle konsantre olamıyorum.
+consider|düşünmek, göz önünde bulundurmak|v|We are considering moving abroad.|Yurt dışına taşınmayı düşünüyoruz.
+contain|içermek|v|This drink contains sugar.|Bu içecek şeker içeriyor.
+continue|devam etmek|v|Please continue.|Lütfen devam et.
+convince|ikna etmek|v|She convinced me to come.|Beni gelmeye ikna etti.
+create|yaratmak, oluşturmak|v|He created a new website.|Yeni bir web sitesi oluşturdu.
+deal with|ilgilenmek, başa çıkmak|phr|I'll deal with the problem.|Sorunla ben ilgileneceğim.
+deliver|teslim etmek|v|They deliver pizza until midnight.|Gece yarısına kadar pizza teslim ediyorlar.
+depend|bağlı olmak|v|It depends on the weather.|Havaya bağlı.
+deserve|hak etmek|v|You deserve a holiday.|Bir tatili hak ediyorsun.
+destroy|yok etmek|v|The fire destroyed the building.|Yangın binayı yok etti.
+develop|geliştirmek|v|The company develops software.|Şirket yazılım geliştiriyor.
+disappear|kaybolmak|v|The sun disappeared behind the clouds.|Güneş bulutların arkasında kayboldu.
+discover|keşfetmek|v|They discovered a new planet.|Yeni bir gezegen keşfettiler.
+discuss|tartışmak, görüşmek|v|Let's discuss it tomorrow.|Yarın bunu konuşalım.
+encourage|cesaretlendirmek|v|My teacher encouraged me to write.|Öğretmenim beni yazmaya teşvik etti.
+escape|kaçmak|v|The bird escaped from its cage.|Kuş kafesinden kaçtı.
+exist|var olmak|v|Do ghosts exist?|Hayaletler var mı?
+expect|beklemek, ummak|v|I didn't expect to see you here.|Seni burada görmeyi beklemiyordum.
+fit|uymak (beden)|v|These jeans don't fit me.|Bu kot bana olmuyor.
+gain|kazanmak, elde etmek|v|She gained a lot of experience.|Çok deneyim kazandı.
+hide|saklamak, saklanmak|v|The cat is hiding under the bed.|Kedi yatağın altında saklanıyor.
+ignore|görmezden gelmek|v|Just ignore him.|Onu görmezden gel.
+imagine|hayal etmek|v|Imagine a world without war.|Savaşsız bir dünya hayal et.
+include|dahil etmek, içermek|v|The price includes breakfast.|Fiyata kahvaltı dahil.
+influence|etkilemek|v|Music influences our mood.|Müzik ruh halimizi etkiler.
+inform|bilgilendirmek|v|Please inform us of any changes.|Lütfen herhangi bir değişikliği bize bildirin.
+intend|niyet etmek|v|I intend to finish it today.|Bugün bitirmeye niyetliyim.
+introduce|tanıştırmak, tanıtmak|v|Let me introduce my friend.|Arkadaşımı tanıştırayım.
+involve|içermek, dahil etmek|v|The job involves a lot of travel.|İş çok seyahat gerektiriyor.
+mention|bahsetmek|v|She didn't mention it.|Bundan bahsetmedi.
+notice|fark etmek|v|Did you notice anything strange?|Garip bir şey fark ettin mi?
+offer|teklif etmek|v|They offered me a job.|Bana bir iş teklif ettiler.
+organize|organize etmek|v|We organized a party.|Bir parti düzenledik.
+persuade|ikna etmek|v|I persuaded him to stay.|Onu kalmaya ikna ettim.
+predict|tahmin etmek, öngörmek|v|Nobody can predict the future.|Kimse geleceği öngöremez.
+pretend|-mış gibi yapmak|v|He pretended to be asleep.|Uyuyormuş gibi yaptı.
+prevent|önlemek|v|Exercise can prevent illness.|Egzersiz hastalığı önleyebilir.
+produce|üretmek|v|This factory produces cars.|Bu fabrika araba üretiyor.
+prove|kanıtlamak|v|Can you prove it?|Bunu kanıtlayabilir misin?
+provide|sağlamak|v|The hotel provides free Wi-Fi.|Otel ücretsiz Wi-Fi sağlıyor.
+realize|farkına varmak|v|I realized I was wrong.|Yanıldığımı fark ettim.
+recognize|tanımak|v|I didn't recognize you!|Seni tanıyamadım!
+recommend|tavsiye etmek|v|Can you recommend a good restaurant?|İyi bir restoran tavsiye edebilir misin?
+refuse|reddetmek|v|He refused to answer.|Cevap vermeyi reddetti.
+regret|pişman olmak|v|I regret saying that.|Bunu söylediğime pişmanım.
+rely on|güvenmek, bel bağlamak|phr|You can rely on me.|Bana güvenebilirsin.
+replace|yerine koymak, değiştirmek|v|We need to replace the battery.|Pili değiştirmemiz gerekiyor.
+reply|cevap vermek|v|She didn't reply to my email.|E-postama cevap vermedi.
+respect|saygı duymak|v|I respect your opinion.|Fikrine saygı duyuyorum.
+solve|çözmek|v|We solved the problem together.|Sorunu birlikte çözdük.
+succeed|başarmak|v|If you work hard, you will succeed.|Çok çalışırsan başarırsın.
+suffer|acı çekmek|v|He suffers from headaches.|Baş ağrısı çekiyor.
+supply|tedarik etmek|v|They supply food to schools.|Okullara yiyecek tedarik ediyorlar.
+support|desteklemek|v|My family always supports me.|Ailem beni hep destekler.
+suppose|sanmak, varsaymak|v|I suppose you're right.|Sanırım haklısın.
+survive|hayatta kalmak|v|Only two people survived the crash.|Kazadan sadece iki kişi kurtuldu.
+warn|uyarmak|v|I warned you!|Seni uyarmıştım!
+waste|israf etmek|v|Don't waste water.|Suyu israf etme.
+advantage|avantaj|n|Speaking English is a big advantage.|İngilizce konuşmak büyük bir avantaj.
+ability|yetenek|n|She has the ability to learn fast.|Hızlı öğrenme yeteneği var.
+access|erişim|n|Do you have internet access?|İnternet erişimin var mı?
+achievement|başarı|n|Graduating was a great achievement.|Mezun olmak büyük bir başarıydı.
+advertisement|reklam|n|I saw an advertisement on TV.|Televizyonda bir reklam gördüm.
+attitude|tutum, tavır|n|He has a positive attitude.|Olumlu bir tavrı var.
+audience|seyirci, izleyici|n|The audience loved the show.|İzleyiciler gösteriyi çok sevdi.
+benefit|fayda|n|Exercise has many benefits.|Egzersizin birçok faydası var.
+challenge|meydan okuma, zorluk|n|Learning a language is a challenge.|Bir dil öğrenmek zorlu bir iştir.
+character|karakter|n|She has a strong character.|Güçlü bir karakteri var.
+choice|seçim, tercih|n|You have no choice.|Başka seçeneğin yok.
+community|topluluk|n|We live in a small community.|Küçük bir toplulukta yaşıyoruz.
+condition|durum, koşul|n|The car is in good condition.|Araba iyi durumda.
+crime|suç|n|Crime is increasing in the city.|Şehirde suç artıyor.
+culture|kültür|n|I'm interested in Japanese culture.|Japon kültürüyle ilgileniyorum.
+decision|karar|n|It was a difficult decision.|Zor bir karardı.
+degree|derece; diploma|n|She has a degree in law.|Hukuk diploması var.
+detail|ayrıntı|n|Tell me every detail.|Bana her ayrıntıyı anlat.
+difference|fark|n|What's the difference?|Fark ne?
+education|eğitim|n|Education is very important.|Eğitim çok önemlidir.
+emergency|acil durum|n|Call 112 in an emergency.|Acil durumda 112'yi ara.
+employee|çalışan|n|The company has 200 employees.|Şirketin 200 çalışanı var.
+energy|enerji|n|Children have so much energy.|Çocukların çok enerjisi var.
+equipment|ekipman|n|The gym has modern equipment.|Spor salonunda modern ekipman var.
+fact|gerçek|n|It's a fact.|Bu bir gerçek.
+government|hükümet|n|The government made a new law.|Hükümet yeni bir yasa çıkardı.
+image|görüntü, imaj|n|The company wants a new image.|Şirket yeni bir imaj istiyor.
+income|gelir|n|Their income is low.|Gelirleri düşük.
+industry|endüstri, sanayi|n|Tourism is a big industry here.|Turizm burada büyük bir sektör.
+investment|yatırım|n|A house is a good investment.|Ev iyi bir yatırımdır.
+issue|mesele, konu|n|This is a serious issue.|Bu ciddi bir mesele.
+memory|hafıza, anı|n|I have a good memory.|Hafızam iyidir.
+method|yöntem|n|This method works well.|Bu yöntem iyi işliyor.
+mood|ruh hali|n|She's in a good mood today.|Bugün keyfi yerinde.
+pollution|kirlilik|n|Air pollution is a big problem.|Hava kirliliği büyük bir sorun.
+population|nüfus|n|The population of Turkey is over 85 million.|Türkiye'nin nüfusu 85 milyonun üzerinde.
+pressure|baskı|n|I work well under pressure.|Baskı altında iyi çalışırım.
+progress|ilerleme|n|You are making good progress.|İyi ilerleme kaydediyorsun.
+quality|kalite|n|The quality is excellent.|Kalite mükemmel.
+relationship|ilişki|n|They have a good relationship.|İyi bir ilişkileri var.
+research|araştırma|n|He is doing research on cancer.|Kanser üzerine araştırma yapıyor.
+responsibility|sorumluluk|n|It's your responsibility.|Bu senin sorumluluğun.
+result|sonuç|n|The results were great.|Sonuçlar harikaydı.
+risk|risk|n|Don't take any risks.|Hiç risk alma.
+situation|durum|n|The situation is getting worse.|Durum kötüleşiyor.
+society|toplum|n|We live in a modern society.|Modern bir toplumda yaşıyoruz.
+source|kaynak|n|The sun is a source of energy.|Güneş bir enerji kaynağıdır.
+stress|stres|n|Too much stress is bad for you.|Fazla stres sana zararlı.
+subject|konu; ders|n|Math is my favorite subject.|Matematik en sevdiğim ders.
+technology|teknoloji|n|Technology changes fast.|Teknoloji hızla değişiyor.
+trust|güven|n|Trust is important in a friendship.|Arkadaşlıkta güven önemlidir.
+variety|çeşitlilik|n|The shop has a wide variety of products.|Mağazada çok çeşitli ürün var.
+violence|şiddet|n|There is too much violence on TV.|Televizyonda çok fazla şiddet var.
+accurate|doğru, kesin|adj|The information is accurate.|Bilgi doğru.
+anxious|kaygılı|adj|I feel anxious before exams.|Sınavlardan önce kaygılı hissederim.
+ashamed|utanmış|adj|He was ashamed of his behavior.|Davranışından utandı.
+aware|farkında|adj|Are you aware of the risks?|Risklerin farkında mısın?
+brave|cesur|adj|She is a brave woman.|O cesur bir kadın.
+calm|sakin|adj|Stay calm.|Sakin kal.
+certain|kesin, emin|adj|I'm certain he will come.|Onun geleceğinden eminim.
+common|yaygın, ortak|adj|It's a common mistake.|Bu yaygın bir hata.
+complicated|karmaşık|adj|The rules are complicated.|Kurallar karmaşık.
+disappointed|hayal kırıklığına uğramış|adj|I was disappointed with the result.|Sonuçtan hayal kırıklığına uğradım.
+efficient|verimli|adj|This machine is very efficient.|Bu makine çok verimli.
+embarrassed|mahcup, utanmış|adj|I felt embarrassed.|Utandım.
+essential|temel, zorunlu|adj|Water is essential for life.|Su yaşam için şarttır.
+fair|adil|adj|It's not fair!|Bu adil değil!
+flexible|esnek|adj|My working hours are flexible.|Çalışma saatlerim esnek.
+honest|dürüst|adj|Be honest with me.|Bana karşı dürüst ol.
+huge|devasa|adj|They live in a huge house.|Devasa bir evde yaşıyorlar.
+independent|bağımsız|adj|She is very independent.|Çok bağımsızdır.
+likely|muhtemel|adj|It's likely to rain.|Yağmur yağması muhtemel.
+local|yerel|adj|We shop at the local market.|Yerel pazardan alışveriş yaparız.
+main|ana, başlıca|adj|What's the main problem?|Asıl sorun ne?
+negative|olumsuz|adj|Don't be so negative.|Bu kadar olumsuz olma.
+positive|olumlu|adj|Stay positive!|Olumlu kal!
+previous|önceki|adj|My previous job was boring.|Önceki işim sıkıcıydı.
+private|özel|adj|This is a private beach.|Bu özel bir plaj.
+public|halka açık, kamu|adj|Smoking is banned in public places.|Halka açık yerlerde sigara yasak.
+rare|nadir|adj|This bird is very rare.|Bu kuş çok nadir.
+responsible|sorumlu|adj|Who is responsible for this?|Bundan kim sorumlu?
+rude|kaba|adj|Don't be rude.|Kaba olma.
+similar|benzer|adj|Our ideas are similar.|Fikirlerimiz benzer.
+suitable|uygun|adj|This film is not suitable for children.|Bu film çocuklar için uygun değil.
+upset|üzgün, keyifsiz|adj|She was upset about the news.|Habere üzüldü.
+various|çeşitli|adj|There are various options.|Çeşitli seçenekler var.
+actually|aslında|adv|Actually, I don't agree.|Aslında katılmıyorum.
+anyway|neyse, yine de|adv|Anyway, let's go.|Neyse, hadi gidelim.
+completely|tamamen|adv|I completely forgot.|Tamamen unuttum.
+eventually|sonunda, nihayetinde|adv|Eventually, he found a job.|Sonunda bir iş buldu.
+immediately|hemen|adv|Call me immediately.|Beni hemen ara.
+instead|onun yerine|adv|Let's walk instead.|Onun yerine yürüyelim.
+otherwise|aksi takdirde|adv|Hurry, otherwise we'll be late.|Acele et, yoksa geç kalacağız.
+rather|oldukça; tercihen|adv|It's rather cold today.|Bugün hava oldukça soğuk.
+unless|-medikçe, -mezse|conj|You'll fail unless you study.|Çalışmazsan kalırsın.
+whether|-ip -mediği|conj|I don't know whether he'll come.|Gelip gelmeyeceğini bilmiyorum.

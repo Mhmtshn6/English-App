@@ -1,0 +1,35 @@
+{
+    "name": "Bi Bak: İngilizce Kelime",
+    "short_name": "Bi Bak",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#17337C",
+    "theme_color": "#17337C",
+    "description": "Telefona her baktığında bir İngilizce kelime",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

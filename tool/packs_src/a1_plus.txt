@@ -1,0 +1,101 @@
+# id: a1_plus | A1 Temel+ | A1 | Günlük hayatın en temel kelimeleri (devam)
+mother|anne|n|My mother is a teacher.|Annem bir öğretmen.
+father|baba|n|My father cooks dinner.|Babam akşam yemeğini pişirir.
+brother|erkek kardeş, ağabey|n|My brother is ten years old.|Erkek kardeşim on yaşında.
+sister|kız kardeş, abla|n|Her sister lives in Ankara.|Kız kardeşi Ankara'da yaşıyor.
+child|çocuk|n|The child is sleeping.|Çocuk uyuyor.
+man|adam, erkek|n|That man is my uncle.|O adam benim amcam.
+woman|kadın|n|The woman is reading a newspaper.|Kadın gazete okuyor.
+baby|bebek|n|The baby is crying.|Bebek ağlıyor.
+cat|kedi|n|Our cat sleeps all day.|Kedimiz bütün gün uyur.
+bird|kuş|n|A bird is singing outside.|Dışarıda bir kuş ötüyor.
+fish|balık|n|We eat fish on Fridays.|Cuma günleri balık yeriz.
+tree|ağaç|n|There is a big tree in the garden.|Bahçede büyük bir ağaç var.
+flower|çiçek|n|She bought red flowers.|Kırmızı çiçekler aldı.
+sun|güneş|n|The sun is very bright today.|Bugün güneş çok parlak.
+rain|yağmur|n|I love the sound of rain.|Yağmurun sesini severim.
+snow|kar|n|Children play in the snow.|Çocuklar karda oynar.
+sea|deniz|n|We swim in the sea every summer.|Her yaz denizde yüzeriz.
+street|sokak, cadde|n|I live on a quiet street.|Sessiz bir sokakta yaşıyorum.
+shop|dükkan, mağaza|n|The shop opens at nine.|Dükkan dokuzda açılır.
+hospital|hastane|n|He works at a hospital.|Hastanede çalışıyor.
+bread|ekmek|n|I buy fresh bread every day.|Her gün taze ekmek alırım.
+milk|süt|n|Do you want milk in your tea?|Çayına süt ister misin?
+egg|yumurta|n|I had two eggs for breakfast.|Kahvaltıda iki yumurta yedim.
+tea|çay|n|Turkish people drink a lot of tea.|Türkler çok çay içer.
+coffee|kahve|n|I need a coffee.|Bir kahveye ihtiyacım var.
+chair|sandalye|n|Please sit on this chair.|Lütfen bu sandalyeye otur.
+table|masa|n|The keys are on the table.|Anahtarlar masanın üstünde.
+bed|yatak|n|I go to bed at eleven.|On birde yatarım.
+room|oda|n|My room is small but nice.|Odam küçük ama güzel.
+kitchen|mutfak|n|Mom is in the kitchen.|Annem mutfakta.
+phone|telefon|n|My phone is on the desk.|Telefonum masada.
+computer|bilgisayar|n|I use a computer at work.|İşte bilgisayar kullanırım.
+bag|çanta|n|Where is my bag?|Çantam nerede?
+shoe|ayakkabı|n|These shoes are new.|Bu ayakkabılar yeni.
+clothes|kıyafetler|n|I need new clothes.|Yeni kıyafetlere ihtiyacım var.
+hand|el|n|Wash your hands before dinner.|Yemekten önce ellerini yıka.
+head|kafa, baş|n|My head hurts.|Başım ağrıyor.
+eye|göz|n|She has blue eyes.|Mavi gözleri var.
+time|zaman, saat|n|What time is it?|Saat kaç?
+day|gün|n|Have a nice day!|İyi günler!
+week|hafta|n|I go to the gym three times a week.|Haftada üç kez spor salonuna giderim.
+year|yıl|n|Happy new year!|Mutlu yıllar!
+name|isim, ad|n|What is your name?|Adın ne?
+number|sayı, numara|n|What is your phone number?|Telefon numaran ne?
+color|renk|n|Blue is my favorite color.|Mavi en sevdiğim renk.
+game|oyun|n|Let's play a game.|Hadi bir oyun oynayalım.
+song|şarkı|n|This song is beautiful.|Bu şarkı çok güzel.
+picture|resim, fotoğraf|n|Look at this picture.|Şu resme bak.
+teacher|öğretmen|n|Our teacher is very kind.|Öğretmenimiz çok nazik.
+student|öğrenci|n|He is a university student.|O bir üniversite öğrencisi.
+open|açmak|v|Open your books, please.|Kitaplarınızı açın, lütfen.
+close|kapatmak|v|Close the window, it's cold.|Pencereyi kapat, hava soğuk.
+write|yazmak|v|Write your name here.|Adını buraya yaz.
+speak|konuşmak|v|Do you speak English?|İngilizce konuşuyor musun?
+listen|dinlemek|v|Listen to the teacher.|Öğretmeni dinle.
+play|oynamak, çalmak|v|He plays football on Sundays.|Pazar günleri futbol oynar.
+walk|yürümek|v|I walk to school.|Okula yürüyerek giderim.
+run|koşmak|v|She runs every morning.|Her sabah koşar.
+sit|oturmak|v|Sit down, please.|Oturun, lütfen.
+stand|ayakta durmak|v|Stand up, please.|Ayağa kalkın, lütfen.
+give|vermek|v|Give me the book, please.|Bana kitabı ver, lütfen.
+take|almak, götürmek|v|Take an umbrella with you.|Yanına bir şemsiye al.
+help|yardım etmek|v|Can you help me?|Bana yardım edebilir misin?
+love|sevmek|v|I love my family.|Ailemi seviyorum.
+live|yaşamak, oturmak|v|I live in Izmir.|İzmir'de yaşıyorum.
+cook|yemek pişirmek|v|My father cooks very well.|Babam çok iyi yemek yapar.
+wash|yıkamak|v|I wash the dishes after dinner.|Akşam yemeğinden sonra bulaşıkları yıkarım.
+find|bulmak|v|I can't find my keys.|Anahtarlarımı bulamıyorum.
+ask|sormak|v|Can I ask you something?|Sana bir şey sorabilir miyim?
+learn|öğrenmek|v|I want to learn English.|İngilizce öğrenmek istiyorum.
+teach|öğretmek|v|She teaches math.|Matematik öğretir.
+understand|anlamak|v|I don't understand this word.|Bu kelimeyi anlamıyorum.
+start|başlamak|v|The film starts at eight.|Film sekizde başlıyor.
+finish|bitirmek|v|I finished my homework.|Ödevimi bitirdim.
+good|iyi|adj|This is a good idea.|Bu iyi bir fikir.
+bad|kötü|adj|The weather is bad today.|Bugün hava kötü.
+long|uzun|adj|She has long hair.|Uzun saçları var.
+short|kısa|adj|It was a short film.|Kısa bir filmdi.
+young|genç|adj|My grandmother looks young.|Babaannem genç görünüyor.
+easy|kolay|adj|This test is easy.|Bu test kolay.
+difficult|zor|adj|English grammar is not difficult.|İngilizce dil bilgisi zor değil.
+fast|hızlı|adj|He is a fast runner.|O hızlı bir koşucu.
+slow|yavaş|adj|The internet is slow today.|İnternet bugün yavaş.
+clean|temiz|adj|My room is clean.|Odam temiz.
+dirty|kirli|adj|Your shoes are dirty.|Ayakkabıların kirli.
+hungry|aç|adj|I'm hungry, let's eat.|Açım, hadi yemek yiyelim.
+thirsty|susamış|adj|I'm thirsty.|Susadım.
+sad|üzgün|adj|Why are you sad?|Neden üzgünsün?
+right|doğru; sağ|adj|You are right.|Haklısın.
+wrong|yanlış|adj|That answer is wrong.|O cevap yanlış.
+here|burada, buraya|adv|Come here!|Buraya gel!
+there|orada|adv|Put it there.|Onu oraya koy.
+now|şimdi|adv|I'm busy now.|Şu an meşgulüm.
+very|çok|adv|It's very cold outside.|Dışarısı çok soğuk.
+often|sık sık|adv|I often visit my grandparents.|Büyükanne ve büyükbabamı sık sık ziyaret ederim.
+sometimes|bazen|adv|Sometimes I walk to work.|Bazen işe yürüyerek giderim.
+yesterday|dün|adv|I saw him yesterday.|Onu dün gördüm.
+together|birlikte|adv|Let's go together.|Hadi birlikte gidelim.
+because|çünkü|conj|I'm tired because I worked late.|Yorgunum çünkü geç saate kadar çalıştım.
+but|ama, fakat|conj|It's cheap but good.|Ucuz ama iyi.

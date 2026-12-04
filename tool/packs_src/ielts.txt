@@ -1,0 +1,86 @@
+# id: ielts | IELTS / TOEFL | IELTS | Writing ve Speaking için akademik kelimeler
+advocate|savunmak|v|Many experts advocate a healthy diet.|Birçok uzman sağlıklı beslenmeyi savunuyor.
+alleviate|hafifletmek|v|Governments should alleviate poverty.|Hükümetler yoksulluğu hafifletmeli.
+beneficial|faydalı|adj|Exercise is beneficial for mental health.|Egzersiz ruh sağlığına faydalıdır.
+burgeoning|hızla büyüyen|adj|The burgeoning tech industry needs workers.|Hızla büyüyen teknoloji sektörü işçiye ihtiyaç duyuyor.
+compelling|ikna edici|adj|There is compelling evidence for this.|Bunun için ikna edici kanıtlar var.
+counterpart|muadil, karşılık|n|The minister met his French counterpart.|Bakan Fransız mevkidaşıyla görüştü.
+detrimental|zararlı|adj|Smoking is detrimental to health.|Sigara sağlığa zararlıdır.
+discrepancy|tutarsızlık|n|There is a discrepancy between the figures.|Rakamlar arasında tutarsızlık var.
+dramatically|çarpıcı biçimde|adv|The number rose dramatically.|Sayı çarpıcı biçimde arttı.
+fluctuate|dalgalanmak|v|Temperatures fluctuated throughout the year.|Sıcaklıklar yıl boyunca dalgalandı.
+peak|zirve yapmak; zirve|v|Sales peaked in July.|Satışlar temmuzda zirve yaptı.
+plummet|hızla düşmek|v|Prices plummeted in 2020.|Fiyatlar 2020'de hızla düştü.
+soar|hızla yükselmek|v|House prices soared.|Ev fiyatları fırladı.
+steadily|istikrarlı şekilde|adv|The population grew steadily.|Nüfus istikrarlı şekilde arttı.
+slightly|biraz, hafifçe|adv|Sales decreased slightly.|Satışlar biraz azaldı.
+significantly|önemli ölçüde|adv|Costs increased significantly.|Maliyetler önemli ölçüde arttı.
+respectively|sırasıyla|adv|They scored 70 and 80 respectively.|Sırasıyla 70 ve 80 aldılar.
+whereas|oysa|conj|Men prefer cars, whereas women prefer buses.|Erkekler arabayı tercih ederken kadınlar otobüsü tercih ediyor.
+in conclusion|sonuç olarak|phr|In conclusion, the benefits outweigh the drawbacks.|Sonuç olarak faydalar dezavantajlardan fazla.
+on the other hand|öte yandan|phr|On the other hand, it is expensive.|Öte yandan pahalı.
+to sum up|özetle|phr|To sum up, education is the key.|Özetle, eğitim anahtardır.
+it is widely believed|yaygın olarak inanılır ki|phr|It is widely believed that money brings happiness.|Paranın mutluluk getirdiğine yaygın olarak inanılır.
+for instance|örneğin|phr|Some animals, for instance bears, sleep in winter.|Bazı hayvanlar, örneğin ayılar, kışın uyur.
+in my view|bence, kanımca|phr|In my view, the law is unfair.|Bence yasa adaletsiz.
+address|ele almak (sorun)|v|We must address climate change.|İklim değişikliğini ele almalıyız.
+aspect|yön, boyut|n|Consider every aspect of the problem.|Sorunun her yönünü düşün.
+commute|işe gidip gelmek|v|I commute by train.|İşe trenle gidip geliyorum.
+conservation|koruma|n|Wildlife conservation is important.|Yaban hayatını koruma önemlidir.
+cultivate|yetiştirmek, geliştirmek|v|Farmers cultivate rice here.|Çiftçiler burada pirinç yetiştiriyor.
+curriculum|müfredat|n|Coding should be in the school curriculum.|Kodlama okul müfredatında olmalı.
+dilemma|ikilem|n|It poses a moral dilemma.|Ahlaki bir ikilem yaratıyor.
+discrimination|ayrımcılık|n|Gender discrimination is illegal.|Cinsiyet ayrımcılığı yasa dışıdır.
+diversity|çeşitlilik|n|Cultural diversity enriches society.|Kültürel çeşitlilik toplumu zenginleştirir.
+globalization|küreselleşme|n|Globalization has pros and cons.|Küreselleşmenin artıları ve eksileri var.
+infrastructure|altyapı|n|The city needs better infrastructure.|Şehrin daha iyi bir altyapıya ihtiyacı var.
+juvenile|çocuk, genç (suçlu)|adj|Juvenile crime is rising.|Çocuk suçluluğu artıyor.
+lifestyle|yaşam tarzı|n|A sedentary lifestyle is unhealthy.|Hareketsiz yaşam tarzı sağlıksızdır.
+obesity|obezite|n|Childhood obesity is a growing problem.|Çocukluk çağı obezitesi büyüyen bir sorun.
+overpopulation|aşırı nüfus|n|Overpopulation strains resources.|Aşırı nüfus kaynakları zorluyor.
+renewable|yenilenebilir|adj|Solar power is a renewable energy source.|Güneş enerjisi yenilenebilir bir kaynaktır.
+sedentary|hareketsiz|adj|Office jobs are often sedentary.|Ofis işleri genellikle hareketsizdir.
+sustainable|sürdürülebilir|adj|We need sustainable development.|Sürdürülebilir kalkınmaya ihtiyacımız var.
+tuition|eğitim ücreti|n|University tuition is expensive.|Üniversite harcı pahalı.
+unemployment|işsizlik|n|Unemployment rose last year.|İşsizlik geçen yıl arttı.
+wellbeing|esenlik, iyi oluş|n|Sleep is vital for wellbeing.|Uyku iyi oluş için hayati önemde.
+workforce|iş gücü|n|Women make up half the workforce.|Kadınlar iş gücünün yarısını oluşturuyor.
+acquisition|edinim|n|Language acquisition starts early.|Dil edinimi erken başlar.
+affluent|varlıklı|adj|They live in an affluent area.|Varlıklı bir bölgede yaşıyorlar.
+alienation|yabancılaşma|n|Technology can cause social alienation.|Teknoloji toplumsal yabancılaşmaya yol açabilir.
+ambiguity|belirsizlik|n|Avoid ambiguity in your essay.|Makalende belirsizlikten kaçın.
+apprehensive|endişeli|adj|I was apprehensive about the interview.|Mülakat konusunda endişeliydim.
+autonomy|özerklik|n|Students need more autonomy.|Öğrencilerin daha fazla özerkliğe ihtiyacı var.
+bureaucracy|bürokrasi|n|There is too much bureaucracy.|Çok fazla bürokrasi var.
+coexist|bir arada var olmak|v|Different cultures can coexist peacefully.|Farklı kültürler barış içinde bir arada yaşayabilir.
+deteriorate|kötüleşmek|v|Air quality has deteriorated.|Hava kalitesi kötüleşti.
+dwindle|azalmak|v|The number of bees is dwindling.|Arı sayısı azalıyor.
+eradicate|kökünü kazımak|v|We must eradicate poverty.|Yoksulluğun kökünü kazımalıyız.
+exacerbate|kötüleştirmek|v|Cars exacerbate air pollution.|Arabalar hava kirliliğini kötüleştiriyor.
+feasible|uygulanabilir|adj|Is this plan feasible?|Bu plan uygulanabilir mi?
+hinder|engellemek|v|Poverty hinders education.|Yoksulluk eğitimi engelliyor.
+holistic|bütüncül|adj|We need a holistic approach.|Bütüncül bir yaklaşıma ihtiyacımız var.
+incentive|teşvik|n|Tax incentives encourage investment.|Vergi teşvikleri yatırımı özendirir.
+indigenous|yerli|adj|Indigenous people have their own languages.|Yerli halkların kendi dilleri vardır.
+mitigate|hafifletmek|v|Trees mitigate the effects of heat.|Ağaçlar sıcağın etkilerini hafifletir.
+paramount|en önemli|adj|Safety is paramount.|Güvenlik her şeyin üstünde.
+proliferation|çoğalma, yayılma|n|the proliferation of smartphones|akıllı telefonların yaygınlaşması
+scrutiny|inceleme|n|The policy is under scrutiny.|Politika inceleme altında.
+stringent|sıkı, katı|adj|Stringent laws reduce pollution.|Sıkı yasalar kirliliği azaltır.
+tangible|somut|adj|There are no tangible benefits.|Somut bir faydası yok.
+ubiquitous|her yerde olan|adj|Mobile phones are ubiquitous.|Cep telefonları her yerde.
+vulnerable|savunmasız|adj|The elderly are vulnerable.|Yaşlılar savunmasızdır.
+widen|genişlemek|v|The gap between rich and poor is widening.|Zenginle yoksul arasındaki uçurum genişliyor.
+breadwinner|evin geçimini sağlayan kişi|n|She is the main breadwinner.|Evin geçimini o sağlıyor.
+consumerism|tüketim kültürü|n|Consumerism harms the environment.|Tüketim kültürü çevreye zarar veriyor.
+digital literacy|dijital okuryazarlık|phr|Digital literacy is essential today.|Dijital okuryazarlık bugün şarttır.
+work-life balance|iş-yaşam dengesi|phr|A good work-life balance reduces stress.|İyi bir iş-yaşam dengesi stresi azaltır.
+peer pressure|akran baskısı|phr|Teenagers often give in to peer pressure.|Gençler sıklıkla akran baskısına boyun eğer.
+brain drain|beyin göçü|phr|Brain drain is a problem for many countries.|Beyin göçü birçok ülke için sorun.
+carbon footprint|karbon ayak izi|phr|Reduce your carbon footprint.|Karbon ayak izini azalt.
+cost of living|hayat pahalılığı|phr|The cost of living is high in cities.|Şehirlerde hayat pahalı.
+greenhouse effect|sera etkisi|phr|The greenhouse effect warms the planet.|Sera etkisi gezegeni ısıtıyor.
+public transport|toplu taşıma|phr|Use public transport to reduce traffic.|Trafiği azaltmak için toplu taşıma kullanın.
+standard of living|yaşam standardı|phr|The standard of living has improved.|Yaşam standardı iyileşti.
+take into account|hesaba katmak|phr|Take all factors into account.|Tüm faktörleri hesaba kat.
+a double-edged sword|iki ucu keskin kılıç|phr|Social media is a double-edged sword.|Sosyal medya iki ucu keskin bir kılıçtır.

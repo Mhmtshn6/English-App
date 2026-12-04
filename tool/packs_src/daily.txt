@@ -1,0 +1,57 @@
+# id: daily | Günlük Konuşma Kalıpları | DAY | Hazır ifadeler ve deyimler
+how's it going|nasıl gidiyor|phr|Hey Tom, how's it going?|Selam Tom, nasıl gidiyor?
+long time no see|uzun zamandır görüşemedik|phr|Long time no see! How are you?|Uzun zamandır görüşemedik! Nasılsın?
+what's up|ne var ne yok|phr|What's up? Anything new?|Ne var ne yok? Yeni bir şey var mı?
+never mind|boş ver, önemli değil|phr|Never mind, it's not important.|Boş ver, önemli değil.
+no worries|dert etme, sorun değil|phr|No worries, I can wait.|Sorun değil, bekleyebilirim.
+it's up to you|sana kalmış|phr|Pizza or pasta? It's up to you.|Pizza mı makarna mı? Sana kalmış.
+I'm on my way|yoldayım|phr|Don't worry, I'm on my way.|Merak etme, yoldayım.
+make sure|emin olmak|phr|Make sure you lock the door.|Kapıyı kilitlediğinden emin ol.
+take your time|acele etme|phr|Take your time, there's no rush.|Acele etme, aceleye gerek yok.
+by the way|bu arada|phr|By the way, did you call your mother?|Bu arada, anneni aradın mı?
+as soon as possible|en kısa sürede|phr|Please reply as soon as possible.|Lütfen en kısa sürede cevap verin.
+in the meantime|bu arada, o sırada|phr|In the meantime, have some tea.|Bu arada biraz çay iç.
+sooner or later|er ya da geç|phr|Sooner or later, he'll find out.|Er ya da geç öğrenecek.
+to be honest|açıkçası|phr|To be honest, I didn't like it.|Açıkçası beğenmedim.
+I have no idea|hiçbir fikrim yok|phr|Where is he? I have no idea.|Nerede o? Hiçbir fikrim yok.
+it doesn't matter|fark etmez|phr|It doesn't matter what you wear.|Ne giydiğin fark etmez.
+I'm looking forward to it|dört gözle bekliyorum|phr|The trip? I'm looking forward to it!|Gezi mi? Dört gözle bekliyorum!
+I can't stand it|dayanamıyorum|phr|This heat! I can't stand it.|Bu sıcak! Dayanamıyorum.
+I'm fed up with|bıktım|phr|I'm fed up with this traffic.|Bu trafikten bıktım.
+I'm broke|meteliksizim|phr|I can't go out, I'm broke.|Dışarı çıkamam, meteliksizim.
+keep in touch|iletişimi koparmamak|phr|Let's keep in touch!|İletişimi koparmayalım!
+give it a try|bir şans vermek, denemek|phr|It's not hard. Give it a try!|Zor değil. Bir dene!
+piece of cake|çocuk oyuncağı|phr|The exam was a piece of cake.|Sınav çocuk oyuncağıydı.
+break the ice|buzları eritmek|phr|He told a joke to break the ice.|Buzları eritmek için bir şaka yaptı.
+under the weather|keyifsiz, hasta|phr|I'm feeling a bit under the weather.|Kendimi biraz keyifsiz hissediyorum.
+once in a blue moon|kırk yılda bir|phr|I eat fast food once in a blue moon.|Kırk yılda bir fast food yerim.
+hit the books|ders çalışmaya oturmak|phr|I have to hit the books tonight.|Bu akşam ders çalışmam lazım.
+call it a day|paydos etmek|phr|It's late, let's call it a day.|Geç oldu, paydos edelim.
+cost an arm and a leg|çok pahalı olmak|phr|That car costs an arm and a leg.|O araba çok pahalı.
+on second thought|bir daha düşündüm de|phr|On second thought, I'll stay home.|Bir daha düşündüm de evde kalacağım.
+better late than never|geç olsun güç olmasın|phr|You finally came! Better late than never.|Sonunda geldin! Geç olsun güç olmasın.
+it's not my cup of tea|bana göre değil|phr|Horror films are not my cup of tea.|Korku filmleri bana göre değil.
+the last straw|bardağı taşıran son damla|phr|His lie was the last straw.|Yalanı bardağı taşıran son damlaydı.
+in a nutshell|kısaca|phr|In a nutshell, we need more money.|Kısaca, daha çok paraya ihtiyacımız var.
+on the tip of my tongue|dilimin ucunda|phr|His name is on the tip of my tongue.|Adı dilimin ucunda.
+when pigs fly|balık kavağa çıkınca|phr|He'll clean his room when pigs fly.|Balık kavağa çıkınca odasını temizler.
+spill the beans|ağzından kaçırmak|phr|Who spilled the beans about the party?|Partiyi kim ağzından kaçırdı?
+get the hang of|alışmak, çözmek|phr|You'll get the hang of it soon.|Yakında alışırsın.
+see you later|sonra görüşürüz|phr|Bye, see you later!|Hoşça kal, sonra görüşürüz!
+could you do me a favor|bana bir iyilik yapar mısın|phr|Could you do me a favor and close the door?|Bana bir iyilik yapıp kapıyı kapatır mısın?
+excuse me|affedersiniz|phr|Excuse me, where is the station?|Affedersiniz, istasyon nerede?
+I'm sorry to hear that|bunu duyduğuma üzüldüm|phr|You lost your job? I'm sorry to hear that.|İşini mi kaybettin? Buna üzüldüm.
+what do you mean|ne demek istiyorsun|phr|What do you mean by that?|Bununla ne demek istiyorsun?
+could you say that again|tekrar söyler misiniz|phr|Sorry, could you say that again?|Pardon, tekrar söyler misiniz?
+how much is it|bu ne kadar|phr|How much is it? It looks nice.|Bu ne kadar? Güzel görünüyor.
+can I have the check|hesabı alabilir miyim|phr|Excuse me, can I have the check?|Affedersiniz, hesabı alabilir miyim?
+I'd like to|... istiyorum (kibar)|phr|I'd like to book a room.|Bir oda ayırtmak istiyorum.
+would you mind|sakıncası var mı|phr|Would you mind opening the window?|Pencereyi açmanın sakıncası var mı?
+it's a deal|anlaştık|phr|Ten dollars? It's a deal.|On dolar mı? Anlaştık.
+that makes sense|mantıklı|phr|Oh, that makes sense now.|Ha, şimdi mantıklı geldi.
+I see|anlıyorum|phr|I see. Thanks for explaining.|Anlıyorum. Açıkladığın için teşekkürler.
+you're welcome|rica ederim|phr|Thanks! — You're welcome.|Teşekkürler! — Rica ederim.
+cheers|şerefe; sağ ol|phr|Cheers for the help, mate!|Yardım için sağ ol dostum!
+good luck|bol şans|phr|Good luck with your exam!|Sınavında bol şans!
+get well soon|geçmiş olsun|phr|Get well soon!|Geçmiş olsun!
+congratulations|tebrikler|phr|Congratulations on your new job!|Yeni işin için tebrikler!

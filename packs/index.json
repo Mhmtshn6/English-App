@@ -1,0 +1,195 @@
+{
+ "version": 1,
+ "packs": [
+  {
+   "id": "a1_plus",
+   "title": "A1 Temel+",
+   "lvl": "A1",
+   "desc": "Günlük hayatın en temel kelimeleri (devam)",
+   "count": 100,
+   "version": 1,
+   "offline": true,
+   "bytes": 13653
+  },
+  {
+   "id": "a2_plus",
+   "title": "A2 Günlük Hayat",
+   "lvl": "A2",
+   "desc": "Alışveriş, seyahat, iş ve duygular",
+   "count": 159,
+   "version": 1,
+   "offline": true,
+   "bytes": 22453
+  },
+  {
+   "id": "a2_2",
+   "title": "A2 Günlük Hayat 2",
+   "lvl": "A2",
+   "desc": "Ev, şehir, alışveriş, beden ve gündelik işler için temel kelimeler",
+   "count": 295,
+   "version": 1,
+   "offline": false,
+   "bytes": 41496
+  },
+  {
+   "id": "b1_plus",
+   "title": "B1 Orta Seviye",
+   "lvl": "B1",
+   "desc": "İş, eğitim, toplum ve sık kullanılan fiiller",
+   "count": 169,
+   "version": 1,
+   "offline": false,
+   "bytes": 25186
+  },
+  {
+   "id": "b1_2",
+   "title": "B1 Orta Seviye 2",
+   "lvl": "B1",
+   "desc": "Günlük ve iş hayatında sık kullanılan kelimeler",
+   "count": 401,
+   "version": 1,
+   "offline": false,
+   "bytes": 59328
+  },
+  {
+   "id": "b2_plus",
+   "title": "B2 İyi Seviye",
+   "lvl": "B2",
+   "desc": "Haber, iş dünyası ve tartışma dili",
+   "count": 151,
+   "version": 1,
+   "offline": false,
+   "bytes": 23638
+  },
+  {
+   "id": "b2_2",
+   "title": "B2 İyi Seviye 2",
+   "lvl": "B2",
+   "desc": "Haber, tartışma, iş ve toplumsal konular için kelimeler",
+   "count": 334,
+   "version": 1,
+   "offline": false,
+   "bytes": 52647
+  },
+  {
+   "id": "c1_plus",
+   "title": "C1 İleri Seviye",
+   "lvl": "C1",
+   "desc": "Akademik okuma ve ileri düzey ifade",
+   "count": 88,
+   "version": 1,
+   "offline": false,
+   "bytes": 14402
+  },
+  {
+   "id": "c1_2",
+   "title": "C1 İleri Seviye 2",
+   "lvl": "C1",
+   "desc": "Nüanslı anlatım, köşe yazısı ve ileri düzey okuma kelimeleri",
+   "count": 220,
+   "version": 1,
+   "offline": false,
+   "bytes": 36702
+  },
+  {
+   "id": "yds",
+   "title": "YDS / YÖKDİL Akademik",
+   "lvl": "YDS",
+   "desc": "Sınavlarda sık çıkan akademik kelimeler ve bağlaçlar",
+   "count": 137,
+   "version": 1,
+   "offline": false,
+   "bytes": 21921
+  },
+  {
+   "id": "yds_2",
+   "title": "YDS / YÖKDİL Akademik 2",
+   "lvl": "YDS",
+   "desc": "Bilim, sağlık, ekonomi ve sosyal bilim metinlerinin kelimeleri",
+   "count": 109,
+   "version": 1,
+   "offline": false,
+   "bytes": 17478
+  },
+  {
+   "id": "yds_3",
+   "title": "YDS / YÖKDİL Akademik 3",
+   "lvl": "YDS",
+   "desc": "Bilimsel makale ve akademik metinlerde sık geçen kelimeler",
+   "count": 203,
+   "version": 1,
+   "offline": false,
+   "bytes": 34041
+  },
+  {
+   "id": "ielts",
+   "title": "IELTS / TOEFL",
+   "lvl": "IELTS",
+   "desc": "Writing ve Speaking için akademik kelimeler",
+   "count": 68,
+   "version": 1,
+   "offline": false,
+   "bytes": 12002
+  },
+  {
+   "id": "ielts_2",
+   "title": "IELTS Konu Kelimeleri",
+   "lvl": "IELTS",
+   "desc": "Çevre, sağlık, eğitim, teknoloji, toplum ve iş konularında Writing/Speaking kelimeleri",
+   "count": 135,
+   "version": 1,
+   "offline": false,
+   "bytes": 25210
+  },
+  {
+   "id": "phrasal",
+   "title": "Phrasal Verbs",
+   "lvl": "PHR",
+   "desc": "En sık kullanılan öbek fiiller",
+   "count": 85,
+   "version": 1,
+   "offline": false,
+   "bytes": 13055
+  },
+  {
+   "id": "phrasal_2",
+   "title": "Phrasal Verbs 2",
+   "lvl": "PHR",
+   "desc": "Konuşmada ve iş hayatında sık geçen öbek fiiller",
+   "count": 185,
+   "version": 1,
+   "offline": false,
+   "bytes": 30795
+  },
+  {
+   "id": "daily",
+   "title": "Günlük Konuşma Kalıpları",
+   "lvl": "DAY",
+   "desc": "Hazır ifadeler ve deyimler",
+   "count": 56,
+   "version": 1,
+   "offline": false,
+   "bytes": 9643
+  },
+  {
+   "id": "daily_2",
+   "title": "Günlük Konuşma Kalıpları 2",
+   "lvl": "DAY",
+   "desc": "Selamlaşma, rica, özür, fikir bildirme ve gündelik hazır ifadeler",
+   "count": 142,
+   "version": 1,
+   "offline": false,
+   "bytes": 25546
+  },
+  {
+   "id": "business",
+   "title": "İş İngilizcesi",
+   "lvl": "B2",
+   "desc": "Ofis, toplantı, e-posta, satış ve finans kelimeleri (TOEIC odaklı)",
+   "count": 117,
+   "version": 1,
+   "offline": false,
+   "bytes": 19782
+  }
+ ]
+}

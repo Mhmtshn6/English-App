@@ -1,0 +1,154 @@
+import 'package:flutter/material.dart';
+
+class AppSettings {
+  Set<String> levels;
+  int dailyGoal;
+  int newPerDay;
+  bool lockEnabled;
+  int lockEveryN;
+  bool onboarded;
+  // Bubu'nun tanıtım turu görüldü mü
+  bool introSeen;
+  bool tts;
+  ThemeMode themeMode;
+  // İnternet
+  bool online;
+  String packBaseUrl; // boşsa varsayılan sunucu
+  // Hatırlatıcı
+  bool reminders;
+  int reminderHour;
+  int reminderMinute;
+  // Hedef: 'yds', 'ielts', 'genel', 'is' (boş = seçilmedi)
+  String goal;
+  // Sınav tarihi (gün anahtarı, yyyy-MM-dd); boşsa yok
+  String examDay;
+  // Ana sayfada seçili çalışma grubu: 'new' | 'hard' | 'review'
+  String studyGroup;
+  // Kilit ekranı / widget hangi gruptan gösterilsin: 'auto' | 'new' | 'hard' | 'review'
+  String widgetGroup;
+  // iPhone widget'ında kelime kaç dakikada bir değişsin; 0 = yalnızca cevap verince
+  int widgetMinutes;
+
+  static const cefrLevels = ['A1', 'A2', 'B1', 'B2', 'C1'];
+  static const topicLevels = ['YDS', 'IELTS', 'PHR', 'DAY'];
+  static const allLevels = [...cefrLevels, ...topicLevels];
+
+  /// Hedefler: kimlik, başlık, açıklama.
+  static const goals = [
+    ('yds', 'YDS / YÖKDİL', 'Akademik kelimeler, boşluk doldurma'),
+    ('ielts', 'IELTS / TOEFL', 'Akademik konular ve dinleme'),
+    ('genel', 'Genel İngilizce', 'Günlük hayat ve konuşma'),
+    ('is', 'İş İngilizcesi', 'Toplantı, e-posta, iş hayatı'),
+  ];
+
+  static String goalName(String g) =>
+      goals.firstWhere((x) => x.$1 == g, orElse: () => ('', '', '')).$2;
+
+  /// Hedef ve seviyeye göre önerilen paketler (sırayla indirilir).
+  static List<String> recommendedPacks(String goal, String level) {
+    const byLevel = {
+      'A1': ['a2_2'],
+      'A2': ['a2_2', 'b1_plus'],
+      'B1': ['b1_plus', 'b1_2', 'b2_plus'],
+      'B2': ['b2_plus', 'b2_2', 'c1_plus'],
+      'C1': ['c1_plus', 'c1_2'],
+    };
+    final base = byLevel[level] ?? const <String>[];
+    return switch (goal) {
+      'yds' => ['yds', 'yds_2', 'yds_3', ...base],
+      'ielts' => ['ielts', 'ielts_2', ...base],
+      'is' => ['business', 'daily', 'daily_2', ...base],
+      _ => [...base, 'daily', 'phrasal'],
+    };
+  }
+
+  /// Hedefe göre çalışılacak seviye/konu kodları.
+  static Set<String> levelsFor(String goal, String level) {
+    const order = cefrLevels;
+    final i = order.indexOf(level);
+    final cefr = {level, if (i >= 0 && i < order.length - 1) order[i + 1]};
+    return switch (goal) {
+      'yds' => {'YDS', ...cefr},
+      'ielts' => {'IELTS', ...cefr},
+      'is' => {'DAY', ...cefr},
+      _ => {...cefr, 'DAY'},
+    };
+  }
+
+  static String levelName(String l) => switch (l) {
+    'YDS' => 'YDS',
+    'IELTS' => 'IELTS',
+    'PHR' => 'Phrasal',
+    'DAY' => 'Günlük',
+    'MY' => 'Benim',
+    _ => l,
+  };
+
+  AppSettings({
+    Set<String>? levels,
+    this.dailyGoal = 20,
+    this.newPerDay = 10,
+    this.lockEnabled = false,
+    this.lockEveryN = 1,
+    this.onboarded = false,
+    this.introSeen = false,
+    this.tts = true,
+    this.themeMode = ThemeMode.system,
+    this.online = true,
+    this.packBaseUrl = '',
+    this.reminders = true,
+    this.reminderHour = 20,
+    this.reminderMinute = 0,
+    this.goal = '',
+    this.examDay = '',
+    this.studyGroup = 'new',
+    this.widgetGroup = 'auto',
+    this.widgetMinutes = 0,
+  }) : levels = levels ?? {'A1', 'A2'};
+
+  factory AppSettings.fromJson(Map<String, dynamic> j) => AppSettings(
+    levels: {
+      ...(j['levels'] as List? ?? ['A1', 'A2']).cast<String>(),
+    },
+    dailyGoal: (j['dailyGoal'] ?? 20) as int,
+    newPerDay: (j['newPerDay'] ?? 10) as int,
+    lockEnabled: (j['lockEnabled'] ?? false) as bool,
+    lockEveryN: (j['lockEveryN'] ?? 1) as int,
+    onboarded: (j['onboarded'] ?? false) as bool,
+    introSeen: (j['introSeen'] ?? false) as bool,
+    tts: (j['tts'] ?? true) as bool,
+    themeMode: ThemeMode.values[(j['theme'] ?? 0) as int],
+    online: (j['online'] ?? true) as bool,
+    packBaseUrl: (j['packBaseUrl'] ?? '') as String,
+    reminders: (j['reminders'] ?? true) as bool,
+    reminderHour: (j['reminderHour'] ?? 20) as int,
+    reminderMinute: (j['reminderMinute'] ?? 0) as int,
+    goal: (j['goal'] ?? '') as String,
+    examDay: (j['examDay'] ?? '') as String,
+    studyGroup: (j['studyGroup'] ?? 'new') as String,
+    widgetGroup: (j['widgetGroup'] ?? 'auto') as String,
+    widgetMinutes: (j['widgetMinutes'] ?? 0) as int,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'levels': levels.toList(),
+    'dailyGoal': dailyGoal,
+    'newPerDay': newPerDay,
+    'lockEnabled': lockEnabled,
+    'lockEveryN': lockEveryN,
+    'onboarded': onboarded,
+    'introSeen': introSeen,
+    'tts': tts,
+    'theme': themeMode.index,
+    'online': online,
+    'packBaseUrl': packBaseUrl,
+    'reminders': reminders,
+    'reminderHour': reminderHour,
+    'reminderMinute': reminderMinute,
+    'goal': goal,
+    'examDay': examDay,
+    'studyGroup': studyGroup,
+    'widgetGroup': widgetGroup,
+    'widgetMinutes': widgetMinutes,
+  };
+}

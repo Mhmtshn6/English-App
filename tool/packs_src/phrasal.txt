@@ -1,0 +1,87 @@
+# id: phrasal | Phrasal Verbs | PHR | En sık kullanılan öbek fiiller
+wake up|uyanmak|phr|I wake up at seven.|Yedide uyanırım.
+get up|kalkmak (yataktan)|phr|What time do you get up?|Kaçta kalkarsın?
+turn on|açmak (cihaz)|phr|Turn on the light, please.|Işığı aç, lütfen.
+turn off|kapatmak (cihaz)|phr|Turn off your phone.|Telefonunu kapat.
+put on|giymek|phr|Put on your coat, it's cold.|Montunu giy, hava soğuk.
+take off|çıkarmak; havalanmak|phr|The plane took off on time.|Uçak zamanında kalktı.
+look for|aramak|phr|I'm looking for my keys.|Anahtarlarımı arıyorum.
+look after|bakmak, ilgilenmek|phr|Can you look after my cat?|Kedime bakabilir misin?
+look up|(sözlükte) bakmak|phr|Look up the word in a dictionary.|Kelimeye sözlükten bak.
+look into|araştırmak, incelemek|phr|The police are looking into the case.|Polis davayı inceliyor.
+pick up|almak (birini); kapmak|phr|I'll pick you up at six.|Seni altıda alırım.
+set up|kurmak|phr|They set up a new company.|Yeni bir şirket kurdular.
+carry on|devam etmek|phr|Carry on, I'm listening.|Devam et, dinliyorum.
+go on|devam etmek; olmak|phr|What's going on?|Neler oluyor?
+come back|geri gelmek|phr|When will you come back?|Ne zaman döneceksin?
+go out|dışarı çıkmak|phr|Let's go out tonight.|Bu akşam dışarı çıkalım.
+eat out|dışarıda yemek|phr|We eat out on Fridays.|Cuma günleri dışarıda yeriz.
+fill in|doldurmak (form)|phr|Fill in this form.|Bu formu doldur.
+figure out|çözmek, anlamak|phr|I can't figure out the answer.|Cevabı çözemiyorum.
+work out|spor yapmak; çözmek|phr|I work out three times a week.|Haftada üç kez spor yaparım.
+break down|bozulmak|phr|My car broke down.|Arabam bozuldu.
+break up|ayrılmak (ilişki)|phr|They broke up last month.|Geçen ay ayrıldılar.
+calm down|sakinleşmek|phr|Calm down, everything is fine.|Sakin ol, her şey yolunda.
+cheer up|neşelenmek|phr|Cheer up! It's not that bad.|Neşelen! O kadar kötü değil.
+check in|giriş yapmak (otel, uçuş)|phr|We checked in at the hotel.|Otele giriş yaptık.
+check out|çıkış yapmak; göz atmak|phr|Check out this video!|Şu videoya bir bak!
+cut down on|azaltmak|phr|I'm cutting down on sugar.|Şekeri azaltıyorum.
+drop off|bırakmak (birini bir yere)|phr|Drop me off at the station.|Beni istasyonda bırak.
+fall apart|dağılmak|phr|My old shoes are falling apart.|Eski ayakkabılarım dağılıyor.
+get back|geri dönmek; geri almak|phr|When did you get back?|Ne zaman döndün?
+get on|binmek|phr|Get on the bus.|Otobüse bin.
+get off|inmek|phr|Get off at the next stop.|Bir sonraki durakta in.
+get rid of|kurtulmak|phr|I want to get rid of these old clothes.|Bu eski kıyafetlerden kurtulmak istiyorum.
+give back|geri vermek|phr|Give me back my pen.|Kalemimi geri ver.
+go through|yaşamak (zorluk); gözden geçirmek|phr|She went through a hard time.|Zor bir dönem geçirdi.
+grow up|büyümek|phr|I grew up in Bursa.|Bursa'da büyüdüm.
+hang out|takılmak|phr|We hang out at the café.|Kafede takılırız.
+hang up|telefonu kapatmak|phr|Don't hang up!|Telefonu kapatma!
+hold on|beklemek (telefonda)|phr|Hold on a second.|Bir saniye bekle.
+keep up with|ayak uydurmak|phr|It's hard to keep up with technology.|Teknolojiye ayak uydurmak zor.
+let down|hayal kırıklığına uğratmak|phr|Don't let me down.|Beni hayal kırıklığına uğratma.
+make up|uydurmak; barışmak|phr|He made up an excuse.|Bir bahane uydurdu.
+make up for|telafi etmek|phr|I'll make up for it.|Bunu telafi edeceğim.
+move on|devam etmek, geride bırakmak|phr|It's time to move on.|Geride bırakma zamanı.
+pass away|vefat etmek|phr|His grandfather passed away.|Dedesi vefat etti.
+pay back|geri ödemek|phr|I'll pay you back tomorrow.|Sana yarın geri öderim.
+point out|belirtmek, işaret etmek|phr|She pointed out my mistake.|Hatamı belirtti.
+put away|kaldırmak, yerine koymak|phr|Put your toys away.|Oyuncaklarını kaldır.
+put up with|katlanmak|phr|I can't put up with this noise.|Bu gürültüye katlanamıyorum.
+run into|rastlamak|phr|I ran into an old friend.|Eski bir arkadaşa rastladım.
+set off|yola çıkmak|phr|We set off early in the morning.|Sabah erkenden yola çıktık.
+show off|hava atmak|phr|He likes to show off his car.|Arabasıyla hava atmayı sever.
+show up|gelmek, ortaya çıkmak|phr|He didn't show up.|Gelmedi.
+sort out|halletmek|phr|I'll sort it out.|Ben hallederim.
+stand out|göze çarpmak|phr|Her red dress stood out.|Kırmızı elbisesi göze çarpıyordu.
+take after|benzemek (aileden birine)|phr|She takes after her father.|Babasına çekmiş.
+take over|devralmak|phr|He took over the business.|İşi devraldı.
+take up|(hobiye) başlamak|phr|I took up yoga.|Yogaya başladım.
+throw away|atmak (çöpe)|phr|Don't throw away the box.|Kutuyu atma.
+try on|denemek (kıyafet)|phr|Can I try on these shoes?|Bu ayakkabıları deneyebilir miyim?
+turn up|sesini açmak; gelmek|phr|Turn up the music!|Müziğin sesini aç!
+watch out|dikkat etmek|phr|Watch out! A car!|Dikkat et! Araba!
+call off|iptal etmek|phr|They called off the meeting.|Toplantıyı iptal ettiler.
+count on|güvenmek|phr|You can count on me.|Bana güvenebilirsin.
+fall behind|geride kalmak|phr|Don't fall behind in class.|Derste geride kalma.
+get over|atlatmak|phr|She got over the flu.|Gribi atlattı.
+go off|çalmak (alarm); bozulmak|phr|My alarm didn't go off.|Alarmım çalmadı.
+hand in|teslim etmek|phr|Hand in your homework tomorrow.|Ödevini yarın teslim et.
+look down on|hor görmek|phr|Don't look down on others.|Başkalarını hor görme.
+look up to|örnek almak|phr|I look up to my mother.|Annemi örnek alırım.
+put out|söndürmek|phr|Firefighters put out the fire.|İtfaiyeciler yangını söndürdü.
+run out of|tükenmek|phr|We've run out of bread.|Ekmeğimiz bitti.
+settle down|yerleşmek, düzen kurmak|phr|They want to settle down and have kids.|Düzen kurup çocuk sahibi olmak istiyorlar.
+speak up|daha yüksek sesle konuşmak; fikrini söylemek|phr|Please speak up, I can't hear you.|Lütfen daha yüksek sesle konuş, duyamıyorum.
+think over|üzerinde düşünmek|phr|Let me think it over.|Biraz düşüneyim.
+turn into|dönüşmek|phr|The caterpillar turned into a butterfly.|Tırtıl kelebeğe dönüştü.
+turn out|ortaya çıkmak|phr|It turned out that he was right.|Haklı olduğu ortaya çıktı.
+back up|desteklemek; yedeklemek|phr|Back up your files.|Dosyalarını yedekle.
+bring about|neden olmak|phr|The internet brought about big changes.|İnternet büyük değişikliklere yol açtı.
+catch up|yetişmek, aradaki farkı kapatmak|phr|Go ahead, I'll catch up.|Sen git, ben yetişirim.
+end up|sonunda ... olmak|phr|We ended up staying home.|Sonunda evde kaldık.
+fit in|uyum sağlamak|phr|He doesn't fit in at school.|Okulda uyum sağlayamıyor.
+go over|gözden geçirmek|phr|Let's go over the plan again.|Planı tekrar gözden geçirelim.
+hold back|tutmak, engellemek|phr|Fear held him back.|Korku onu durdurdu.
+run away|kaçmak|phr|The dog ran away.|Köpek kaçtı.
+take on|üstlenmek|phr|She took on extra work.|Ek iş üstlendi.

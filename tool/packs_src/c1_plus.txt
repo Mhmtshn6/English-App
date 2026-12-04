@@ -1,0 +1,92 @@
+# id: c1_plus | C1 İleri Seviye | C1 | Akademik okuma ve ileri düzey ifade
+abundant|bol, bereketli|adj|The region has abundant water.|Bölgede bol su var.
+adverse|olumsuz, ters|adj|The drug has no adverse effects.|İlacın hiçbir olumsuz etkisi yok.
+arbitrary|keyfi|adj|The decision seemed arbitrary.|Karar keyfi görünüyordu.
+assertive|kendine güvenen, iddialı|adj|You need to be more assertive.|Daha kendinden emin olmalısın.
+coherent|tutarlı|adj|Write a coherent essay.|Tutarlı bir makale yaz.
+complacent|kayıtsız, rehavete kapılmış|adj|We can't afford to be complacent.|Rehavete kapılmayı göze alamayız.
+comprehensive|kapsamlı|adj|The guide is comprehensive.|Rehber kapsamlı.
+conspicuous|göze çarpan|adj|He felt conspicuous in his suit.|Takım elbisesiyle göze battığını hissetti.
+credible|inandırıcı|adj|Is the witness credible?|Tanık inandırıcı mı?
+diligent|çalışkan, gayretli|adj|She is a diligent student.|O gayretli bir öğrenci.
+elusive|yakalanması zor|adj|Success remained elusive.|Başarı ele geçmez kaldı.
+eminent|seçkin, ünlü|adj|He is an eminent scientist.|O seçkin bir bilim insanı.
+explicit|açık, net|adj|The instructions were explicit.|Talimatlar açıktı.
+implicit|örtük, üstü kapalı|adj|There was an implicit threat.|Üstü kapalı bir tehdit vardı.
+indispensable|vazgeçilmez|adj|She is indispensable to the team.|Ekip için vazgeçilmez.
+ingenious|dâhiyane|adj|What an ingenious idea!|Ne dâhiyane bir fikir!
+intricate|karmaşık, ince işçilikli|adj|The carpet has an intricate design.|Halının karmaşık bir deseni var.
+meagre|kıt, yetersiz|adj|They lived on a meagre income.|Kıt bir gelirle yaşadılar.
+negligible|önemsiz, ihmal edilebilir|adj|The difference is negligible.|Fark ihmal edilebilir.
+obscure|belirsiz, az bilinen|adj|The origin of the word is obscure.|Kelimenin kökeni belirsiz.
+ominous|uğursuz, tehditkâr|adj|There were ominous clouds in the sky.|Gökyüzünde uğursuz bulutlar vardı.
+prudent|ihtiyatlı, akıllıca|adj|It would be prudent to save money.|Para biriktirmek akıllıca olur.
+rigorous|titiz, sıkı|adj|The tests are rigorous.|Testler çok sıkı.
+scarce|kıt|adj|Food was scarce during the war.|Savaş sırasında yiyecek kıttı.
+superficial|yüzeysel|adj|His knowledge is superficial.|Bilgisi yüzeysel.
+tedious|bıktırıcı, sıkıcı|adj|The work is tedious.|İş bıktırıcı.
+viable|uygulanabilir|adj|Is the project commercially viable?|Proje ticari olarak uygulanabilir mi?
+volatile|değişken, uçucu|adj|The market is volatile.|Piyasa çok değişken.
+abolish|kaldırmak (yasa vb.)|v|Slavery was abolished long ago.|Kölelik uzun zaman önce kaldırıldı.
+allocate|tahsis etmek|v|Funds were allocated to education.|Eğitime fon ayrıldı.
+ascertain|kesin olarak öğrenmek|v|We need to ascertain the facts.|Gerçekleri kesinleştirmemiz gerek.
+augment|artırmak|v|He works nights to augment his income.|Gelirini artırmak için geceleri çalışıyor.
+circumvent|atlatmak, etrafından dolaşmak|v|They tried to circumvent the rules.|Kuralları atlatmaya çalıştılar.
+coincide|denk gelmek|v|My birthday coincides with the holiday.|Doğum günüm bayrama denk geliyor.
+compile|derlemek|v|She compiled a list of names.|Bir isim listesi derledi.
+comply|uymak|v|You must comply with the rules.|Kurallara uymalısın.
+constitute|oluşturmak|v|Women constitute half of the workforce.|Kadınlar iş gücünün yarısını oluşturuyor.
+curtail|kısıtlamak, kısmak|v|The government curtailed spending.|Hükümet harcamaları kıstı.
+deduce|sonuç çıkarmak|v|What can we deduce from this?|Bundan ne sonuç çıkarabiliriz?
+deem|saymak, addetmek|v|The film was deemed unsuitable for children.|Film çocuklar için uygunsuz sayıldı.
+depict|tasvir etmek|v|The painting depicts a battle.|Tablo bir savaşı tasvir ediyor.
+deviate|sapmak|v|Don't deviate from the plan.|Plandan sapma.
+diminish|azalmak, azaltmak|v|His influence has diminished.|Etkisi azaldı.
+disrupt|aksatmak, bozmak|v|The strike disrupted flights.|Grev uçuşları aksattı.
+endorse|desteklemek, onaylamak|v|The doctor endorsed the product.|Doktor ürünü destekledi.
+enhance|geliştirmek, artırmak|v|Music can enhance learning.|Müzik öğrenmeyi güçlendirebilir.
+facilitate|kolaylaştırmak|v|Technology facilitates communication.|Teknoloji iletişimi kolaylaştırır.
+foster|teşvik etmek, beslemek|v|We want to foster creativity.|Yaratıcılığı teşvik etmek istiyoruz.
+hamper|engellemek|v|Rain hampered the search.|Yağmur aramayı engelledi.
+impede|engel olmak|v|Nothing should impede progress.|Hiçbir şey ilerlemeyi engellememeli.
+infer|çıkarım yapmak|v|What can you infer from the text?|Metinden ne çıkarım yapabilirsin?
+inhibit|engellemek, bastırmak|v|Fear can inhibit learning.|Korku öğrenmeyi engelleyebilir.
+manipulate|manipüle etmek|v|He manipulated the data.|Verileri manipüle etti.
+neglect|ihmal etmek|v|Don't neglect your health.|Sağlığını ihmal etme.
+nurture|beslemek, yetiştirmek|v|Parents nurture their children.|Ebeveynler çocuklarını yetiştirir.
+outweigh|ağır basmak|v|The benefits outweigh the risks.|Faydalar risklerden ağır basıyor.
+perpetuate|sürdürmek, kalıcı kılmak|v|Media can perpetuate stereotypes.|Medya kalıp yargıları sürdürebilir.
+precede|önce gelmek|v|A storm preceded the flood.|Seli bir fırtına önceledi.
+refute|çürütmek|v|He refuted the claims.|İddiaları çürüttü.
+reinforce|güçlendirmek|v|Practice reinforces learning.|Pratik öğrenmeyi pekiştirir.
+scrutinize|dikkatle incelemek|v|The lawyer scrutinized the contract.|Avukat sözleşmeyi dikkatle inceledi.
+speculate|spekülasyon yapmak, tahmin yürütmek|v|We can only speculate.|Ancak tahmin yürütebiliriz.
+stipulate|şart koşmak|v|The contract stipulates a deadline.|Sözleşme bir son tarih şart koşuyor.
+supersede|yerini almak|v|The new law supersedes the old one.|Yeni yasa eskisinin yerini alıyor.
+undermine|zayıflatmak, baltalamak|v|Rumours undermined his reputation.|Söylentiler itibarını zedeledi.
+withstand|dayanmak|v|The building can withstand earthquakes.|Bina depremlere dayanabilir.
+adversity|zorluk, sıkıntı|n|She showed courage in adversity.|Zorluk karşısında cesaret gösterdi.
+anomaly|anomali, sapma|n|The result is an anomaly.|Sonuç bir anomali.
+caveat|uyarı, çekince|n|There's one caveat.|Bir çekince var.
+consensus|uzlaşı|n|There is no consensus on the issue.|Konuda uzlaşı yok.
+dilemma|ikilem|n|I'm in a dilemma.|İkilem içindeyim.
+discretion|takdir yetkisi; ağzı sıkılık|n|Use your discretion.|Kendi takdirini kullan.
+disparity|eşitsizlik, fark|n|There is a disparity in wages.|Ücretlerde eşitsizlik var.
+hierarchy|hiyerarşi|n|The company has a strict hierarchy.|Şirkette katı bir hiyerarşi var.
+incentive|teşvik|n|There is no incentive to save.|Tasarruf için hiçbir teşvik yok.
+integrity|dürüstlük|n|She is a woman of integrity.|O dürüst bir kadın.
+leverage|kaldıraç, nüfuz|n|We have no leverage.|Elimizde hiçbir koz yok.
+paradox|paradoks|n|It's a strange paradox.|Garip bir paradoks.
+premise|öncül, varsayım|n|The argument is based on a false premise.|Argüman yanlış bir varsayıma dayanıyor.
+prerequisite|ön koşul|n|Experience is a prerequisite for the job.|Deneyim iş için ön koşul.
+rationale|gerekçe|n|What's the rationale behind it?|Bunun gerekçesi ne?
+repercussion|yankı, sonuç|n|The decision had serious repercussions.|Kararın ciddi yankıları oldu.
+setback|aksilik, gerileme|n|We had a minor setback.|Küçük bir aksilik yaşadık.
+stance|tutum|n|What's your stance on this issue?|Bu konudaki tutumun ne?
+threshold|eşik|n|We are on the threshold of a new era.|Yeni bir çağın eşiğindeyiz.
+arguably|tartışmasız denebilir ki|adv|He is arguably the best player.|Belki de en iyi oyuncu o.
+inherently|doğası gereği|adv|Nothing is inherently good or bad.|Hiçbir şey doğası gereği iyi ya da kötü değildir.
+notably|özellikle, dikkat çekici şekilde|adv|Some countries, notably Japan, have old populations.|Bazı ülkelerin, özellikle Japonya'nın, nüfusu yaşlı.
+predominantly|ağırlıklı olarak|adv|The area is predominantly rural.|Bölge ağırlıklı olarak kırsal.
+seemingly|görünüşe göre|adv|It was a seemingly simple question.|Görünüşte basit bir soruydu.
+henceforth|bundan böyle|adv|Henceforth, the office will open at nine.|Bundan böyle ofis dokuzda açılacak.

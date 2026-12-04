@@ -1,0 +1,55 @@
+workflows:
+  ios:
+    name: Bi Bak iOS
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    integrations:
+      app_store_connect: KanliHan # Codemagic'teki App Store Connect API anahtarının adı
+    environment:
+      groups:
+        - signing # CERTIFICATE_KEY_B64 (dağıtım sertifikasının özel anahtarı, base64)
+      vars:
+        APP_ID: com.mehmetsahin.english
+        # App Store Connect > Uygulama > Genel Bilgiler > Apple ID (sayı)
+        APP_STORE_APPLE_ID: 6842641599
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Flutter paketleri
+        script: flutter pub get
+
+      - name: Widget hedefini ekle (WordWidget)
+        script: |
+          gem list -i xcodeproj >/dev/null || gem install xcodeproj --no-document
+          ruby ios/scripts/add_widget_target.rb
+          xcodebuild -list -project ios/Runner.xcodeproj
+
+      - name: İmza dosyaları (uygulama + widget)
+        script: |
+          keychain initialize
+          echo "$CERTIFICATE_KEY_B64" | base64 --decode > /tmp/cert_key
+          app-store-connect fetch-signing-files "$APP_ID" \
+            --type IOS_APP_STORE --certificate-key @file:/tmp/cert_key --create
+          app-store-connect fetch-signing-files "$APP_ID.WordWidget" \
+            --type IOS_APP_STORE --certificate-key @file:/tmp/cert_key --create
+          keychain add-certificates
+          xcode-project use-profiles --project ios/Runner.xcodeproj
+
+      - name: IPA derle
+        script: |
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          flutter build ipa --release \
+            --build-number=$((LATEST + 1)) \
+            --obfuscate --split-debug-info=build/symbols \
+            --export-options-plist=/Users/builder/export_options.plist
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - build/symbols/**
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false # dahili test inceleme beklemez

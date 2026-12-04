@@ -1,0 +1,296 @@
+# id: a2_2 | A2 Günlük Hayat 2 | A2 | Ev, şehir, alışveriş, beden ve gündelik işler için temel kelimeler
+address book|adres defteri|n|I wrote her number in my address book.|Numarasını adres defterime yazdım.
+adult|yetişkin|n|Tickets are ten euros for adults.|Biletler yetişkinler için on avro.
+afternoon|öğleden sonra|n|I usually sleep in the afternoon.|Genellikle öğleden sonra uyurum.
+age|yaş|n|What is your age?|Kaç yaşındasın?
+ago|önce (zaman)|adv|I met him two years ago.|Onunla iki yıl önce tanıştım.
+alarm clock|çalar saat|n|My alarm clock didn't ring today.|Çalar saatim bugün çalmadı.
+alive|canlı, hayatta|adj|The fish is still alive.|Balık hâlâ canlı.
+among|arasında (çok kişi/şey)|prep|She is popular among students.|Öğrenciler arasında popüler.
+amount|miktar|n|Add a small amount of salt.|Az miktarda tuz ekle.
+ankle|ayak bileği|n|I hurt my ankle while running.|Koşarken ayak bileğimi incittim.
+anywhere|herhangi bir yer(de)|adv|You can sit anywhere.|İstediğin yere oturabilirsin.
+area|bölge, alan|n|This area is very quiet at night.|Bu bölge geceleri çok sessiz.
+arm|kol|n|He broke his arm last summer.|Geçen yaz kolunu kırdı.
+arrival|varış, geliş|n|Our arrival time is 6 p.m.|Varış saatimiz akşam 6.
+asleep|uykuda|adj|The baby is asleep.|Bebek uyuyor.
+aunt|teyze, hala, yenge|n|My aunt lives in Izmir.|Teyzem İzmir'de yaşıyor.
+autumn|sonbahar|n|Leaves fall in autumn.|Sonbaharda yapraklar düşer.
+awake|uyanık|adj|Are you still awake?|Hâlâ uyanık mısın?
+back|sırt; arka|n|My back hurts.|Sırtım ağrıyor.
+bake|(fırında) pişirmek|v|My mother bakes bread every Sunday.|Annem her pazar ekmek pişirir.
+bakery|fırın, pastane|n|I buy bread from the bakery.|Ekmeği fırından alırım.
+balcony|balkon|n|We drink tea on the balcony.|Balkonda çay içeriz.
+bank account|banka hesabı|n|I opened a bank account.|Bir banka hesabı açtım.
+basement|bodrum|n|We keep old things in the basement.|Eski eşyaları bodrumda tutarız.
+bath|banyo (küvet), banyo yapma|n|I take a hot bath in the evening.|Akşamları sıcak bir banyo yaparım.
+battery|pil, batarya|n|My phone battery is low.|Telefonumun şarjı az.
+beach|plaj, sahil|n|Let's go to the beach.|Hadi plaja gidelim.
+beard|sakal|n|My father has a grey beard.|Babamın kır sakalı var.
+bedroom|yatak odası|n|The flat has two bedrooms.|Dairede iki yatak odası var.
+belt|kemer|n|These trousers need a belt.|Bu pantolona kemer lazım.
+bicycle|bisiklet|n|I ride my bicycle to school.|Okula bisikletle giderim.
+birth|doğum|n|What is your date of birth?|Doğum tarihiniz nedir?
+blanket|battaniye|n|Can I have another blanket?|Bir battaniye daha alabilir miyim?
+blood|kan|n|He gave blood at the hospital.|Hastanede kan verdi.
+boil|kaynatmak, kaynamak|v|Boil the water first.|Önce suyu kaynat.
+bone|kemik|n|The dog is eating a bone.|Köpek bir kemik yiyor.
+boss|patron, amir|n|My boss is very kind.|Patronum çok kibar.
+bottle|şişe|n|A bottle of water, please.|Bir şişe su, lütfen.
+bottom|alt, dip|n|The keys are at the bottom of my bag.|Anahtarlar çantamın dibinde.
+bowl|kase|n|I eat a bowl of soup every day.|Her gün bir kase çorba içerim.
+brush|fırçalamak|v|Brush your teeth before bed.|Yatmadan önce dişlerini fırçala.
+bucket|kova|n|Fill the bucket with water.|Kovayı suyla doldur.
+building|bina|n|They work in a tall building.|Yüksek bir binada çalışıyorlar.
+burn|yakmak, yanmak|v|Be careful, you'll burn your hand.|Dikkat et, elini yakacaksın.
+button|düğme|n|Press the green button.|Yeşil düğmeye bas.
+cake|pasta, kek|n|She made a chocolate cake.|Çikolatalı bir pasta yaptı.
+camera|fotoğraf makinesi, kamera|n|I forgot my camera at home.|Fotoğraf makinemi evde unuttum.
+candle|mum|n|She lit a candle.|Bir mum yaktı.
+capital|başkent|n|Ankara is the capital of Turkey.|Ankara Türkiye'nin başkentidir.
+carpet|halı|n|The carpet is very old.|Halı çok eski.
+cash|nakit|n|Can I pay in cash?|Nakit ödeyebilir miyim?
+ceiling|tavan|n|There is a spider on the ceiling.|Tavanda bir örümcek var.
+centre|merkez|n|The hotel is in the city centre.|Otel şehir merkezinde.
+changing room|soyunma kabini, deneme kabini|n|The changing rooms are over there.|Deneme kabinleri şurada.
+cheek|yanak|n|She kissed him on the cheek.|Onu yanağından öptü.
+cheese|peynir|n|I like white cheese for breakfast.|Kahvaltıda beyaz peynir severim.
+chest|göğüs|n|I have a pain in my chest.|Göğsümde bir ağrı var.
+chicken|tavuk|n|We had chicken and rice.|Tavuk ve pilav yedik.
+chin|çene|n|He has a scar on his chin.|Çenesinde bir yara izi var.
+church|kilise|n|There is an old church in the village.|Köyde eski bir kilise var.
+cinema|sinema|n|Let's go to the cinema tonight.|Bu akşam sinemaya gidelim.
+coast|kıyı, sahil|n|They live on the coast.|Kıyıda yaşıyorlar.
+coat|palto, mont|n|Take your coat, it's cold.|Montunu al, hava soğuk.
+coin|madeni para|n|I need a coin for the machine.|Makine için bozuk paraya ihtiyacım var.
+collect|toplamak, biriktirmek|v|He collects old stamps.|Eski pulları biriktirir.
+corner|köşe|n|The shop is on the corner.|Dükkan köşede.
+cotton|pamuk|n|This shirt is made of cotton.|Bu gömlek pamuktan yapılmış.
+cough|öksürmek|v|He coughed all night.|Bütün gece öksürdü.
+count|saymak|v|Can you count to ten in English?|İngilizce ona kadar sayabilir misin?
+country|ülke|n|Which country are you from?|Hangi ülkedensin?
+countryside|kırsal kesim, taşra|n|We spent the weekend in the countryside.|Hafta sonunu kırsalda geçirdik.
+couple|çift; birkaç|n|A young couple lives next door.|Yan dairede genç bir çift oturuyor.
+cousin|kuzen|n|My cousin is my best friend.|Kuzenim en iyi arkadaşım.
+cross|karşıya geçmek|v|Look both ways before you cross.|Karşıya geçmeden önce iki yana bak.
+cup|fincan, bardak|n|Would you like a cup of tea?|Bir fincan çay ister misin?
+cupboard|dolap|n|The plates are in the cupboard.|Tabaklar dolapta.
+cut|kesmek|v|Cut the bread, please.|Ekmeği kes lütfen.
+daughter|kız evlat|n|Their daughter is five years old.|Kızları beş yaşında.
+dark|karanlık; koyu|adj|It gets dark early in winter.|Kışın hava erken kararır.
+date|tarih|n|What's the date today?|Bugün ayın kaçı?
+deep|derin|adj|The lake is very deep.|Göl çok derin.
+dentist|diş hekimi|n|I have to go to the dentist.|Dişçiye gitmem lazım.
+desk|çalışma masası, sıra|n|My desk is near the window.|Masam pencerenin yanında.
+dictionary|sözlük|n|Look the word up in a dictionary.|Kelimeye sözlükten bak.
+dinner|akşam yemeği|n|Dinner is ready!|Akşam yemeği hazır!
+dish|tabak; yemek|n|Pasta is my favourite dish.|Makarna en sevdiğim yemek.
+doctor|doktor|n|You should see a doctor.|Bir doktora görünmelisin.
+download|indirmek|v|I downloaded the app.|Uygulamayı indirdim.
+downstairs|alt kat(ta)|adv|The kitchen is downstairs.|Mutfak alt katta.
+dress|elbise|n|She bought a red dress.|Kırmızı bir elbise aldı.
+driver|sürücü, şoför|n|The bus driver was very friendly.|Otobüs şoförü çok güler yüzlüydü.
+dry|kuru|adj|My skin is very dry.|Cildim çok kuru.
+ear|kulak|n|My ears hurt on the plane.|Uçakta kulaklarım ağrıdı.
+east|doğu|n|The sun rises in the east.|Güneş doğudan doğar.
+elbow|dirsek|n|I hit my elbow on the door.|Dirseğimi kapıya çarptım.
+electricity|elektrik|n|The electricity went off.|Elektrik kesildi.
+elevator|asansör|n|Take the elevator to the fifth floor.|Beşinci kata asansörle çık.
+envelope|zarf|n|Put the letter in the envelope.|Mektubu zarfa koy.
+exam|sınav|n|I passed my English exam.|İngilizce sınavımı geçtim.
+exercise|egzersiz yapmak|v|I exercise three times a week.|Haftada üç kez egzersiz yaparım.
+exit|çıkış|n|Where is the exit?|Çıkış nerede?
+face|yüz|n|Wash your face with cold water.|Yüzünü soğuk suyla yıka.
+factory|fabrika|n|My uncle works in a factory.|Amcam bir fabrikada çalışıyor.
+farm|çiftlik|n|They keep cows on their farm.|Çiftliklerinde inek besliyorlar.
+fever|ateş (hastalık)|n|The child has a high fever.|Çocuğun ateşi yüksek.
+field|tarla; alan|n|The cows are in the field.|İnekler tarlada.
+finger|parmak|n|I cut my finger.|Parmağımı kestim.
+fire|ateş, yangın|n|The firefighters put out the fire.|İtfaiyeciler yangını söndürdü.
+floor|zemin; kat|n|We live on the third floor.|Üçüncü katta oturuyoruz.
+fog|sis|n|There is thick fog this morning.|Bu sabah yoğun sis var.
+fold|katlamak|v|Fold the towels, please.|Havluları katla lütfen.
+foot|ayak|n|My left foot hurts.|Sol ayağım ağrıyor.
+foreign|yabancı|adj|Do you speak any foreign languages?|Hiç yabancı dil konuşuyor musun?
+fork|çatal|n|Can I have a fork, please?|Bir çatal alabilir miyim?
+fridge|buzdolabı|n|Put the milk in the fridge.|Sütü buzdolabına koy.
+fruit|meyve|n|I eat fruit every day.|Her gün meyve yerim.
+fry|kızartmak|v|Fry the eggs in a little oil.|Yumurtaları az yağda kızart.
+full|dolu; tok|adj|The bus was full.|Otobüs doluydu.
+furniture|mobilya|n|We bought new furniture.|Yeni mobilya aldık.
+garage|garaj|n|The car is in the garage.|Araba garajda.
+garden|bahçe|n|We grow tomatoes in our garden.|Bahçemizde domates yetiştiriyoruz.
+glass|bardak; cam|n|Can I have a glass of water?|Bir bardak su alabilir miyim?
+glasses|gözlük|n|I can't read without my glasses.|Gözlüğüm olmadan okuyamam.
+glove|eldiven|n|Wear gloves, it's freezing.|Eldiven giy, hava buz gibi.
+grandparent|büyükanne/büyükbaba|n|I visit my grandparents every summer.|Her yaz büyükannemle büyükbabamı ziyaret ederim.
+grass|çimen|n|Don't walk on the grass.|Çimlere basmayın.
+ground|yer, zemin|n|He sat on the ground.|Yere oturdu.
+guitar|gitar|n|She plays the guitar very well.|Çok iyi gitar çalar.
+hair|saç|n|She has long black hair.|Uzun siyah saçları var.
+haircut|saç kesimi, tıraş|n|I need a haircut.|Saçımı kestirmem lazım.
+half|yarım, yarı|n|Half of the class was absent.|Sınıfın yarısı yoktu.
+hall|salon; koridor|n|The meeting is in the main hall.|Toplantı ana salonda.
+hang|asmak|v|Hang your coat on the hook.|Montunu askıya as.
+heart|kalp|n|My heart was beating fast.|Kalbim hızlı çarpıyordu.
+heat|ısı, sıcaklık|n|I can't stand this heat.|Bu sıcağa dayanamıyorum.
+height|boy, yükseklik|n|What is your height?|Boyun kaç?
+hill|tepe|n|Their house is on a hill.|Evleri bir tepenin üstünde.
+hobby|hobi|n|My hobby is painting.|Hobim resim yapmak.
+hole|delik|n|There is a hole in my sock.|Çorabımda bir delik var.
+homework|ev ödevi|n|Did you finish your homework?|Ödevini bitirdin mi?
+horse|at|n|She can ride a horse.|At binebiliyor.
+ice|buz|n|Do you want ice in your drink?|İçeceğine buz ister misin?
+illness|hastalık|n|He missed school because of illness.|Hastalık yüzünden okula gidemedi.
+island|ada|n|We spent a week on an island.|Bir adada bir hafta geçirdik.
+jacket|ceket|n|This jacket is too small.|Bu ceket çok küçük.
+jam|reçel; trafik sıkışıklığı|n|I put jam on my bread.|Ekmeğime reçel sürdüm.
+jewellery|mücevher, takı|n|She doesn't wear much jewellery.|Pek takı takmaz.
+joke|şaka, fıkra|n|He told a funny joke.|Komik bir fıkra anlattı.
+juice|meyve suyu|n|I'll have an orange juice.|Bir portakal suyu alayım.
+key|anahtar|n|I lost my keys again.|Anahtarlarımı yine kaybettim.
+knee|diz|n|He fell and hurt his knee.|Düştü ve dizini incitti.
+knife|bıçak|n|This knife is very sharp.|Bu bıçak çok keskin.
+knock|(kapı) çalmak, vurmak|v|Someone is knocking at the door.|Biri kapıyı çalıyor.
+lake|göl|n|We swam in the lake.|Gölde yüzdük.
+lamp|lamba|n|Turn on the lamp, please.|Lambayı aç lütfen.
+land|inmek (uçak)|v|The plane landed safely.|Uçak güvenle indi.
+language|dil|n|English is a global language.|İngilizce küresel bir dildir.
+laundry|çamaşır|n|I do the laundry on Saturdays.|Cumartesileri çamaşır yıkarım.
+leaf|yaprak|n|A leaf fell on my head.|Başıma bir yaprak düştü.
+leg|bacak|n|My legs are tired after the walk.|Yürüyüşten sonra bacaklarım yorgun.
+lemon|limon|n|Add some lemon to the salad.|Salataya biraz limon ekle.
+lesson|ders|n|Our first lesson is maths.|İlk dersimiz matematik.
+library|kütüphane|n|I study in the library.|Kütüphanede ders çalışırım.
+lift|kaldırmak|v|This box is too heavy to lift.|Bu kutu kaldırılamayacak kadar ağır.
+light|hafif; açık (renk)|adj|My bag is very light.|Çantam çok hafif.
+lip|dudak|n|My lips are dry.|Dudaklarım kuru.
+lock|kilitlemek|v|Did you lock the door?|Kapıyı kilitledin mi?
+lunch|öğle yemeği|n|Let's have lunch together.|Birlikte öğle yemeği yiyelim.
+machine|makine|n|The coffee machine is broken.|Kahve makinesi bozuk.
+map|harita|n|Can you show me on the map?|Bana haritada gösterebilir misin?
+market|pazar, market|n|We buy vegetables at the market.|Sebzeleri pazardan alırız.
+match|maç|n|Did you watch the match last night?|Dün akşamki maçı izledin mi?
+meat|et|n|I don't eat meat.|Et yemem.
+medicine|ilaç|n|Take this medicine twice a day.|Bu ilacı günde iki kez al.
+middle|orta|n|Stand in the middle of the room.|Odanın ortasında dur.
+mirror|ayna|n|She looked in the mirror.|Aynaya baktı.
+mix|karıştırmak|v|Mix the flour and the eggs.|Unu ve yumurtaları karıştır.
+moon|ay (gök cismi)|n|The moon is bright tonight.|Bu gece ay çok parlak.
+mountain|dağ|n|They climbed the mountain.|Dağa tırmandılar.
+mouth|ağız|n|Don't speak with your mouth full.|Ağzın doluyken konuşma.
+museum|müze|n|The museum is closed on Mondays.|Müze pazartesileri kapalı.
+nail|tırnak; çivi|n|Don't bite your nails.|Tırnaklarını yeme.
+narrow|dar|adj|The streets are very narrow.|Sokaklar çok dar.
+neck|boyun|n|I have a pain in my neck.|Boynumda ağrı var.
+nephew|erkek yeğen|n|My nephew is starting school.|Yeğenim okula başlıyor.
+niece|kız yeğen|n|My niece loves drawing.|Kız yeğenim resim yapmayı çok sever.
+north|kuzey|n|It's colder in the north.|Kuzeyde hava daha soğuk.
+nose|burun|n|My nose is running.|Burnum akıyor.
+nurse|hemşire|n|The nurse checked my blood pressure.|Hemşire tansiyonumu ölçtü.
+ocean|okyanus|n|The Pacific is the largest ocean.|Pasifik en büyük okyanustur.
+office|ofis, büro|n|She is in her office.|Ofisinde.
+oil|yağ; petrol|n|Cook it in olive oil.|Zeytinyağında pişir.
+onion|soğan|n|Chop two onions.|İki soğan doğra.
+outside|dışarı(da)|adv|Let's eat outside.|Dışarıda yiyelim.
+oven|fırın|n|Put the cake in the oven.|Keki fırına koy.
+pack|(bavul) hazırlamak|v|Have you packed your suitcase?|Bavulunu hazırladın mı?
+page|sayfa|n|Open your books at page ten.|Kitaplarınızı onuncu sayfada açın.
+paint|boyamak; resim yapmak|v|We painted the walls white.|Duvarları beyaza boyadık.
+pair|çift|n|I need a new pair of shoes.|Yeni bir çift ayakkabıya ihtiyacım var.
+parent|ebeveyn|n|My parents are retired.|Annemle babam emekli.
+park|park etmek|v|You can't park here.|Buraya park edemezsin.
+passport|pasaport|n|Don't forget your passport.|Pasaportunu unutma.
+path|patika, yol|n|Follow the path to the lake.|Göle giden patikayı takip et.
+pen|tükenmez kalem|n|Can I borrow your pen?|Kalemini ödünç alabilir miyim?
+pepper|biber|n|Add salt and pepper.|Tuz ve karabiber ekle.
+pharmacy|eczane|n|Is there a pharmacy near here?|Yakınlarda eczane var mı?
+photograph|fotoğraf|n|This is a photograph of my family.|Bu ailemin bir fotoğrafı.
+pillow|yastık|n|I need a softer pillow.|Daha yumuşak bir yastığa ihtiyacım var.
+plant|bitki|n|Water the plants every day.|Bitkileri her gün sula.
+plate|tabak|n|Put the plates on the table.|Tabakları masaya koy.
+platform|peron|n|The train leaves from platform 3.|Tren 3. perondan kalkıyor.
+pocket|cep|n|My phone is in my pocket.|Telefonum cebimde.
+police|polis|n|Call the police!|Polisi ara!
+pool|havuz|n|The hotel has a big pool.|Otelin büyük bir havuzu var.
+post office|postane|n|Where is the post office?|Postane nerede?
+pot|tencere; saksı|n|Put the pot on the stove.|Tencereyi ocağa koy.
+potato|patates|n|I peeled the potatoes for dinner.|Akşam yemeği için patatesleri soydum.
+present|hediye|n|Thank you for the present.|Hediye için teşekkürler.
+prize|ödül|n|He won first prize.|Birincilik ödülünü kazandı.
+pull over|kenara çekmek (araç)|phr|The police told him to pull over.|Polis ona kenara çekmesini söyledi.
+queue|kuyruk, sıra|n|There was a long queue at the bank.|Bankada uzun bir kuyruk vardı.
+railway|demiryolu|n|The railway station is near the port.|Tren istasyonu limanın yakınında.
+receipt|fiş, makbuz|n|Can I have a receipt, please?|Fiş alabilir miyim lütfen?
+recipe|yemek tarifi|n|Can you give me the recipe?|Bana tarifi verir misin?
+relax|dinlenmek, rahatlamak|v|I just want to relax this weekend.|Bu hafta sonu sadece dinlenmek istiyorum.
+repair|tamir etmek|v|He repaired my bike.|Bisikletimi tamir etti.
+restaurant|restoran|n|We had dinner at a fish restaurant.|Bir balık restoranında akşam yemeği yedik.
+rice|pirinç, pilav|n|We eat rice with chicken.|Pilavı tavukla yeriz.
+ring|yüzük|n|He gave her a gold ring.|Ona altın bir yüzük verdi.
+river|nehir|n|The river runs through the city.|Nehir şehrin içinden geçiyor.
+road|yol|n|The road was icy.|Yol buzluydu.
+roof|çatı|n|There's a cat on the roof.|Çatıda bir kedi var.
+rubbish|çöp|n|Take the rubbish out, please.|Çöpü dışarı çıkar lütfen.
+salt|tuz|n|Pass me the salt, please.|Tuzu uzatır mısın lütfen?
+sand|kum|n|The children played in the sand.|Çocuklar kumda oynadı.
+sandwich|sandviç|n|I had a cheese sandwich.|Peynirli bir sandviç yedim.
+scarf|atkı, eşarp|n|She wore a wool scarf.|Yün bir atkı taktı.
+season|mevsim|n|Spring is my favourite season.|İlkbahar en sevdiğim mevsim.
+seat|koltuk, yer|n|Is this seat free?|Bu koltuk boş mu?
+shirt|gömlek|n|He ironed his shirt.|Gömleğini ütüledi.
+shoulder|omuz|n|She put her hand on my shoulder.|Elini omzuma koydu.
+shower|duş|n|I take a shower every morning.|Her sabah duş alırım.
+sick|hasta|adj|I feel sick today.|Bugün kendimi hasta hissediyorum.
+sign|tabela, işaret|n|Read the sign on the door.|Kapıdaki tabelayı oku.
+sink|lavabo, eviye|n|The dishes are in the sink.|Bulaşıklar lavaboda.
+skin|deri, cilt|n|Protect your skin from the sun.|Cildini güneşten koru.
+skirt|etek|n|She wore a long skirt.|Uzun bir etek giydi.
+sky|gökyüzü|n|The sky is clear today.|Bugün gökyüzü açık.
+smell|kokmak; koklamak|v|The soup smells delicious.|Çorba çok güzel kokuyor.
+soap|sabun|n|Wash your hands with soap.|Ellerini sabunla yıka.
+sock|çorap|n|I can't find my other sock.|Diğer çorabımı bulamıyorum.
+sofa|kanepe|n|He fell asleep on the sofa.|Kanepede uyuyakaldı.
+son|oğul|n|Their son is a doctor.|Oğulları doktor.
+soup|çorba|n|Lentil soup is very popular in Turkey.|Mercimek çorbası Türkiye'de çok sevilir.
+south|güney|n|They live in the south of France.|Fransa'nın güneyinde yaşıyorlar.
+spoon|kaşık|n|I need a spoon for my soup.|Çorbam için bir kaşık lazım.
+spring|ilkbahar|n|Flowers bloom in spring.|Çiçekler ilkbaharda açar.
+square|meydan; kare|n|We met in the main square.|Ana meydanda buluştuk.
+stairs|merdiven|n|Take the stairs, the lift is broken.|Merdiveni kullan, asansör bozuk.
+stamp|pul|n|I need a stamp for this letter.|Bu mektup için bir pula ihtiyacım var.
+station|istasyon|n|I'll meet you at the station.|Seninle istasyonda buluşurum.
+stomach|mide, karın|n|My stomach hurts.|Midem ağrıyor.
+storm|fırtına|n|The storm damaged many trees.|Fırtına birçok ağaca zarar verdi.
+sugar|şeker|n|No sugar in my coffee, please.|Kahveme şeker koymayın lütfen.
+suitcase|bavul|n|My suitcase is too heavy.|Bavulum çok ağır.
+summer|yaz|n|We go to the beach in summer.|Yazın plaja gideriz.
+supermarket|süpermarket|n|I need to go to the supermarket.|Süpermarkete gitmem lazım.
+sweater|kazak|n|Put on a sweater, it's cold.|Bir kazak giy, hava soğuk.
+swim|yüzmek|v|Can you swim?|Yüzebilir misin?
+tail|kuyruk|n|The dog wagged its tail.|Köpek kuyruğunu salladı.
+taxi|taksi|n|Let's take a taxi.|Taksiye binelim.
+tent|çadır|n|We slept in a tent.|Çadırda uyuduk.
+throat|boğaz|n|I have a sore throat.|Boğazım ağrıyor.
+toe|ayak parmağı|n|I hurt my toe.|Ayak parmağımı incittim.
+toilet|tuvalet|n|Where is the toilet?|Tuvalet nerede?
+tooth|diş|n|I have a bad tooth.|Çürük bir dişim var.
+top|üst, tepe|n|Write your name at the top.|Adını en üste yaz.
+towel|havlu|n|Can I have a clean towel?|Temiz bir havlu alabilir miyim?
+tower|kule|n|We climbed the Galata Tower.|Galata Kulesi'ne çıktık.
+toy|oyuncak|n|The children are playing with their toys.|Çocuklar oyuncaklarıyla oynuyor.
+trousers|pantolon|n|These trousers are too long.|Bu pantolon çok uzun.
+umbrella|şemsiye|n|Take an umbrella, it might rain.|Şemsiye al, yağmur yağabilir.
+uncle|amca, dayı|n|My uncle has a small shop.|Amcamın küçük bir dükkanı var.
+upstairs|üst kat(ta)|adv|The bathroom is upstairs.|Banyo üst katta.
+vegetable|sebze|n|Eat more vegetables.|Daha çok sebze ye.
+wall|duvar|n|There is a clock on the wall.|Duvarda bir saat var.
+wallet|cüzdan|n|I left my wallet at home.|Cüzdanımı evde unuttum.
+west|batı|n|The sun sets in the west.|Güneş batıdan batar.
+wet|ıslak|adj|My shoes are wet.|Ayakkabılarım ıslak.
+wide|geniş|adj|The river is very wide here.|Nehir burada çok geniş.
+wind|rüzgâr|n|The wind is very strong today.|Bugün rüzgâr çok sert.
+winter|kış|n|It snows a lot in winter.|Kışın çok kar yağar.
+wood|tahta, odun; koru|n|The table is made of wood.|Masa tahtadan yapılmış.
+wool|yün|n|This sweater is made of wool.|Bu kazak yünden.
+wrist|el bileği|n|She wears a watch on her wrist.|Bileğinde bir saat takıyor.
