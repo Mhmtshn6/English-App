@@ -42,6 +42,8 @@ class LockBridge {
     required int goal,
     int intervalMinutes = 0,
     int ghostVitality = 100,
+    int widgetField = 0x17337C,
+    int widgetAccent = 0x7FD6D6,
     String? lastActiveDay,
   }) async {
     if (!widgetSupported) return;
@@ -66,6 +68,8 @@ class LockBridge {
       // Yeni sıra geldi: widget sıranın başındaki kelimeden başlasın.
       await HomeWidget.saveWidgetData<int>('widget_offset', 0);
       await HomeWidget.saveWidgetData<int>('ghost_vitality', ghostVitality);
+      await HomeWidget.saveWidgetData<int>('widget_field', widgetField);
+      await HomeWidget.saveWidgetData<int>('widget_accent', widgetAccent);
       if (lastActiveDay != null) {
         await HomeWidget.saveWidgetData<String>(
           'last_active_day',

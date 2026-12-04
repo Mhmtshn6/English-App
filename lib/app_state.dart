@@ -12,6 +12,7 @@ import 'logic/groups.dart';
 import 'logic/picker.dart';
 import 'logic/srs.dart';
 import 'logic/stats.dart';
+import 'logic/themes.dart';
 import 'models/pack.dart';
 import 'models/settings.dart';
 import 'models/word.dart';
@@ -309,6 +310,16 @@ class AppState extends ChangeNotifier {
   double get ghostVitality => companionVitality(stats, now);
   int get ghostDaysMissed => daysMissed(stats, now);
   int get ghostStage => companionStage(seenCount);
+
+  /// Geçerli renk teması: seçilen kilitliyse varsayılana düşer.
+  AppPalette get palette => effectivePalette(settings.palette, house.roomsDone);
+
+  /// Renk temasını seçer (kilitliyse yok sayar) ve widget'ı da boyar.
+  Future<void> setPalette(AppPalette p) async {
+    if (!p.unlockedWith(house.roomsDone)) return;
+    await updateSettings((x) => x.palette = p.id);
+    unawaited(pushQueue());
+  }
   Set<Accessory> get accessories => earnedAccessories(
     bestStreak: stats.bestStreak,
     seenWords: seenCount,
@@ -596,6 +607,8 @@ class AppState extends ChangeNotifier {
       intervalMinutes: settings.widgetMinutes,
       ghostVitality: (ghostVitality * 100).round(),
       lastActiveDay: stats.lastActiveDay,
+      widgetField: palette.widgetField,
+      widgetAccent: palette.widgetAccent,
     );
   }
 

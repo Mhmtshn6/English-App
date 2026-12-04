@@ -9,6 +9,7 @@ import '../services/reminders.dart';
 import 'common.dart';
 import 'ios_widget_guide.dart';
 import 'packs_screen.dart';
+import 'palette_picker.dart';
 import 'voice_settings.dart';
 
 /// Ayarlar: ana sayfada yalnızca sık kullanılanlar; ayrıntılar alt sayfalarda.
@@ -288,9 +289,13 @@ class _SettingsScreenState extends State<SettingsScreen>
             const _Header('Görünüm'),
             _Group(
               children: [
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(16, 14, 16, 10),
+                  child: PalettePicker(),
+                ),
                 ListTile(
                   leading: const Icon(Icons.contrast_rounded),
-                  title: const Text('Tema'),
+                  title: const Text('Açık / koyu'),
                   trailing: SegmentedButton<ThemeMode>(
                     showSelectedIcon: false,
                     segments: const [

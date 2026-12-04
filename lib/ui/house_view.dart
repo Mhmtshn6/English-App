@@ -4,6 +4,7 @@ import '../app_state.dart';
 import '../logic/companion.dart';
 import 'common.dart';
 import 'ghost.dart';
+import 'palette_picker.dart';
 import 'word_details.dart';
 
 const _glazes = [
@@ -295,6 +296,38 @@ class HouseScreen extends StatelessWidget {
               ),
               const SizedBox(height: 10),
             ],
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(Icons.palette_outlined, color: c.turquoise),
+                        const SizedBox(width: 8),
+                        Text(
+                          'Çini renkleri',
+                          style: t.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      "Odalar bittikçe yeni renkler açılır. Seçtiğin renk uygulamaya ve ana ekran widget'ına geçer.",
+                      style: t.textTheme.bodySmall?.copyWith(
+                        color: t.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    const PalettePicker(),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
             const _ComingSoon(),
             const SizedBox(height: 16),
             Text(

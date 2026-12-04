@@ -2,6 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../logic/themes.dart';
+
+export '../logic/themes.dart' show AppPalette;
+
 /// "Çini" görsel dünyası: İznik çinisi renkleri, Material 3 bileşenleri.
 /// Kobalt kabuk rengi, turkuaz açığa çıkarma, mercan kırmızısı seri ve yanlış,
 /// İznik yeşili ustalık. Tek süs: ince çizgili kare çini ve dört yapraklı rozet.
@@ -38,39 +42,31 @@ class Cini extends ThemeExtension<Cini> {
     required this.onGrade,
   });
 
-  static const light = Cini(
-    field: Color(0xFF17337C),
-    onField: Color(0xFFFFFFFF),
-    onFieldMuted: Color(0xFFC9D5F5),
-    cobalt: Color(0xFF1C3D8F),
-    turquoise: Color(0xFF0E7A7B),
-    bole: Color(0xFFBF3026),
-    green: Color(0xFF26734A),
-    frit: Color(0xFFFFFFFF),
-    ink: Color(0xFF1A2233),
-    unsure: Color(0xFF9A5B00),
-    onFieldBole: Color(0xFFFF9C8C),
-    onFieldTurquoise: Color(0xFF9EE7E3),
-    onFieldWarn: Color(0xFFFFC9C0),
-    onGrade: Color(0xFFFFFFFF),
-  );
+  /// Seçili renk temasına göre (bkz. [AppPalette]) ve açık/koyu moda göre.
+  /// Doğru / yanlış / emin değilim renkleri her temada aynıdır.
+  factory Cini.forPalette(AppPalette p, Brightness b) {
+    final t = _tones[p]!;
+    final dark = b == Brightness.dark;
+    return Cini(
+      field: dark ? t.fieldDark : t.field,
+      onField: dark ? const Color(0xFFF1F4FC) : const Color(0xFFFFFFFF),
+      onFieldMuted: dark ? t.onFieldMutedDark : t.onFieldMuted,
+      cobalt: dark ? t.primaryDark : t.primary,
+      turquoise: dark ? t.secondaryDark : t.secondary,
+      bole: dark ? const Color(0xFFFF8A7A) : const Color(0xFFBF3026),
+      green: dark ? const Color(0xFF6FD69A) : const Color(0xFF26734A),
+      frit: dark ? const Color(0xFFEEF2FA) : const Color(0xFFFFFFFF),
+      ink: dark ? const Color(0xFF0B1020) : const Color(0xFF1A2233),
+      unsure: dark ? const Color(0xFFF2B65A) : const Color(0xFF9A5B00),
+      onFieldBole: const Color(0xFFFF9C8C),
+      onFieldTurquoise: const Color(0xFF9EE7E3),
+      onFieldWarn: const Color(0xFFFFC9C0),
+      onGrade: dark ? const Color(0xFF0B1020) : const Color(0xFFFFFFFF),
+    );
+  }
 
-  static const dark = Cini(
-    field: Color(0xFF15214A),
-    onField: Color(0xFFF1F4FC),
-    onFieldMuted: Color(0xFFB5C2E8),
-    cobalt: Color(0xFF9DB4FF),
-    turquoise: Color(0xFF5CD0CB),
-    bole: Color(0xFFFF8A7A),
-    green: Color(0xFF6FD69A),
-    frit: Color(0xFFEEF2FA),
-    ink: Color(0xFF0B1020),
-    unsure: Color(0xFFF2B65A),
-    onFieldBole: Color(0xFFFF9C8C),
-    onFieldTurquoise: Color(0xFF9EE7E3),
-    onFieldWarn: Color(0xFFFFC9C0),
-    onGrade: Color(0xFF0B1020),
-  );
+  static final light = Cini.forPalette(AppPalette.lacivert, Brightness.light);
+  static final dark = Cini.forPalette(AppPalette.lacivert, Brightness.dark);
 
   static Cini of(BuildContext context) => Theme.of(context).extension<Cini>()!;
 
@@ -112,52 +108,167 @@ class Pigment {
 /// İngilizce başlık kelimeleri için yazı (Alegreya); arayüz metni Roboto.
 const kHeadwordFont = 'Alegreya';
 
-/// Temalar bir kez kurulur, her durum değişiminde yeniden üretilmez.
-final ThemeData lightTheme = buildTheme(Brightness.light);
-final ThemeData darkTheme = buildTheme(Brightness.dark);
+/// Bir temanın renk tonları (açık ve koyu mod).
+class _Tones {
+  final Color field, fieldDark, onFieldMuted, onFieldMutedDark;
+  final Color primary, primaryDark, onPrimaryDark;
+  final Color pContainer, pContainerDark, onPContainer, onPContainerDark;
+  final Color secondary, secondaryDark;
+  const _Tones({
+    required this.field,
+    required this.fieldDark,
+    required this.onFieldMuted,
+    required this.onFieldMutedDark,
+    required this.primary,
+    required this.primaryDark,
+    required this.onPrimaryDark,
+    required this.pContainer,
+    required this.pContainerDark,
+    required this.onPContainer,
+    required this.onPContainerDark,
+    required this.secondary,
+    required this.secondaryDark,
+  });
+}
 
-ThemeData buildTheme(Brightness b) {
+const _tones = <AppPalette, _Tones>{
+  AppPalette.lacivert: _Tones(
+    field: Color(0xFF17337C),
+    fieldDark: Color(0xFF15214A),
+    onFieldMuted: Color(0xFFC9D5F5),
+    onFieldMutedDark: Color(0xFFB5C2E8),
+    primary: Color(0xFF1C3D8F),
+    primaryDark: Color(0xFF9DB4FF),
+    onPrimaryDark: Color(0xFF0B1638),
+    pContainer: Color(0xFFDCE4FA),
+    pContainerDark: Color(0xFF233670),
+    onPContainer: Color(0xFF0F2360),
+    onPContainerDark: Color(0xFFDCE4FA),
+    secondary: Color(0xFF0E7A7B),
+    secondaryDark: Color(0xFF5CD0CB),
+  ),
+  AppPalette.turkuaz: _Tones(
+    field: Color(0xFF0B5257),
+    fieldDark: Color(0xFF0E3236),
+    onFieldMuted: Color(0xFFBFE6E4),
+    onFieldMutedDark: Color(0xFFA9D6D3),
+    primary: Color(0xFF0E6F73),
+    primaryDark: Color(0xFF6FD3CF),
+    onPrimaryDark: Color(0xFF00302F),
+    pContainer: Color(0xFFD2EFEE),
+    pContainerDark: Color(0xFF15474A),
+    onPContainer: Color(0xFF003A3D),
+    onPContainerDark: Color(0xFFCDEFED),
+    secondary: Color(0xFF1C3D8F),
+    secondaryDark: Color(0xFF9DB4FF),
+  ),
+  AppPalette.zumrut: _Tones(
+    field: Color(0xFF1D5A3A),
+    fieldDark: Color(0xFF143323),
+    onFieldMuted: Color(0xFFC5E3D0),
+    onFieldMutedDark: Color(0xFFB2D4BE),
+    primary: Color(0xFF23683F),
+    primaryDark: Color(0xFF7FD3A0),
+    onPrimaryDark: Color(0xFF06301A),
+    pContainer: Color(0xFFD5EEDD),
+    pContainerDark: Color(0xFF1C4A31),
+    onPContainer: Color(0xFF0B3A20),
+    onPContainerDark: Color(0xFFD3EEDC),
+    secondary: Color(0xFF8A5E0E),
+    secondaryDark: Color(0xFFE6B45C),
+  ),
+  AppPalette.nar: _Tones(
+    field: Color(0xFF7A1A33),
+    fieldDark: Color(0xFF3E1220),
+    onFieldMuted: Color(0xFFF2C4CF),
+    onFieldMutedDark: Color(0xFFE3B3BF),
+    primary: Color(0xFF9C2442),
+    primaryDark: Color(0xFFFF9AB0),
+    onPrimaryDark: Color(0xFF4A0A1C),
+    pContainer: Color(0xFFF8DCE3),
+    pContainerDark: Color(0xFF5A1C2E),
+    onPContainer: Color(0xFF5A0F24),
+    onPContainerDark: Color(0xFFF8DCE3),
+    secondary: Color(0xFF1C3D8F),
+    secondaryDark: Color(0xFF9DB4FF),
+  ),
+  AppPalette.lale: _Tones(
+    field: Color(0xFF4A2A6E),
+    fieldDark: Color(0xFF2A1A40),
+    onFieldMuted: Color(0xFFDACCF0),
+    onFieldMutedDark: Color(0xFFC9B8E2),
+    primary: Color(0xFF5E3A8A),
+    primaryDark: Color(0xFFC9AEF2),
+    onPrimaryDark: Color(0xFF241040),
+    pContainer: Color(0xFFE8DEF8),
+    pContainerDark: Color(0xFF3E2A5E),
+    onPContainer: Color(0xFF2E1452),
+    onPContainerDark: Color(0xFFE8DEF8),
+    secondary: Color(0xFFA83F68),
+    secondaryDark: Color(0xFFF29CBC),
+  ),
+  AppPalette.gece: _Tones(
+    field: Color(0xFF1A1A20),
+    fieldDark: Color(0xFF16161C),
+    onFieldMuted: Color(0xFFD9CFB4),
+    onFieldMutedDark: Color(0xFFCFC4A6),
+    primary: Color(0xFF7A5A12),
+    primaryDark: Color(0xFFE3C06A),
+    onPrimaryDark: Color(0xFF2A1E00),
+    pContainer: Color(0xFFF1E7CC),
+    pContainerDark: Color(0xFF3A321C),
+    onPContainer: Color(0xFF3A2A05),
+    onPContainerDark: Color(0xFFF1E7CC),
+    secondary: Color(0xFF0E7A7B),
+    secondaryDark: Color(0xFF5CD0CB),
+  ),
+};
+
+/// Temalar bir kez kurulur, her durum değişiminde yeniden üretilmez.
+final _themes = <(AppPalette, Brightness), ThemeData>{};
+ThemeData themeFor(AppPalette p, Brightness b) =>
+    _themes.putIfAbsent((p, b), () => buildTheme(b, p));
+
+ThemeData buildTheme(Brightness b, [AppPalette p = AppPalette.lacivert]) {
   final dark = b == Brightness.dark;
-  final c = dark ? Cini.dark : Cini.light;
-  final base = ColorScheme.fromSeed(
-    seedColor: const Color(0xFF1C3D8F),
-    brightness: b,
-  );
+  final t = _tones[p]!;
+  final c = Cini.forPalette(p, b);
+  // Yüzeyler: nötr zemine temanın rengi çok az karışır.
+  Color mix(Color base, double a) =>
+      Color.lerp(base, dark ? t.fieldDark : t.field, a)!;
+  const darkBase = Color(0xFF09090C);
+  const lightBase = Color(0xFFF4F4F6);
+  final sec = dark ? t.secondaryDark : t.secondary;
+  final base = ColorScheme.fromSeed(seedColor: t.primary, brightness: b);
   final scheme = base.copyWith(
     primary: c.cobalt,
-    onPrimary: dark ? const Color(0xFF0B1638) : Colors.white,
-    primaryContainer: dark ? const Color(0xFF233670) : const Color(0xFFDCE4FA),
-    onPrimaryContainer: dark
-        ? const Color(0xFFDCE4FA)
-        : const Color(0xFF0F2360),
-    secondary: c.turquoise,
-    onSecondary: dark ? const Color(0xFF00312F) : Colors.white,
+    onPrimary: dark ? t.onPrimaryDark : Colors.white,
+    primaryContainer: dark ? t.pContainerDark : t.pContainer,
+    onPrimaryContainer: dark ? t.onPContainerDark : t.onPContainer,
+    secondary: sec,
+    onSecondary: dark ? Color.lerp(sec, Colors.black, .8)! : Colors.white,
     secondaryContainer: dark
-        ? const Color(0xFF0E4746)
-        : const Color(0xFFD3F0EE),
+        ? Color.lerp(sec, Colors.black, .68)!
+        : Color.lerp(sec, Colors.white, .85)!,
     onSecondaryContainer: dark
-        ? const Color(0xFFC8F3F0)
-        : const Color(0xFF00403F),
+        ? Color.lerp(sec, Colors.white, .75)!
+        : Color.lerp(sec, Colors.black, .55)!,
     tertiary: c.bole,
     onTertiary: dark ? const Color(0xFF4A0700) : Colors.white,
     error: c.bole,
     onError: dark ? const Color(0xFF4A0700) : Colors.white,
-    surface: dark ? const Color(0xFF0D1324) : const Color(0xFFF3F5F9),
-    onSurface: dark ? const Color(0xFFE7ECF7) : const Color(0xFF151C2B),
-    onSurfaceVariant: dark ? const Color(0xFFB2BCD3) : const Color(0xFF4A5468),
-    surfaceContainerLowest: dark ? const Color(0xFF0A0F1D) : Colors.white,
-    surfaceContainerLow: dark
-        ? const Color(0xFF121A2E)
-        : const Color(0xFFFBFCFE),
-    surfaceContainer: dark ? const Color(0xFF162036) : Colors.white,
-    surfaceContainerHigh: dark
-        ? const Color(0xFF1C2742)
-        : const Color(0xFFE9EDF5),
-    surfaceContainerHighest: dark
-        ? const Color(0xFF243150)
-        : const Color(0xFFDDE3EE),
-    outline: dark ? const Color(0xFF5B6684) : const Color(0xFF8A94A8),
-    outlineVariant: dark ? const Color(0xFF2C3756) : const Color(0xFFD3D9E5),
+    surface: dark ? mix(darkBase, .45) : mix(lightBase, .03),
+    onSurface: dark ? const Color(0xFFE9EBF2) : const Color(0xFF16181F),
+    onSurfaceVariant: dark ? const Color(0xFFB6BAC8) : const Color(0xFF4C5161),
+    surfaceContainerLowest: dark ? mix(darkBase, .3) : Colors.white,
+    surfaceContainerLow: dark ? mix(darkBase, .55) : mix(Colors.white, .015),
+    surfaceContainer: dark ? mix(darkBase, .65) : Colors.white,
+    surfaceContainerHigh: dark ? mix(darkBase, .8) : mix(lightBase, .07),
+    surfaceContainerHighest: dark ? mix(darkBase, .95) : mix(lightBase, .13),
+    outline: dark ? const Color(0xFF656978) : const Color(0xFF8D92A2),
+    outlineVariant: dark
+        ? mix(const Color(0xFF26272E), .4)
+        : mix(const Color(0xFFD6D8E0), .08),
   );
 
   final text = Typography.material2021(platform: TargetPlatform.android)
@@ -190,7 +301,7 @@ ThemeData buildTheme(Brightness b) {
       ),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: dark ? const Color(0xFF111A2D) : Colors.white,
+      backgroundColor: dark ? mix(darkBase, .58) : Colors.white,
       indicatorColor: scheme.primaryContainer,
       surfaceTintColor: Colors.transparent,
       labelTextStyle: WidgetStateProperty.resolveWith(
@@ -202,7 +313,7 @@ ThemeData buildTheme(Brightness b) {
       ),
     ),
     navigationRailTheme: NavigationRailThemeData(
-      backgroundColor: dark ? const Color(0xFF111A2D) : Colors.white,
+      backgroundColor: dark ? mix(darkBase, .58) : Colors.white,
       indicatorColor: scheme.primaryContainer,
     ),
     cardTheme: CardThemeData(

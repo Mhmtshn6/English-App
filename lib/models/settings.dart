@@ -11,6 +11,8 @@ class AppSettings {
   bool introSeen;
   bool tts;
   ThemeMode themeMode;
+  // Renk teması (AppPalette.id)
+  String palette;
   // İnternet
   bool online;
   String packBaseUrl; // boşsa varsayılan sunucu
@@ -94,6 +96,7 @@ class AppSettings {
     this.introSeen = false,
     this.tts = true,
     this.themeMode = ThemeMode.system,
+    this.palette = 'lacivert',
     this.online = true,
     this.packBaseUrl = '',
     this.reminders = true,
@@ -118,6 +121,7 @@ class AppSettings {
     introSeen: (j['introSeen'] ?? false) as bool,
     tts: (j['tts'] ?? true) as bool,
     themeMode: ThemeMode.values[(j['theme'] ?? 0) as int],
+    palette: (j['palette'] ?? 'lacivert') as String,
     online: (j['online'] ?? true) as bool,
     packBaseUrl: (j['packBaseUrl'] ?? '') as String,
     reminders: (j['reminders'] ?? true) as bool,
@@ -140,6 +144,7 @@ class AppSettings {
     'introSeen': introSeen,
     'tts': tts,
     'theme': themeMode.index,
+    'palette': palette,
     'online': online,
     'packBaseUrl': packBaseUrl,
     'reminders': reminders,

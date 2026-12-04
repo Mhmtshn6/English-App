@@ -8,6 +8,7 @@ import '../app_state.dart';
 import '../logic/companion.dart';
 import '../logic/picker.dart';
 import '../logic/srs.dart';
+import '../logic/themes.dart';
 import '../models/word.dart';
 import '../services/speech.dart';
 import 'common.dart';
@@ -109,12 +110,24 @@ class _TaskScreenState extends State<TaskScreen> {
       _prepare();
     });
 
+    // Bu çiniyle açılan renk temaları (oda ya da ev bittiyse).
+    final roomFinished =
+        r.task.contains(TaskEvent.roomDone) ||
+        r.task.contains(TaskEvent.houseDone);
+    final unlocked = roomFinished
+        ? palettesUnlockedAt(s.house.roomsDone)
+        : const <AppPalette>[];
+    final gift = unlocked.isEmpty
+        ? ''
+        : ' Hediye: ${unlocked.map((p) => p.label).join(', ')} renk teması açıldı, '
+              'evden ya da ayarlardan seçebilirsin.';
+
     if (r.task.contains(TaskEvent.houseDone)) {
       _react(GhostMood.party, 'Evimizi tamamladık! Devamı yakında geliyor.');
       _celebrate(
         'Ev tamam, devamı geliyor!',
         'Bütün odalar çiniyle kaplandı. Yeni katlar yolda; o zamana kadar '
-            'kazandığın çiniler çini sandığında birikecek, hiçbiri kaybolmaz.',
+            'kazandığın çiniler çini sandığında birikecek, hiçbiri kaybolmaz.$gift',
       );
     } else if (r.task.contains(TaskEvent.tileStored)) {
       _react(
@@ -130,7 +143,7 @@ class _TaskScreenState extends State<TaskScreen> {
       );
       _celebrate(
         '$done tamamlandı!',
-        'Sıradaki oda: ${s.house.roomName}. Bubu çok mutlu.',
+        'Sıradaki oda: ${s.house.roomName}. Bubu çok mutlu.$gift',
       );
     } else if (r.task.contains(TaskEvent.tilePlaced)) {
       _react(

@@ -31,6 +31,7 @@ class KelimeApp extends StatefulWidget {
 /// her cevapta tüm ağaç baştan çizilmez (ekranlar AppScope üzerinden kendileri dinler).
 class _KelimeAppState extends State<KelimeApp> {
   late ThemeMode _mode = widget.state.settings.themeMode;
+  late AppPalette _palette = widget.state.palette;
   late bool _onboarded = widget.state.settings.onboarded;
   late bool _intro = widget.state.settings.introSeen;
 
@@ -49,10 +50,12 @@ class _KelimeAppState extends State<KelimeApp> {
   void _sync() {
     final st = widget.state.settings;
     if (st.themeMode != _mode ||
+        widget.state.palette != _palette ||
         st.onboarded != _onboarded ||
         st.introSeen != _intro) {
       setState(() {
         _mode = st.themeMode;
+        _palette = widget.state.palette;
         _onboarded = st.onboarded;
         _intro = st.introSeen;
       });
@@ -67,8 +70,8 @@ class _KelimeAppState extends State<KelimeApp> {
         title: 'Bi Bak',
         debugShowCheckedModeBanner: false,
         themeMode: _mode,
-        theme: lightTheme,
-        darkTheme: darkTheme,
+        theme: themeFor(_palette, Brightness.light),
+        darkTheme: themeFor(_palette, Brightness.dark),
         home: !_intro
             ? const IntroScreen()
             : _onboarded

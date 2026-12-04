@@ -12,9 +12,19 @@ private let ghostName = "Bubu"
 
 // Uygulamadaki "Çini" paleti (lib/ui/theme.dart ile aynı).
 private enum Cini {
-    static let field = Color(red: 0x17 / 255, green: 0x33 / 255, blue: 0x7C / 255)
-    static let fieldDeep = Color(red: 0x10 / 255, green: 0x24 / 255, blue: 0x5A / 255)
-    static let turquoise = Color(red: 0x7F / 255, green: 0xD6 / 255, blue: 0xD6 / 255)
+    /// Uygulamada seçilen renk teması (0xRRGGBB); yoksa lacivert.
+    private static func rgb(_ key: String, _ fallback: Int) -> Int {
+        let v = UserDefaults(suiteName: appGroup)?.object(forKey: key) as? Int
+        return v ?? fallback
+    }
+    private static func color(_ v: Int, scale: Double = 1) -> Color {
+        Color(red: Double((v >> 16) & 0xFF) / 255 * scale,
+              green: Double((v >> 8) & 0xFF) / 255 * scale,
+              blue: Double(v & 0xFF) / 255 * scale)
+    }
+    static var field: Color { color(rgb("widget_field", 0x17337C)) }
+    static var fieldDeep: Color { color(rgb("widget_field", 0x17337C), scale: 0.72) }
+    static var turquoise: Color { color(rgb("widget_accent", 0x7FD6D6)) }
     static let bole = Color(red: 0xFF / 255, green: 0x8A / 255, blue: 0x7A / 255)
     static let ochre = Color(red: 0xF2 / 255, green: 0xB8 / 255, blue: 0x4B / 255)
     static let frit = Color(red: 0xF7 / 255, green: 0xF2 / 255, blue: 0xE6 / 255)
