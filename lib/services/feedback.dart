@@ -12,7 +12,8 @@ import 'package:http/http.dart' as http;
 class AppFeedback {
   static const accessKey = String.fromEnvironment(
     'FEEDBACK_KEY',
-    defaultValue: '',
+    // Web3Forms "Bi Bak Geri Bildirim" formu (herkese açık anahtar).
+    defaultValue: '73bc4804-8c1d-4e5b-9f54-000859eb5502',
   );
 
   static const _endpoint = 'https://api.web3forms.com/submit';
