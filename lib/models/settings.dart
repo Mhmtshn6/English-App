@@ -9,6 +9,8 @@ class AppSettings {
   bool onboarded;
   // Bubu'nun tanıtım turu görüldü mü
   bool introSeen;
+  // Ana sayfa bölüm tanıtımı izlendi mi
+  bool tourSeen;
   bool tts;
   ThemeMode themeMode;
   // Renk teması (AppPalette.id)
@@ -83,6 +85,8 @@ class AppSettings {
     'PHR' => 'Phrasal',
     'DAY' => 'Günlük',
     'MY' => 'Benim',
+    'GOREV' => 'Görev',
+    'CUMLE' => 'Cümle',
     _ => l,
   };
 
@@ -94,6 +98,7 @@ class AppSettings {
     this.lockEveryN = 1,
     this.onboarded = false,
     this.introSeen = false,
+    this.tourSeen = false,
     this.tts = true,
     this.themeMode = ThemeMode.system,
     this.palette = 'lacivert',
@@ -119,6 +124,7 @@ class AppSettings {
     lockEveryN: (j['lockEveryN'] ?? 1) as int,
     onboarded: (j['onboarded'] ?? false) as bool,
     introSeen: (j['introSeen'] ?? false) as bool,
+    tourSeen: (j['tourSeen'] ?? false) as bool,
     tts: (j['tts'] ?? true) as bool,
     themeMode: ThemeMode.values[(j['theme'] ?? 0) as int],
     palette: (j['palette'] ?? 'lacivert') as String,
@@ -142,6 +148,7 @@ class AppSettings {
     'lockEveryN': lockEveryN,
     'onboarded': onboarded,
     'introSeen': introSeen,
+    'tourSeen': tourSeen,
     'tts': tts,
     'theme': themeMode.index,
     'palette': palette,

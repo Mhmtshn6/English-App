@@ -32,8 +32,15 @@ class _WordsScreenState extends State<WordsScreen> {
     // gördüğün kelimeler listelenir (henüz görmediklerin sürpriz kalsın).
     final searching = q.isNotEmpty;
     final mine = s.words.where(seen).toList();
+    // Elle eklenenler çalışılmasa da listede görünür.
+    final added = s.customWords;
     final levelsPresent = {for (final w in mine) w.lvl};
-    final list = (searching ? s.words : mine).where((w) {
+    final base = searching
+        ? s.words
+        : _f == _Filter.mine
+        ? added
+        : mine;
+    final list = base.where((w) {
       final c = s.cards[w.id];
       final ok =
           searching ||
@@ -44,7 +51,7 @@ class _WordsScreenState extends State<WordsScreen> {
             _Filter.mine => w.custom,
           };
       return ok &&
-          (searching || _lvl == null || w.lvl == _lvl) &&
+          (searching || _f == _Filter.mine || _lvl == null || w.lvl == _lvl) &&
           (!searching ||
               w.en.toLowerCase().contains(q) ||
               w.tr.toLowerCase().contains(q));
@@ -93,7 +100,7 @@ class _WordsScreenState extends State<WordsScreen> {
                       (_Filter.seen, 'Gördüklerim'),
                       (_Filter.struggling, 'Zorlandıklarım'),
                       (_Filter.learned, 'Öğrendiklerim'),
-                      (_Filter.mine, 'Eklediklerim'),
+                      (_Filter.mine, 'Elle eklediklerim (${added.length})'),
                     ])
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -133,7 +140,35 @@ class _WordsScreenState extends State<WordsScreen> {
               ),
             ],
             Expanded(
-              child: list.isEmpty
+              child: list.isEmpty && !searching && _f == _Filter.mine
+                  ? Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(32),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              'Kendi kelimelerin',
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              'Dizide, kitapta ya da derste gördüğün kelimeleri buraya ekle. '
+                              'Yeni kelimeler çalışırken önce bunlar gelir.',
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                            const SizedBox(height: 16),
+                            FilledButton.icon(
+                              onPressed: () => _addDialog(context),
+                              icon: const Icon(Icons.add),
+                              label: const Text('İlk kelimeni ekle'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  : list.isEmpty
                   ? Center(
                       child: Padding(
                         padding: const EdgeInsets.all(32),
@@ -228,6 +263,10 @@ class _WordsScreenState extends State<WordsScreen> {
       context: context,
       builder: (ctx) => _AddWordDialog(state: s),
     );
+    if (added != null && added > 0 && mounted) {
+      // Eklediğin kelimeyi hemen gör.
+      setState(() => _f = _Filter.mine);
+    }
     if (added != null) {
       messenger.showSnackBar(
         SnackBar(

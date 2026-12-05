@@ -63,7 +63,25 @@ class RoomView extends StatelessWidget {
                     borderRadius: BorderRadius.circular(4),
                     onTap: () {
                       final w = s.wordById(tiles[i]);
-                      if (w != null) showWordDetails(context, w);
+                      if (w == null) return;
+                      if (s.isSentence(w.id)) {
+                        // Görev cümlesi: kelime ayrıntısı yerine cümle ve çevirisi.
+                        showDialog<void>(
+                          context: context,
+                          builder: (c) => AlertDialog(
+                            title: Text(w.en),
+                            content: Text(w.tr),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(c),
+                                child: const Text('Tamam'),
+                              ),
+                            ],
+                          ),
+                        );
+                      } else {
+                        showWordDetails(context, w);
+                      }
                     },
                     child: Tile(size: cell, glaze: tileGlaze(tiles[i])),
                   ),

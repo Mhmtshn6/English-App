@@ -126,7 +126,7 @@ class Reminders {
             )
           : (
               title: '👻 $ghostName seni bekliyor',
-              body: 'Bugünün görevi hazır: 5 kelime, evimize 5 çini. Birlikte yapalım mı?',
+              body: 'Bugünün görevi hazır: 3 kelime, 2 cümle. Birlikte yapalım mı?',
             );
     }
     if (missed == 1) {

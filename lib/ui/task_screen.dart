@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import '../app_state.dart';
 import '../logic/companion.dart';
+import '../logic/daily_task.dart';
 import '../logic/picker.dart';
 import '../logic/srs.dart';
 import '../logic/themes.dart';
@@ -15,8 +16,9 @@ import 'common.dart';
 import 'ghost.dart';
 import 'house_view.dart';
 
-/// Günün görevi: 5 kelime, her biri 3 kez doğru bilinince çini olur.
-/// Tur 1 kart, tur 2 anlamını seç, tur 3 İngilizcesini seç.
+/// Günün görevi: 3 kelime ve 2 cümle (2 kelime ve 1 cümle zor). Her madde
+/// 3 kez doğru bilinince çini olur. Soru tipi her turda karışık gelir:
+/// anlamını seç, İngilizcesini seç ya da yaz, boşluk doldur, cümleyi diz.
 class TaskScreen extends StatefulWidget {
   const TaskScreen({super.key});
   @override
@@ -28,9 +30,26 @@ class _TaskScreenState extends State<TaskScreen> {
   late List<String> _queue;
   bool _started = false;
 
+  TaskQ _type = TaskQ.card;
+  final Map<String, TaskQ> _last = {};
+
   bool _revealed = false;
-  List<Word> _options = [];
+
+  /// Çoktan seçmeli: seçenekler, doğru olan ve seçilen.
+  List<String> _options = [];
+  String _correct = '';
   String? _picked;
+
+  /// Yazma sorusu.
+  final _spell = TextEditingController();
+  final _spellFocus = FocusNode();
+
+  /// Cümle dizme: kalan kelimeler (karışık) ve dizilenler (sıra numaralı).
+  List<(int, String)> _bank = [];
+  List<(int, String)> _placed = [];
+
+  /// Yazma ya da dizme sonucu (null: henüz kontrol edilmedi).
+  bool? _result;
 
   GhostMood _mood = GhostMood.idle;
   String _say = '';
@@ -49,13 +68,16 @@ class _TaskScreenState extends State<TaskScreen> {
     ];
     _say = _queue.isEmpty
         ? 'Bugünün görevi zaten tamam!'
-        : 'Hadi başlayalım! Her kelimeyi ${HouseRules.correctNeeded} kez bilince evime bir çini koyarız.';
+        : 'Bugün zor bir görev var: 3 kelime, 2 cümle. Her birini '
+              '${HouseRules.correctNeeded} kez bilince evime bir çini koyarız.';
     _prepare();
   }
 
   @override
   void dispose() {
     _moodTimer?.cancel();
+    _spell.dispose();
+    _spellFocus.dispose();
     super.dispose();
   }
 
@@ -66,17 +88,85 @@ class _TaskScreenState extends State<TaskScreen> {
 
   int _round(String id) => AppScope.read(context).todayTask.countOf(id);
 
+  /// Kutlama mesajlarında maddenin adı.
+  String _name(Word w) =>
+      AppScope.read(context).isSentence(w.id) ? 'Bu cümle' : '"${w.en}"';
+
   void _prepare() {
     _revealed = false;
     _picked = null;
+    _result = null;
+    _spell.clear();
     final w = _current;
     if (w == null) return;
     final s = AppScope.read(context);
-    if (_round(w.id) > 0) {
-      _options = [w, ...pickDistractors(w, s.optionPool, 3, rng: _rng)]
-        ..shuffle(_rng);
+    final meta = s.taskMeta(w.id);
+    _type = nextQuestion(meta, _round(w.id), _last[w.id], _rng);
+    _last[w.id] = _type;
+
+    List<String> withAnswer(String answer, Iterable<String> others) {
+      final seen = {answer.toLowerCase()};
+      final list = [
+        answer,
+        ...others
+            .where((o) => o.isNotEmpty && seen.add(o.toLowerCase()))
+            .take(3),
+      ];
+      return list..shuffle(_rng);
     }
-    if (s.settings.tts && _round(w.id) == 0) {
+
+    List<Word> wordPool() => [...s.taskPool.words, ...s.optionPool];
+    List<Word> otherSentences() {
+      final hard = meta?.hard ?? false;
+      final all = [
+        for (final x in s.taskPool.sentences)
+          if (x.id != w.id) x,
+      ]..shuffle(_rng);
+      // Aynı zorluktakiler önce: seçenekler birbirine benzesin.
+      all.sort(
+        (a, b) => ((s.taskMeta(a.id)?.hard ?? false) == hard ? 0 : 1).compareTo(
+          (s.taskMeta(b.id)?.hard ?? false) == hard ? 0 : 1,
+        ),
+      );
+      return all;
+    }
+
+    switch (_type) {
+      case TaskQ.meaning:
+        _correct = w.tr;
+        _options = withAnswer(
+          w.tr,
+          pickDistractors(w, wordPool(), 6, rng: _rng).map((d) => d.tr),
+        );
+      case TaskQ.english:
+        _correct = w.en;
+        _options = withAnswer(
+          w.en,
+          pickDistractors(w, wordPool(), 6, rng: _rng).map((d) => d.en),
+        );
+      case TaskQ.translation:
+        _correct = w.tr;
+        _options = withAnswer(w.tr, otherSentences().map((x) => x.tr));
+      case TaskQ.blank:
+        final key = meta?.key ?? '';
+        _correct = key;
+        _options = withAnswer(key, [
+          for (final x in otherSentences()) s.taskMeta(x.id)?.key ?? '',
+        ]);
+      case TaskQ.order:
+        final tokens = sentenceTokens(w.en);
+        var shuffled = [for (final (i, t) in tokens.indexed) (i, t)];
+        for (var k = 0; k < 5; k++) {
+          shuffled.shuffle(_rng);
+          if (!orderMatches([for (final x in shuffled) x.$2], w.en)) break;
+        }
+        _bank = shuffled;
+        _placed = [];
+      case TaskQ.spell:
+      case TaskQ.card:
+        break;
+    }
+    if (s.settings.tts && (_type == TaskQ.card || _type == TaskQ.meaning)) {
       Speech.say(w.en, online: s.settings.online);
     }
   }
@@ -104,7 +194,7 @@ class _TaskScreenState extends State<TaskScreen> {
     setState(() {
       _queue.removeAt(0);
       if (!task.isDone(w.id)) {
-        // Aynı kelime hemen değil, birkaç kelime sonra tekrar gelir.
+        // Aynı madde hemen değil, birkaç soru sonra tekrar gelir.
         _queue.insert(math.min(2, _queue.length), w.id);
       }
       _prepare();
@@ -132,7 +222,7 @@ class _TaskScreenState extends State<TaskScreen> {
     } else if (r.task.contains(TaskEvent.tileStored)) {
       _react(
         GhostMood.party,
-        '"${w.en}" çini oldu, sandığa koydum. Sandıkta ${s.house.stored} çini, yeni katı bekliyor!',
+        '${_name(w)} çini oldu, sandığa koydum. Sandıkta ${s.house.stored} çini, yeni katı bekliyor!',
       );
     } else if (r.task.contains(TaskEvent.roomDone)) {
       final done =
@@ -143,37 +233,78 @@ class _TaskScreenState extends State<TaskScreen> {
       );
       _celebrate(
         '$done tamamlandı!',
-        'Sıradaki oda: ${s.house.roomName}. Bubu çok mutlu.$gift',
+        'Sıradaki oda: ${s.house.roomName}. $ghostName çok mutlu.$gift',
       );
     } else if (r.task.contains(TaskEvent.tilePlaced)) {
       _react(
         GhostMood.party,
-        '"${w.en}" artık bir çini! ${s.house.roomName}: ${s.house.tilesInRoom}/${HouseRules.tilesPerRoom}',
+        '${_name(w)} artık bir çini! ${s.house.roomName}: ${s.house.tilesInRoom}/${HouseRules.tilesPerRoom}',
       );
     } else if (g == Grade.know) {
       _react(
         GhostMood.happy,
         left == 1
-            ? 'Bir doğru daha, "${w.en}" çini oluyor!'
+            ? 'Bir doğru daha, ${_name(w)} çini oluyor!'
             : 'Bildin! $left doğru kaldı.',
       );
     } else {
-      _react(GhostMood.sad, 'Olsun, "${w.en}" birazdan tekrar gelecek.');
+      _react(GhostMood.sad, 'Olsun, ${_name(w)} birazdan tekrar gelecek.');
     }
   }
 
-  void _pick(Word o) {
-    if (_picked != null) return;
+  /// Sonucu gösterip kısa bir süre sonra sıradaki soruya geçer.
+  void _finish(bool ok) {
     final w = _current!;
-    final ok = o.id == w.id;
-    setState(() => _picked = o.id);
     if (!ok) HapticFeedback.heavyImpact();
-    final st = AppScope.read(context).settings;
-    if (st.tts) Speech.say(w.en, online: st.online);
-    Future.delayed(Duration(milliseconds: ok ? 700 : 1500), () {
+    final s = AppScope.read(context);
+    if (s.settings.tts) {
+      if (s.isSentence(w.id)) {
+        Speech.sayTts(w.en);
+      } else {
+        Speech.say(w.en, online: s.settings.online);
+      }
+    }
+    Future.delayed(Duration(milliseconds: ok ? 800 : 2200), () {
       if (mounted && _current?.id == w.id) {
         _answer(ok ? Grade.know : Grade.dontKnow);
       }
+    });
+  }
+
+  void _pick(String o) {
+    if (_picked != null) return;
+    setState(() => _picked = o);
+    _finish(o == _correct);
+  }
+
+  void _checkSpell() {
+    if (_result != null) return;
+    final w = _current!;
+    if (_spell.text.trim().isEmpty) return;
+    final ok = spellMatches(w.en, _spell.text);
+    setState(() => _result = ok);
+    _finish(ok);
+  }
+
+  void _place((int, String) t) {
+    if (_result != null) return;
+    final w = _current!;
+    setState(() {
+      _bank.remove(t);
+      _placed.add(t);
+    });
+    if (_bank.isEmpty) {
+      final ok = orderMatches([for (final x in _placed) x.$2], w.en);
+      setState(() => _result = ok);
+      _finish(ok);
+    }
+  }
+
+  void _unplace((int, String) t) {
+    if (_result != null) return;
+    setState(() {
+      _placed.remove(t);
+      _bank.add(t);
     });
   }
 
@@ -233,86 +364,323 @@ class _TaskScreenState extends State<TaskScreen> {
     );
   }
 
+  static String _typeLabel(TaskQ q) => switch (q) {
+    TaskQ.card => 'Biliyor musun?',
+    TaskQ.meaning => 'Anlamını seç',
+    TaskQ.english => 'İngilizcesini seç',
+    TaskQ.spell => 'İngilizcesini yaz',
+    TaskQ.translation => 'Doğru çeviriyi seç',
+    TaskQ.blank => 'Boşluğu doldur',
+    TaskQ.order => 'Cümleyi doğru sıraya diz',
+  };
+
   Widget _body(BuildContext context, Word w) {
+    final s = AppScope.of(context);
+    final meta = s.taskMeta(w.id);
     final round = _round(w.id);
     final t = Theme.of(context);
+    final c = Cini.of(context);
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
-        Text(
-          switch (round) {
-            0 => 'Tur 1 / 3 · Biliyor musun?',
-            1 => 'Tur 2 / 3 · Anlamını seç',
-            _ => 'Tur 3 / 3 · İngilizcesini seç',
-          },
-          textAlign: TextAlign.center,
-          style: t.textTheme.labelLarge?.copyWith(
-            color: t.colorScheme.onSurfaceVariant,
-          ),
-        ),
-        const SizedBox(height: 10),
-        if (round == 0) ...[
-          TileFrame(
-            onTap: _revealed ? null : () => setState(() => _revealed = true),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(24, 28, 24, 28),
-              child: WordFace(word: w, revealed: _revealed),
-            ),
-          ),
-          const SizedBox(height: 16),
-          SizedBox(
-            height: 72,
-            child: _revealed
-                ? GradeButtons(onGrade: _answer)
-                : FilledButton(
-                    onPressed: () => setState(() => _revealed = true),
-                    child: const Text('Anlamını göster'),
-                  ),
-          ),
-        ] else ...[
-          TileFrame(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Flexible(
-                    child: Text(
-                      round == 1 ? w.en : w.tr,
-                      textAlign: TextAlign.center,
-                      style: round == 1
-                          ? headword(context, size: 36)
-                          : t.textTheme.headlineSmall?.copyWith(
-                              fontWeight: FontWeight.w800,
-                            ),
-                    ),
-                  ),
-                  if (round == 1) SpeakButton(w.en),
-                ],
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Flexible(
+              child: Text(
+                'Tur ${round + 1} / ${HouseRules.correctNeeded} · ${_typeLabel(_type)}',
+                textAlign: TextAlign.center,
+                style: t.textTheme.labelLarge?.copyWith(
+                  color: t.colorScheme.onSurfaceVariant,
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 14),
-          for (final o in _options) ...[
-            _option(context, o, w, english: round == 2),
-            const SizedBox(height: 8),
+            if (meta?.hard ?? false) ...[
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: c.bole.withValues(alpha: .15),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  'Zor',
+                  style: t.textTheme.labelSmall?.copyWith(
+                    color: c.bole,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
           ],
-        ],
+        ),
+        const SizedBox(height: 10),
+        ...switch (_type) {
+          TaskQ.card => _cardQ(context, w),
+          TaskQ.meaning => _choiceQ(
+            context,
+            prompt: _promptWord(context, w),
+            english: false,
+          ),
+          TaskQ.english => _choiceQ(
+            context,
+            prompt: _promptText(context, w.tr),
+            english: true,
+          ),
+          TaskQ.translation => _choiceQ(
+            context,
+            prompt: _promptSentence(context, w.en, speak: true),
+            english: false,
+          ),
+          TaskQ.blank => _choiceQ(
+            context,
+            prompt: Column(
+              children: [
+                _promptSentence(context, blankSentence(w.en, meta?.key ?? '')),
+                const SizedBox(height: 8),
+                Text(
+                  w.tr,
+                  textAlign: TextAlign.center,
+                  style: t.textTheme.bodyMedium?.copyWith(
+                    color: t.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+            english: true,
+          ),
+          TaskQ.spell => _spellQ(context, w),
+          TaskQ.order => _orderQ(context, w),
+        },
       ],
     );
   }
 
-  Widget _option(
+  Widget _frame(Widget child) => TileFrame(
+    child: Padding(
+      padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 20),
+      child: child,
+    ),
+  );
+
+  Widget _promptWord(BuildContext context, Word w) => Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      Flexible(
+        child: Text(
+          w.en,
+          textAlign: TextAlign.center,
+          style: headword(context, size: 34),
+        ),
+      ),
+      SpeakButton(w.en),
+    ],
+  );
+
+  Widget _promptText(BuildContext context, String text) => Text(
+    text,
+    textAlign: TextAlign.center,
+    style: Theme.of(context).textTheme.headlineSmall
+        ?.copyWith(fontWeight: FontWeight.w800),
+  );
+
+  Widget _promptSentence(
     BuildContext context,
-    Word o,
-    Word target, {
+    String text, {
+    bool speak = false,
+  }) => Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      Flexible(
+        child: Text(
+          text,
+          textAlign: TextAlign.center,
+          style: headword(context, size: 24),
+        ),
+      ),
+      if (speak)
+        IconButton(
+          tooltip: 'Dinle',
+          onPressed: () => Speech.sayTts(text),
+          icon: const Icon(Icons.volume_up_rounded),
+        ),
+    ],
+  );
+
+  List<Widget> _cardQ(BuildContext context, Word w) => [
+    TileFrame(
+      onTap: _revealed ? null : () => setState(() => _revealed = true),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 28, 24, 28),
+        child: WordFace(word: w, revealed: _revealed),
+      ),
+    ),
+    const SizedBox(height: 16),
+    SizedBox(
+      height: 72,
+      child: _revealed
+          ? GradeButtons(onGrade: _answer)
+          : FilledButton(
+              onPressed: () => setState(() => _revealed = true),
+              child: const Text('Anlamını göster'),
+            ),
+    ),
+  ];
+
+  List<Widget> _choiceQ(
+    BuildContext context, {
+    required Widget prompt,
     required bool english,
-  }) {
+  }) => [
+    _frame(prompt),
+    const SizedBox(height: 14),
+    for (final o in _options) ...[
+      _option(context, o, english: english),
+      const SizedBox(height: 8),
+    ],
+  ];
+
+  Color? _feedbackColor(BuildContext context) {
+    final c = Cini.of(context);
+    return switch (_result) {
+      true => c.green,
+      false => c.bole,
+      null => null,
+    };
+  }
+
+  List<Widget> _spellQ(BuildContext context, Word w) {
+    final t = Theme.of(context);
+    final c = Cini.of(context);
+    final color = _feedbackColor(context);
+    return [
+      _frame(
+        Column(
+          children: [
+            _promptText(context, w.tr),
+            const SizedBox(height: 10),
+            Text(
+              spellHint(w.en),
+              textAlign: TextAlign.center,
+              style: t.textTheme.titleMedium?.copyWith(
+                letterSpacing: 1.5,
+                color: t.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 14),
+      TextField(
+        controller: _spell,
+        focusNode: _spellFocus,
+        autofocus: true,
+        enabled: _result == null,
+        autocorrect: false,
+        enableSuggestions: false,
+        textCapitalization: TextCapitalization.none,
+        textInputAction: TextInputAction.done,
+        onSubmitted: (_) => _checkSpell(),
+        style: headword(context, size: 24, color: t.colorScheme.onSurface),
+        decoration: InputDecoration(
+          hintText: 'İngilizcesini yaz',
+          enabledBorder: color == null
+              ? null
+              : OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: color, width: 2),
+                ),
+          disabledBorder: color == null
+              ? null
+              : OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: color, width: 2),
+                ),
+        ),
+      ),
+      const SizedBox(height: 10),
+      if (_result == null)
+        FilledButton(onPressed: _checkSpell, child: const Text('Kontrol et'))
+      else
+        Text(
+          _result! ? 'Doğru!' : 'Doğrusu: ${w.en}',
+          textAlign: TextAlign.center,
+          style: t.textTheme.titleMedium?.copyWith(
+            color: _result! ? c.green : c.bole,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+    ];
+  }
+
+  List<Widget> _orderQ(BuildContext context, Word w) {
+    final t = Theme.of(context);
+    final c = Cini.of(context);
+    final color = _feedbackColor(context);
+    final end = sentenceEnd(w.en);
+    Widget chip((int, String) x, {required bool placed}) => ActionChip(
+      label: Text(x.$2, style: const TextStyle(fontSize: 17)),
+      onPressed: placed ? () => _unplace(x) : () => _place(x),
+      backgroundColor: placed ? t.colorScheme.primaryContainer : null,
+    );
+    return [
+      _frame(_promptText(context, w.tr)),
+      const SizedBox(height: 14),
+      Container(
+        constraints: const BoxConstraints(minHeight: 72),
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: color ?? t.colorScheme.outlineVariant,
+            width: color == null ? 1 : 2,
+          ),
+        ),
+        child: Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            if (_placed.isEmpty)
+              Text(
+                'Kelimelere sırayla dokun',
+                style: t.textTheme.bodyMedium?.copyWith(
+                  color: t.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            for (final x in _placed) chip(x, placed: true),
+            if (_placed.isNotEmpty && end.isNotEmpty)
+              Text(end, style: t.textTheme.titleLarge),
+          ],
+        ),
+      ),
+      const SizedBox(height: 14),
+      Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        alignment: WrapAlignment.center,
+        children: [for (final x in _bank) chip(x, placed: false)],
+      ),
+      if (_result == false) ...[
+        const SizedBox(height: 12),
+        Text(
+          'Doğrusu: ${w.en}',
+          textAlign: TextAlign.center,
+          style: t.textTheme.titleMedium?.copyWith(
+            color: c.bole,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      ],
+    ];
+  }
+
+  Widget _option(BuildContext context, String o, {required bool english}) {
     final c = Cini.of(context);
     final t = Theme.of(context);
     final picked = _picked != null;
-    final isTarget = o.id == target.id;
-    final chosen = _picked == o.id;
+    final isTarget = o == _correct;
+    final chosen = _picked == o;
     final Color? bg = !picked
         ? null
         : isTarget
@@ -337,12 +705,12 @@ class _TaskScreenState extends State<TaskScreen> {
         ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         alignment: Alignment.centerLeft,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       ),
       onPressed: picked ? () {} : () => _pick(o),
       child: Text(
-        english ? o.en : o.tr,
-        maxLines: 2,
+        o,
+        maxLines: 3,
         overflow: TextOverflow.ellipsis,
         style: english
             ? headword(context, size: 22, color: t.colorScheme.onSurface)
@@ -352,7 +720,6 @@ class _TaskScreenState extends State<TaskScreen> {
   }
 
   Widget _done(BuildContext context) {
-    final s = AppScope.of(context);
     final t = Theme.of(context);
     return Center(
       child: SingleChildScrollView(
@@ -368,7 +735,7 @@ class _TaskScreenState extends State<TaskScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Bugün ${s.todayTask.ids.length} kelime çini oldu. Yarın yeni 5 kelime seni bekliyor.',
+              'Bugünün 3 kelimesi ve 2 cümlesi çini oldu. Yarın yeni bir görev seni bekliyor.',
               textAlign: TextAlign.center,
               style: t.textTheme.bodyLarge,
             ),
@@ -393,7 +760,7 @@ class _TaskScreenState extends State<TaskScreen> {
   }
 }
 
-/// Görevdeki 5 kelimenin durumu: her kelime için 3 küçük karo.
+/// Görevdeki 5 maddenin durumu: her biri için 3 küçük karo.
 class _TaskStrip extends StatelessWidget {
   final DailyTask task;
   const _TaskStrip({required this.task});
@@ -475,8 +842,12 @@ class TaskCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               done
-                  ? 'Bugünkü ${task.ids.length} kelime çini oldu. Yarın yeni görev!'
-                  : '${task.ids.length} kelime · her birini ${HouseRules.correctNeeded} kez bil, $ghostName\'nun evine çini olsun.',
+                  ? 'Bugünün görevi çini oldu. Yarın yeni görev!'
+                  : s.taskPool.isEmpty
+                  ? '${task.ids.length} kelime · her birini'
+                        ' ${HouseRules.correctNeeded} kez bil, çini olsun.'
+                  : '3 kelime, 2 cümle · zor sorular · her birini'
+                        ' ${HouseRules.correctNeeded} kez bil, çini olsun.',
               style: t.textTheme.bodySmall?.copyWith(
                 color: t.colorScheme.onSurfaceVariant,
               ),
@@ -495,7 +866,7 @@ class TaskCard extends StatelessWidget {
                             '${task.countOf(w.id)}/${HouseRules.correctNeeded}',
                             style: t.textTheme.labelSmall,
                           ),
-                    label: Text(w.en),
+                    label: Text(s.isSentence(w.id) ? 'Cümle' : w.en),
                   ),
               ],
             ),

@@ -9,6 +9,8 @@ import 'ui/intro_screen.dart';
 import 'ui/onboarding_screen.dart';
 import 'ui/settings_screen.dart';
 import 'ui/theme.dart';
+import 'ui/tour.dart';
+import 'logic/companion.dart';
 import 'ui/stats_screen.dart';
 import 'ui/words_screen.dart';
 
@@ -90,17 +92,39 @@ class RootShell extends StatefulWidget {
 
 class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
   int _tab = 0;
+  bool _touring = false;
+  late final AppState _state = AppScope.read(context);
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _state.addListener(_maybeTour);
+      _maybeTour();
+    });
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _state.removeListener(_maybeTour);
     super.dispose();
+  }
+
+  /// İlk açılışta (ya da ayarlardan "Tanıtımı tekrar izle" denince) Bubu
+  /// ana sayfadaki bölümleri sırayla anlatır.
+  void _maybeTour() {
+    if (_touring || _state.settings.tourSeen || !mounted) return;
+    _touring = true;
+    setState(() => _tab = 0);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await Future<void>.delayed(const Duration(milliseconds: 350));
+      if (!mounted) return;
+      await runTour(context, homeTourSteps(ghostName));
+      await _state.updateSettings((x) => x.tourSeen = true);
+      _touring = false;
+    });
   }
 
   @override
@@ -147,6 +171,7 @@ class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
         body: Row(
           children: [
             NavigationRail(
+              key: TourKeys.nav,
               selectedIndex: _tab,
               onDestinationSelected: (i) => setState(() => _tab = i),
               labelType: NavigationRailLabelType.all,
@@ -171,6 +196,7 @@ class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
     return Scaffold(
       body: body,
       bottomNavigationBar: NavigationBar(
+        key: TourKeys.nav,
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
         destinations: [

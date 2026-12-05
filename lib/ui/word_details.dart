@@ -245,7 +245,6 @@ class _DetailsState extends State<_Details> {
             },
           ),
         ],
-
       ],
     );
   }

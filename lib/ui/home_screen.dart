@@ -13,6 +13,7 @@ import '../logic/companion.dart';
 import 'ios_widget_guide.dart';
 import 'packs_screen.dart';
 import 'study_screen.dart';
+import 'tour.dart';
 
 class HomeScreen extends StatelessWidget {
   final VoidCallback openSettings;
@@ -97,6 +98,7 @@ class HomeScreen extends StatelessWidget {
           // ---- Kobalt pano: selam, seri, bugünkü çini panosu ----
           SliverToBoxAdapter(
             child: Container(
+              key: TourKeys.board,
               color: c.field,
               child: SafeArea(
                 bottom: false,
@@ -194,11 +196,12 @@ class HomeScreen extends StatelessWidget {
                     ],
 
                     // ---- Günün görevi ----
-                    const TaskCard(),
+                    KeyedSubtree(key: TourKeys.task, child: const TaskCard()),
                     const SizedBox(height: 20),
 
                     // ---- Ne çalışalım? (grup seçimi) ----
                     _GroupPicker(
+                      key: TourKeys.groups,
                       selected: group,
                       counts: {
                         for (final g in WordGroup.values)
@@ -214,6 +217,7 @@ class HomeScreen extends StatelessWidget {
                     // ---- Seçili gruptan sıradaki kelime ----
                     if (groupList.isNotEmpty) ...[
                       TileFrame(
+                        key: TourKeys.card,
                         onTap: () => _study(context, StudyMode.cards, group),
                         semanticsHint:
                             'Sıradaki kelime. Kartlarla çalışmaya başla',
@@ -366,7 +370,7 @@ class HomeScreen extends StatelessWidget {
 
                     // ---- Bubu'nun evi ----
                     const SizedBox(height: 20),
-                    const HouseCard(),
+                    KeyedSubtree(key: TourKeys.house, child: const HouseCard()),
                   ],
                 ),
               ),
@@ -394,7 +398,7 @@ class HomeScreen extends StatelessWidget {
           : 'Bugünkü görev tamam! ${s.house.roomName}: ${s.house.tilesInRoom}/${HouseRules.tilesPerRoom} çini. Harikasın.';
     }
     if (task.progress == 0) {
-      return 'Bugünün görevi hazır: ${task.ids.length} kelime, evimize ${task.ids.length} çini. Hadi başlayalım!';
+      return 'Bugünün görevi hazır: 3 kelime, 2 cümle. Hepsini bilirsek evimize ${task.ids.length} çini. Hadi!';
     }
     return 'Görevde ${task.doneCount}/${task.ids.length} kelime çini oldu. Devam!';
   }
@@ -458,6 +462,7 @@ class _GroupPicker extends StatelessWidget {
   final Map<WordGroup, int> counts;
   final ValueChanged<WordGroup> onSelect;
   const _GroupPicker({
+    super.key,
     required this.selected,
     required this.counts,
     required this.onSelect,

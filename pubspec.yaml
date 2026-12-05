@@ -67,6 +67,7 @@ flutter:
   assets:
     - assets/words/
     - assets/packs/
+    - assets/tasks/
 
   fonts:
     - family: Alegreya

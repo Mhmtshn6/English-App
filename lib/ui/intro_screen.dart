@@ -17,7 +17,10 @@ class _IntroScreenState extends State<IntroScreen> {
   int _page = 0;
   bool _promised = false;
 
-  static const _steps = 4;
+  static const _steps = 5;
+
+  /// "Beni unutma" sayfası (söz verilen yer).
+  static const _promisePage = 3;
 
   @override
   void dispose() {
@@ -25,7 +28,17 @@ class _IntroScreenState extends State<IntroScreen> {
     super.dispose();
   }
 
-  void _next() {
+  bool _busy = false;
+
+  Future<void> _next() async {
+    if (_busy) return;
+    if (_page == _promisePage && !_promised) {
+      _busy = true;
+      setState(() => _promised = true);
+      await Future<void>.delayed(const Duration(milliseconds: 1100));
+      _busy = false;
+      if (!mounted) return;
+    }
     if (_page < _steps - 1) {
       _pc.nextPage(
         duration: const Duration(milliseconds: 350),
@@ -37,11 +50,6 @@ class _IntroScreenState extends State<IntroScreen> {
   }
 
   Future<void> _finish() async {
-    if (!_promised) {
-      setState(() => _promised = true);
-      await Future<void>.delayed(const Duration(milliseconds: 1200));
-    }
-    if (!mounted) return;
     await AppScope.read(context).updateSettings((x) => x.introSeen = true);
   }
 
@@ -95,7 +103,7 @@ class _IntroScreenState extends State<IntroScreen> {
                       visual: const _RoomPreview(),
                       title: 'Birlikte bir ev kuracağız',
                       text:
-                          'Her gün ${HouseRules.taskSize} kelimelik bir görevimiz olacak. Bir kelimeyi '
+                          'Her gün zor bir görevimiz olacak: 3 kelime, 2 cümle. Her birini '
                           '${HouseRules.correctNeeded} kez bilince evime bir çini koyarız. '
                           'Oda oda döşeyeceğiz, ev de bizimle birlikte büyüyecek.',
                     ),
@@ -109,9 +117,21 @@ class _IntroScreenState extends State<IntroScreen> {
                           ? 'Söz verdin, yaşasın!'
                           : 'Ama beni unutma...',
                       text: _promised
-                          ? 'Hadi, seni biraz tanıyayım da sana uygun kelimeleri seçeyim.'
+                          ? 'Biz bir takımız artık.'
                           : 'Girmediğin her gün biraz solarım. Bir kelime çalışınca rengim geri gelir. '
                                 'Merak etme, evimiz asla bozulmaz.',
+                    ),
+                    const _Step(
+                      ghost: Ghost(
+                        size: 130,
+                        mood: GhostMood.happy,
+                        accessories: {Accessory.scarf},
+                      ),
+                      title: 'Bana da yardım et',
+                      text:
+                          'Bi Bak daha yeni doğdu, ben de öyle. Bir şey bozuk, eksik ya da kafa karıştırıcı '
+                          'gelirse Ayarlar > Bize yaz kısmından yaz. Kim olduğunu sormuyoruz, '
+                          'her mesajı okuyup uygulamayı birlikte büyütüyoruz.',
                     ),
                   ],
                 ),
@@ -148,10 +168,11 @@ class _IntroScreenState extends State<IntroScreen> {
                       fontWeight: FontWeight.w800,
                     ),
                   ),
-                  onPressed: _promised ? null : _next,
+                  onPressed: _next,
                   child: Text(switch (_page) {
                     0 => 'Merhaba $ghostName!',
-                    const (_steps - 1) => 'Söz, seni unutmam!',
+                    _promisePage => 'Söz, seni unutmam!',
+                    const (_steps - 1) => 'Başlayalım',
                     _ => 'Devam',
                   }),
                 ),

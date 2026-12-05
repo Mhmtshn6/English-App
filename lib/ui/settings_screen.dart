@@ -8,6 +8,7 @@ import '../platform/lock_bridge.dart';
 import '../services/reminders.dart';
 import 'common.dart';
 import 'ios_widget_guide.dart';
+import 'feedback_sheet.dart';
 import 'packs_screen.dart';
 import 'palette_picker.dart';
 import 'voice_settings.dart';
@@ -320,15 +321,36 @@ class _SettingsScreenState extends State<SettingsScreen>
               ],
             ),
 
+            const _Header('Destek'),
+            _Group(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.mail_outline_rounded),
+                  title: const Text('Bize yaz'),
+                  subtitle: const Text(
+                    'Öneri, hata, yanlış kelime. İsimsiz gider.',
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => showFeedbackSheet(context),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.school_outlined),
+                  title: const Text('Tanıtımı tekrar izle'),
+                  subtitle: const Text('Bubu ekranları bölüm bölüm anlatır'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  // Ana sekme bunu görünce Ana sayfaya geçip tanıtımı başlatır.
+                  onTap: () => s.updateSettings((x) => x.tourSeen = false),
+                ),
+              ],
+            ),
+
             const SizedBox(height: 12),
             _Group(
               children: [
                 ListTile(
                   leading: const Icon(Icons.tune_rounded),
                   title: const Text('Gelişmiş'),
-                  subtitle: const Text(
-                    'İnternet, paketler, yedek, sıfırlama',
-                  ),
+                  subtitle: const Text('İnternet, paketler, yedek, sıfırlama'),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => _open(context, const _AdvancedPage()),
                 ),

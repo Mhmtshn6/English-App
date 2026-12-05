@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -8,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'logic/badges.dart';
 import 'logic/companion.dart';
+import 'logic/daily_task.dart';
 import 'logic/groups.dart';
 import 'logic/picker.dart';
 import 'logic/srs.dart';
@@ -54,6 +56,13 @@ class AppState extends ChangeNotifier {
   House house = House();
   DailyTask? _task;
 
+  /// Günlük görevin ayrı kaynağı (normal paketlerde olmayan kelime ve cümleler).
+  TaskPool taskPool = TaskPool.empty;
+
+  /// Görevdeki maddenin türü (havuz dışı eski görevlerde null).
+  TaskMeta? taskMeta(String id) => taskPool.meta[id];
+  bool isSentence(String id) => taskPool.meta[id]?.sentence ?? false;
+
   /// Yeni açılan rozetler (arayüz gösterince temizler).
   final List<Achievement> freshBadges = [];
 
@@ -71,6 +80,7 @@ class AppState extends ChangeNotifier {
         .map((e) => Word.fromJson(e as Map<String, dynamic>, custom: true))
         .toList();
     await _loadPacks();
+    await _loadTaskPool();
     _reindex();
     cards = {
       for (final e in (_decode('cards') as List? ?? []))
@@ -94,7 +104,46 @@ class AppState extends ChangeNotifier {
     unawaited(pushQueue());
     unawaited(rescheduleReminders());
     // İnternet varsa paket listesini arka planda tazele.
-    if (settings.online) unawaited(refreshPackIndex());
+    if (settings.online) {
+      unawaited(refreshPackIndex());
+      unawaited(refreshTaskPool());
+    }
+  }
+
+  /// Görev havuzu: uygulamayla gelen dosya; internetten daha yenisi
+  /// indirildiyse o kullanılır.
+  Future<void> _loadTaskPool() async {
+    TaskPool? best;
+    try {
+      best = TaskPool.fromJson(
+        jsonDecode(await rootBundle.loadString('assets/tasks/pool.json'))
+            as Map<String, dynamic>,
+      );
+    } catch (_) {}
+    final cached = _decode('task_pool_remote');
+    if (cached is Map<String, dynamic>) {
+      try {
+        final r = TaskPool.fromJson(cached);
+        if (!r.isEmpty && r.version > (best?.version ?? 0)) best = r;
+      } catch (_) {}
+    }
+    taskPool = best ?? TaskPool.empty;
+  }
+
+  /// Sitedeki görev havuzunu (tasks.json) kontrol eder; yeniyse saklar.
+  Future<void> refreshTaskPool() async {
+    if (!packServerConfigured) return;
+    try {
+      final j = await Online.fetchJson('${packBaseUrl}tasks.json');
+      final p = TaskPool.fromJson(j);
+      if (p.isEmpty || p.version <= taskPool.version) return;
+      await _prefs.setString('task_pool_remote', jsonEncode(j));
+      taskPool = p;
+      _reindex();
+      notifyListeners();
+    } catch (_) {
+      // Sunucuda yoksa ya da internet yoksa uygulamadaki havuz kullanılır.
+    }
   }
 
   // ---------- Kelime paketleri ----------
@@ -320,6 +369,7 @@ class AppState extends ChangeNotifier {
     await updateSettings((x) => x.palette = p.id);
     unawaited(pushQueue());
   }
+
   Set<Accessory> get accessories => earnedAccessories(
     bestStreak: stats.bestStreak,
     seenWords: seenCount,
@@ -333,14 +383,26 @@ class AppState extends ChangeNotifier {
       return _task!;
     }
     List<String> ids(WordGroup g) => [for (final w in groupWords(g)) w.id];
+    final fromPool = taskPool.isEmpty
+        ? const <String>[]
+        : taskPool.pickDay(
+            used: house.tiles.toSet(),
+            knownEn: {
+              for (final w in _allWords)
+                if (w.lvl != taskWordLevel) w.en.toLowerCase(),
+            },
+            rng: math.Random(today.hashCode),
+          );
     _task = DailyTask(
       day: today,
-      ids: pickTaskWords(
-        struggling: ids(WordGroup.struggling),
-        fresh: ids(WordGroup.fresh),
-        review: ids(WordGroup.review),
-        inHouse: house.tiles.toSet(),
-      ),
+      ids: fromPool.isNotEmpty
+          ? fromPool
+          : pickTaskWords(
+              struggling: ids(WordGroup.struggling),
+              fresh: ids(WordGroup.fresh),
+              review: ids(WordGroup.review),
+              inHouse: house.tiles.toSet(),
+            ),
     );
     unawaited(_save());
     return _task!;
@@ -358,6 +420,12 @@ class AppState extends ChangeNotifier {
     Grade g,
   ) {
     final task = todayTask;
+    if (isSentence(wordId)) {
+      // Cümleler aralıklı tekrara girmez; günlük hedefe ve göreve sayılır.
+      final ev = stats.record(g, now, dailyGoal: settings.dailyGoal);
+      _checkBadges();
+      return (stats: ev, task: _taskProgress(task, wordId, g));
+    }
     final c = cards[wordId];
     final seenToday =
         c != null &&
@@ -382,6 +450,11 @@ class AppState extends ChangeNotifier {
         lastGrade: g.index,
       );
     }
+    return (stats: ev, task: _taskProgress(task, wordId, g));
+  }
+
+  /// Görevdeki doğru cevabı sayar; madde tamamlanınca eve çini koyar.
+  List<TaskEvent> _taskProgress(DailyTask task, String wordId, Grade g) {
     final out = <TaskEvent>[];
     if (g == Grade.know && !task.isDone(wordId)) {
       task.correct[wordId] = task.countOf(wordId) + 1;
@@ -405,7 +478,7 @@ class AppState extends ChangeNotifier {
     notifyListeners();
     _schedulePush();
     if (stats.answersOn(dayKey(now)) == 1) unawaited(rescheduleReminders());
-    return (stats: ev, task: out);
+    return out;
   }
 
   /// Sınava kalan gün (tarih yoksa null).
@@ -474,10 +547,16 @@ class AppState extends ChangeNotifier {
         ...builtinWords,
         for (final p in packIndex)
           if (installedPacks[p.id] != null) ...installedPacks[p.id]!.words,
+        // Görev kelimeleri en sonda: paketlerde olan aynı kelime öncelikli.
+        ...taskPool.words,
       ])
         if (seen.add(w.custom ? w.id : '${w.en.toLowerCase()}|${w.pos}')) w,
     ];
-    _byId = {for (final w in _allWords) w.id: w};
+    _byId = {
+      for (final w in _allWords) w.id: w,
+      // Cümleler kelime listesine girmez ama görev ve evde bulunabilir.
+      for (final w in taskPool.sentences) w.id: w,
+    };
   }
 
   Future<void> _save() async {
