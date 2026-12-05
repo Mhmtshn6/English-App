@@ -5,7 +5,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
-import android.os.PowerManager
 import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -18,8 +17,9 @@ class MainActivity : FlutterActivity() {
             .setMethodCallHandler { call, result ->
                 try {
                     when (call.method) {
-                        "start" -> { LockService.start(this); result.success(true) }
-                        "stop" -> { LockService.stop(this); result.success(true) }
+                        "start" -> { LockCard.start(this); result.success(true) }
+                        "stop" -> { LockCard.stop(this); result.success(true) }
+                        "refresh" -> { LockCard.show(this); result.success(true) }
                         "permissions" -> result.success(permissions())
                         "request" -> { request(call.arguments as? String ?: ""); result.success(true) }
                         "openTtsSettings" -> {
@@ -42,17 +42,14 @@ class MainActivity : FlutterActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Servis açık olmalıyken sistem tarafından öldürüldüyse yeniden başlat.
+        // Bildirim kaydırılıp kapatıldıysa ya da izin yeni verildiyse geri koy.
         if (LockStore.isEnabled(this)) {
-            try { LockService.start(this) } catch (_: Exception) {}
+            try { LockCard.show(this) } catch (_: Exception) {}
         }
     }
 
     private fun permissions(): Map<String, Boolean> {
         val m = mutableMapOf<String, Boolean>()
-        m["overlay"] = Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this)
-        val pm = getSystemService(POWER_SERVICE) as PowerManager
-        m["battery"] = Build.VERSION.SDK_INT < 23 || pm.isIgnoringBatteryOptimizations(packageName)
         m["notifications"] = Build.VERSION.SDK_INT < 33 ||
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
         return m
@@ -61,16 +58,6 @@ class MainActivity : FlutterActivity() {
     private fun request(what: String) {
         val pkg = Uri.parse("package:$packageName")
         when (what) {
-            "overlay" -> if (Build.VERSION.SDK_INT >= 23) {
-                startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, pkg))
-            }
-            "battery" -> if (Build.VERSION.SDK_INT >= 23) {
-                try {
-                    startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, pkg))
-                } catch (_: Exception) {
-                    startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
-                }
-            }
             "notifications" -> if (Build.VERSION.SDK_INT >= 33) {
                 requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7)
             }

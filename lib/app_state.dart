@@ -716,15 +716,12 @@ class AppState extends ChangeNotifier {
 
   // ---------- Ayarlar ----------
   Future<void> updateSettings(void Function(AppSettings s) f) async {
-    final wasLock = (settings.lockEnabled, settings.lockEveryN);
+    final wasLock = settings.lockEnabled;
     f(settings);
     await _save();
     notifyListeners();
-    if (wasLock != (settings.lockEnabled, settings.lockEveryN)) {
-      await LockBridge.configureLock(
-        enabled: settings.lockEnabled,
-        everyN: settings.lockEveryN,
-      );
+    if (wasLock != settings.lockEnabled) {
+      await LockBridge.configureLock(enabled: settings.lockEnabled);
     }
     await pushQueue();
     await rescheduleReminders();

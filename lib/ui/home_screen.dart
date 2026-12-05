@@ -305,7 +305,7 @@ class HomeScreen extends StatelessWidget {
                           subtitle: Text(
                             LockBridge.isIOS
                                 ? 'Telefona her baktığında bir kelime.'
-                                : 'Telefonu her açtığında bir kelime.',
+                                : 'Kilit ekranı bildiriminde bir kelime, oradan cevapla.',
                           ),
                           trailing: const Icon(Icons.chevron_right_rounded),
                           onTap: LockBridge.isIOS

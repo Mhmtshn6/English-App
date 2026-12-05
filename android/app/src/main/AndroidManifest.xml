@@ -3,13 +3,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Sesli pratik (konuşma tanıma) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <!-- Kilit ekranı kartı için -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Kilit ekranı kelime bildirimi -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <application
         android:label="Bi Bak"
@@ -38,26 +34,10 @@
             </intent-filter>
         </activity>
 
-        <!-- Kilit ekranının üstünde açılan kelime kartı -->
-        <activity
-            android:name=".LockCardActivity"
-            android:exported="false"
-            android:excludeFromRecents="true"
-            android:launchMode="singleInstance"
-            android:taskAffinity="com.kelimekilit.kelime_kilidi.lock"
-            android:noHistory="true"
-            android:showWhenLocked="true"
-            android:screenOrientation="portrait"
-            android:theme="@style/LockCardTheme" />
-
-        <service
-            android:name=".LockService"
-            android:exported="false"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Shows a vocabulary flashcard when the user turns the screen on" />
-        </service>
+        <!-- Kilit ekranı bildirimindeki Bildim / Emin değilim / Bilemedim -->
+        <receiver
+            android:name=".AnswerReceiver"
+            android:exported="false" />
 
         <receiver
             android:name=".BootReceiver"

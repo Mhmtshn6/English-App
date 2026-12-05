@@ -87,15 +87,6 @@ object LockStore {
         n.edit().putString("day", today).putInt("count", count).apply()
     }
 
-    fun skip(c: Context, item: Item) {
-        val q = queue(c)
-        q.removeAll { it.id == item.id }
-        q.add(item)
-        val arr = JSONArray()
-        q.forEach { arr.put(it.json) }
-        prefs(c).edit().putString("lock_queue", arr.toString()).apply()
-    }
-
     fun answeredOnLockToday(c: Context): Int {
         val n = native(c)
         return if (n.getString("day", "") == dayKey()) n.getInt("count", 0) else 0
@@ -104,15 +95,6 @@ object LockStore {
     // ---- Servis ayarları ----
     fun setEnabled(c: Context, on: Boolean) = native(c).edit().putBoolean("enabled", on).apply()
     fun isEnabled(c: Context) = native(c).getBoolean("enabled", false)
-
-    /** "Her N açılışta bir" sayacı. true dönerse kart gösterilir. */
-    fun tickScreenOn(c: Context): Boolean {
-        val every = getNum(c, "lock_every_n", 1).coerceAtLeast(1)
-        val n = native(c)
-        val count = n.getInt("screen_on", 0) + 1
-        n.edit().putInt("screen_on", count).apply()
-        return count % every == 0
-    }
 
     private fun dayKey(): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
 }

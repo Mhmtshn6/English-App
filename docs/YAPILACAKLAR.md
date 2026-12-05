@@ -14,8 +14,8 @@ Kararlaştırılmış ama henüz yapılmamış işler. Yapıldıkça buradan sil
   - süre sınırı
   - hatasız seri şartı
   - daha fazla kelime
-- **Android kilit kartında gerçek insan sesi:** Kilit kartındaki "Dinle" düğmesi şu an
-  telefonun robot sesini kullanıyor. Uygulamadaki gibi Wiktionary kayıtlarını çalsın.
+- **Android kilit bildiriminde "Dinle" düğmesi:** Bildirime gerçek insan sesiyle
+  (Wiktionary kayıtları) telaffuz düğmesi eklensin.
 - **"Evimi gör" paylaşım kartı:** Ev, seri ve kelime sayısı tek görselde
   (Instagram hikâyesi ve WhatsApp için).
 - **App Store ekran görüntüleri ve tanıtım videosu** (Bubu'lu).

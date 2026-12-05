@@ -80,6 +80,8 @@ class LockBridge {
         iOSName: iosWidgetName,
         qualifiedAndroidName: androidWidget,
       );
+      // Android: kilit ekranı bildirimindeki kelimeyi de tazele.
+      if (isAndroid) await _ch.invokeMethod('refresh');
     } catch (e) {
       debugPrint('pushQueue: $e');
     }
@@ -107,13 +109,11 @@ class LockBridge {
     }
   }
 
-  static Future<void> configureLock({
-    required bool enabled,
-    required int everyN,
-  }) async {
+  /// Android kilit ekranı bildirimini açar / kapatır. Kelime yalnızca
+  /// bildirimdeki Bildim / Emin değilim / Bilemedim düğmeleriyle değişir.
+  static Future<void> configureLock({required bool enabled}) async {
     if (!lockScreenSupported) return;
     try {
-      await HomeWidget.saveWidgetData<int>('lock_every_n', everyN);
       await _ch.invokeMethod(enabled ? 'start' : 'stop');
     } catch (e) {
       debugPrint('configureLock: $e');
@@ -141,7 +141,7 @@ class LockBridge {
     }
   }
 
-  /// 'overlay' | 'battery' | 'notifications' | 'appSettings'
+  /// 'notifications' | 'appSettings'
   static Future<void> request(String what) async {
     if (!lockScreenSupported) return;
     try {

@@ -5,7 +5,7 @@ eklenmez, derleme sırasında `ios/scripts/add_widget_target.rb` ekler.
 
 | | Android | iPhone |
 |---|---|---|
-| Ekranı açınca tam ekran kelime kartı | ✅ | ❌ Apple izin vermiyor |
+| Kilit ekranı bildirimi (büyütünce Bildim / Emin değilim / Bilemedim) | ✅ | ❌ Apple izin vermiyor |
 | Kilit ekranı widget'ı (Bubu + kelime + anlam) | — | ✅ iOS 16+ |
 | Ana ekran widget'ı (küçük / orta) | ✅ | ✅ |
 

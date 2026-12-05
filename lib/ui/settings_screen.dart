@@ -121,11 +121,14 @@ class _SettingsScreenState extends State<SettingsScreen>
                   SwitchListTile(
                     secondary: const Icon(Icons.lock_outline_rounded),
                     title: const Text('Kilit ekranında kelime'),
-                    subtitle: const Text('Telefonu açınca bir kelime kartı'),
+                    subtitle: const Text(
+                      'Bildirimde bir kelime. Aşağı çekince anlamı ve '
+                      'Bildim / Emin değilim / Bilemedim düğmeleri',
+                    ),
                     value: st.lockEnabled,
                     onChanged: (v) async {
-                      if (v && _perms['overlay'] == false) {
-                        await LockBridge.request('overlay');
+                      if (v && _perms['notifications'] == false) {
+                        await LockBridge.request('notifications');
                       }
                       await s.updateSettings((x) => x.lockEnabled = v);
                       _refreshPerms();
@@ -148,27 +151,11 @@ class _SettingsScreenState extends State<SettingsScreen>
                     onTap: () => _pickWidgetGroup(context),
                   ),
                   if (LockBridge.lockScreenSupported)
-                    ListTile(
-                      leading: const Icon(Icons.repeat_rounded),
-                      title: const Text('Ne sıklıkla?'),
+                    const ListTile(
+                      leading: Icon(Icons.repeat_rounded),
+                      title: Text('Kelime ne zaman değişir?'),
                       subtitle: Text(
-                        st.lockEveryN == 1
-                            ? 'Her açılışta yeni kelime'
-                            : '${st.lockEveryN} açılışta bir',
-                      ),
-                      trailing: const Icon(Icons.chevron_right_rounded),
-                      onTap: () => _pickChoice<int>(
-                        context,
-                        title: 'Kart ne sıklıkla çıksın?',
-                        value: st.lockEveryN,
-                        options: const [
-                          (1, 'Her açılışta'),
-                          (2, '2 açılışta bir'),
-                          (3, '3 açılışta bir'),
-                          (5, '5 açılışta bir'),
-                        ],
-                        onPick: (v) =>
-                            s.updateSettings((x) => x.lockEveryN = v),
+                        'Cevap verince. Bildirimden cevaplarsan sıradaki kelime gelir.',
                       ),
                     )
                   else
@@ -199,7 +186,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       ),
                       title: const Text('İzinleri tamamla'),
                       subtitle: Text(
-                        '$missingPerms izin eksik, kart düzgün çıkmayabilir',
+                        'Bildirim izni yok, kelime kilit ekranında görünmez',
                       ),
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () async {
@@ -663,26 +650,17 @@ class _PermissionsPageState extends State<_PermissionsPage>
       child: ListView(
         children: [
           _perm(
-            'overlay',
-            'Diğer uygulamaların üzerinde göster',
-            'Kartın kilit ekranında açılabilmesi için',
-          ),
-          _perm(
             'notifications',
             'Bildirim izni',
-            'Arka planda çalışabilmesi için',
-          ),
-          _perm(
-            'battery',
-            'Pil optimizasyonunu kapat',
-            'Telefon kartı kapatmasın (Xiaomi / Samsung için önemli)',
+            'Kelimenin kilit ekranında görünmesi için',
           ),
           ListTile(
             leading: const Icon(Icons.info_outline),
-            title: const Text('Xiaomi / Redmi kullanıyorsan'),
+            title: const Text('Kilit ekranında görünmüyorsa'),
             subtitle: const Text(
-              'Uygulama ayarları > Diğer izinler > "Kilit ekranında göster" ve '
-              '"Otomatik başlatma" seçeneklerini aç.',
+              'Telefon ayarları > Bildirimler > Kilit ekranı bildirimleri: '
+              '"Tüm içeriği göster" seçili olmalı. Uygulamanın bildirim '
+              'ayarlarında "Kilit ekranında kelime" kanalı açık olsun.',
             ),
             onTap: () => LockBridge.request('appSettings'),
           ),
