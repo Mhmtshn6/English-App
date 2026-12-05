@@ -11,6 +11,8 @@ class AppSettings {
   bool introSeen;
   // Ana sayfa bölüm tanıtımı izlendi mi
   bool tourSeen;
+  // Hızlı tur (30 saniye) rekoru
+  int quickBest;
   bool tts;
   ThemeMode themeMode;
   // Renk teması (AppPalette.id)
@@ -99,6 +101,7 @@ class AppSettings {
     this.onboarded = false,
     this.introSeen = false,
     this.tourSeen = false,
+    this.quickBest = 0,
     this.tts = true,
     this.themeMode = ThemeMode.system,
     this.palette = 'lacivert',
@@ -125,6 +128,7 @@ class AppSettings {
     onboarded: (j['onboarded'] ?? false) as bool,
     introSeen: (j['introSeen'] ?? false) as bool,
     tourSeen: (j['tourSeen'] ?? false) as bool,
+    quickBest: (j['quickBest'] ?? 0) as int,
     tts: (j['tts'] ?? true) as bool,
     themeMode: ThemeMode.values[(j['theme'] ?? 0) as int],
     palette: (j['palette'] ?? 'lacivert') as String,
@@ -149,6 +153,7 @@ class AppSettings {
     'onboarded': onboarded,
     'introSeen': introSeen,
     'tourSeen': tourSeen,
+    'quickBest': quickBest,
     'tts': tts,
     'theme': themeMode.index,
     'palette': palette,

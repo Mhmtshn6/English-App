@@ -5,6 +5,24 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../logic/companion.dart';
 
+/// Haftalık Bubu raporunun verisi (son 7 gün).
+class WeekReport {
+  final int answers;
+  final int newWords;
+  final int activeDays;
+  final int streak;
+  final String hardest;
+  final int roomsDone;
+  const WeekReport({
+    required this.answers,
+    required this.newWords,
+    required this.activeDays,
+    required this.streak,
+    required this.hardest,
+    required this.roomsDone,
+  });
+}
+
 /// "Serin tehlikede" hatırlatmaları. Bugün çalışılmadıysa akşam bildirim gelir.
 /// Uygulama birkaç gün açılmasa bile çalışsın diye 3 gün ilerisi planlanır.
 class Reminders {
@@ -139,6 +157,85 @@ class Reminders {
       title: '👻 $ghostName kayboluyor...',
       body: '$missed gündür yoksun, seni özledim. Bir kelimeye ne dersin?',
     );
+  }
+
+  static const _weeklyDetails = NotificationDetails(
+    android: AndroidNotificationDetails(
+      'weekly_report',
+      'Haftalık rapor',
+      channelDescription: 'Pazar akşamı Bubu haftanı özetler',
+      importance: Importance.defaultImportance,
+      priority: Priority.defaultPriority,
+      icon: 'ic_stat_word',
+      styleInformation: BigTextStyleInformation(''),
+    ),
+    iOS: DarwinNotificationDetails(),
+  );
+
+  static const _weeklyId = 120;
+
+  /// Sıradaki pazar 19:00 (pazar 19:00 geçtiyse bir sonraki hafta).
+  static DateTime nextWeekly(DateTime now) {
+    var d = DateTime(now.year, now.month, now.day, 19);
+    final add = (DateTime.sunday - now.weekday) % 7;
+    d = d.add(Duration(days: add));
+    if (!d.isAfter(now)) d = d.add(const Duration(days: 7));
+    return d;
+  }
+
+  /// Bubu'nun ağzından haftalık özet.
+  static ({String title, String body}) weeklyMessage(WeekReport r) {
+    if (r.answers == 0) {
+      return (
+        title: "👻 $ghostName'nun haftalık raporu",
+        body:
+            'Bu hafta pek görüşemedik... Seni özledim. '
+            'Yeni haftaya bir kelimeyle başlayalım mı?',
+      );
+    }
+    final parts = <String>[
+      'Bu hafta ${r.answers} cevap verdin',
+      if (r.newWords > 0) '${r.newWords} yeni kelime gördün',
+      '${r.activeDays} gün uğradın',
+    ];
+    final extra = <String>[
+      if (r.streak > 1) 'Serimiz ${r.streak} gün.',
+      if (r.hardest.isNotEmpty) 'En çok zorlandığın: ${r.hardest}.',
+    ];
+    final cheer = r.activeDays >= 6
+        ? 'Harika bir haftaydı!'
+        : r.activeDays >= 3
+        ? 'Güzel gidiyoruz!'
+        : 'Gelecek hafta daha sık görüşelim mi?';
+    return (
+      title: "👻 $ghostName'nun haftalık raporu: $cheer",
+      body: '${parts.join(', ')}. ${extra.join(' ')}'.trim(),
+    );
+  }
+
+  /// Haftalık raporu planlar (hatırlatıcılar kapalıysa iptal eder).
+  static Future<void> scheduleWeekly({
+    required bool enabled,
+    required WeekReport report,
+  }) async {
+    if (!supported) return;
+    await init();
+    if (!_ready) return;
+    try {
+      await _plugin.cancel(id: _weeklyId);
+      if (!enabled) return;
+      final m = weeklyMessage(report);
+      await _plugin.zonedSchedule(
+        id: _weeklyId,
+        scheduledDate: tz.TZDateTime.from(nextWeekly(DateTime.now()), tz.UTC),
+        notificationDetails: _weeklyDetails,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        title: m.title,
+        body: m.body,
+      );
+    } catch (e) {
+      debugPrint('weekly schedule: $e');
+    }
   }
 
   static Future<void> reschedule({

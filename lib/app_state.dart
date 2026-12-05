@@ -12,6 +12,7 @@ import 'logic/companion.dart';
 import 'logic/daily_task.dart';
 import 'logic/groups.dart';
 import 'logic/picker.dart';
+import 'logic/special_days.dart';
 import 'logic/srs.dart';
 import 'logic/stats.dart';
 import 'logic/themes.dart';
@@ -519,14 +520,68 @@ class AppState extends ChangeNotifier {
   int countForLevel(String lvl) => words.where((w) => w.lvl == lvl).length;
 
   // ---------- Hatırlatıcı ----------
-  Future<void> rescheduleReminders() => Reminders.reschedule(
-    enabled: settings.reminders,
-    studiedToday: todayCount > 0,
-    streak: streak,
-    hour: settings.reminderHour,
-    minute: settings.reminderMinute,
-    missedBeforeToday: ghostDaysMissed,
-  );
+  Future<void> rescheduleReminders() async {
+    await Reminders.reschedule(
+      enabled: settings.reminders,
+      studiedToday: todayCount > 0,
+      streak: streak,
+      hour: settings.reminderHour,
+      minute: settings.reminderMinute,
+      missedBeforeToday: ghostDaysMissed,
+    );
+    await Reminders.scheduleWeekly(
+      enabled: settings.reminders,
+      report: weekReport,
+    );
+  }
+
+  /// Son 7 günün özeti (haftalık Bubu raporu için).
+  WeekReport get weekReport {
+    var answers = 0, fresh = 0, days = 0;
+    for (var i = 0; i < 7; i++) {
+      final k = dayKey(now.subtract(Duration(days: i)));
+      final a = stats.answersOn(k);
+      answers += a;
+      if (a > 0) days++;
+      fresh += _newByDay[k] ?? 0;
+    }
+    final hard = groupWords(WordGroup.struggling);
+    return WeekReport(
+      answers: answers,
+      newWords: fresh,
+      activeDays: days,
+      streak: streak,
+      hardest: hard.isEmpty ? '' : hard.first.en,
+      roomsDone: house.roomsDone,
+    );
+  }
+
+  // ---------- Özel günler ----------
+  /// Bugün Bubu'nun özel günü mü (bayram, yılbaşı, sınav günü...).
+  SpecialDay? get specialDay => specialDayOn(now, examDay: settings.examDay);
+
+  // ---------- Hızlı tur ----------
+  /// Hızlı turdaki bir cevap: günlük panoya sayılır, tekrar takvimini
+  /// değiştirmez (hızlı tur bir oyun, ölçüm değil).
+  void quickAnswer(bool correct) {
+    stats.record(
+      correct ? Grade.know : Grade.dontKnow,
+      now,
+      dailyGoal: settings.dailyGoal,
+    );
+  }
+
+  /// Turu bitirir. Yeni rekorsa true döner.
+  Future<bool> finishQuickRound(int score) async {
+    final record = score > settings.quickBest;
+    if (record) settings.quickBest = score;
+    _checkBadges();
+    await _save();
+    notifyListeners();
+    _schedulePush();
+    unawaited(rescheduleReminders());
+    return record;
+  }
 
   dynamic _decode(String key) {
     final v = _prefs.getString(key);

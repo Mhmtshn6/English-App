@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../app_state.dart';
 import '../logic/companion.dart';
+import '../logic/special_days.dart';
 import 'theme.dart';
 
 enum GhostMood { idle, happy, party, sad, sleepy }
@@ -18,6 +19,9 @@ class Ghost extends StatefulWidget {
   final int stage;
   final Set<Accessory> accessories;
 
+  /// Özel gün kıyafeti (yılbaşı şapkası, bayrak...). Şapkanın yerine geçer.
+  final Outfit? special;
+
   const Ghost({
     super.key,
     this.size = 96,
@@ -25,6 +29,7 @@ class Ghost extends StatefulWidget {
     this.vitality = 1,
     this.stage = 1,
     this.accessories = const {},
+    this.special,
   });
 
   /// Uygulama durumundan Bubu'yu kurar (canlılık, evre, aksesuarlar).
@@ -42,6 +47,7 @@ class Ghost extends StatefulWidget {
       vitality: v,
       stage: s.ghostStage,
       accessories: s.accessories,
+      special: s.specialDay?.outfit,
       mood:
           mood ??
           (v < 0.5
@@ -95,6 +101,7 @@ class _GhostState extends State<Ghost> with SingleTickerProviderStateMixin {
               vitality: widget.vitality.clamp(0.2, 1.0),
               stage: widget.stage,
               acc: widget.accessories,
+              special: widget.special,
             ),
           ),
         ),
@@ -117,6 +124,7 @@ class _GhostPainter extends CustomPainter {
   final double vitality;
   final int stage;
   final Set<Accessory> acc;
+  final Outfit? special;
 
   _GhostPainter({
     required this.t,
@@ -124,6 +132,7 @@ class _GhostPainter extends CustomPainter {
     required this.vitality,
     required this.stage,
     required this.acc,
+    this.special,
   });
 
   static const _ink = Color(0xFF2D3142);
@@ -345,7 +354,9 @@ class _GhostPainter extends CustomPainter {
     }
 
     // Şapka: kep fesin yerine geçer.
-    if (acc.contains(Accessory.cap)) {
+    if (special == Outfit.partyHat) {
+      _partyHat(canvas);
+    } else if (acc.contains(Accessory.cap) || special == Outfit.exam) {
       canvas.drawRect(
         const Rect.fromLTWH(37, 8, 26, 10),
         Paint()..color = _ink,
@@ -393,6 +404,9 @@ class _GhostPainter extends CustomPainter {
       canvas.drawCircle(const Offset(64, 11), 2.5, Paint()..color = _ink);
     }
 
+    // Özel gün: elinde tuttuğu şey (sol alt).
+    _sideItem(canvas);
+
     canvas.restore();
 
     // Uyku "z"leri
@@ -428,6 +442,117 @@ class _GhostPainter extends CustomPainter {
     }
   }
 
+  void _partyHat(Canvas canvas) {
+    final cone = Path()
+      ..moveTo(34, 18)
+      ..lineTo(66, 18)
+      ..lineTo(52, -16)
+      ..close();
+    canvas.drawPath(cone, Paint()..color = Pigment.cobalt);
+    canvas.save();
+    canvas.clipPath(cone);
+    final stripe = Paint()
+      ..color = Pigment.ochre
+      ..strokeWidth = 3;
+    for (var y = -10.0; y < 20; y += 9) {
+      canvas.drawLine(Offset(30, y + 6), Offset(70, y - 4), stripe);
+    }
+    canvas.restore();
+    canvas.drawCircle(const Offset(52, -16), 4, Paint()..color = Pigment.bole);
+  }
+
+  void _sideItem(Canvas canvas) {
+    switch (special) {
+      case Outfit.flag:
+        canvas.drawLine(
+          const Offset(8, 66),
+          const Offset(8, 112),
+          Paint()
+            ..color = _ink
+            ..strokeWidth = 2,
+        );
+        canvas.drawRect(
+          const Rect.fromLTWH(8, 66, 26, 17),
+          Paint()..color = const Color(0xFFE30A17),
+        );
+        canvas.drawCircle(
+          const Offset(18, 74.5),
+          5,
+          Paint()..color = Colors.white,
+        );
+        canvas.drawCircle(
+          const Offset(19.4, 74.5),
+          4,
+          Paint()..color = const Color(0xFFE30A17),
+        );
+        _star(canvas, const Offset(25, 74.5), 2.6, Colors.white);
+      case Outfit.pumpkin:
+        const c = Offset(12, 106);
+        canvas.drawOval(
+          Rect.fromCenter(center: c, width: 22, height: 17),
+          Paint()..color = const Color(0xFFE8862A),
+        );
+        final rib = Paint()
+          ..color = const Color(0xFFB8611A)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.2;
+        canvas.drawOval(Rect.fromCenter(center: c, width: 9, height: 17), rib);
+        canvas.drawRect(
+          const Rect.fromLTWH(10.5, 94, 3, 5),
+          Paint()..color = Pigment.green,
+        );
+      case Outfit.heart:
+        final h = Path()
+          ..moveTo(12, 112)
+          ..cubicTo(-4, 100, 2, 88, 12, 96)
+          ..cubicTo(22, 88, 28, 100, 12, 112)
+          ..close();
+        canvas.drawPath(h, Paint()..color = Pigment.bole);
+      case Outfit.candy:
+        const c = Offset(12, 104);
+        final wrap = Paint()..color = Pigment.ochre;
+        canvas.drawPath(
+          Path()
+            ..moveTo(4, 104)
+            ..lineTo(-3, 98)
+            ..lineTo(-3, 110)
+            ..close(),
+          wrap,
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(20, 104)
+            ..lineTo(27, 98)
+            ..lineTo(27, 110)
+            ..close(),
+          wrap,
+        );
+        canvas.drawOval(
+          Rect.fromCenter(center: c, width: 18, height: 12),
+          Paint()..color = Pigment.turquoise,
+        );
+      case Outfit.apple:
+        canvas.drawCircle(
+          const Offset(12, 104),
+          8,
+          Paint()..color = Pigment.bole,
+        );
+        canvas.drawLine(
+          const Offset(12, 96),
+          const Offset(13, 91),
+          Paint()
+            ..color = _ink
+            ..strokeWidth = 1.5,
+        );
+        canvas.drawOval(
+          Rect.fromCenter(center: const Offset(17, 93), width: 7, height: 4),
+          Paint()..color = Pigment.green,
+        );
+      case Outfit.partyHat || Outfit.exam || null:
+        break;
+    }
+  }
+
   Path _arc(double x, double y, double h) => Path()
     ..moveTo(x, y)
     ..quadraticBezierTo(x + 8, y + h, x + 16, y);
@@ -449,7 +574,8 @@ class _GhostPainter extends CustomPainter {
       o.mood != mood ||
       o.vitality != vitality ||
       o.stage != stage ||
-      o.acc != acc;
+      o.acc != acc ||
+      o.special != special;
 }
 
 /// Bubu + konuşma balonu.

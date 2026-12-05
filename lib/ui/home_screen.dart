@@ -12,6 +12,7 @@ import 'task_screen.dart';
 import '../logic/companion.dart';
 import 'ios_widget_guide.dart';
 import 'packs_screen.dart';
+import 'quick_screen.dart';
 import 'study_screen.dart';
 import 'tour.dart';
 
@@ -112,8 +113,11 @@ class HomeScreen extends StatelessWidget {
                           children: [
                             Expanded(
                               child: Text(
-                                exam != null
+                                exam == 0
+                                    ? 'Bugün sınav günü!'
+                                    : exam != null
                                     ? '${AppSettings.goalName(s.settings.goal).split(' ').first} sınavına $exam gün'
+                                          .trim()
                                     : _greeting(s.now.hour),
                                 style: t.textTheme.titleMedium?.copyWith(
                                   color: c.onField,
@@ -319,6 +323,19 @@ class HomeScreen extends StatelessWidget {
                     Card(
                       child: Column(
                         children: [
+                          _ModeRow(
+                            Icons.bolt_rounded,
+                            'Hızlı tur · 30 saniye',
+                            s.settings.quickBest > 0
+                                ? 'Rekorun: ${s.settings.quickBest} doğru. Kırabilir misin?'
+                                : 'Süre bitmeden kaç kelime bilebilirsin?',
+                            () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => const QuickRoundScreen(),
+                              ),
+                            ),
+                          ),
+                          const Divider(indent: 56),
                           for (final (i, m) in _modes(
                             s.settings.goal,
                           ).indexed) ...[
@@ -371,6 +388,10 @@ class HomeScreen extends StatelessWidget {
                     // ---- Bubu'nun evi ----
                     const SizedBox(height: 20),
                     KeyedSubtree(key: TourKeys.house, child: const HouseCard()),
+
+                    // ---- Yakında ----
+                    const SizedBox(height: 20),
+                    const _ComingSoonCard(),
                   ],
                 ),
               ),
@@ -388,6 +409,9 @@ class HomeScreen extends StatelessWidget {
     if (v < 0.5) {
       return 'Çok soldum... ${s.ghostDaysMissed} gündür yoktun. Tek bir kelimeyle rengim geri gelir.';
     }
+    // Özel gün (bayram, yılbaşı, sınav günü): görev bitmediyse Bubu kutlar.
+    final special = s.specialDay;
+    if (special != null && !task.complete) return special.saying;
     if (v < 1) return 'Biraz soldum. Hadi birlikte birkaç kelime çalışalım!';
     if (atRisk) {
       return '${s.streak} günlük serimiz tehlikede! Bugün 1 kelime bile yeter.';
@@ -649,6 +673,66 @@ class _Banner extends StatelessWidget {
                 ),
               ),
             ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Ana sayfanın en altı: yolda olan özellik ("Yakında").
+class _ComingSoonCard extends StatelessWidget {
+  const _ComingSoonCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    final c = Cini.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.auto_fix_high_rounded, color: c.turquoise),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Kelime yakalama',
+                    style: t.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: c.turquoise.withValues(alpha: .15),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text(
+                    'Yakında',
+                    style: t.textTheme.labelSmall?.copyWith(
+                      color: c.turquoise,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Diziden, şarkıdan ya da kitaptan bir paragraf yapıştır; '
+              'bilmediğin kelimeleri $ghostName bulsun ve listene eklesin.',
+              style: t.textTheme.bodyMedium?.copyWith(
+                color: t.colorScheme.onSurfaceVariant,
+              ),
+            ),
           ],
         ),
       ),
