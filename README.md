@@ -54,12 +54,12 @@ Her kelimede Türkçe anlam, tür ve Türkçe çevirili örnek cümle var. İçe
 
 Ayarlar > İnternet'ten tüm internet özellikleri tek tuşla kapatılabilir; o zaman uygulama tamamen internetsiz çalışır.
 
-## Sitede yayın (mehmetsahin.store)
+## Sitede yayın (msahinweb.store)
 
 Web sürümü ve paketler sitenin `wwwroot/oyunlar/kelime-kilidi/` klasöründe durur:
 
-- Uygulama: `https://mehmetsahin.store/oyunlar/kelime-kilidi/`
-- Paketler: `https://mehmetsahin.store/oyunlar/kelime-kilidi/packs/` (Android/iPhone uygulaması da buradan indirir)
+- Uygulama: `https://msahinweb.store/oyunlar/kelime-kilidi/`
+- Paketler: `https://msahinweb.store/oyunlar/kelime-kilidi/packs/` (Android/iPhone uygulaması da buradan indirir)
 
 Güncellemek için:
 

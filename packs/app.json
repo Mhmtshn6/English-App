@@ -1,0 +1,6 @@
+{
+  "build": 2,
+  "version": "1.0.1",
+  "notes": "Yenilikler: seviye testi, 30 saniyelik hızlı tur, karıştırılan kelime ipuçları, akıllı hatırlatma saati, sade ana sayfa ve ayarlarda güncelleme denetimi.",
+  "apk": "../kelime-kilidi-apk.bin"
+}

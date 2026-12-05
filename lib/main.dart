@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_state.dart';
 import 'services/speech.dart';
+import 'ui/update_sheet.dart';
 import 'ui/home_screen.dart';
 import 'ui/intro_screen.dart';
 import 'ui/onboarding_screen.dart';
@@ -102,6 +103,12 @@ class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _state.addListener(_maybeTour);
       _maybeTour();
+      // Siteden kurulan Android sürümünde yeni APK var mı? (tanıtımı bölmez)
+      Future<void>.delayed(const Duration(seconds: 3), () {
+        if (mounted && _state.settings.tourSeen && !_touring) {
+          maybeOfferUpdate(context);
+        }
+      });
     });
   }
 

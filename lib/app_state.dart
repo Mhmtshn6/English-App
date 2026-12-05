@@ -1,3 +1,5 @@
+import 'config.dart' as config;
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -37,9 +39,9 @@ class AppState extends ChangeNotifier {
 
   /// Varsayılan paket sunucusu. Proje GitHub'a yüklenince buraya
   /// `https://raw.githubusercontent.com/<kullanıcı>/<repo>/main/packs/` yazılır.
-  /// Paketlerin internetteki adresi (mehmetsahin.store üzerinde).
+  /// Paketlerin internetteki adresi (bkz. config.dart).
   /// Web sürümünde uygulamanın kendi klasöründeki packs/ kullanılır (aynı site).
-  static const siteUrl = 'https://mehmetsahin.store/oyunlar/kelime-kilidi/';
+  static const siteUrl = config.siteUrl;
   static String get defaultPackBaseUrl =>
       kIsWeb ? Uri.base.resolve('packs/').toString() : '${siteUrl}packs/';
 

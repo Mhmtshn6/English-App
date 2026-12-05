@@ -6,7 +6,7 @@
 
 android
 
-(Flutter; the same code also ships to iPhone and to the web at mehmetsahin.store/oyunlar/kelime-kilidi/. Android is the primary target because the lock-screen card only exists there. Inferred from the codebase and the owner's requests.)
+(Flutter; the same code also ships to iPhone and to the web at msahinweb.store/oyunlar/kelime-kilidi/. Android is the primary target because the lock-screen card only exists there. Inferred from the codebase and the owner's requests.)
 
 ## Users
 

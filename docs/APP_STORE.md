@@ -14,8 +14,8 @@ Aşağıdaki metinleri App Store Connect'e kopyala-yapıştır yapabilirsin. Kar
 | **İkincil kategori** | Başvuru Kaynakları | |
 | **Yaş sınırı** | 4+ | |
 | **Fiyat** | Ücretsiz | |
-| **Gizlilik URL'si** | `https://mehmetsahin.store/oyunlar/kelime-kilidi/gizlilik.html` | |
-| **Destek URL'si** | `https://mehmetsahin.store/oyunlar/kelime-kilidi/` | |
+| **Gizlilik URL'si** | `https://msahinweb.store/oyunlar/kelime-kilidi/gizlilik.html` | |
+| **Destek URL'si** | `https://msahinweb.store/oyunlar/kelime-kilidi/` | |
 
 ## Anahtar kelimeler (100 karakter)
 

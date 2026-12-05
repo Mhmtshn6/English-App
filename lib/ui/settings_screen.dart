@@ -11,6 +11,8 @@ import 'ios_widget_guide.dart';
 import 'feedback_sheet.dart';
 import 'packs_screen.dart';
 import 'palette_picker.dart';
+import 'update_sheet.dart';
+import '../services/updater.dart';
 import 'voice_settings.dart';
 
 /// Ayarlar: ana sayfada yalnızca sık kullanılanlar; ayrıntılar alt sayfalarda.
@@ -347,6 +349,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                   // Ana sekme bunu görünce Ana sayfaya geçip tanıtımı başlatır.
                   onTap: () => s.updateSettings((x) => x.tourSeen = false),
                 ),
+                if (Updater.supported) const _UpdateTile(),
               ],
             ),
 
@@ -510,6 +513,70 @@ class _Header extends StatelessWidget {
 }
 
 /// Bir bölümün satırlarını tek kart içinde toplar.
+/// Siteden kurulan Android APK'sında: yüklü sürüm ve "Güncellemeleri denetle".
+class _UpdateTile extends StatefulWidget {
+  const _UpdateTile();
+  @override
+  State<_UpdateTile> createState() => _UpdateTileState();
+}
+
+class _UpdateTileState extends State<_UpdateTile> {
+  InstalledApp? _me;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    Updater.installed().then((v) {
+      if (mounted) setState(() => _me = v);
+    });
+  }
+
+  Future<void> _check() async {
+    setState(() => _busy = true);
+    final m = ScaffoldMessenger.of(context);
+    try {
+      final u = await Updater.check();
+      if (!mounted) return;
+      if (u == null) {
+        m.showSnackBar(
+          const SnackBar(content: Text('En güncel sürümü kullanıyorsun.')),
+        );
+      } else {
+        await showUpdateSheet(context, u);
+      }
+    } catch (_) {
+      m.showSnackBar(
+        const SnackBar(content: Text('Denetlenemedi. İnternetini kontrol et.')),
+      );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final me = _me;
+    return ListTile(
+      leading: const Icon(Icons.system_update_rounded),
+      title: const Text('Güncellemeleri denetle'),
+      subtitle: Text(
+        me == null
+            ? 'Sürüm bilgisi alınıyor…'
+            : 'Sürüm ${me.version} (${me.build})',
+      ),
+      trailing: _busy
+          ? const SizedBox(
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : const Icon(Icons.chevron_right_rounded),
+      onTap: _busy ? null : _check,
+    );
+  }
+}
+
 class _Group extends StatelessWidget {
   final List<Widget> children;
   const _Group({required this.children});

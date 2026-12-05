@@ -22,7 +22,7 @@ eklenmez, derleme sırasında `ios/scripts/add_widget_target.rb` ekler.
 
 4. Ad: *Bi Bak - İngilizce*. Paket kimliği: `com.mehmetsahin.english`. SKU: `bibak`. (Ad sonradan değişebilir, paket kimliği değişmez.)
 5. **Genel Bilgiler > Apple Kimliği** altındaki sayıyı `codemagic.yaml` içindeki `APP_STORE_APPLE_ID` alanına yaz.
-6. **Gizlilik Politikası URL'si:** `https://mehmetsahin.store/oyunlar/kelime-kilidi/gizlilik.html`
+6. **Gizlilik Politikası URL'si:** `https://msahinweb.store/oyunlar/kelime-kilidi/gizlilik.html`
 
 **Codemagic**
 
