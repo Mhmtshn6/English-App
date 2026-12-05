@@ -146,6 +146,7 @@ class _StudyScreenState extends State<StudyScreen> {
     final events = s.answer(w.id, g);
     _react(g);
     showEvents(context, events);
+    showConfusionTip(context, s.takeConfusion());
     HapticFeedback.selectionClick();
     setState(() {
       _queue.removeAt(0);

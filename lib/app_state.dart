@@ -9,6 +9,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'logic/badges.dart';
 import 'logic/companion.dart';
+import 'logic/confusables.dart';
+import 'logic/placement.dart';
 import 'logic/daily_task.dart';
 import 'logic/groups.dart';
 import 'logic/picker.dart';
@@ -345,9 +347,11 @@ class AppState extends ChangeNotifier {
     if (j is! Map) {
       house = House();
       _task = null;
+      _studyMinutes = [];
       return;
     }
     house = House.fromJson(j['house'] as List?);
+    _studyMinutes = [...(j['studyMin'] as List? ?? const []).cast<int>()];
     final t = j['task'];
     _task = t is Map<String, dynamic> ? DailyTask.fromJson(t) : null;
   }
@@ -355,7 +359,85 @@ class AppState extends ChangeNotifier {
   Map<String, dynamic> _progressJson() => {
     'house': house.toJson(),
     if (_task != null) 'task': _task!.toJson(),
+    'studyMin': _studyMinutes,
   };
+
+  // ---------- Akıllı hatırlatma ----------
+  /// Son günlerde günün ilk cevabının verildiği dakika (gece yarısından beri).
+  List<int> _studyMinutes = [];
+
+  /// Günün ilk cevabıysa çalışma saatini not eder (son 14 gün).
+  void _noteStudyTime() {
+    if (stats.answersOn(dayKey(now)) != 1) return;
+    _studyMinutes.add(now.hour * 60 + now.minute);
+    if (_studyMinutes.length > 14) {
+      _studyMinutes = _studyMinutes.sublist(_studyMinutes.length - 14);
+    }
+  }
+
+  /// Hatırlatma saati: akıllı mod açıksa ve yeterli veri varsa öğrenilen saat.
+  ({int hour, int minute, bool learned}) get reminderTime {
+    final smart = settings.smartReminder
+        ? smartReminderTime(_studyMinutes)
+        : null;
+    return smart == null
+        ? (
+            hour: settings.reminderHour,
+            minute: settings.reminderMinute,
+            learned: false,
+          )
+        : (hour: smart.hour, minute: smart.minute, learned: true);
+  }
+
+  // ---------- Karıştırılan kelimeler ----------
+  Confusion? _pendingConfusion;
+
+  /// Son yanlış cevap sık karıştırılan bir çiftteyse ipucunu bir kez verir.
+  Confusion? takeConfusion() {
+    final c = _pendingConfusion;
+    _pendingConfusion = null;
+    return c;
+  }
+
+  /// Çiftin diğer kelimesini de "Zorlandıklarım"a (tekrara) ekler.
+  void _flagConfusion(Word w) {
+    final c = confusionFor(w.en);
+    if (c == null) return;
+    _pendingConfusion = c;
+    final partnerEn = c.partnerOf(w.en).toLowerCase();
+    final partner = _allWords.where((x) => x.en.toLowerCase() == partnerEn);
+    if (partner.isEmpty) return;
+    final p = partner.first;
+    final before = stateOf(p.id);
+    cards[p.id] = before.isNew
+        ? Srs.apply(before, Grade.unsure, now.millisecondsSinceEpoch)
+        : CardState(
+            wordId: before.wordId,
+            box: before.box,
+            dueAt: before.dueAt,
+            seen: before.seen,
+            correct: before.correct,
+            wrong: before.wrong,
+            lastSeen: before.lastSeen,
+            lastGrade: Grade.unsure.index,
+          );
+  }
+
+  // ---------- Puan isteği ----------
+  /// Mutlu bir anda App Store / Play puanı istenebilir mi? Yeterince
+  /// kullanılmış olmalı, en fazla 3 kez ve aralarında en az 60 gün.
+  bool get canAskReview {
+    if (stats.totalAnswers < 60 || stats.activeDays.length < 3) return false;
+    if (settings.reviewAsks >= 3) return false;
+    final last = settings.reviewLastDay;
+    return last.isEmpty || daysBetween(last, dayKey(now)) >= 60;
+  }
+
+  Future<void> markReviewAsked() async {
+    settings.reviewAsks++;
+    settings.reviewLastDay = dayKey(now);
+    await _save();
+  }
 
   double get ghostVitality => companionVitality(stats, now);
   int get ghostDaysMissed => daysMissed(stats, now);
@@ -424,6 +506,7 @@ class AppState extends ChangeNotifier {
     if (isSentence(wordId)) {
       // Cümleler aralıklı tekrara girmez; günlük hedefe ve göreve sayılır.
       final ev = stats.record(g, now, dailyGoal: settings.dailyGoal);
+      _noteStudyTime();
       _checkBadges();
       return (stats: ev, task: _taskProgress(task, wordId, g));
     }
@@ -525,8 +608,8 @@ class AppState extends ChangeNotifier {
       enabled: settings.reminders,
       studiedToday: todayCount > 0,
       streak: streak,
-      hour: settings.reminderHour,
-      minute: settings.reminderMinute,
+      hour: reminderTime.hour,
+      minute: reminderTime.minute,
       missedBeforeToday: ghostDaysMissed,
     );
     await Reminders.scheduleWeekly(
@@ -569,6 +652,7 @@ class AppState extends ChangeNotifier {
       now,
       dailyGoal: settings.dailyGoal,
     );
+    _noteStudyTime();
   }
 
   /// Turu bitirir. Yeni rekorsa true döner.
@@ -693,6 +777,9 @@ class AppState extends ChangeNotifier {
     }
     cards[wordId] = Srs.apply(before, g, when.millisecondsSinceEpoch);
     final events = stats.record(g, when, dailyGoal: settings.dailyGoal);
+    _noteStudyTime();
+    final answered = _byId[wordId];
+    if (g != Grade.know && answered != null) _flagConfusion(answered);
     _checkBadges();
     if (persist) {
       _save();
@@ -743,6 +830,15 @@ class AppState extends ChangeNotifier {
       lastActiveDay: stats.lastActiveDay,
       widgetField: palette.widgetField,
       widgetAccent: palette.widgetAccent,
+      specialDays: {
+        for (var i = 0; i < 45; i++)
+          if (specialDayOn(
+                now.add(Duration(days: i)),
+                examDay: settings.examDay,
+              )
+              case final d?)
+            dayKey(now.add(Duration(days: i))): d.outfit.name,
+      },
     );
   }
 

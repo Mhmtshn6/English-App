@@ -11,6 +11,7 @@ import '../logic/picker.dart';
 import '../logic/srs.dart';
 import '../logic/themes.dart';
 import '../models/word.dart';
+import '../services/review.dart';
 import '../services/speech.dart';
 import 'common.dart';
 import 'ghost.dart';
@@ -187,6 +188,7 @@ class _TaskScreenState extends State<TaskScreen> {
     final s = AppScope.read(context);
     final r = s.taskAnswer(w.id, g);
     showEvents(context, r.stats);
+    showConfusionTip(context, s.takeConfusion());
     HapticFeedback.selectionClick();
     final task = s.todayTask;
     final left = HouseRules.correctNeeded - task.countOf(w.id);
@@ -231,10 +233,11 @@ class _TaskScreenState extends State<TaskScreen> {
         GhostMood.party,
         '$done tamamlandı! Sıradaki oda: ${s.house.roomName}.',
       );
+      // Oda bitince (mutlu an) seyrek olarak mağaza puanı istenir.
       _celebrate(
         '$done tamamlandı!',
         'Sıradaki oda: ${s.house.roomName}. $ghostName çok mutlu.$gift',
-      );
+      ).then((_) => Review.maybeAsk(s));
     } else if (r.task.contains(TaskEvent.tilePlaced)) {
       _react(
         GhostMood.party,

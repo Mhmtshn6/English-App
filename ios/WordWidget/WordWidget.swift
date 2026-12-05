@@ -223,14 +223,30 @@ struct GhostBody: Shape {
 
 struct GhostView: View {
     var vitality: Double
+
+    /// Bugünün özel günü kıyafeti (uygulama App Group'a "special_days" olarak yazar).
+    static func todayOutfit() -> String? {
+        guard let raw = UserDefaults(suiteName: appGroup)?.string(forKey: "special_days"),
+              let data = raw.data(using: .utf8),
+              let map = try? JSONSerialization.jsonObject(with: data) as? [String: String]
+        else { return nil }
+        return map[Provider.dayFormatter.string(from: Date())]
+    }
+
     var body: some View {
+        let outfit = GhostView.todayOutfit()
         GeometryReader { g in
             let s = g.size.width / 100
-            let a = 0.35 + 0.65 * vitality
+            let alive = vitality >= 0.75
+            let a = 0.45 + 0.55 * vitality
             let ink = Color(red: 0.18, green: 0.19, blue: 0.26).opacity(a)
             ZStack(alignment: .topLeading) {
-                GhostBody().fill(Color(red: 0.79, green: 0.80, blue: 0.84).opacity(a))
-                GhostBody().stroke(Color(red: 0.55, green: 0.56, blue: 0.63).opacity(a), lineWidth: max(0.8, 2 * s))
+                // Canlıyken parlak, soldukça gri ve saydam.
+                GhostBody().fill(alive
+                    ? Color(red: 0.95, green: 0.96, blue: 0.99)
+                    : Color(red: 0.80, green: 0.81, blue: 0.85).opacity(a))
+                GhostBody().stroke(Color(red: 0.55, green: 0.56, blue: 0.63).opacity(a),
+                                   lineWidth: max(0.8, 2 * s))
                 ForEach([34.0, 68.0], id: \.self) { x in
                     if vitality < 0.5 {
                         Capsule().fill(ink)
@@ -240,12 +256,70 @@ struct GhostView: View {
                         Ellipse().fill(ink)
                             .frame(width: 14 * s, height: 20 * s)
                             .position(x: x * s, y: 58 * s)
+                        // Göz parıltısı
+                        Circle().fill(Color.white.opacity(0.9))
+                            .frame(width: 5 * s, height: 5 * s)
+                            .position(x: (x + 3) * s, y: 53 * s)
                     }
                 }
+                if alive {
+                    // Yanaklar ve gülümseme
+                    ForEach([24.0, 78.0], id: \.self) { x in
+                        Ellipse().fill(Color(red: 1.0, green: 0.62, blue: 0.67).opacity(0.55))
+                            .frame(width: 12 * s, height: 7 * s)
+                            .position(x: x * s, y: 72 * s)
+                    }
+                    Path { p in
+                        p.move(to: CGPoint(x: 42 * s, y: 74 * s))
+                        p.addQuadCurve(to: CGPoint(x: 58 * s, y: 74 * s),
+                                       control: CGPoint(x: 50 * s, y: 84 * s))
+                    }
+                    .stroke(ink, style: StrokeStyle(lineWidth: max(1, 3 * s), lineCap: .round))
+                }
+                GhostOutfit(outfit: outfit, s: s)
             }
         }
         .aspectRatio(100.0 / 124.0, contentMode: .fit)
         .accessibilityLabel(vitality < 0.75 ? "\(ghostName) soluyor" : ghostName)
+    }
+}
+
+/// Özel gün kıyafeti: şapkalar başın üstünde, diğerleri sol altta.
+struct GhostOutfit: View {
+    let outfit: String?
+    let s: CGFloat
+    static let emoji: [String: String] = [
+        "flag": "🇹🇷", "pumpkin": "🎃", "heart": "❤️", "candy": "🍬", "apple": "🍎",
+    ]
+    var body: some View {
+        switch outfit ?? "" {
+        case "partyHat":
+            ZStack {
+                Path { p in
+                    p.move(to: CGPoint(x: 34 * s, y: 16 * s))
+                    p.addLine(to: CGPoint(x: 66 * s, y: 16 * s))
+                    p.addLine(to: CGPoint(x: 52 * s, y: -18 * s))
+                    p.closeSubpath()
+                }.fill(Color(red: 0.12, green: 0.29, blue: 0.66))
+                Circle().fill(Color(red: 0.78, green: 0.22, blue: 0.18))
+                    .frame(width: 8 * s, height: 8 * s)
+                    .position(x: 52 * s, y: -18 * s)
+            }
+        case "exam":
+            Path { p in
+                p.move(to: CGPoint(x: 18 * s, y: 6 * s))
+                p.addLine(to: CGPoint(x: 50 * s, y: -6 * s))
+                p.addLine(to: CGPoint(x: 82 * s, y: 6 * s))
+                p.addLine(to: CGPoint(x: 50 * s, y: 16 * s))
+                p.closeSubpath()
+            }.fill(Color(red: 0.18, green: 0.19, blue: 0.26))
+        case "flag", "pumpkin", "heart", "candy", "apple":
+            Text(GhostOutfit.emoji[outfit ?? ""] ?? "")
+                .font(.system(size: 30 * s))
+                .position(x: 12 * s, y: 100 * s)
+        default:
+            EmptyView()
+        }
     }
 }
 
@@ -382,7 +456,7 @@ struct WordWidgetView: View {
         case .accessoryRectangular:
             HStack(spacing: 6) {
                 GhostView(vitality: entry.vitality)
-                    .frame(width: 16)
+                    .frame(width: 24)
                     .widgetAccentable()
                 lockText
                 if let w = word { AnswerButtons(wordId: w.id, compact: true) }
@@ -458,7 +532,7 @@ struct WordWidgetView: View {
 
     private var header: some View {
         HStack(spacing: 6) {
-            GhostView(vitality: entry.vitality).frame(width: 18)
+            GhostView(vitality: entry.vitality).frame(width: 30)
             if let lvl = word?.lvl, !lvl.isEmpty {
                 Text(lvl)
                     .font(.caption2.weight(.bold))

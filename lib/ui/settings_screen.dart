@@ -51,6 +51,7 @@ class _SettingsScreenState extends State<SettingsScreen>
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final st = s.settings;
+    final rt = s.reminderTime;
     final missingPerms = _perms.values.where((v) => !v).length;
 
     return Scaffold(
@@ -235,7 +236,8 @@ class _SettingsScreenState extends State<SettingsScreen>
                   title: const Text('Seri hatırlatıcı'),
                   subtitle: Text(
                     Reminders.supported
-                        ? 'O gün çalışmadıysan ${_hhmm(st.reminderHour, st.reminderMinute)}\'de hatırlatır'
+                        ? "O gün çalışmadıysan ${_hhmm(rt.hour, rt.minute)}'de hatırlatır. "
+                              'Pazar akşamı da haftalık rapor gelir.'
                         : 'Bildirimler telefonda çalışır',
                   ),
                   value: st.reminders,
@@ -246,10 +248,26 @@ class _SettingsScreenState extends State<SettingsScreen>
                         }
                       : null,
                 ),
-                if (st.reminders && Reminders.supported)
+                if (st.reminders && Reminders.supported) ...[
+                  SwitchListTile(
+                    secondary: const Icon(Icons.auto_awesome_outlined),
+                    title: const Text('Akıllı saat'),
+                    subtitle: Text(
+                      !st.smartReminder
+                          ? 'Kapalı: seçtiğin saatte hatırlatır'
+                          : rt.learned
+                          ? 'Genelde çalıştığın saatten yarım saat önce: ${_hhmm(rt.hour, rt.minute)}'
+                          : 'Birkaç gün çalışınca saatini öğrenip ona göre hatırlatırım',
+                    ),
+                    value: st.smartReminder,
+                    onChanged: (v) =>
+                        s.updateSettings((x) => x.smartReminder = v),
+                  ),
                   ListTile(
                     leading: const Icon(Icons.schedule),
-                    title: const Text('Saat'),
+                    title: Text(
+                      st.smartReminder ? 'Saat (öğrenene kadar)' : 'Saat',
+                    ),
                     trailing: Text(
                       _hhmm(st.reminderHour, st.reminderMinute),
                       style: Theme.of(context).textTheme.titleMedium,
@@ -270,6 +288,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       }
                     },
                   ),
+                ],
               ],
             ),
 

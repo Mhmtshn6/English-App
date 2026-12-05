@@ -320,6 +320,8 @@ class HomeScreen extends StatelessWidget {
                     ],
 
                     const SectionTitle('Çalışma yolları'),
+                    // Sade: hızlı tur + hedefe göre ilk iki yol; gerisi tek
+                    // dokunuşla açılan listede.
                     Card(
                       child: Column(
                         children: [
@@ -335,11 +337,8 @@ class HomeScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const Divider(indent: 56),
-                          for (final (i, m) in _modes(
-                            s.settings.goal,
-                          ).indexed) ...[
-                            if (i > 0) const Divider(indent: 56),
+                          for (final m in _modes(s.settings.goal).take(2)) ...[
+                            const Divider(indent: 56),
                             _ModeRow(
                               m.$2,
                               m.$3,
@@ -349,39 +348,12 @@ class HomeScreen extends StatelessWidget {
                           ],
                           const Divider(indent: 56),
                           _ModeRow(
-                            Icons.mic_none_rounded,
-                            'Sesli pratik (Beta)',
-                            'Kelimeyi söyle, $ghostName dinlesin',
-                            () => Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (_) => const SpeakScreen(),
-                              ),
-                            ),
+                            Icons.more_horiz_rounded,
+                            'Tüm çalışma yolları',
+                            'Dinle, yaz, ters quiz, sesli pratik ve diğerleri',
+                            () => _allModes(context),
                           ),
                         ],
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Card(
-                      child: ListTile(
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 6,
-                        ),
-                        leading: Icon(
-                          Icons.inventory_2_outlined,
-                          color: t.colorScheme.primary,
-                        ),
-                        title: const Text('Kelime paketleri'),
-                        subtitle: Text(
-                          '${s.words.length} kelime yüklü · ${s.missingPacks.length} paket daha var',
-                        ),
-                        trailing: const Icon(Icons.chevron_right_rounded),
-                        onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => const PacksScreen(),
-                          ),
-                        ),
                       ),
                     ),
 
@@ -398,6 +370,53 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  /// Tüm çalışma yolları (ana sayfa sade kalsın diye ayrı listede).
+  void _allModes(BuildContext context) {
+    final s = AppScope.read(context);
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) => SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final m in _modes(s.settings.goal))
+                _ModeRow(m.$2, m.$3, m.$4, () {
+                  Navigator.pop(ctx);
+                  _study(context, m.$1, s.studyGroup);
+                }),
+              _ModeRow(
+                Icons.mic_none_rounded,
+                'Sesli pratik (Beta)',
+                'Kelimeyi söyle, $ghostName dinlesin',
+                () {
+                  Navigator.pop(ctx);
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const SpeakScreen()),
+                  );
+                },
+              ),
+              _ModeRow(
+                Icons.inventory_2_outlined,
+                'Kelime paketleri',
+                '${s.words.length} kelime yüklü · ${s.missingPacks.length} paket daha var',
+                () {
+                  Navigator.pop(ctx);
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const PacksScreen()),
+                  );
+                },
+              ),
+              const SizedBox(height: 12),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -504,6 +523,12 @@ class _GroupPicker extends StatelessWidget {
     WordGroup.review => Icons.replay_rounded,
   };
 
+  static String _short(WordGroup g) => switch (g) {
+    WordGroup.fresh => 'Yeni',
+    WordGroup.struggling => 'Zorlandıklarım',
+    WordGroup.review => 'Tekrar',
+  };
+
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
@@ -519,20 +544,22 @@ class _GroupPicker extends StatelessWidget {
             ),
           ),
         ),
-        Card(
-          clipBehavior: Clip.antiAlias,
-          child: RadioGroup<WordGroup>(
-            groupValue: selected,
-            onChanged: (g) {
-              if (g != null) onSelect(g);
-            },
-            child: Column(
-              children: [
-                for (final (i, g) in WordGroup.values.indexed) ...[
-                  if (i > 0) const Divider(height: 1, indent: 64),
-                  _row(context, g),
-                ],
-              ],
+        // Yan yana üç kutu: tek bakışta seçim, az yer.
+        Row(
+          children: [
+            for (final (i, g) in WordGroup.values.indexed) ...[
+              if (i > 0) const SizedBox(width: 8),
+              Expanded(child: _tile(context, g)),
+            ],
+          ],
+        ),
+        const SizedBox(height: 6),
+        Padding(
+          padding: const EdgeInsets.only(left: 4),
+          child: Text(
+            selected.subtitle,
+            style: t.textTheme.bodySmall?.copyWith(
+              color: t.colorScheme.onSurfaceVariant,
             ),
           ),
         ),
@@ -540,50 +567,60 @@ class _GroupPicker extends StatelessWidget {
     );
   }
 
-  Widget _row(BuildContext context, WordGroup g) {
+  Widget _tile(BuildContext context, WordGroup g) {
     final t = Theme.of(context);
     final on = g == selected;
     final n = counts[g] ?? 0;
-    return Material(
-      color: on ? t.colorScheme.secondaryContainer : Colors.transparent,
-      child: InkWell(
-        onTap: () => onSelect(g),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
-          child: Row(
-            children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  color: _pigment(g),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(_icon(g), color: Colors.white, size: 20),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      g.title,
-                      style: t.textTheme.titleSmall?.copyWith(
-                        fontWeight: on ? FontWeight.w800 : FontWeight.w600,
-                      ),
+    return Semantics(
+      selected: on,
+      button: true,
+      label: '${g.title}, $n kelime',
+      child: Material(
+        color: on
+            ? t.colorScheme.secondaryContainer
+            : t.colorScheme.surfaceContainer,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(
+            color: on ? _pigment(g) : t.colorScheme.outlineVariant,
+            width: on ? 2 : 1,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => onSelect(g),
+          child: ExcludeSemantics(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(10, 12, 10, 12),
+              child: Column(
+                children: [
+                  Container(
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(
+                      color: _pigment(g),
+                      borderRadius: BorderRadius.circular(8),
                     ),
-                    Text(
-                      '$n kelime · ${g.subtitle}',
-                      maxLines: 2,
-                      style: t.textTheme.bodySmall?.copyWith(
-                        color: t.colorScheme.onSurfaceVariant,
-                      ),
+                    child: Icon(_icon(g), color: Colors.white, size: 19),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    _short(g),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: t.textTheme.labelLarge?.copyWith(
+                      fontWeight: on ? FontWeight.w800 : FontWeight.w600,
                     ),
-                  ],
-                ),
+                  ),
+                  Text(
+                    '$n kelime',
+                    style: t.textTheme.labelSmall?.copyWith(
+                      color: t.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
               ),
-              Radio<WordGroup>(value: g),
-            ],
+            ),
           ),
         ),
       ),

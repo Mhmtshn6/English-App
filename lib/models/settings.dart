@@ -13,6 +13,11 @@ class AppSettings {
   bool tourSeen;
   // Hızlı tur (30 saniye) rekoru
   int quickBest;
+  // Hatırlatma saati kullanıcının çalıştığı saate göre kendiliğinden ayarlansın
+  bool smartReminder;
+  // App Store / Play puan isteği: kaç kez soruldu, en son hangi gün
+  int reviewAsks;
+  String reviewLastDay;
   bool tts;
   ThemeMode themeMode;
   // Renk teması (AppPalette.id)
@@ -102,6 +107,9 @@ class AppSettings {
     this.introSeen = false,
     this.tourSeen = false,
     this.quickBest = 0,
+    this.smartReminder = true,
+    this.reviewAsks = 0,
+    this.reviewLastDay = '',
     this.tts = true,
     this.themeMode = ThemeMode.system,
     this.palette = 'lacivert',
@@ -129,6 +137,9 @@ class AppSettings {
     introSeen: (j['introSeen'] ?? false) as bool,
     tourSeen: (j['tourSeen'] ?? false) as bool,
     quickBest: (j['quickBest'] ?? 0) as int,
+    smartReminder: (j['smartReminder'] ?? true) as bool,
+    reviewAsks: (j['reviewAsks'] ?? 0) as int,
+    reviewLastDay: (j['reviewLastDay'] ?? '') as String,
     tts: (j['tts'] ?? true) as bool,
     themeMode: ThemeMode.values[(j['theme'] ?? 0) as int],
     palette: (j['palette'] ?? 'lacivert') as String,
@@ -154,6 +165,9 @@ class AppSettings {
     'introSeen': introSeen,
     'tourSeen': tourSeen,
     'quickBest': quickBest,
+    'smartReminder': smartReminder,
+    'reviewAsks': reviewAsks,
+    'reviewLastDay': reviewLastDay,
     'tts': tts,
     'theme': themeMode.index,
     'palette': palette,

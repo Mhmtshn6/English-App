@@ -4,6 +4,7 @@ import '../app_state.dart';
 import '../models/settings.dart';
 import 'common.dart';
 import 'ghost.dart';
+import 'placement_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -144,6 +145,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               ],
                             ],
                           ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(52),
+                        ),
+                        onPressed: () async {
+                          final lvl = await Navigator.of(context).push<String>(
+                            MaterialPageRoute(
+                              builder: (_) => const PlacementScreen(),
+                            ),
+                          );
+                          if (lvl != null && mounted) {
+                            setState(() => _level = lvl);
+                          }
+                        },
+                        icon: const Icon(Icons.quiz_outlined),
+                        label: const Text(
+                          'Emin değilim, 2 dakikalık testle bulalım',
                         ),
                       ),
                       const SectionTitle('Günde kaç cevap?'),

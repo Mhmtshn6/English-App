@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../logic/confusables.dart';
 import '../logic/srs.dart';
 import '../logic/stats.dart';
 import '../models/settings.dart';
@@ -405,6 +406,22 @@ class Readable extends StatelessWidget {
     child: ConstrainedBox(
       constraints: BoxConstraints(maxWidth: max),
       child: child,
+    ),
+  );
+}
+
+/// Sık karıştırılan bir çiftte yanlış yapılınca Bubu'nun ipucu.
+/// Çiftin iki kelimesi de "Zorlandıklarım"a eklenmiş olur.
+void showConfusionTip(BuildContext context, Confusion? c) {
+  if (c == null) return;
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      duration: const Duration(seconds: 8),
+      showCloseIcon: true,
+      content: Text(
+        'Bubu: "${c.a}" ile "${c.b}" çok karıştırılır. ${c.tip} '
+        'İkisini de Zorlandıklarım listene ekledim.',
+      ),
     ),
   );
 }

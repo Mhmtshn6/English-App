@@ -44,6 +44,7 @@ class LockBridge {
     int ghostVitality = 100,
     int widgetField = 0x17337C,
     int widgetAccent = 0x7FD6D6,
+    Map<String, String> specialDays = const {},
     String? lastActiveDay,
   }) async {
     if (!widgetSupported) return;
@@ -70,6 +71,11 @@ class LockBridge {
       await HomeWidget.saveWidgetData<int>('ghost_vitality', ghostVitality);
       await HomeWidget.saveWidgetData<int>('widget_field', widgetField);
       await HomeWidget.saveWidgetData<int>('widget_accent', widgetAccent);
+      // Önümüzdeki günlerin özel gün kıyafetleri (widget'taki Bubu giyer).
+      await HomeWidget.saveWidgetData<String>(
+        'special_days',
+        jsonEncode(specialDays),
+      );
       if (lastActiveDay != null) {
         await HomeWidget.saveWidgetData<String>(
           'last_active_day',
