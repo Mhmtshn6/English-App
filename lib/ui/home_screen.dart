@@ -11,6 +11,7 @@ import 'speak_screen.dart';
 import 'task_screen.dart';
 import '../logic/companion.dart';
 import 'ios_widget_guide.dart';
+import 'journey_screen.dart';
 import 'packs_screen.dart';
 import 'quick_screen.dart';
 import 'study_screen.dart';
@@ -198,6 +199,10 @@ class HomeScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
                     ],
+
+                    // ---- Türkiye yolculuğu ----
+                    const JourneyCard(),
+                    const SizedBox(height: 12),
 
                     // ---- Günün görevi ----
                     KeyedSubtree(key: TourKeys.task, child: const TaskCard()),

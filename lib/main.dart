@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_state.dart';
 import 'services/speech.dart';
+import 'ui/journey_screen.dart';
 import 'ui/update_sheet.dart';
 import 'ui/home_screen.dart';
 import 'ui/intro_screen.dart';
@@ -103,6 +104,12 @@ class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _state.addListener(_maybeTour);
       _maybeTour();
+      // Günde ilk açılışta Türkiye yolculuğu: bugünün şehri (tanıtım sürerken değil)
+      Future<void>.delayed(const Duration(milliseconds: 900), () {
+        if (mounted && _state.settings.tourSeen && !_touring) {
+          maybeShowJourney(context);
+        }
+      });
       // Siteden kurulan Android sürümünde yeni APK var mı? (tanıtımı bölmez)
       Future<void>.delayed(const Duration(seconds: 3), () {
         if (mounted && _state.settings.tourSeen && !_touring) {

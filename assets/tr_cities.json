@@ -1,0 +1,650 @@
+[
+{
+"p": 1,
+"n": "Adana",
+"b": [
+"Adana kebabı ve şalgamıyla ünlüdür.",
+"Seyhan Nehri şehrin ortasından geçer; Taşköprü, Roma döneminden kalma bir köprüdür."
+]
+},
+{
+"p": 2,
+"n": "Adıyaman",
+"b": [
+"Nemrut Dağı'nın tepesindeki dev heykeller Kommagene Krallığı'ndan kalmadır.",
+"Nemrut Dağı UNESCO Dünya Mirası Listesi'ndedir."
+]
+},
+{
+"p": 3,
+"n": "Afyonkarahisar",
+"b": [
+"Kaymağı, sucuğu ve termal sularıyla ünlüdür.",
+"Adı, kalenin 'kara hisar' diye anılmasından ve afyon (haşhaş) tarlalarından gelir."
+]
+},
+{
+"p": 4,
+"n": "Ağrı",
+"b": [
+"Türkiye'nin en yüksek dağı Ağrı Dağı (5137 m) buradadır.",
+"İshak Paşa Sarayı, Doğubayazıt'ta bir tepede yükselir."
+]
+},
+{
+"p": 5,
+"n": "Amasya",
+"b": [
+"Yeşilırmak kıyısındaki yalıboyu evleri şehrin simgesidir.",
+"Kral kaya mezarları ve elması ile bilinir."
+]
+},
+{
+"p": 6,
+"n": "Ankara",
+"b": [
+"Türkiye'nin başkentidir; Cumhuriyet 1923'te burada ilan edildi.",
+"Atatürk'ün anıt mezarı Anıtkabir buradadır."
+]
+},
+{
+"p": 7,
+"n": "Antalya",
+"b": [
+"Türkiye'nin turizm başkenti sayılır.",
+"Aspendos Tiyatrosu ve Hadrian Kapısı ile bilinir."
+]
+},
+{
+"p": 8,
+"n": "Artvin",
+"b": [
+"Kaçkar Dağları ve yaylalarıyla ünlüdür.",
+"Kafkasör Yaylası'nda her yıl boğa güreşi festivali yapılır."
+]
+},
+{
+"p": 9,
+"n": "Aydın",
+"b": [
+"İnciri dünyaca ünlüdür.",
+"Afrodisias antik kenti UNESCO Dünya Mirası Listesi'ndedir."
+]
+},
+{
+"p": 10,
+"n": "Balıkesir",
+"b": [
+"Hem Ege'ye hem Marmara'ya kıyısı vardır.",
+"Kaz Dağları'nın temiz havası ve zeytinyağıyla bilinir."
+]
+},
+{
+"p": 11,
+"n": "Bilecik",
+"b": [
+"Osmanlı Devleti'nin kuruluşunda önemli rol oynadı.",
+"Söğüt ilçesinde Ertuğrul Gazi'nin türbesi vardır."
+]
+},
+{
+"p": 12,
+"n": "Bingöl",
+"b": [
+"Adı 'bin göl' anlamına gelir, bol su ve kaynak bölgesidir.",
+"Balıyla ünlüdür."
+]
+},
+{
+"p": 13,
+"n": "Bitlis",
+"b": [
+"Taş evleri ve tarihî kalesiyle bilinir.",
+"Nemrut Krater Gölü buradadır."
+]
+},
+{
+"p": 14,
+"n": "Bolu",
+"b": [
+"Abant Gölü ve Yedigöller ile ünlüdür.",
+"Mengen ilçesi usta aşçılarıyla tanınır."
+]
+},
+{
+"p": 15,
+"n": "Burdur",
+"b": [
+"Salda Gölü'nün beyaz kumları ve turkuaz suyu ünlüdür.",
+"Sagalassos antik kenti buradadır."
+]
+},
+{
+"p": 16,
+"n": "Bursa",
+"b": [
+"Osmanlı Devleti'nin ilk başkentlerindendir.",
+"İskender kebabı, Uludağ ve Yeşil Türbe ile bilinir."
+]
+},
+{
+"p": 17,
+"n": "Çanakkale",
+"b": [
+"Çanakkale Boğazı buradadır; 1915 Çanakkale Savaşları burada yaşandı.",
+"Truva Antik Kenti de bu ilin sınırlarındadır."
+]
+},
+{
+"p": 18,
+"n": "Çankırı",
+"b": [
+"Tuz Mağarası ile ünlüdür.",
+"Ilgaz Dağı'nın bir bölümü bu ildedir."
+]
+},
+{
+"p": 19,
+"n": "Çorum",
+"b": [
+"Leblebisiyle ünlüdür.",
+"Hitit başkenti Hattuşa antik kenti UNESCO Dünya Mirası'dır."
+]
+},
+{
+"p": 20,
+"n": "Denizli",
+"b": [
+"Pamukkale travertenleri bembeyaz teraslar oluşturur.",
+"Hierapolis antik kenti UNESCO Dünya Mirası'dır."
+]
+},
+{
+"p": 21,
+"n": "Diyarbakır",
+"b": [
+"Tarihî şehir surları UNESCO Dünya Mirası'dır.",
+"Dicle Nehri kıyısı ve karpuzu ile bilinir."
+]
+},
+{
+"p": 22,
+"n": "Edirne",
+"b": [
+"Selimiye Camii, Mimar Sinan'ın ustalık eseridir ve UNESCO Dünya Mirası'dır.",
+"Tava ciğeri ve Kırkpınar Yağlı Güreşleri ile ünlüdür."
+]
+},
+{
+"p": 23,
+"n": "Elazığ",
+"b": [
+"Harput, tarihî bir yerleşimdir.",
+"Hazar Gölü ve Keban Barajı buradadır."
+]
+},
+{
+"p": 24,
+"n": "Erzincan",
+"b": [
+"Tulum peyniriyle ünlüdür.",
+"Girlevik Şelalesi ile bilinir."
+]
+},
+{
+"p": 25,
+"n": "Erzurum",
+"b": [
+"Cağ kebabıyla ünlüdür.",
+"Palandöken, kayak merkezleriyle tanınır."
+]
+},
+{
+"p": 26,
+"n": "Eskişehir",
+"b": [
+"Lületaşı ile ünlüdür.",
+"Porsuk Çayı'nda gondol gezileri yapılır."
+]
+},
+{
+"p": 27,
+"n": "Gaziantep",
+"b": [
+"Baklavası ve fıstığıyla ünlüdür.",
+"Zeugma Mozaik Müzesi dünyaca bilinen mozaikleri barındırır."
+]
+},
+{
+"p": 28,
+"n": "Giresun",
+"b": [
+"Fındığıyla ünlüdür.",
+"Giresun Adası, şehrin kıyısındadır."
+]
+},
+{
+"p": 29,
+"n": "Gümüşhane",
+"b": [
+"Adını eskiden çıkarılan gümüş madenlerinden alır.",
+"Karaca Mağarası ile bilinir."
+]
+},
+{
+"p": 30,
+"n": "Hakkâri",
+"b": [
+"Cilo Dağları ve Sat Gölleri ile ünlüdür.",
+"Türkiye'nin dağlık ve yüksek illerindendir."
+]
+},
+{
+"p": 31,
+"n": "Hatay",
+"b": [
+"Künefesi ve zengin mutfağıyla ünlüdür.",
+"Antakya'da farklı inançlar yüzyıllardır yan yana yaşar."
+]
+},
+{
+"p": 32,
+"n": "Isparta",
+"b": [
+"Gül yağı ve gülüyle ünlüdür.",
+"Eğirdir Gölü kıyısındaki doğası ile bilinir."
+]
+},
+{
+"p": 33,
+"n": "Mersin",
+"b": [
+"Akdeniz kıyısındaki büyük bir limandır.",
+"Kızkalesi, şehrin simgelerindendir."
+]
+},
+{
+"p": 34,
+"n": "İstanbul",
+"b": [
+"İki kıtada kurulu tek büyük şehirdir; Boğaz Avrupa ile Asya'yı ayırır.",
+"Ayasofya, binlerce yıllık tarihin tanığıdır."
+]
+},
+{
+"p": 35,
+"n": "İzmir",
+"b": [
+"Saat Kulesi ve Kordon ile bilinir.",
+"Efes Antik Kenti bu ilin sınırlarındadır."
+]
+},
+{
+"p": 36,
+"n": "Kars",
+"b": [
+"Ani Harabeleri UNESCO Dünya Mirası'dır.",
+"Kaşar peyniri ve balıyla ünlüdür."
+]
+},
+{
+"p": 37,
+"n": "Kastamonu",
+"b": [
+"Valla Kanyonu ile bilinir.",
+"Ahşap camileri UNESCO listesindedir."
+]
+},
+{
+"p": 38,
+"n": "Kayseri",
+"b": [
+"Mantı ve pastırmasıyla ünlüdür.",
+"Erciyes Dağı (3917 m) şehre hâkimdir; Mimar Sinan buralıdır."
+]
+},
+{
+"p": 39,
+"n": "Kırklareli",
+"b": [
+"İğneada'daki longoz ormanları ile ünlüdür.",
+"Dupnisa Mağarası buradadır."
+]
+},
+{
+"p": 40,
+"n": "Kırşehir",
+"b": [
+"Ahilik teşkilatının kurucusu Ahi Evran'ın türbesi buradadır.",
+"Ünlü saz ustası Neşet Ertaş buralıdır."
+]
+},
+{
+"p": 41,
+"n": "Kocaeli",
+"b": [
+"Türkiye'nin sanayi kentlerindendir; merkezi İzmit'tir.",
+"Kartepe, kış sporları için bilinir."
+]
+},
+{
+"p": 42,
+"n": "Konya",
+"b": [
+"Mevlânâ'nın şehridir; sema töreni buraya özgüdür.",
+"Çatalhöyük, dünyanın en eski yerleşimlerindendir ve UNESCO listesindedir."
+]
+},
+{
+"p": 43,
+"n": "Kütahya",
+"b": [
+"Çinisi ve porseleniyle ünlüdür.",
+"Aizanoi antik kenti, Zeus Tapınağı ile bilinir."
+]
+},
+{
+"p": 44,
+"n": "Malatya",
+"b": [
+"Kayısısıyla dünyaca ünlüdür.",
+"Arslantepe, UNESCO Dünya Mirası'dır."
+]
+},
+{
+"p": 45,
+"n": "Manisa",
+"b": [
+"Mesir macunuyla ünlüdür.",
+"Sardes, Lidya Krallığı'nın başkentidir."
+]
+},
+{
+"p": 46,
+"n": "Kahramanmaraş",
+"b": [
+"Dövülerek yapılan Maraş dondurması ile ünlüdür.",
+"Dondurması bıçakla yenecek kadar kıvamlıdır."
+]
+},
+{
+"p": 47,
+"n": "Mardin",
+"b": [
+"Taş evleri ve dar sokakları ile ünlüdür.",
+"Mezopotamya ovasına bakan bir şehirdir."
+]
+},
+{
+"p": 48,
+"n": "Muğla",
+"b": [
+"Bodrum, Marmaris ve Fethiye gibi tatil kentleri buradadır.",
+"Dalyan'da caretta caretta kaplumbağaları yuva yapar."
+]
+},
+{
+"p": 49,
+"n": "Muş",
+"b": [
+"Malazgirt Meydan Muharebesi 1071'de burada yapıldı.",
+"Muş Ovası, verimli topraklarıyla bilinir."
+]
+},
+{
+"p": 50,
+"n": "Nevşehir",
+"b": [
+"Kapadokya peribacaları ve balon turları ile ünlüdür.",
+"Derinkuyu yeraltı şehri buradadır."
+]
+},
+{
+"p": 51,
+"n": "Niğde",
+"b": [
+"Elmasıyla ünlüdür.",
+"Aladağlar, dağcıların uğrak yeridir."
+]
+},
+{
+"p": 52,
+"n": "Ordu",
+"b": [
+"Fındığıyla ünlüdür.",
+"Boztepe, şehrin manzara noktasıdır."
+]
+},
+{
+"p": 53,
+"n": "Rize",
+"b": [
+"Türkiye'nin çayı burada yetişir.",
+"Ayder Yaylası ve Fırtına Deresi ile bilinir."
+]
+},
+{
+"p": 54,
+"n": "Sakarya",
+"b": [
+"Adını Sakarya Nehri'nden alır.",
+"Sapanca Gölü şehrin simgesidir."
+]
+},
+{
+"p": 55,
+"n": "Samsun",
+"b": [
+"Atatürk 19 Mayıs 1919'da buradan Kurtuluş Savaşı'nı başlattı.",
+"Karadeniz'in büyük liman kentlerindendir."
+]
+},
+{
+"p": 56,
+"n": "Siirt",
+"b": [
+"Fıstığı ve büryanı ile ünlüdür.",
+"Siirt battaniyesi de bilinir."
+]
+},
+{
+"p": 57,
+"n": "Sinop",
+"b": [
+"Türkiye'nin en kuzey ucu buradadır.",
+"Hamsilos Koyu doğal bir fiyordu andırır."
+]
+},
+{
+"p": 58,
+"n": "Sivas",
+"b": [
+"Sivas Kongresi 1919'da burada toplandı.",
+"Divriği Ulu Camii UNESCO Dünya Mirası'dır."
+]
+},
+{
+"p": 59,
+"n": "Tekirdağ",
+"b": [
+"Tekirdağ köftesi ve rakısı ile ünlüdür.",
+"Trakya'nın ayçiçeği tarlalarıyla bilinir."
+]
+},
+{
+"p": 60,
+"n": "Tokat",
+"b": [
+"Yazmacılığı ile bilinir.",
+"Ballıca Mağarası buradadır."
+]
+},
+{
+"p": 61,
+"n": "Trabzon",
+"b": [
+"Sümela Manastırı, kayalıklara oyulmuş bir yapıdır.",
+"Uzungöl ve hamsi ile ünlüdür."
+]
+},
+{
+"p": 62,
+"n": "Tunceli",
+"b": [
+"Munzur Vadisi Millî Parkı ile bilinir.",
+"Munzur Gözeleri, serin ve berrak sularıyla tanınır."
+]
+},
+{
+"p": 63,
+"n": "Şanlıurfa",
+"b": [
+"Göbeklitepe, bilinen en eski tapınak yapılarındandır ve UNESCO listesindedir.",
+"Balıklıgöl ile bilinir."
+]
+},
+{
+"p": 64,
+"n": "Uşak",
+"b": [
+"Ulubey Kanyonu ve Karun hazineleri ile bilinir.",
+"Halıcılığı ile tanınır."
+]
+},
+{
+"p": 65,
+"n": "Van",
+"b": [
+"Van Gölü, Türkiye'nin en büyük gölüdür.",
+"Akdamar Adası'ndaki kilise ve Van kedisi ile ünlüdür."
+]
+},
+{
+"p": 66,
+"n": "Yozgat",
+"b": [
+"Çamlık Millî Parkı ile bilinir.",
+"Sarıkaya Roma Hamamı ile tanınır."
+]
+},
+{
+"p": 67,
+"n": "Zonguldak",
+"b": [
+"Türkiye'de taş kömürü çıkarılan şehirdir.",
+"Gökgöl Mağarası ile bilinir."
+]
+},
+{
+"p": 68,
+"n": "Aksaray",
+"b": [
+"Ihlara Vadisi'ndeki kayaya oyulmuş kiliselerle ünlüdür.",
+"Hasan Dağı, bölgenin silüetine hâkimdir."
+]
+},
+{
+"p": 69,
+"n": "Bayburt",
+"b": [
+"Bayburt Kalesi ile bilinir.",
+"Baksı Müzesi ile tanınır."
+]
+},
+{
+"p": 70,
+"n": "Karaman",
+"b": [
+"Türkçe 1277'de Karamanoğlu Mehmet Bey zamanında resmî dil ilan edildi.",
+"Karaman, Karamanoğulları Beyliği'nin başkentidir."
+]
+},
+{
+"p": 71,
+"n": "Kırıkkale",
+"b": [
+"Türkiye'nin sanayi ve silah sanayi kentlerindendir.",
+"Ankara'ya komşu bir şehirdir."
+]
+},
+{
+"p": 72,
+"n": "Batman",
+"b": [
+"Türkiye'de petrol çıkarılan şehirlerdendir.",
+"Hasankeyf antik kenti bu ilin sınırlarındadır."
+]
+},
+{
+"p": 73,
+"n": "Şırnak",
+"b": [
+"Cudi Dağı, Nuh'un Gemisi efsanesiyle anılır.",
+"Cizre ilçesiyle bilinir."
+]
+},
+{
+"p": 74,
+"n": "Bartın",
+"b": [
+"Amasra, Karadeniz'in güzel sahil kasabalarındandır.",
+"Bartın Irmağı şehirden geçer."
+]
+},
+{
+"p": 75,
+"n": "Ardahan",
+"b": [
+"Çıldır Gölü'nde kışın buz üstünde atlı kızak gezileri yapılır.",
+"Türkiye'nin soğuk ve yüksek illerindendir."
+]
+},
+{
+"p": 76,
+"n": "Iğdır",
+"b": [
+"Ağrı Dağı'nın manzarası şehirden görülür.",
+"Kayısısı ile bilinir."
+]
+},
+{
+"p": 77,
+"n": "Yalova",
+"b": [
+"Termal kaplıcaları ile ünlüdür.",
+"Marmara'nın kıyısında küçük bir ildir."
+]
+},
+{
+"p": 78,
+"n": "Karabük",
+"b": [
+"Safranbolu evleri UNESCO Dünya Mirası'dır.",
+"Safranbolu'nun lokumu ünlüdür."
+]
+},
+{
+"p": 79,
+"n": "Kilis",
+"b": [
+"Kilis tavası ve zeytinyağı ile bilinir.",
+"Suriye sınırında bir ildir."
+]
+},
+{
+"p": 80,
+"n": "Osmaniye",
+"b": [
+"Karatepe-Aslantaş Açık Hava Müzesi, Hitit eserleri barındırır.",
+"Çukurova'nın doğusunda yer alır."
+]
+},
+{
+"p": 81,
+"n": "Düzce",
+"b": [
+"Akçakoca sahilleri ve fındığı ile bilinir.",
+"Efteni Gölü kuş cenneti olarak bilinir."
+]
+}
+]

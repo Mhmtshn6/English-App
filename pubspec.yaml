@@ -69,6 +69,8 @@ flutter:
     - assets/words/
     - assets/packs/
     - assets/tasks/
+    - assets/tr_map.json
+    - assets/tr_cities.json
 
   fonts:
     - family: Alegreya

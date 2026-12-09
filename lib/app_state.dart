@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'logic/journey.dart';
 import 'logic/badges.dart';
 import 'logic/companion.dart';
 import 'logic/confusables.dart';
@@ -353,6 +354,16 @@ class AppState extends ChangeNotifier {
       return;
     }
     house = House.fromJson(j['house'] as List?);
+    final jr = j['journey'];
+    if (jr is Map) {
+      journeyPassed = ((jr['n'] ?? 0) as int).clamp(0, journeyTotal);
+      _journeyPassedDay = jr['d'] as String?;
+      _journeyShownDay = jr['s'] as String?;
+    } else {
+      journeyPassed = 0;
+      _journeyPassedDay = null;
+      _journeyShownDay = null;
+    }
     _studyMinutes = [...(j['studyMin'] as List? ?? const []).cast<int>()];
     final t = j['task'];
     _task = t is Map<String, dynamic> ? DailyTask.fromJson(t) : null;
@@ -362,7 +373,43 @@ class AppState extends ChangeNotifier {
     'house': house.toJson(),
     if (_task != null) 'task': _task!.toJson(),
     'studyMin': _studyMinutes,
+    'journey': {
+      'n': journeyPassed,
+      'd': _journeyPassedDay,
+      's': _journeyShownDay,
+    },
   };
+
+  // ---------- Türkiye yolculuğu ----------
+  /// Geçilen şehir sayısı (plaka sırasıyla; 3 ise 01, 02, 03 geçildi).
+  int journeyPassed = 0;
+  String? _journeyPassedDay;
+  String? _journeyShownDay;
+
+  bool get journeyComplete => journeyPassed >= journeyTotal;
+
+  /// Bugün bir şehir geçildi mi? Günde en fazla 1 şehir ilerlenir.
+  bool get journeyTodayDone => _journeyPassedDay == dayKey(now);
+
+  /// Bugünün şehri (plaka). Bugün geçildiyse o şehir, değilse sıradaki.
+  int get journeyPlate => journeyTodayDone || journeyComplete
+      ? journeyPassed.clamp(1, journeyTotal)
+      : journeyPassed + 1;
+
+  /// Açılış ekranı bugün gösterildi mi?
+  bool get journeyShownToday => _journeyShownDay == dayKey(now);
+
+  Future<void> markJourneyShown() async {
+    _journeyShownDay = dayKey(now);
+    await _save();
+  }
+
+  /// Günün görevi bitti: bugünün şehri geçilir (günde en fazla 1).
+  void _passJourneyCity() {
+    if (journeyTodayDone || journeyComplete) return;
+    journeyPassed++;
+    _journeyPassedDay = dayKey(now);
+  }
 
   // ---------- Akıllı hatırlatma ----------
   /// Son günlerde günün ilk cevabının verildiği dakika (gece yarısından beri).
@@ -557,7 +604,10 @@ class AppState extends ChangeNotifier {
             out.add(TaskEvent.roomDone);
           }
         }
-        if (task.complete) out.add(TaskEvent.taskDone);
+        if (task.complete) {
+          out.add(TaskEvent.taskDone);
+          _passJourneyCity();
+        }
       }
     }
     _save();
@@ -949,6 +999,9 @@ class AppState extends ChangeNotifier {
     _newByDay = {};
     house = House();
     _task = null;
+    journeyPassed = 0;
+    _journeyPassedDay = null;
+    _journeyShownDay = null;
     await _save();
     notifyListeners();
     await pushQueue();

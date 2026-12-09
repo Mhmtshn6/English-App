@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../app_state.dart';
 import '../logic/companion.dart';
 import '../logic/daily_task.dart';
+import '../logic/journey.dart';
 import '../logic/picker.dart';
 import '../logic/srs.dart';
 import '../logic/themes.dart';
@@ -252,6 +253,17 @@ class _TaskScreenState extends State<TaskScreen> {
       );
     } else {
       _react(GhostMood.sad, 'Olsun, ${_name(w)} birazdan tekrar gelecek.');
+    }
+
+    // Görev bitti: Türkiye yolculuğunda bugünün şehri geçildi.
+    if (r.task.contains(TaskEvent.taskDone) && s.journeyTodayDone) {
+      _celebrate(
+        '${cityName(s.journeyPlate)} geçildi!',
+        s.journeyComplete
+            ? 'Türkiye turu tamam, 81 ilin hepsini gezdin!'
+            : 'Yolculukta bir şehir daha ilerledin. Yarın yeni durak: '
+                  '${cityName(s.journeyPlate + 1)}.',
+      );
     }
   }
 
