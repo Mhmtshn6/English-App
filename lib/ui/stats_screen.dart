@@ -1,3 +1,5 @@
+import 'house_view.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -30,6 +32,9 @@ class StatsScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
           children: [
+            // Bubu'nun evi (ana sayfa sade kalsın diye burada)
+            const HouseCard(),
+            const SizedBox(height: 20),
             // Seviye
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,

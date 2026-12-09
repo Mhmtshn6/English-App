@@ -26,8 +26,6 @@ class TourKeys {
   static final board = GlobalKey(debugLabel: 'tour-board');
   static final task = GlobalKey(debugLabel: 'tour-task');
   static final groups = GlobalKey(debugLabel: 'tour-groups');
-  static final card = GlobalKey(debugLabel: 'tour-card');
-  static final house = GlobalKey(debugLabel: 'tour-house');
   static final nav = GlobalKey(debugLabel: 'tour-nav');
 }
 
@@ -294,32 +292,22 @@ List<TourStep> homeTourSteps(String ghost) => [
   ),
   TourStep(
     TourKeys.task,
-    'Günün görevi',
-    'Her gün 3 kelime ve 2 cümle, zor sorular. Her birini 3 kez bilince '
-        'evime bir çini koyarız.',
+    'Bugünün yolu',
+    'Her gün üç adım: Türkiye yolculuğunda bugünün şehri, günün görevi ve '
+        'kelime çalışması. Altındaki düğme sıradaki adımı açar; görevi '
+        'bitirince şehri geçer, evime çini koyarız.',
     mood: GhostMood.party,
   ),
   TourStep(
     TourKeys.groups,
-    'Ne çalışalım?',
-    'Yeni kelimeler, zorlandıkların ya da tekrar. Hangisini seçersen o gelir.',
-  ),
-  TourStep(
-    TourKeys.card,
-    'Kelime kartı',
-    'Sıradaki kelimen. Önce anlamını aklından söyle, sonra kartı çevir: '
-        'biliyorum, emin değilim ya da bilmiyorum de. Gerisini ben ayarlarım.',
-  ),
-  TourStep(
-    TourKeys.house,
-    '$ghost\'nun evi',
-    'Görevden gelen çiniler buraya. Odalar bittikçe uygulamaya yeni renkler açılır.',
-    mood: GhostMood.party,
+    'Diğer çalışma yolları',
+    'Hızlı tur, quiz, dinleme, yazma, zorlandıkların ve kelime paketleri burada. '
+        'İstediğin an buradan seçersin.',
   ),
   TourStep(
     TourKeys.nav,
     'Diğer sekmeler',
-    'Kelimeler: öğrendiklerin ve kendi eklediklerin. İlerleme: istatistiklerin. '
-        'Ayarlar: tema, kilit ekranı ve Bize yaz.',
+    'Kelimeler: öğrendiklerin ve kendi eklediklerin. İlerleme: istatistiklerin '
+        've $ghost\'nun evi. Ayarlar: tema, kilit ekranı ve Bize yaz.',
   ),
 ];

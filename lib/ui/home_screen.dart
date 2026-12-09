@@ -6,12 +6,10 @@ import '../logic/groups.dart';
 import '../platform/lock_bridge.dart';
 import 'common.dart';
 import 'ghost.dart';
-import 'house_view.dart';
 import 'speak_screen.dart';
-import 'task_screen.dart';
 import '../logic/companion.dart';
 import 'ios_widget_guide.dart';
-import 'journey_screen.dart';
+import 'today_path.dart';
 import 'packs_screen.dart';
 import 'quick_screen.dart';
 import 'study_screen.dart';
@@ -200,97 +198,26 @@ class HomeScreen extends StatelessWidget {
                       const SizedBox(height: 12),
                     ],
 
-                    // ---- Türkiye yolculuğu ----
-                    const JourneyCard(),
-                    const SizedBox(height: 12),
-
-                    // ---- Günün görevi ----
-                    KeyedSubtree(key: TourKeys.task, child: const TaskCard()),
-                    const SizedBox(height: 20),
-
-                    // ---- Ne çalışalım? (grup seçimi) ----
-                    _GroupPicker(
-                      key: TourKeys.groups,
-                      selected: group,
-                      counts: {
-                        for (final g in WordGroup.values)
-                          g: g == group
-                              ? groupList.length
-                              : s.groupWords(g).length,
-                      },
-                      onSelect: (g) =>
-                          s.updateSettings((x) => x.studyGroup = g.id),
-                    ),
-                    const SizedBox(height: 14),
-
-                    // ---- Seçili gruptan sıradaki kelime ----
-                    if (groupList.isNotEmpty) ...[
-                      TileFrame(
-                        key: TourKeys.card,
-                        onTap: () => _study(context, StudyMode.cards, group),
-                        semanticsHint:
-                            'Sıradaki kelime. Kartlarla çalışmaya başla',
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(32, 22, 24, 24),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      groupList.first.en,
-                                      style: headword(context, size: 38),
-                                    ),
-                                  ),
-                                  SpeakButton(groupList.first.en),
-                                ],
-                              ),
-                              const SizedBox(height: 6),
-                              LevelChip(groupList.first.lvl),
-                              const SizedBox(height: 8),
-                              Text(
-                                switch (group) {
-                                  WordGroup.fresh => 'Anlamını biliyor musun?',
-                                  WordGroup.struggling => 'Bunu karıştırmıştın. Şimdi hatırlıyor musun?',
-                                  WordGroup.review => 'Hâlâ hatırlıyor musun?',
-                                },
-                                style: t.textTheme.bodyMedium?.copyWith(
-                                  color: t.colorScheme.onSurfaceVariant,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-                    ],
-                    FilledButton.icon(
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(60),
-                      ),
-                      onPressed: groupList.isEmpty
-                          ? null
-                          : () => _study(
-                              context,
-                              _modes(s.settings.goal).first.$1 ==
-                                      StudyMode.cloze
-                                  ? StudyMode.cloze
-                                  : StudyMode.cards,
-                              group,
-                            ),
-                      icon: const Icon(Icons.play_arrow_rounded),
-                      label: Text(
-                        groupList.isEmpty
-                            ? switch (group) {
-                                WordGroup.fresh => 'Yeni kelime kalmadı',
-                                WordGroup.struggling =>
-                                  'Zorlandığın kelime yok',
-                                WordGroup.review => 'Önce yeni kelime öğren',
-                              }
+                    // ---- Bugünün yolu: şehir, görev, çalışma (tek ana kart) ----
+                    KeyedSubtree(
+                      key: TourKeys.task,
+                      child: TodayPathCard(
+                        studyLabel: groupList.isEmpty
+                            ? 'Başla'
                             : 'Başla · ${group.title}',
+                        onStudy: groupList.isEmpty
+                            ? null
+                            : () => _study(
+                                context,
+                                _modes(s.settings.goal).first.$1 ==
+                                        StudyMode.cloze
+                                    ? StudyMode.cloze
+                                    : StudyMode.cards,
+                                group,
+                              ),
                       ),
                     ),
+                    const SizedBox(height: 12),
 
                     if ((LockBridge.lockScreenSupported || LockBridge.isIOS) &&
                         !s.settings.lockEnabled) ...[
@@ -324,51 +251,20 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ],
 
-                    const SectionTitle('Çalışma yolları'),
-                    // Sade: hızlı tur + hedefe göre ilk iki yol; gerisi tek
-                    // dokunuşla açılan listede.
+                    // ---- Diğer çalışma yolları (tek satır) ----
+                    const SizedBox(height: 8),
                     Card(
-                      child: Column(
-                        children: [
-                          _ModeRow(
-                            Icons.bolt_rounded,
-                            'Hızlı tur · 30 saniye',
-                            s.settings.quickBest > 0
-                                ? 'Rekorun: ${s.settings.quickBest} doğru. Kırabilir misin?'
-                                : 'Süre bitmeden kaç kelime bilebilirsin?',
-                            () => Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (_) => const QuickRoundScreen(),
-                              ),
-                            ),
-                          ),
-                          for (final m in _modes(s.settings.goal).take(2)) ...[
-                            const Divider(indent: 56),
-                            _ModeRow(
-                              m.$2,
-                              m.$3,
-                              m.$4,
-                              () => _study(context, m.$1, s.studyGroup),
-                            ),
-                          ],
-                          const Divider(indent: 56),
-                          _ModeRow(
-                            Icons.more_horiz_rounded,
-                            'Tüm çalışma yolları',
-                            'Dinle, yaz, ters quiz, sesli pratik ve diğerleri',
-                            () => _allModes(context),
-                          ),
-                        ],
+                      key: TourKeys.groups,
+                      child: ListTile(
+                        leading: const Icon(Icons.apps_rounded),
+                        title: const Text('Diğer çalışma yolları'),
+                        subtitle: const Text(
+                          'Hızlı tur, quiz, dinle, yazma ve kelime paketleri',
+                        ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () => _moreWays(context),
                       ),
                     ),
-
-                    // ---- Bubu'nun evi ----
-                    const SizedBox(height: 20),
-                    KeyedSubtree(key: TourKeys.house, child: const HouseCard()),
-
-                    // ---- Yakında ----
-                    const SizedBox(height: 20),
-                    const _ComingSoonCard(),
                   ],
                 ),
               ),
@@ -379,8 +275,8 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  /// Tüm çalışma yolları (ana sayfa sade kalsın diye ayrı listede).
-  void _allModes(BuildContext context) {
+  /// Diğer çalışma yolları: grup seçimi, hızlı tur, tüm modlar, paketler.
+  void _moreWays(BuildContext context) {
     final s = AppScope.read(context);
     showModalBottomSheet<void>(
       context: context,
@@ -388,38 +284,84 @@ class HomeScreen extends StatelessWidget {
       isScrollControlled: true,
       builder: (ctx) => SafeArea(
         child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final m in _modes(s.settings.goal))
-                _ModeRow(m.$2, m.$3, m.$4, () {
-                  Navigator.pop(ctx);
-                  _study(context, m.$1, s.studyGroup);
-                }),
-              _ModeRow(
-                Icons.mic_none_rounded,
-                'Sesli pratik (Beta)',
-                'Kelimeyi söyle, $ghostName dinlesin',
-                () {
-                  Navigator.pop(ctx);
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const SpeakScreen()),
-                  );
-                },
-              ),
-              _ModeRow(
-                Icons.inventory_2_outlined,
-                'Kelime paketleri',
-                '${s.words.length} kelime yüklü · ${s.missingPacks.length} paket daha var',
-                () {
-                  Navigator.pop(ctx);
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const PacksScreen()),
-                  );
-                },
-              ),
-              const SizedBox(height: 12),
-            ],
+          child: ListenableBuilder(
+            listenable: s,
+            builder: (_, _) => Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(20, 0, 20, 8),
+                  child: Text(
+                    'Ne çalışalım?',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: [
+                      for (final g in WordGroup.values)
+                        ChoiceChip(
+                          label: Text('${g.title} (${s.groupWords(g).length})'),
+                          selected: g == s.studyGroup,
+                          onSelected: (_) =>
+                              s.updateSettings((x) => x.studyGroup = g.id),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+                _ModeRow(
+                  Icons.bolt_rounded,
+                  'Hızlı tur · 30 saniye',
+                  s.settings.quickBest > 0
+                      ? 'Rekorun: ${s.settings.quickBest} doğru. Kırabilir misin?'
+                      : 'Süre bitmeden kaç kelime bilebilirsin?',
+                  () {
+                    Navigator.pop(ctx);
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const QuickRoundScreen(),
+                      ),
+                    );
+                  },
+                ),
+                for (final m in _modes(s.settings.goal))
+                  _ModeRow(m.$2, m.$3, m.$4, () {
+                    Navigator.pop(ctx);
+                    _study(context, m.$1, s.studyGroup);
+                  }),
+                _ModeRow(
+                  Icons.mic_none_rounded,
+                  'Sesli pratik (Beta)',
+                  'Kelimeyi söyle, $ghostName dinlesin',
+                  () {
+                    Navigator.pop(ctx);
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const SpeakScreen()),
+                    );
+                  },
+                ),
+                _ModeRow(
+                  Icons.inventory_2_outlined,
+                  'Kelime paketleri',
+                  '${s.words.length} kelime yüklü · ${s.missingPacks.length} paket daha var',
+                  () {
+                    Navigator.pop(ctx);
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const PacksScreen()),
+                    );
+                  },
+                ),
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(16, 8, 16, 16),
+                  child: _ComingSoonCard(),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -497,135 +439,6 @@ class _Counter extends StatelessWidget {
                     ?.copyWith(color: c.onField, fontWeight: FontWeight.w800),
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Üç çalışma grubu: Yeni / Zorlandıklarım / Tekrar. Seçili olan vurgulanır.
-class _GroupPicker extends StatelessWidget {
-  final WordGroup selected;
-  final Map<WordGroup, int> counts;
-  final ValueChanged<WordGroup> onSelect;
-  const _GroupPicker({
-    super.key,
-    required this.selected,
-    required this.counts,
-    required this.onSelect,
-  });
-
-  static Color _pigment(WordGroup g) => switch (g) {
-    WordGroup.fresh => Pigment.cobalt,
-    WordGroup.struggling => Pigment.bole,
-    WordGroup.review => Pigment.turquoise,
-  };
-
-  static IconData _icon(WordGroup g) => switch (g) {
-    WordGroup.fresh => Icons.auto_awesome_outlined,
-    WordGroup.struggling => Icons.psychology_alt_outlined,
-    WordGroup.review => Icons.replay_rounded,
-  };
-
-  static String _short(WordGroup g) => switch (g) {
-    WordGroup.fresh => 'Yeni',
-    WordGroup.struggling => 'Zorlandıklarım',
-    WordGroup.review => 'Tekrar',
-  };
-
-  @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 4, bottom: 8),
-          child: Text(
-            'Ne çalışalım?',
-            style: t.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-        ),
-        // Yan yana üç kutu: tek bakışta seçim, az yer.
-        Row(
-          children: [
-            for (final (i, g) in WordGroup.values.indexed) ...[
-              if (i > 0) const SizedBox(width: 8),
-              Expanded(child: _tile(context, g)),
-            ],
-          ],
-        ),
-        const SizedBox(height: 6),
-        Padding(
-          padding: const EdgeInsets.only(left: 4),
-          child: Text(
-            selected.subtitle,
-            style: t.textTheme.bodySmall?.copyWith(
-              color: t.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _tile(BuildContext context, WordGroup g) {
-    final t = Theme.of(context);
-    final on = g == selected;
-    final n = counts[g] ?? 0;
-    return Semantics(
-      selected: on,
-      button: true,
-      label: '${g.title}, $n kelime',
-      child: Material(
-        color: on
-            ? t.colorScheme.secondaryContainer
-            : t.colorScheme.surfaceContainer,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-          side: BorderSide(
-            color: on ? _pigment(g) : t.colorScheme.outlineVariant,
-            width: on ? 2 : 1,
-          ),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => onSelect(g),
-          child: ExcludeSemantics(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(10, 12, 10, 12),
-              child: Column(
-                children: [
-                  Container(
-                    width: 34,
-                    height: 34,
-                    decoration: BoxDecoration(
-                      color: _pigment(g),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Icon(_icon(g), color: Colors.white, size: 19),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    _short(g),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: t.textTheme.labelLarge?.copyWith(
-                      fontWeight: on ? FontWeight.w800 : FontWeight.w600,
-                    ),
-                  ),
-                  Text(
-                    '$n kelime',
-                    style: t.textTheme.labelSmall?.copyWith(
-                      color: t.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
           ),
         ),
       ),
