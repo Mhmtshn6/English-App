@@ -35,4 +35,10 @@ void main() {
       expect((p['r'] as List).isNotEmpty, isTrue, reason: 'plaka ${p['p']}');
     }
   });
+
+  test('bölgeler 81 ili tam bir kez kapsar', () {
+    final all = [for (final r in trRegions) ...r.plates]..sort();
+    expect(all, [for (var i = 1; i <= journeyTotal; i++) i]);
+    expect(regionOf(34).name, 'Marmara');
+  });
 }

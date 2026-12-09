@@ -65,6 +65,13 @@ class AppState extends ChangeNotifier {
   /// Günlük görevin ayrı kaynağı (normal paketlerde olmayan kelime ve cümleler).
   TaskPool taskPool = TaskPool.empty;
 
+  /// Türkiye yolculuğundaki şehir kelimeleri (görülen şehirler çalışmaya girer).
+  List<Word> cityWords = [];
+  List<Word> cityWordsOf(int plate) => [
+    for (final w in cityWords)
+      if (w.id.startsWith('city_${plate}_')) w,
+  ];
+
   /// Görevdeki maddenin türü (havuz dışı eski görevlerde null).
   TaskMeta? taskMeta(String id) => taskPool.meta[id];
   bool isSentence(String id) => taskPool.meta[id]?.sentence ?? false;
@@ -87,6 +94,9 @@ class AppState extends ChangeNotifier {
         .toList();
     await _loadPacks();
     await _loadTaskPool();
+    try {
+      cityWords = await loadCityWords();
+    } catch (_) {}
     _reindex();
     cards = {
       for (final e in (_decode('cards') as List? ?? []))
@@ -404,11 +414,71 @@ class AppState extends ChangeNotifier {
     await _save();
   }
 
-  /// Günün görevi bitti: bugünün şehri geçilir (günde en fazla 1).
-  void _passJourneyCity() {
+  /// Şehir sınavı bitti: bugünün şehri geçilir (günde en fazla 1).
+  Future<void> passJourneyCity() async {
     if (journeyTodayDone || journeyComplete) return;
     journeyPassed++;
     _journeyPassedDay = dayKey(now);
+    _checkBadges();
+    await _save();
+    notifyListeners();
+    _schedulePush();
+    unawaited(rescheduleReminders());
+  }
+
+  /// Bugünün şehri "zor şehir" mi? Her 5. şehir zordur.
+  bool get journeyHardToday => journeyPlate % 5 == 0;
+
+  /// Şehir sınavındaki soru sayısı (zor şehirde 4, diğerlerinde 3).
+  int get journeyQuizCount => journeyHardToday ? 4 : 3;
+
+  /// Şehir sınavının kelimeleri. Şehirler geçildikçe seviye yükselir
+  /// (her 20 ilde bir basamak); her 5. şehir zordur. Aynı gün aynı şehir için
+  /// hep aynı kelimeler gelir.
+  List<Word> journeyQuizWords() {
+    const cefr = AppSettings.cefrLevels;
+    var top = -1;
+    for (var i = 0; i < cefr.length; i++) {
+      if (settings.levels.contains(cefr[i])) top = i;
+    }
+    if (top < 0) top = 2;
+    final plate = journeyPlate;
+    final stage = ((plate - 1) ~/ 20).clamp(0, 4);
+    const ramp = [
+      [0, 0, 1],
+      [0, 1, 1],
+      [1, 1, 1],
+      [1, 1, 2],
+      [1, 2, 2],
+    ];
+    final offs = journeyHardToday ? const [1, 1, 2, 2] : ramp[stage];
+    final rng = math.Random(dayKey(now).hashCode ^ plate);
+    final pools = <String, List<Word>>{};
+    List<Word> poolOf(String l) => pools.putIfAbsent(
+      l,
+      () => [
+        for (final w in words)
+          if (w.lvl == l && !(cards[w.id]?.isMastered ?? false)) w,
+      ]..shuffle(rng),
+    );
+    final out = <Word>[];
+    final ids = <String>{};
+    for (final off in offs) {
+      final p = poolOf(cefr[math.min(top + off, cefr.length - 1)]);
+      while (p.isNotEmpty) {
+        final w = p.removeLast();
+        if (ids.add(w.id)) {
+          out.add(w);
+          break;
+        }
+      }
+    }
+    // Eksik kalırsa çalışılan kelimelerden tamamla.
+    for (final w in optionPool) {
+      if (out.length >= offs.length) break;
+      if (ids.add(w.id)) out.add(w);
+    }
+    return out;
   }
 
   // ---------- Akıllı hatırlatma ----------
@@ -606,7 +676,6 @@ class AppState extends ChangeNotifier {
         }
         if (task.complete) {
           out.add(TaskEvent.taskDone);
-          _passJourneyCity();
         }
       }
     }
@@ -663,6 +732,13 @@ class AppState extends ChangeNotifier {
       hour: reminderTime.hour,
       minute: reminderTime.minute,
       missedBeforeToday: ghostDaysMissed,
+      cityPending: !journeyComplete && !journeyTodayDone,
+      cityFor: (offset) {
+        if (journeyComplete) return null;
+        // Bugün geçilmediyse şehir değişmez; geçildiyse yarın bir sonraki.
+        final n = journeyTodayDone ? journeyPassed + offset : journeyPassed + 1;
+        return n >= 1 && n <= journeyTotal ? cityName(n) : null;
+      },
     );
     await Reminders.scheduleWeekly(
       enabled: settings.reminders,
@@ -732,6 +808,16 @@ class AppState extends ChangeNotifier {
   void _reindex() {
     // Aynı İngilizce kelime + tür birden fazla kaynakta varsa ilki kalır.
     final seen = <String>{};
+    // Şehir kelimeleri, başka kaynakta aynı yazılışla varsa eklenmez.
+    final seenEn = <String>{
+      for (final w in [
+        ...builtinWords,
+        for (final p in packIndex)
+          if (installedPacks[p.id] != null) ...installedPacks[p.id]!.words,
+        ...taskPool.words,
+      ])
+        w.en.toLowerCase(),
+    };
     _allWords = [
       for (final w in [
         ...customWords,
@@ -740,8 +826,12 @@ class AppState extends ChangeNotifier {
           if (installedPacks[p.id] != null) ...installedPacks[p.id]!.words,
         // Görev kelimeleri en sonda: paketlerde olan aynı kelime öncelikli.
         ...taskPool.words,
+        ...cityWords,
       ])
-        if (seen.add(w.custom ? w.id : '${w.en.toLowerCase()}|${w.pos}')) w,
+        if (w.lvl == cityWordLevel
+            ? seenEn.add(w.en.toLowerCase())
+            : seen.add(w.custom ? w.id : '${w.en.toLowerCase()}|${w.pos}'))
+          w,
     ];
     _byId = {
       for (final w in _allWords) w.id: w,
@@ -768,7 +858,19 @@ class AppState extends ChangeNotifier {
   }
 
   // ---------- Sayılar ----------
-  bool _active(Word w) => w.custom || settings.levels.contains(w.lvl);
+  bool _active(Word w) =>
+      w.custom || settings.levels.contains(w.lvl) || bonusActive(w);
+
+  /// Seviye seçimine bağlı olmayan ama çalışmaya katılan kelimeler: görevde
+  /// karşılaşılanlar ve görülen şehirlerin kelimeleri.
+  bool bonusActive(Word w) {
+    if (w.lvl == taskWordLevel) return cards.containsKey(w.id);
+    if (w.lvl == cityWordLevel) {
+      final plate = int.tryParse(w.id.split('_')[1]) ?? 999;
+      return plate <= (journeyShownToday ? journeyPlate : journeyPassed);
+    }
+    return false;
+  }
   int get learnedCount => cards.values.where((c) => c.isMastered).length;
   int get learningCount => cards.values.where((c) => c.isLearning).length;
   int get dueCount {
@@ -801,6 +903,7 @@ class AppState extends ChangeNotifier {
     n: n,
     fillWithUpcoming: extra,
     exclude: exclude,
+    alsoActive: bonusActive,
   );
 
   /// Quiz için şık havuzu: aktif seviyeler + bilinen kelimeler.
@@ -849,6 +952,7 @@ class AppState extends ChangeNotifier {
       learnedCount,
       stats.bestStreak,
       customWords.length,
+      journeyPassed: journeyPassed,
     );
     for (final b in allBadges) {
       if (!stats.badges.contains(b.id) && b.test(ctx)) {

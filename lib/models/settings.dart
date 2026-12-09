@@ -93,6 +93,7 @@ class AppSettings {
     'DAY' => 'Günlük',
     'MY' => 'Benim',
     'GOREV' => 'Görev',
+    'SEHIR' => 'Şehir',
     'CUMLE' => 'Cümle',
     _ => l,
   };

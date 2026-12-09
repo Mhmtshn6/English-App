@@ -3,9 +3,32 @@ import 'dart:ui';
 
 import 'package:flutter/services.dart';
 
+import '../models/word.dart';
+
 /// Türkiye yolculuğu: her gün plaka sırasıyla bir şehir (01 Adana … 81 Düzce).
 /// Günün görevi bitince şehir geçilir; günde en fazla 1 şehir ilerlenir.
 const journeyTotal = 81;
+
+/// Şehir kelimelerinin seviye etiketi. Kimlik: `city_PLAKA_SIRA`.
+const cityWordLevel = 'SEHIR';
+
+/// Her şehrin kelimeleri (assets/tr_words.json). Şehir görülünce normal
+/// çalışmaya katılır.
+Future<List<Word>> loadCityWords() async {
+  final list = jsonDecode(await rootBundle.loadString('assets/tr_words.json'))
+      as List;
+  return [
+    for (final e in list.cast<Map<String, dynamic>>())
+      for (final (i, w) in (e['w'] as List).cast<Map<String, dynamic>>().indexed)
+        Word(
+          id: 'city_${e['p']}_$i',
+          en: w['en'] as String,
+          tr: w['tr'] as String,
+          lvl: cityWordLevel,
+          ex: (w['ex'] ?? '') as String,
+        ),
+  ];
+}
 
 /// Plaka kodu sırasıyla il adları (indeks = plaka - 1).
 const trCityNames = <String>[
@@ -27,6 +50,33 @@ const trCityNames = <String>[
 
 String cityName(int plate) =>
     trCityNames[(plate - 1).clamp(0, trCityNames.length - 1)];
+
+/// Coğrafi bölgeler ve illeri (plaka kodlarıyla).
+class TrRegion {
+  final String id;
+  final String name;
+  final String emoji;
+  final List<int> plates;
+  const TrRegion(this.id, this.name, this.emoji, this.plates);
+  int get first => plates.reduce((a, b) => a < b ? a : b);
+  int get last => plates.reduce((a, b) => a > b ? a : b);
+
+  /// Plaka sırasıyla ilerlendiği için geçilen il sayısı = plaka <= geçilen.
+  int passedCount(int passed) => plates.where((p) => p <= passed).length;
+}
+
+const trRegions = <TrRegion>[
+  TrRegion('marmara', 'Marmara', '🌉', [10, 11, 16, 17, 22, 34, 39, 41, 54, 59, 77]),
+  TrRegion('ege', 'Ege', '🫒', [3, 9, 20, 35, 43, 45, 48, 64]),
+  TrRegion('akdeniz', 'Akdeniz', '🍊', [1, 7, 15, 31, 32, 33, 46, 80]),
+  TrRegion('ic', 'İç Anadolu', '🌾', [6, 18, 26, 38, 40, 42, 50, 51, 58, 66, 68, 70, 71]),
+  TrRegion('karadeniz', 'Karadeniz', '🍵', [5, 8, 14, 19, 28, 29, 37, 52, 53, 55, 57, 60, 61, 67, 69, 74, 78, 81]),
+  TrRegion('dogu', 'Doğu Anadolu', '🏔️', [4, 12, 13, 23, 24, 25, 30, 36, 44, 49, 62, 65, 75, 76]),
+  TrRegion('gdogu', 'Güneydoğu Anadolu', '🥜', [2, 21, 27, 47, 56, 63, 72, 73, 79]),
+];
+
+TrRegion regionOf(int plate) =>
+    trRegions.firstWhere((r) => r.plates.contains(plate));
 
 /// Plaka kodu iki haneli: 1 → "01".
 String plateText(int plate) => plate.toString().padLeft(2, '0');

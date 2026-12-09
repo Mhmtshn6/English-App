@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_state.dart';
 import '../models/settings.dart';
+import '../models/word.dart';
 import '../logic/groups.dart';
 import '../platform/lock_bridge.dart';
 import 'common.dart';
@@ -198,25 +199,20 @@ class HomeScreen extends StatelessWidget {
                       const SizedBox(height: 12),
                     ],
 
-                    // ---- Bugünün yolu: şehir, görev, çalışma (tek ana kart) ----
+                    // ---- Bugünün yolu (şehir, görev) ve kelime kartları ----
+                    // Günlük görev bitince kelime kartları üste çıkar.
+                    if (s.todayTask.complete) ...[
+                      _studyCard(context, s, group, groupList),
+                      const SizedBox(height: 12),
+                    ],
                     KeyedSubtree(
                       key: TourKeys.task,
-                      child: TodayPathCard(
-                        studyLabel: groupList.isEmpty
-                            ? 'Başla'
-                            : 'Başla · ${group.title}',
-                        onStudy: groupList.isEmpty
-                            ? null
-                            : () => _study(
-                                context,
-                                _modes(s.settings.goal).first.$1 ==
-                                        StudyMode.cloze
-                                    ? StudyMode.cloze
-                                    : StudyMode.cards,
-                                group,
-                              ),
-                      ),
+                      child: const TodayPathCard(),
                     ),
+                    if (!s.todayTask.complete) ...[
+                      const SizedBox(height: 12),
+                      _studyCard(context, s, group, groupList),
+                    ],
                     const SizedBox(height: 12),
 
                     if ((LockBridge.lockScreenSupported || LockBridge.isIOS) &&
@@ -275,7 +271,80 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  /// Diğer çalışma yolları: grup seçimi, hızlı tur, tüm modlar, paketler.
+  /// Ana sayfadaki kart çalışması modu (hedefe göre cümle ya da kart).
+  static StudyMode _cardMode(String goal) =>
+      _modes(goal).first.$1 == StudyMode.cloze
+      ? StudyMode.cloze
+      : StudyMode.cards;
+
+  /// Kelime kartları: bildim/bilmedim çalışması, grup seçimiyle.
+  Widget _studyCard(
+    BuildContext context,
+    AppState s,
+    WordGroup group,
+    List<Word> groupList,
+  ) {
+    final t = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.auto_awesome_rounded),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Kelime kartları',
+                    style: t.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                Text(
+                  '${groupList.length} kelime',
+                  style: t.textTheme.bodySmall?.copyWith(
+                    color: t.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                for (final g in WordGroup.values)
+                  ChoiceChip(
+                    label: Text('${g.title} (${s.groupWords(g).length})'),
+                    selected: g == group,
+                    onSelected: (_) =>
+                        s.updateSettings((x) => x.studyGroup = g.id),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+              ),
+              onPressed: groupList.isEmpty
+                  ? null
+                  : () => _study(context, _cardMode(s.settings.goal), group),
+              icon: const Icon(Icons.play_arrow_rounded),
+              label: Text(
+                groupList.isEmpty ? 'Bu grupta kelime yok' : 'Başla',
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Diğer çalışma yolları: hızlı tur, diğer modlar, paketler.
   void _moreWays(BuildContext context) {
     final s = AppScope.read(context);
     showModalBottomSheet<void>(
@@ -290,26 +359,24 @@ class HomeScreen extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(20, 0, 20, 8),
-                  child: Text(
-                    'Ne çalışalım?',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-                  ),
-                ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 4,
+                  padding: const EdgeInsets.fromLTRB(20, 0, 8, 8),
+                  child: Row(
                     children: [
-                      for (final g in WordGroup.values)
-                        ChoiceChip(
-                          label: Text('${g.title} (${s.groupWords(g).length})'),
-                          selected: g == s.studyGroup,
-                          onSelected: (_) =>
-                              s.updateSettings((x) => x.studyGroup = g.id),
+                      const Expanded(
+                        child: Text(
+                          'Ne çalışalım?',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
+                      ),
+                      IconButton(
+                        tooltip: 'Kapat',
+                        icon: const Icon(Icons.close_rounded),
+                        onPressed: () => Navigator.pop(ctx),
+                      ),
                     ],
                   ),
                 ),
@@ -330,7 +397,8 @@ class HomeScreen extends StatelessWidget {
                   },
                 ),
                 for (final m in _modes(s.settings.goal))
-                  _ModeRow(m.$2, m.$3, m.$4, () {
+                  if (m.$1 != _cardMode(s.settings.goal))
+                    _ModeRow(m.$2, m.$3, m.$4, () {
                     Navigator.pop(ctx);
                     _study(context, m.$1, s.studyGroup);
                   }),

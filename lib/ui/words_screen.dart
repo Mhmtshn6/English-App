@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../logic/journey.dart';
 import '../app_state.dart';
 import '../logic/picker.dart';
 import '../logic/srs.dart';
@@ -27,7 +28,9 @@ class _WordsScreenState extends State<WordsScreen> {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final q = _q.toLowerCase();
-    bool seen(Word w) => !(s.cards[w.id]?.isNew ?? true);
+    bool seen(Word w) =>
+        !(s.cards[w.id]?.isNew ?? true) ||
+        (w.lvl == cityWordLevel && s.bonusActive(w));
     // Arama sözlük gibi tüm kelimelerde çalışır; arama yokken yalnızca
     // gördüğün kelimeler listelenir (henüz görmediklerin sürpriz kalsın).
     final searching = q.isNotEmpty;
@@ -120,7 +123,11 @@ class _WordsScreenState extends State<WordsScreen> {
                   children: [
                     for (final l in [
                       null,
-                      ...AppSettings.allLevels.where(levelsPresent.contains),
+                      ...[
+                        ...AppSettings.allLevels,
+                        'GOREV',
+                        'SEHIR',
+                      ].where(levelsPresent.contains),
                     ])
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 3),

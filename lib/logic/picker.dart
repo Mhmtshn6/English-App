@@ -14,8 +14,10 @@ List<Word> pickQueue({
   required int n,
   bool fillWithUpcoming = true,
   Set<String> exclude = const {},
+  bool Function(Word)? alsoActive,
 }) {
-  bool active(Word w) => w.custom || levels.contains(w.lvl);
+  bool active(Word w) =>
+      w.custom || levels.contains(w.lvl) || (alsoActive?.call(w) ?? false);
   final out = <Word>[];
   final used = <String>{...exclude};
 

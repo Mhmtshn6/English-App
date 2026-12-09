@@ -100,17 +100,19 @@ class Reminders {
     required int hour,
     required int minute,
     required int streak,
+    bool cityPending = false,
   }) {
+    // cityPending: bugünün şehri henüz geçilmedi (çalışılmış olsa bile hatırlat).
     final out = <({int id, DateTime at, bool lastCall})>[];
     final today = DateTime(now.year, now.month, now.day);
     for (var i = 0; i < 3; i++) {
       final day = today.add(Duration(days: i));
-      if (i == 0 && studiedToday) continue;
+      if (i == 0 && studiedToday && !cityPending) continue;
       final at = DateTime(day.year, day.month, day.day, hour, minute);
       if (at.isAfter(now)) out.add((id: 100 + i, at: at, lastCall: false));
     }
     // Seri varsa ve bugün çalışılmadıysa gece son bir uyarı.
-    if (!studiedToday && streak > 0) {
+    if ((!studiedToday || cityPending) && streak > 0) {
       final last = DateTime(today.year, today.month, today.day, 22, 30);
       final main = DateTime(today.year, today.month, today.day, hour, minute);
       if (last.isAfter(now) && last.isAfter(main)) {
@@ -127,15 +129,24 @@ class Reminders {
     required int streak,
     required bool studiedToday,
     required int missedBeforeToday,
+    String? city,
   }) {
     if (lastCall) {
       return (
         title: '👻 Son şans! Gece yarısına az kaldı',
-        body: '$streak günlük serimiz için 1 kelime yeter. Beni üzme!',
+        body: city == null
+            ? '$streak günlük serimiz için 1 kelime yeter. Beni üzme!'
+            : '$streak günlük serimiz için 1 kelime yeter. $city de seni bekliyor!',
       );
     }
     // O gün geldiğinde kaç gündür hiç çalışılmamış olacak.
     final missed = studiedToday ? dayOffset - 1 : missedBeforeToday + dayOffset;
+    if (missed <= 0 && city != null) {
+      return (
+        title: '🗺️ $city seni bekliyor',
+        body: '3 soruyu bil, yeni şehri aç. Türkiye yolculuğuna devam edelim!',
+      );
+    }
     if (missed <= 0) {
       return dayOffset == 0 && streak > 0
           ? (
@@ -245,6 +256,8 @@ class Reminders {
     required int hour,
     required int minute,
     int missedBeforeToday = 0,
+    bool cityPending = false,
+    String? Function(int dayOffset)? cityFor,
   }) async {
     if (!supported) return;
     await init();
@@ -260,6 +273,7 @@ class Reminders {
         hour: hour,
         minute: minute,
         streak: streak,
+        cityPending: cityPending,
       );
       for (final it in items) {
         final m = message(
@@ -268,6 +282,7 @@ class Reminders {
           streak: streak,
           studiedToday: studiedToday,
           missedBeforeToday: missedBeforeToday,
+          city: cityFor?.call(it.lastCall ? 0 : it.id - 100),
         );
         final title = m.title;
         final body = m.body;

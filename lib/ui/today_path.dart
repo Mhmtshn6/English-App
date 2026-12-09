@@ -37,9 +37,9 @@ class TodayPathCard extends StatelessWidget {
             : 'Bugünün şehri: ${plateText(plate)} ${cityName(plate)}',
         sub: s.journeyTodayDone
             ? 'Geçildi ✓'
-            : 'Görevi bitirince şehri geçersin',
-        done: s.journeyShownToday || s.journeyTodayDone || s.journeyComplete,
-        label: 'Şehre bak',
+            : '${s.journeyQuizCount} soruyla şehri geç${s.journeyHardToday ? ' · zor şehir 💪' : ''}',
+        done: s.journeyTodayDone || s.journeyComplete,
+        label: 'Şehri geç',
         onTap: () => _push(context, const JourneyScreen()),
       ),
       _Step(

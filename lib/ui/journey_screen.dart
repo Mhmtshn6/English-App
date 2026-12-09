@@ -6,7 +6,8 @@ import '../app_state.dart';
 import '../logic/journey.dart';
 import 'common.dart';
 import 'ghost.dart';
-import 'task_screen.dart';
+import 'city_quiz_screen.dart';
+import 'route_screen.dart';
 
 /// Uygulama günde ilk açıldığında: çerçeveli Türkiye haritası bugünün
 /// şehrine yakınlaşır, şehirle ilgili kısa bilgi gösterilir. Günün görevini
@@ -45,7 +46,7 @@ class _JourneyScreenState extends State<JourneyScreen>
 
   Future<void> _startTask() async {
     await Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => const TaskScreen()));
+        .push(MaterialPageRoute<void>(builder: (_) => const CityQuizScreen()));
   }
 
   @override
@@ -64,6 +65,13 @@ class _JourneyScreenState extends State<JourneyScreen>
       appBar: AppBar(
         title: const Text('Türkiye yolculuğu'),
         actions: [
+          IconButton(
+            tooltip: 'Rotam',
+            icon: const Icon(Icons.route_rounded),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const RouteScreen()),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: Center(
@@ -100,7 +108,7 @@ class _JourneyScreenState extends State<JourneyScreen>
                         animation: _zoom,
                         builder: (_, _) => CustomPaint(
                           size: Size.infinite,
-                          painter: _MapPainter(
+                          painter: JourneyMapPainter(
                             data: data,
                             passed: s.journeyPassed,
                             plate: plate,
@@ -147,6 +155,24 @@ class _JourneyScreenState extends State<JourneyScreen>
               const SizedBox(height: 12),
               if (facts.isNotEmpty)
                 GhostSays(facts.join('\n'), size: 56, mood: GhostMood.happy),
+              if (s.cityWordsOf(plate).isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text(
+                  "Şehrin kelimeleri (Kelimeler'e eklendi)",
+                  style: t.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                for (final w in s.cityWordsOf(plate))
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 2),
+                    child: Text(
+                      '${w.en} · ${w.tr}\n${w.ex}',
+                      style: t.textTheme.bodyMedium,
+                    ),
+                  ),
+              ],
               const SizedBox(height: 20),
               if (finished)
                 Card(
@@ -180,8 +206,9 @@ class _JourneyScreenState extends State<JourneyScreen>
                 ),
               ] else ...[
                 Text(
-                  'Günün görevini bitir, ${cityName(plate)} şehrini geç. '
-                  'Günde 1 şehir ilerlenir.',
+                  '${s.journeyQuizCount} soruyu bil, ${cityName(plate)} şehrini geç. '
+                  'Günde 1 şehir ilerlenir.${s.journeyHardToday ? '\n💪 Zor şehir: bu şehirde sorular daha zor!' : ''}\n'
+                  'Şehirleri geçtikçe sorular zorlaşır. Her 5. şehir hep zordur.',
                   style: t.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 12),
@@ -191,7 +218,7 @@ class _JourneyScreenState extends State<JourneyScreen>
                   ),
                   onPressed: _startTask,
                   icon: const Icon(Icons.play_arrow_rounded),
-                  label: const Text('Göreve başla'),
+                  label: const Text('Şehri geç'),
                 ),
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
@@ -206,7 +233,7 @@ class _JourneyScreenState extends State<JourneyScreen>
   }
 }
 
-class _MapPainter extends CustomPainter {
+class JourneyMapPainter extends CustomPainter {
   final JourneyData data;
   final int passed;
   final int plate;
@@ -215,7 +242,7 @@ class _MapPainter extends CustomPainter {
   final Color currentColor;
   final Color idleColor;
   final Color line;
-  _MapPainter({
+  JourneyMapPainter({
     required this.data,
     required this.passed,
     required this.plate,
@@ -260,8 +287,22 @@ class _MapPainter extends CustomPainter {
     canvas.restore();
   }
 
+  /// Tam harita görünümünde dokunulan noktadaki ilin plakası (yoksa null).
+  static int? hit(JourneyData data, Offset p, Size size) {
+    final view = data.bounds.inflate(24);
+    final scale = math.min(size.width / view.width, size.height / view.height);
+    final m = Offset(
+      (p.dx - size.width / 2) / scale + view.center.dx,
+      (p.dy - size.height / 2) / scale + view.center.dy,
+    );
+    for (final pr in data.provinces.values) {
+      if (pr.bounds.contains(m) && pr.path.contains(m)) return pr.plate;
+    }
+    return null;
+  }
+
   @override
-  bool shouldRepaint(_MapPainter old) =>
+  bool shouldRepaint(JourneyMapPainter old) =>
       old.t != t ||
       old.plate != plate ||
       old.passed != passed ||

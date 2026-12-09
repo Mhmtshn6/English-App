@@ -1,3 +1,4 @@
+import 'journey.dart';
 import 'stats.dart';
 
 class BadgeContext {
@@ -5,7 +6,14 @@ class BadgeContext {
   final int learned; // öğrenildi (ustalaşıldı) sayısı
   final int streak;
   final int customWords;
-  const BadgeContext(this.stats, this.learned, this.streak, this.customWords);
+  final int journeyPassed; // Türkiye yolculuğunda geçilen il sayısı
+  const BadgeContext(
+    this.stats,
+    this.learned,
+    this.streak,
+    this.customWords, {
+    this.journeyPassed = 0,
+  });
 }
 
 class Achievement {
@@ -109,4 +117,21 @@ final List<Achievement> allBadges = [
     '5. seviyeye ulaş',
     (c) => c.stats.level >= 5,
   ),
+  // Türkiye yolculuğu: her bölgeye ilk varış ve bölgeyi bitirme.
+  for (final r in trRegions) ...[
+    Achievement(
+      'reg_${r.id}_first',
+      r.emoji,
+      '${r.name}\'a vardın',
+      '${r.name} bölgesinde ilk ili geç',
+      (c) => c.journeyPassed >= r.first,
+    ),
+    Achievement(
+      'reg_${r.id}_done',
+      r.emoji,
+      '${r.name} bölgesi tamam',
+      '${r.name} bölgesinin tüm illerini geç',
+      (c) => c.journeyPassed >= r.last,
+    ),
+  ],
 ];
