@@ -19,6 +19,7 @@ class AppSettings {
   int reviewAsks;
   String reviewLastDay;
   String likeAnswer; // '', 'yes', 'no' (Bi Bak'ı beğendin mi?)
+  int tileColor; // 0 karışık, 1..6 tek renk (evdeki çini rengi)
   String likeLastDay;
   bool tts;
   ThemeMode themeMode;
@@ -114,6 +115,7 @@ class AppSettings {
     this.reviewAsks = 0,
     this.reviewLastDay = '',
     this.likeAnswer = '',
+    this.tileColor = 0,
     this.likeLastDay = '',
     this.tts = true,
     this.themeMode = ThemeMode.system,
@@ -146,6 +148,7 @@ class AppSettings {
     reviewAsks: (j['reviewAsks'] ?? 0) as int,
     reviewLastDay: (j['reviewLastDay'] ?? '') as String,
     likeAnswer: (j['likeAnswer'] ?? '') as String,
+    tileColor: (j['tileColor'] ?? 0) as int,
     likeLastDay: (j['likeLastDay'] ?? '') as String,
     tts: (j['tts'] ?? true) as bool,
     themeMode: ThemeMode.values[(j['theme'] ?? 0) as int],
@@ -176,6 +179,7 @@ class AppSettings {
     'reviewAsks': reviewAsks,
     'reviewLastDay': reviewLastDay,
     'likeAnswer': likeAnswer,
+    'tileColor': tileColor,
     'likeLastDay': likeLastDay,
     'tts': tts,
     'theme': themeMode.index,

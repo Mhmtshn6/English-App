@@ -6,7 +6,7 @@ enum AppPalette {
   zumrut('zumrut', 'Zümrüt', 'Yeşil, sakin', 0, 0x1D5A3A, 0xE6C26E),
   nar('nar', 'Nar', 'Mercan ve nar', 1, 0x7A1A33, 0xFFC2CF),
   lale('lale', 'Lale', 'Mor ve pembe', 3, 0x4A2A6E, 0xF4B4CF),
-  gece('gece', 'Gece', 'Siyah ve altın', 6, 0x1A1A20, 0xE3C06A);
+  gece('gece', 'Gece', 'Siyah ve altın', 4, 0x1A1A20, 0xE3C06A);
 
   final String id;
   final String label;

@@ -27,7 +27,7 @@ class StatsScreen extends StatelessWidget {
     const dayNames = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('İlerleme')),
+      appBar: AppBar(title: const Text("Bubu'nun evi")),
       body: Readable(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),

@@ -5,6 +5,7 @@ import '../logic/companion.dart';
 import 'common.dart';
 import 'ghost.dart';
 import 'palette_picker.dart';
+import 'room_scene.dart';
 import 'word_details.dart';
 
 const _glazes = [
@@ -25,8 +26,8 @@ IconData roomIcon(int i) => switch (i) {
   1 => Icons.soup_kitchen_outlined,
   2 => Icons.weekend_outlined,
   3 => Icons.bed_outlined,
-  4 => Icons.local_library_outlined,
-  _ => Icons.yard_outlined,
+  4 => Icons.chair_outlined,
+  _ => Icons.balcony_outlined,
 };
 
 /// Bir odanın çini duvarı: 5 x 3 yuva. Dolu çiniye dokununca kelimesi açılır.
@@ -160,10 +161,13 @@ class HouseCard extends StatelessWidget {
                   style: t.textTheme.bodyMedium,
                 )
               else
-                RoomView(
+                RoomScene(
                   room: h.roomIndex,
                   tiles: h.roomTiles(h.roomIndex),
                   current: true,
+                  onBackgroundTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const HouseScreen()),
+                  ),
                 ),
               const SizedBox(height: 12),
               Row(
@@ -200,27 +204,31 @@ class HouseCard extends StatelessWidget {
                       ),
                     ),
                   ],
-                  const SizedBox(width: 6),
-                  // Ev burada bitmiyor: sırada daha fazlası var.
-                  Expanded(
-                    child: Tooltip(
-                      message: 'Devamı gelecek',
-                      child: Container(
-                        height: 30,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: t.colorScheme.outlineVariant,
+                  // Salon ve Balkon yakında: şimdilik yalnızca kilitli şerit.
+                  for (final n in const ['Salon', 'Balkon']) ...[
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Tooltip(
+                        message: '$n: devamı gelecek',
+                        child: Container(
+                          height: 30,
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: t.colorScheme.outlineVariant,
+                            ),
+                            borderRadius: BorderRadius.circular(6),
                           ),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: Icon(
-                          Icons.more_horiz_rounded,
-                          size: 16,
-                          color: t.colorScheme.onSurfaceVariant,
+                          child: Icon(
+                            Icons.lock_outline_rounded,
+                            size: 14,
+                            color: t.colorScheme.onSurfaceVariant.withValues(
+                              alpha: 0.5,
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                  ),
+                  ],
                 ],
               ),
               const SizedBox(height: 8),
@@ -302,7 +310,7 @@ class HouseScreen extends StatelessWidget {
                           ],
                         ),
                         const SizedBox(height: 10),
-                        RoomView(
+                        RoomScene(
                           room: i,
                           tiles: h.roomTiles(i),
                           current: !h.complete && i == h.roomIndex,
@@ -314,6 +322,51 @@ class HouseScreen extends StatelessWidget {
               ),
               const SizedBox(height: 10),
             ],
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Çini rengi',
+                      style: t.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Duvardaki çinilerin rengini seç. Karışık: her kelimenin kendi rengi.',
+                      style: t.textTheme.bodySmall?.copyWith(
+                        color: t.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (var i = 0; i < tileColorNames.length; i++)
+                          ChoiceChip(
+                            avatar: i == 0
+                                ? const Icon(Icons.auto_awesome_rounded, size: 16)
+                                : CircleAvatar(
+                                    radius: 8,
+                                    backgroundColor: tileColorSwatch(i),
+                                  ),
+                            label: Text(tileColorNames[i]),
+                            selected: AppScope.of(context).settings.tileColor == i,
+                            onSelected: (_) => AppScope.read(
+                              context,
+                            ).updateSettings((x) => x.tileColor = i),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
             Card(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),

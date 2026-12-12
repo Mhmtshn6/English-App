@@ -12,7 +12,7 @@ void main() {
     expect(AppPalette.nar.unlockedWith(1), isTrue);
     expect(palettesUnlockedAt(1), [AppPalette.nar]);
     expect(palettesUnlockedAt(3), [AppPalette.lale]);
-    expect(palettesUnlockedAt(6), [AppPalette.gece]);
+    expect(palettesUnlockedAt(4), [AppPalette.gece]);
     expect(palettesUnlockedAt(2), isEmpty);
   });
 

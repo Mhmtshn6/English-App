@@ -26,8 +26,6 @@ class HouseRules {
     'Mutfak',
     'Oturma odası',
     'Yatak odası',
-    'Kütüphane',
-    'Bahçe',
   ];
 
   static int get tilesPerFloor => tilesPerRoom * rooms.length;

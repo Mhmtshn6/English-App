@@ -65,7 +65,7 @@ void main() {
       expect(full.stored, 4);
       expect(full.roomsDone, HouseRules.rooms.length);
       expect(full.roomIndex, HouseRules.rooms.length - 1);
-      expect(full.roomTiles(5).length, HouseRules.tilesPerRoom);
+      expect(full.roomTiles(HouseRules.rooms.length - 1).length, HouseRules.tilesPerRoom);
     },
   );
 

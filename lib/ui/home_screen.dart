@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../app_state.dart';
 import '../models/settings.dart';
-import '../models/word.dart';
 import '../logic/groups.dart';
 import '../platform/lock_bridge.dart';
 import 'common.dart';
 import 'ghost.dart';
+import 'home_card.dart';
 import 'idiom_card.dart';
 import 'speak_screen.dart';
 import '../logic/companion.dart';
@@ -80,8 +80,6 @@ class HomeScreen extends StatelessWidget {
     final c = Cini.of(context);
     final goal = s.settings.dailyGoal;
     final today = s.todayCount;
-    final group = s.studyGroup;
-    final groupList = s.groupWords(group);
     final atRisk = s.stats.streakAtRisk(s.now);
     final exam = s.daysToExam;
     final bulk = s.bulkProgress;
@@ -203,7 +201,9 @@ class HomeScreen extends StatelessWidget {
                     // ---- Bugünün yolu (şehir, görev) ve kelime kartları ----
                     // Günlük görev bitince kelime kartları üste çıkar.
                     if (s.todayTask.complete) ...[
-                      _studyCard(context, s, group, groupList),
+                      const IdiomCard(),
+                      const SizedBox(height: 8),
+                      const HomeCard(),
                       const SizedBox(height: 12),
                     ],
                     KeyedSubtree(
@@ -212,7 +212,9 @@ class HomeScreen extends StatelessWidget {
                     ),
                     if (!s.todayTask.complete) ...[
                       const SizedBox(height: 12),
-                      _studyCard(context, s, group, groupList),
+                      const IdiomCard(),
+                      const SizedBox(height: 8),
+                      const HomeCard(),
                     ],
                     const SizedBox(height: 12),
 
@@ -248,10 +250,6 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ],
 
-                    // ---- Günün deyimi ----
-                    const SizedBox(height: 4),
-                    const IdiomCard(),
-
                     // ---- Diğer çalışma yolları (tek satır) ----
                     const SizedBox(height: 8),
                     Card(
@@ -281,73 +279,6 @@ class HomeScreen extends StatelessWidget {
       _modes(goal).first.$1 == StudyMode.cloze
       ? StudyMode.cloze
       : StudyMode.cards;
-
-  /// Kelime kartları: bildim/bilmedim çalışması, grup seçimiyle.
-  Widget _studyCard(
-    BuildContext context,
-    AppState s,
-    WordGroup group,
-    List<Word> groupList,
-  ) {
-    final t = Theme.of(context);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                const Icon(Icons.auto_awesome_rounded),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    'Kelime kartları',
-                    style: t.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-                Text(
-                  '${groupList.length} kelime',
-                  style: t.textTheme.bodySmall?.copyWith(
-                    color: t.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 4,
-              children: [
-                for (final g in WordGroup.values)
-                  ChoiceChip(
-                    label: Text('${g.title} (${s.groupWords(g).length})'),
-                    selected: g == group,
-                    onSelected: (_) =>
-                        s.updateSettings((x) => x.studyGroup = g.id),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            FilledButton.icon(
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-              ),
-              onPressed: groupList.isEmpty
-                  ? null
-                  : () => _study(context, _cardMode(s.settings.goal), group),
-              icon: const Icon(Icons.play_arrow_rounded),
-              label: Text(
-                groupList.isEmpty ? 'Bu grupta kelime yok' : 'Başla',
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 
   /// Diğer çalışma yolları: hızlı tur, diğer modlar, paketler.
   void _moreWays(BuildContext context) {

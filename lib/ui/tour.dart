@@ -27,6 +27,8 @@ class TourKeys {
   static final task = GlobalKey(debugLabel: 'tour-task');
   static final groups = GlobalKey(debugLabel: 'tour-groups');
   static final nav = GlobalKey(debugLabel: 'tour-nav');
+  static final navNotes = GlobalKey(debugLabel: 'tour-nav-notes');
+  static final navHouse = GlobalKey(debugLabel: 'tour-nav-house');
 }
 
 /// Tanıtımı gösterir; bitince ya da geçilince tamamlanır.
@@ -305,9 +307,22 @@ List<TourStep> homeTourSteps(String ghost) => [
         'İstediğin an buradan seçersin.',
   ),
   TourStep(
+    TourKeys.navNotes,
+    'Not defterim',
+    'Kelimeleri ve cümleleri not al: yazı yaz, resim ekle ya da kalemle çiz. '
+        'Hepsi yalnızca telefonunda kalır.',
+  ),
+  TourStep(
+    TourKeys.navHouse,
+    "$ghost'nun evi",
+    'Görevde bir kelimeyi bilince o kelime bir çini olur ve odayı döşer. '
+        'Oda oda ilerle; istatistiklerin de burada.',
+    mood: GhostMood.party,
+  ),
+  TourStep(
     TourKeys.nav,
-    'Diğer sekmeler',
-    'Not defterim: yazı, resim ve çizimle kendi notların. İlerleme: istatistiklerin '
-        've $ghost\'nun evi. Ayarlar: kelimeler, tema, kilit ekranı ve Bize yaz.',
+    'Alt menü',
+    "Not defterim ve $ghost'nun evi yanında Ayarlar: kelimeler, tema, "
+        'kilit ekranı ve Bize yaz.',
   ),
 ];

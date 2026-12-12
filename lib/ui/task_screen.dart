@@ -16,6 +16,7 @@ import '../services/speech.dart';
 import 'common.dart';
 import 'ghost.dart';
 import 'house_view.dart';
+import 'room_scene.dart';
 
 /// Günün görevi: 3 kelime ve 2 cümle (2 kelime ve 1 cümle zor). Her madde
 /// 3 kez doğru bilinince çini olur. Soru tipi her turda karışık gelir:
@@ -361,6 +362,21 @@ class _TaskScreenState extends State<TaskScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                 child: GhostSays(_say, size: 56, mood: _mood),
               ),
+              // Çini oturunca odada görünür: yeni çini yukarıdan düşer.
+              if (!s.house.complete && MediaQuery.sizeOf(context).height > 680)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Center(
+                    child: SizedBox(
+                      width: 190,
+                      child: RoomScene(
+                        room: s.house.roomIndex,
+                        tiles: s.house.roomTiles(s.house.roomIndex),
+                        current: true,
+                      ),
+                    ),
+                  ),
+                ),
               Expanded(child: w == null ? _done(context) : _body(context, w)),
             ],
           ),

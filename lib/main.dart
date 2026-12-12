@@ -164,7 +164,7 @@ class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
     const dests = [
       (Icons.home_outlined, Icons.home_rounded, 'Ana sayfa'),
       (Icons.edit_note_outlined, Icons.edit_note_rounded, 'Not defterim'),
-      (Icons.grid_view_outlined, Icons.grid_view_rounded, 'İlerleme'),
+      (Icons.home_work_outlined, Icons.home_work_rounded, 'Bubu evi'),
       (Icons.tune_outlined, Icons.tune_rounded, 'Ayarlar'),
     ];
     final body = IndexedStack(index: _tab, children: pages);
@@ -214,11 +214,16 @@ class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
         destinations: [
-          for (final d in dests)
+          for (var i = 0; i < dests.length; i++)
             NavigationDestination(
-              icon: Icon(d.$1),
-              selectedIcon: Icon(d.$2),
-              label: d.$3,
+              key: i == 1
+                  ? TourKeys.navNotes
+                  : i == 2
+                  ? TourKeys.navHouse
+                  : null,
+              icon: Icon(dests[i].$1),
+              selectedIcon: Icon(dests[i].$2),
+              label: dests[i].$3,
             ),
         ],
       ),
