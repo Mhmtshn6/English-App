@@ -8,6 +8,7 @@ import 'common.dart';
 import 'ghost.dart';
 import 'city_quiz_screen.dart';
 import 'route_screen.dart';
+import '../services/speech.dart';
 
 /// Uygulama günde ilk açıldığında: çerçeveli Türkiye haritası bugünün
 /// şehrine yakınlaşır, şehirle ilgili kısa bilgi gösterilir. Günün görevini
@@ -63,7 +64,7 @@ class _JourneyScreenState extends State<JourneyScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Türkiye yolculuğu'),
+        title: const Text('Türkiye turu'),
         actions: [
           IconButton(
             tooltip: 'Rotam',
@@ -155,6 +156,10 @@ class _JourneyScreenState extends State<JourneyScreen>
               const SizedBox(height: 12),
               if (facts.isNotEmpty)
                 GhostSays(facts.join('\n'), size: 56, mood: GhostMood.happy),
+              if (data?.en[plate] != null) ...[
+                const SizedBox(height: 8),
+                CityEnglish(data!.en[plate]!),
+              ],
               if (s.cityWordsOf(plate).isNotEmpty) ...[
                 const SizedBox(height: 12),
                 Text(
@@ -206,7 +211,7 @@ class _JourneyScreenState extends State<JourneyScreen>
                 ),
               ] else ...[
                 Text(
-                  '${s.journeyQuizCount} soruyu bil, ${cityName(plate)} şehrini geç. '
+                  '${s.journeyQuizCount} kelimeyi bil, ${cityName(plate)} şehrini geç. '
                   'Günde 1 şehir ilerlenir.${s.journeyHardToday ? '\n💪 Zor şehir: bu şehirde sorular daha zor!' : ''}\n'
                   'Şehirleri geçtikçe sorular zorlaşır. Her 5. şehir hep zordur.',
                   style: t.textTheme.bodyMedium,
@@ -354,4 +359,45 @@ Future<void> maybeShowJourney(BuildContext context) async {
   if (!context.mounted) return;
   await Navigator.of(context)
       .push(MaterialPageRoute<void>(builder: (_) => const JourneyScreen()));
+}
+
+/// Şehir bilgisinin basit İngilizcesi: oku, dinle.
+class CityEnglish extends StatelessWidget {
+  final String text;
+  const CityEnglish(this.text, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 10, 4, 10),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'İngilizce oku',
+                    style: t.textTheme.labelMedium?.copyWith(
+                      color: t.colorScheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(text, style: t.textTheme.bodyMedium),
+                ],
+              ),
+            ),
+            IconButton(
+              tooltip: 'Dinle',
+              onPressed: () => Speech.sayTts(text),
+              icon: const Icon(Icons.volume_up_rounded),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

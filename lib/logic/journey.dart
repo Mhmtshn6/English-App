@@ -94,7 +94,10 @@ class JourneyData {
   final Map<int, TrProvince> provinces;
   final Rect bounds;
   final Map<int, List<String>> facts;
-  const JourneyData(this.provinces, this.bounds, this.facts);
+
+  /// Şehir bilgisinin basit İngilizcesi (assets/tr_cities_en.json).
+  final Map<int, String> en;
+  const JourneyData(this.provinces, this.bounds, this.facts, this.en);
 
   static JourneyData? _cache;
 
@@ -132,6 +135,13 @@ class JourneyData {
       for (final c in cities.cast<Map<String, dynamic>>())
         c['p'] as int: (c['b'] as List).cast<String>(),
     };
-    return _cache = JourneyData(provinces, all ?? Rect.zero, facts);
+    final enList = jsonDecode(
+      await rootBundle.loadString('assets/tr_cities_en.json'),
+    ) as List;
+    final en = <int, String>{
+      for (final e in enList.cast<Map<String, dynamic>>())
+        e['p'] as int: e['e'] as String,
+    };
+    return _cache = JourneyData(provinces, all ?? Rect.zero, facts, en);
   }
 }

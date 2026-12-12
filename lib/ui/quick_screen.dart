@@ -9,7 +9,7 @@ import '../logic/companion.dart';
 import '../logic/groups.dart';
 import '../logic/picker.dart';
 import '../models/word.dart';
-import '../services/review.dart';
+import 'like_flow.dart';
 import 'common.dart';
 import 'ghost.dart';
 
@@ -136,7 +136,7 @@ class _QuickRoundScreenState extends State<QuickRoundScreen> {
     // Rekor (mutlu an): seyrek olarak mağaza puanı istenir.
     if (record && _score >= 10) {
       await Future<void>.delayed(const Duration(milliseconds: 1500));
-      await Review.maybeAsk(s);
+      if (mounted) await maybeAskLike(context);
     }
   }
 

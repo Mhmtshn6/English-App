@@ -4,6 +4,7 @@
 /// ve buradaki fonksiyonlar değişir.
 library;
 
+import 'journey.dart';
 import 'stats.dart';
 
 /// Hayaletin adı: tek yerden değişir.
@@ -75,7 +76,16 @@ enum Accessory {
   scarf('Atkı', 'Evin ilk odasını tamamla'),
   nazar('Nazar boncuğu', '30 günlük seri'),
   glasses('Gözlük', '150 kelime gör'),
-  cap('Mezuniyet kepi', '400 kelime gör');
+  cap('Mezuniyet kepi', '400 kelime gör'),
+
+  // Türkiye turu bölge rozetleri: bölgeden ilk ili geçince takılır.
+  pinMarmara('Marmara rozeti', 'Marmara bölgesinden bir il geç'),
+  pinEge('Ege rozeti', 'Ege bölgesinden bir il geç'),
+  pinAkdeniz('Akdeniz rozeti', 'Akdeniz bölgesinden bir il geç'),
+  pinIc('İç Anadolu rozeti', 'İç Anadolu bölgesinden bir il geç'),
+  pinKaradeniz('Karadeniz rozeti', 'Karadeniz bölgesinden bir il geç'),
+  pinDogu('Doğu Anadolu rozeti', 'Doğu Anadolu bölgesinden bir il geç'),
+  pinGdogu('Güneydoğu rozeti', 'Güneydoğu Anadolu bölgesinden bir il geç');
 
   final String title;
   final String how;
@@ -83,11 +93,25 @@ enum Accessory {
 }
 
 /// Kazanılan aksesuarlar (Bubu hepsini birlikte takar; kep fesin yerine geçer).
+/// Bölge kimliği → rozeti (trRegions sırasıyla aynı).
+const regionPins = <String, Accessory>{
+  'marmara': Accessory.pinMarmara,
+  'ege': Accessory.pinEge,
+  'akdeniz': Accessory.pinAkdeniz,
+  'ic': Accessory.pinIc,
+  'karadeniz': Accessory.pinKaradeniz,
+  'dogu': Accessory.pinDogu,
+  'gdogu': Accessory.pinGdogu,
+};
+
 Set<Accessory> earnedAccessories({
   required int bestStreak,
   required int seenWords,
   required int roomsDone,
+  int journeyPassed = 0,
 }) => {
+  for (final r in trRegions)
+    if (journeyPassed >= r.first) regionPins[r.id]!,
   if (bestStreak >= 7) Accessory.fez,
   if (roomsDone >= 1) Accessory.scarf,
   if (bestStreak >= 30) Accessory.nazar,

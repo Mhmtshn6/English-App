@@ -18,6 +18,8 @@ class AppSettings {
   // App Store / Play puan isteği: kaç kez soruldu, en son hangi gün
   int reviewAsks;
   String reviewLastDay;
+  String likeAnswer; // '', 'yes', 'no' (Bi Bak'ı beğendin mi?)
+  String likeLastDay;
   bool tts;
   ThemeMode themeMode;
   // Renk teması (AppPalette.id)
@@ -111,6 +113,8 @@ class AppSettings {
     this.smartReminder = true,
     this.reviewAsks = 0,
     this.reviewLastDay = '',
+    this.likeAnswer = '',
+    this.likeLastDay = '',
     this.tts = true,
     this.themeMode = ThemeMode.system,
     this.palette = 'lacivert',
@@ -141,6 +145,8 @@ class AppSettings {
     smartReminder: (j['smartReminder'] ?? true) as bool,
     reviewAsks: (j['reviewAsks'] ?? 0) as int,
     reviewLastDay: (j['reviewLastDay'] ?? '') as String,
+    likeAnswer: (j['likeAnswer'] ?? '') as String,
+    likeLastDay: (j['likeLastDay'] ?? '') as String,
     tts: (j['tts'] ?? true) as bool,
     themeMode: ThemeMode.values[(j['theme'] ?? 0) as int],
     palette: (j['palette'] ?? 'lacivert') as String,
@@ -169,6 +175,8 @@ class AppSettings {
     'smartReminder': smartReminder,
     'reviewAsks': reviewAsks,
     'reviewLastDay': reviewLastDay,
+    'likeAnswer': likeAnswer,
+    'likeLastDay': likeLastDay,
     'tts': tts,
     'theme': themeMode.index,
     'palette': palette,

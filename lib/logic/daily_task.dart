@@ -147,9 +147,10 @@ List<TaskQ> questionTypes(TaskMeta? m) {
         ? const [TaskQ.order, TaskQ.blank, TaskQ.order, TaskQ.translation]
         : const [TaskQ.blank, TaskQ.translation, TaskQ.order];
   }
+  // Yazma sorusu kaldırıldı (elle yazmak çok zorluyordu): yalnızca seçmeli.
   return m.hard
-      ? const [TaskQ.meaning, TaskQ.english, TaskQ.spell, TaskQ.spell]
-      : const [TaskQ.card, TaskQ.meaning, TaskQ.english, TaskQ.spell];
+      ? const [TaskQ.meaning, TaskQ.english]
+      : const [TaskQ.card, TaskQ.meaning, TaskQ.english];
 }
 
 /// Sıradaki soru tipi: her seferinde karışık, ama aynı tip art arda gelmez.

@@ -552,6 +552,22 @@ class AppState extends ChangeNotifier {
     return last.isEmpty || daysBetween(last, dayKey(now)) >= 60;
   }
 
+  /// "Bi Bak'ı beğendin mi?" sorusu sorulabilir mi? Yeterince kullanılmış
+  /// olmalı; "evet" dendiyse bir daha sorulmaz, "hayır" dendiyse 45 gün sonra.
+  bool get canAskLike {
+    if (stats.totalAnswers < 60 || stats.activeDays.length < 3) return false;
+    if (settings.likeAnswer == 'yes') return false;
+    final last = settings.likeLastDay;
+    if (last.isEmpty) return true;
+    return daysBetween(last, dayKey(now)) >= 45;
+  }
+
+  Future<void> markLikeAnswer(String answer) async {
+    settings.likeAnswer = answer;
+    settings.likeLastDay = dayKey(now);
+    await _save();
+  }
+
   Future<void> markReviewAsked() async {
     settings.reviewAsks++;
     settings.reviewLastDay = dayKey(now);
@@ -576,6 +592,7 @@ class AppState extends ChangeNotifier {
     bestStreak: stats.bestStreak,
     seenWords: seenCount,
     roomsDone: house.roomsDone,
+    journeyPassed: journeyPassed,
   );
 
   /// Bugünün görevi (gün değişince yeni 5 kelime seçilir).

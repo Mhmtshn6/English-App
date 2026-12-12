@@ -7,6 +7,7 @@ import '../logic/groups.dart';
 import '../platform/lock_bridge.dart';
 import 'common.dart';
 import 'ghost.dart';
+import 'idiom_card.dart';
 import 'speak_screen.dart';
 import '../logic/companion.dart';
 import 'ios_widget_guide.dart';
@@ -247,6 +248,10 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ],
 
+                    // ---- Günün deyimi ----
+                    const SizedBox(height: 4),
+                    const IdiomCard(),
+
                     // ---- Diğer çalışma yolları (tek satır) ----
                     const SizedBox(height: 8),
                     Card(
@@ -255,7 +260,7 @@ class HomeScreen extends StatelessWidget {
                         leading: const Icon(Icons.apps_rounded),
                         title: const Text('Diğer çalışma yolları'),
                         subtitle: const Text(
-                          'Hızlı tur, quiz, dinle, yazma ve kelime paketleri',
+                          'Hızlı tur, quiz, dinle ve kelime paketleri',
                         ),
                         trailing: const Icon(Icons.chevron_right_rounded),
                         onTap: () => _moreWays(context),
@@ -397,7 +402,8 @@ class HomeScreen extends StatelessWidget {
                   },
                 ),
                 for (final m in _modes(s.settings.goal))
-                  if (m.$1 != _cardMode(s.settings.goal))
+                  if (m.$1 != _cardMode(s.settings.goal) &&
+                      m.$1 != StudyMode.typing)
                     _ModeRow(m.$2, m.$3, m.$4, () {
                     Navigator.pop(ctx);
                     _study(context, m.$1, s.studyGroup);

@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../logic/journey.dart';
+
 import '../app_state.dart';
 import '../logic/companion.dart';
 import '../logic/special_days.dart';
@@ -353,6 +355,12 @@ class _GhostPainter extends CustomPainter {
       canvas.drawCircle(c, 1.8, Paint()..color = _ink);
     }
 
+    // Türkiye turu bölge rozetleri: gövdenin alt kenarında sıralı.
+    for (final (i, r) in trRegions.indexed) {
+      final a = regionPins[r.id]!;
+      if (acc.contains(a)) _pin(canvas, Offset(13 + 12.5 * i, 104), r.id);
+    }
+
     // Şapka: kep fesin yerine geçer.
     if (special == Outfit.partyHat) {
       _partyHat(canvas);
@@ -439,6 +447,98 @@ class _GhostPainter extends CustomPainter {
         final s = math.sin(p * math.pi);
         _star(canvas, o, 3 + s * 4, Pigment.ochre.withValues(alpha: s));
       }
+    }
+  }
+
+  /// Bölge rozeti: beyaz zemin üzerinde bölgenin küçük simgesi.
+  void _pin(Canvas canvas, Offset o, String region) {
+    canvas.drawCircle(o, 6.2, Paint()..color = Colors.white.withValues(alpha: .92));
+    canvas.drawCircle(
+      o,
+      6.2,
+      Paint()
+        ..color = _line.withValues(alpha: .6)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = .8,
+    );
+    final line = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.1
+      ..strokeCap = StrokeCap.round;
+    final fill = Paint()..style = PaintingStyle.fill;
+    switch (region) {
+      case 'marmara': // köprü
+        line.color = const Color(0xFF3B6FD8);
+        canvas.drawLine(o + const Offset(-4, 2), o + const Offset(4, 2), line);
+        canvas.drawLine(o + const Offset(-2.2, -3.5), o + const Offset(-2.2, 2), line);
+        canvas.drawLine(o + const Offset(2.2, -3.5), o + const Offset(2.2, 2), line);
+        canvas.drawPath(
+          Path()
+            ..moveTo(o.dx - 4, o.dy + 2)
+            ..quadraticBezierTo(o.dx, o.dy - 3.5, o.dx + 4, o.dy + 2),
+          line..strokeWidth = .8,
+        );
+      case 'ege': // zeytin
+        fill.color = const Color(0xFF6B8E23);
+        canvas.drawOval(Rect.fromCenter(center: o, width: 5.2, height: 7.5), fill);
+        line
+          ..color = const Color(0xFF4F6B1A)
+          ..strokeWidth = .9;
+        canvas.drawLine(o + const Offset(0, -3.6), o + const Offset(1.6, -5), line);
+      case 'akdeniz': // portakal
+        fill.color = const Color(0xFFF08A24);
+        canvas.drawCircle(o + const Offset(0, .6), 3.8, fill);
+        fill.color = const Color(0xFF4F8A3A);
+        canvas.drawOval(
+          Rect.fromCenter(center: o + const Offset(1.8, -3.2), width: 3.2, height: 1.8),
+          fill,
+        );
+      case 'ic': // buğday
+        line
+          ..color = const Color(0xFFC9972A)
+          ..strokeWidth = .9;
+        canvas.drawLine(o + const Offset(0, 4.5), o + const Offset(0, -4), line);
+        fill.color = const Color(0xFFD4A12E);
+        for (final dy in [-3.0, -0.6, 1.8]) {
+          canvas.drawOval(Rect.fromCenter(center: o + Offset(-1.8, dy), width: 2.6, height: 1.6), fill);
+          canvas.drawOval(Rect.fromCenter(center: o + Offset(1.8, dy + 0.6), width: 2.6, height: 1.6), fill);
+        }
+      case 'karadeniz': // çay yaprağı
+        fill.color = const Color(0xFF2E8B57);
+        canvas.drawPath(
+          Path()
+            ..moveTo(o.dx - 3.5, o.dy + 3.5)
+            ..quadraticBezierTo(o.dx - 4.5, o.dy - 3.5, o.dx + 3.5, o.dy - 4)
+            ..quadraticBezierTo(o.dx + 4.5, o.dy + 3.5, o.dx - 3.5, o.dy + 3.5)
+            ..close(),
+          fill,
+        );
+      case 'dogu': // dağ
+        fill.color = const Color(0xFF6C7A99);
+        canvas.drawPath(
+          Path()
+            ..moveTo(o.dx - 5, o.dy + 3.5)
+            ..lineTo(o.dx - .5, o.dy - 4)
+            ..lineTo(o.dx + 5, o.dy + 3.5)
+            ..close(),
+          fill,
+        );
+        fill.color = Colors.white;
+        canvas.drawPath(
+          Path()
+            ..moveTo(o.dx - 2, o.dy - .4)
+            ..lineTo(o.dx - .5, o.dy - 4)
+            ..lineTo(o.dx + 1.2, o.dy - 1.2)
+            ..close(),
+          fill,
+        );
+      case 'gdogu': // antep fıstığı
+        fill.color = const Color(0xFFA3C45A);
+        canvas.drawOval(Rect.fromCenter(center: o, width: 5.5, height: 7.5), fill);
+        line
+          ..color = const Color(0xFF5F7A2A)
+          ..strokeWidth = .8;
+        canvas.drawLine(o + const Offset(0, -3.4), o + const Offset(0, 0), line);
     }
   }
 

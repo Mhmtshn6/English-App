@@ -14,7 +14,7 @@ import 'ui/theme.dart';
 import 'ui/tour.dart';
 import 'logic/companion.dart';
 import 'ui/stats_screen.dart';
-import 'ui/words_screen.dart';
+import 'ui/notes_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -157,13 +157,13 @@ class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final pages = [
       HomeScreen(openSettings: () => setState(() => _tab = 3)),
-      const WordsScreen(),
+      const NotesScreen(),
       const StatsScreen(),
       const SettingsScreen(),
     ];
     const dests = [
       (Icons.home_outlined, Icons.home_rounded, 'Ana sayfa'),
-      (Icons.style_outlined, Icons.style_rounded, 'Kelimeler'),
+      (Icons.edit_note_outlined, Icons.edit_note_rounded, 'Not defterim'),
       (Icons.grid_view_outlined, Icons.grid_view_rounded, 'İlerleme'),
       (Icons.tune_outlined, Icons.tune_rounded, 'Ayarlar'),
     ];

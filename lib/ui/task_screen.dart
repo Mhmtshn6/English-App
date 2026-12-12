@@ -11,7 +11,7 @@ import '../logic/picker.dart';
 import '../logic/srs.dart';
 import '../logic/themes.dart';
 import '../models/word.dart';
-import '../services/review.dart';
+import 'like_flow.dart';
 import '../services/speech.dart';
 import 'common.dart';
 import 'ghost.dart';
@@ -237,7 +237,9 @@ class _TaskScreenState extends State<TaskScreen> {
       _celebrate(
         '$done tamamlandı!',
         'Sıradaki oda: ${s.house.roomName}. $ghostName çok mutlu.$gift',
-      ).then((_) => Review.maybeAsk(s));
+      ).then((_) {
+        if (mounted) maybeAskLike(context);
+      });
     } else if (r.task.contains(TaskEvent.tilePlaced)) {
       _react(
         GhostMood.party,

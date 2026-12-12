@@ -5,16 +5,18 @@ import '../services/feedback.dart';
 import 'ghost.dart';
 
 /// "Bize yaz": isimsiz geri bildirim kutusu. Kimin yazdığı gönderilmez.
-Future<void> showFeedbackSheet(BuildContext context) =>
+Future<void> showFeedbackSheet(BuildContext context, {bool sad = false}) =>
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
-      builder: (_) => const _FeedbackSheet(),
+      builder: (_) => _FeedbackSheet(sad: sad),
     );
 
 class _FeedbackSheet extends StatefulWidget {
-  const _FeedbackSheet();
+  /// Beğenmeyen kullanıcı için: üzgün Bubu "neyi beğenmedin?" diye sorar.
+  final bool sad;
+  const _FeedbackSheet({this.sad = false});
   @override
   State<_FeedbackSheet> createState() => _FeedbackSheetState();
 }
@@ -22,7 +24,7 @@ class _FeedbackSheet extends StatefulWidget {
 class _FeedbackSheetState extends State<_FeedbackSheet> {
   static const _topics = ['Öneri', 'Hata', 'Kelime yanlış', 'Diğer'];
   final _text = TextEditingController();
-  String _topic = _topics.first;
+  late String _topic = widget.sad ? 'Öneri' : _topics.first;
   bool _sending = false;
   bool _sent = false;
   String? _error;
@@ -82,10 +84,14 @@ class _FeedbackSheetState extends State<_FeedbackSheet> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const GhostSays(
-                      'Ne eksik, ne bozuk, ne hoşuna gitti? Yaz bana. '
-                      'Kim olduğunu sormuyorum.',
+                    GhostSays(
+                      widget.sad
+                          ? 'Üzüldüm... Neyi beğenmedin? Yaz bana, düzeltmeye '
+                                'çalışırım. Kim olduğunu sormuyorum.'
+                          : 'Ne eksik, ne bozuk, ne hoşuna gitti? Yaz bana. '
+                                'Kim olduğunu sormuyorum.',
                       size: 56,
+                      mood: widget.sad ? GhostMood.sad : GhostMood.idle,
                     ),
                     const SizedBox(height: 16),
                     Wrap(

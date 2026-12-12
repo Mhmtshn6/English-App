@@ -9,9 +9,11 @@ import '../services/reminders.dart';
 import 'common.dart';
 import 'ios_widget_guide.dart';
 import 'feedback_sheet.dart';
+import 'like_flow.dart';
 import 'packs_screen.dart';
 import 'palette_picker.dart';
 import 'update_sheet.dart';
+import 'words_screen.dart';
 import '../services/updater.dart';
 import 'voice_settings.dart';
 
@@ -66,6 +68,15 @@ class _SettingsScreenState extends State<SettingsScreen>
             const _Header('Çalışma'),
             _Group(
               children: [
+                ListTile(
+                  leading: const Icon(Icons.style_outlined),
+                  title: const Text('Kelimeler'),
+                  subtitle: const Text('Öğrendiklerin ve kendi eklediklerin'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const WordsScreen()),
+                  ),
+                ),
                 ListTile(
                   leading: const Icon(Icons.flag_outlined),
                   title: const Text('Hedefin'),
@@ -340,6 +351,13 @@ class _SettingsScreenState extends State<SettingsScreen>
                   ),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => showFeedbackSheet(context),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.group_add_outlined),
+                  title: const Text('Arkadaşlarına öner'),
+                  subtitle: const Text('Bi Bak bağlantısını paylaş'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: invite,
                 ),
                 ListTile(
                   leading: const Icon(Icons.school_outlined),

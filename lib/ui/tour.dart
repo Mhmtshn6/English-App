@@ -307,7 +307,7 @@ List<TourStep> homeTourSteps(String ghost) => [
   TourStep(
     TourKeys.nav,
     'Diğer sekmeler',
-    'Kelimeler: öğrendiklerin ve kendi eklediklerin. İlerleme: istatistiklerin '
-        've $ghost\'nun evi. Ayarlar: tema, kilit ekranı ve Bize yaz.',
+    'Not defterim: yazı, resim ve çizimle kendi notların. İlerleme: istatistiklerin '
+        've $ghost\'nun evi. Ayarlar: kelimeler, tema, kilit ekranı ve Bize yaz.',
   ),
 ];

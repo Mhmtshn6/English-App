@@ -151,6 +151,7 @@ class _RouteScreenState extends State<RouteScreen> {
                 size: 48,
                 mood: GhostMood.happy,
               ),
+              if (data?.en[p] != null) CityEnglish(data!.en[p]!),
               const SizedBox(height: 10),
               for (final w in s.cityWordsOf(p))
                 Padding(
