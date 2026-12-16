@@ -185,3 +185,53 @@ class GameWords {
     return out;
   }
 }
+
+/// Hareketli oyunlar için kelime torbası: aynı kelimeyi arka arkaya vermez,
+/// en az gösterilenleri tercih eder. Hedef kelimeler için ayrı bir "yakın
+/// zamanda sorulanlar" listesi tutar.
+class WordBag {
+  final List<Word> pool;
+  final int recentTarget;
+  final int recentShown;
+  final _rng = math.Random();
+  final Map<String, int> _count = {};
+  final List<String> _recentTargets = [];
+  final List<String> _recentShown = [];
+  WordBag(this.pool, {this.recentTarget = 5, this.recentShown = 4});
+
+  Word _least(Iterable<Word> c) {
+    final list = c.toList()..shuffle(_rng);
+    list.sort((a, b) => (_count[a.id] ?? 0).compareTo(_count[b.id] ?? 0));
+    final min = _count[list.first.id] ?? 0;
+    final tied = list.where((w) => (_count[w.id] ?? 0) == min).toList();
+    return tied[_rng.nextInt(tied.length)];
+  }
+
+  /// Yeni soru kelimesi (son sorulanlar hariç).
+  Word target({Set<String> avoid = const {}}) {
+    var c = pool.where(
+      (w) => !_recentTargets.contains(w.id) && !avoid.contains(w.id),
+    );
+    if (c.isEmpty) c = pool.where((w) => !avoid.contains(w.id));
+    if (c.isEmpty) c = pool;
+    final w = _least(c);
+    _count[w.id] = (_count[w.id] ?? 0) + 1;
+    _recentTargets.add(w.id);
+    if (_recentTargets.length > recentTarget) _recentTargets.removeAt(0);
+    return w;
+  }
+
+  /// Ekrana konacak yanlış/oyalayıcı kelime (ekrandakiler ve hedef hariç).
+  Word other({Set<String> avoid = const {}}) {
+    var c = pool.where(
+      (w) => !avoid.contains(w.id) && !_recentShown.contains(w.id),
+    );
+    if (c.isEmpty) c = pool.where((w) => !avoid.contains(w.id));
+    if (c.isEmpty) c = pool;
+    final w = _least(c);
+    _count[w.id] = (_count[w.id] ?? 0) + 1;
+    _recentShown.add(w.id);
+    if (_recentShown.length > recentShown) _recentShown.removeAt(0);
+    return w;
+  }
+}

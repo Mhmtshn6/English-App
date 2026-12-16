@@ -52,6 +52,7 @@ class _BalloonGameState extends State<BalloonGame>
   Duration _last = Duration.zero;
   Size _size = const Size(300, 500);
   List<Word> _pool = [];
+  late WordBag _bag;
   Word? _target;
   final List<_Balloon> _bs = [];
   final List<_Spark> _sparks = [];
@@ -86,7 +87,8 @@ class _BalloonGameState extends State<BalloonGame>
 
   void _start() {
     final s = AppScope.read(context);
-    _pool = GameWords.pick(s, 14, minLen: 3, maxLen: 9);
+    _pool = GameWords.pick(s, 22, minLen: 3, maxLen: 9);
+    _bag = WordBag(_pool);
     _bs.clear();
     _sparks.clear();
     _score = 0;
@@ -98,7 +100,7 @@ class _BalloonGameState extends State<BalloonGame>
   }
 
   void _newTarget() {
-    _target = _pool[_rng.nextInt(_pool.length)];
+    _target = _bag.target();
   }
 
   void _tick(Duration d) {
@@ -113,11 +115,12 @@ class _BalloonGameState extends State<BalloonGame>
     _spawn -= dt;
     if (_spawn <= 0 && _target != null) {
       _spawn = math.max(0.55, 1.05 - _score * 0.02);
-      final isT = _rng.nextDouble() < 0.42;
-      var w = isT ? _target! : _pool[_rng.nextInt(_pool.length)];
-      if (!isT && w.id == _target!.id) {
-        w = _pool[(_pool.indexOf(w) + 1) % _pool.length];
-      }
+      final onScreen = {
+        for (final b in _bs)
+          if (b.pop < 0) b.w.id,
+      };
+      final isT = !onScreen.contains(_target!.id) && _rng.nextDouble() < 0.6;
+      final w = isT ? _target! : _bag.other(avoid: {...onScreen, _target!.id});
       _bs.add(
         _Balloon(
           w,

@@ -49,6 +49,7 @@ class _RainGameState extends State<RainGame>
   Duration _last = Duration.zero;
   Size _size = const Size(300, 500);
   List<Word> _pool = [];
+  late WordBag _bag;
   Word? _target;
   final List<_Drop> _drops = [];
   final List<_Splash> _splashes = [];
@@ -83,7 +84,8 @@ class _RainGameState extends State<RainGame>
 
   void _start() {
     final s = AppScope.read(context);
-    _pool = GameWords.pick(s, 14, minLen: 3, maxLen: 9);
+    _pool = GameWords.pick(s, 22, minLen: 3, maxLen: 9);
+    _bag = WordBag(_pool);
     _drops.clear();
     _splashes.clear();
     _score = 0;
@@ -91,7 +93,7 @@ class _RainGameState extends State<RainGame>
     _over = false;
     _spawn = 0;
     _bx = _size.width / 2;
-    _target = _pool[_rng.nextInt(_pool.length)];
+    _target = _bag.target();
     setState(() {});
   }
 
@@ -103,11 +105,9 @@ class _RainGameState extends State<RainGame>
       _spawn -= dt;
       if (_spawn <= 0) {
         _spawn = math.max(0.6, 1.1 - _score * 0.02);
-        final isT = _rng.nextDouble() < 0.4;
-        var w = isT ? _target! : _pool[_rng.nextInt(_pool.length)];
-        if (!isT && w.id == _target!.id) {
-          w = _pool[(_pool.indexOf(w) + 1) % _pool.length];
-        }
+        final onScreen = {for (final d in _drops) d.w.id};
+        final isT = !onScreen.contains(_target!.id) && _rng.nextDouble() < 0.6;
+        final w = isT ? _target! : _bag.other(avoid: {...onScreen, _target!.id});
         _drops.add(
           _Drop(
             w,
@@ -147,7 +147,7 @@ class _RainGameState extends State<RainGame>
       HapticFeedback.selectionClick();
       Speech.say(d.w.en, online: s.settings.online);
       _drops.clear();
-      _target = _pool[_rng.nextInt(_pool.length)];
+      _target = _bag.target();
     } else {
       _lives--;
       s.gameWrong(_target!);
@@ -256,15 +256,21 @@ class _RainPainter extends CustomPainter {
       canvas.save();
       canvas.translate(d.x, d.y);
       canvas.rotate(d.tilt);
+      const ts = TextStyle(
+        color: Colors.white,
+        fontSize: 17,
+        fontWeight: FontWeight.w800,
+      );
+      final pw = (textWidth(d.w.en, ts) + 34).clamp(94.0, 156.0);
       final r = RRect.fromRectAndRadius(
-        Rect.fromCenter(center: Offset.zero, width: 92, height: 38),
-        const Radius.circular(19),
+        Rect.fromCenter(center: Offset.zero, width: pw, height: 40),
+        const Radius.circular(20),
       );
       canvas.drawRRect(r.shift(const Offset(0, 3)), Paint()..color = Colors.black26);
       canvas.drawRRect(r, Paint()..color = d.color);
       canvas.drawRRect(
         RRect.fromRectAndRadius(
-          Rect.fromCenter(center: const Offset(0, -9), width: 80, height: 10),
+          Rect.fromCenter(center: const Offset(0, -10), width: pw - 12, height: 10),
           const Radius.circular(5),
         ),
         Paint()..color = Colors.white.withValues(alpha: .2),
@@ -273,8 +279,8 @@ class _RainPainter extends CustomPainter {
         canvas,
         d.w.en,
         Offset.zero,
-        const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800),
-        maxWidth: 84,
+        ts,
+        maxWidth: pw - 16,
       );
       canvas.restore();
     }

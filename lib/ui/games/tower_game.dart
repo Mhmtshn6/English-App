@@ -36,6 +36,7 @@ class _TowerGameState extends State<TowerGame>
   double _t = 0;
   Duration _last = Duration.zero;
   List<Word> _pool = [];
+  late WordBag _bag;
   Word? _cur;
   List<Word> _opts = [];
   int _h = 0;
@@ -83,7 +84,8 @@ class _TowerGameState extends State<TowerGame>
 
   void _start() {
     final s = AppScope.read(context);
-    _pool = GameWords.pick(s, 14, minLen: 3, maxLen: 9);
+    _pool = GameWords.pick(s, 22, minLen: 3, maxLen: 9);
+    _bag = WordBag(_pool);
     _h = 0;
     _mistakes = 0;
     _falling = null;
@@ -98,7 +100,7 @@ class _TowerGameState extends State<TowerGame>
 
   void _next() {
     final s = AppScope.read(context);
-    _cur = _pool[math.Random().nextInt(_pool.length)];
+    _cur = _bag.target();
     _opts = [_cur!, ...GameWords.distractors(s, _cur!, 3)]..shuffle();
     _picked = null;
     _locked = false;

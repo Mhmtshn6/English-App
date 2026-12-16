@@ -294,7 +294,8 @@ double frameDt(Duration now, Duration last) {
   return d.clamp(0.0, 0.05);
 }
 
-/// Yazıyı verilen noktaya ortalayarak boyar.
+/// Yazıyı verilen noktaya ortalayarak boyar. Yazı [maxWidth]'e sığmazsa
+/// punto küçültülür (taşma olmaz), en az 9 punto.
 void paintCentered(
   Canvas canvas,
   String text,
@@ -302,11 +303,31 @@ void paintCentered(
   TextStyle style, {
   double maxWidth = 200,
 }) {
+  var st = style;
+  TextPainter tp = TextPainter(
+    text: TextSpan(text: text, style: st),
+    textDirection: TextDirection.ltr,
+    maxLines: 1,
+  )..layout();
+  if (tp.width > maxWidth) {
+    final size = ((st.fontSize ?? 14) * maxWidth / tp.width * 0.93).clamp(9.0, 200.0);
+    st = st.copyWith(fontSize: size);
+    tp = TextPainter(
+      text: TextSpan(text: text, style: st),
+      textDirection: TextDirection.ltr,
+      maxLines: 1,
+      ellipsis: '…',
+    )..layout(maxWidth: maxWidth);
+  }
+  tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));
+}
+
+/// Verilen yazının (verilen punto ve ağırlıkla) genişliği.
+double textWidth(String text, TextStyle style) {
   final tp = TextPainter(
     text: TextSpan(text: text, style: style),
     textDirection: TextDirection.ltr,
     maxLines: 1,
-    ellipsis: '…',
-  )..layout(maxWidth: maxWidth);
-  tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));
+  )..layout();
+  return tp.width;
 }

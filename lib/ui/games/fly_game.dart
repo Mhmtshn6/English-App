@@ -28,16 +28,17 @@ class FlyGame extends StatefulWidget {
 }
 
 class _FlyGameState extends State<FlyGame> with SingleTickerProviderStateMixin {
-  static const double gateW = 84;
-  static const double gapH = 138;
+  static const double gateW = 100;
+  static const double gapH = 176;
   static const double birdX = 96;
-  static const double r = 17;
+  static const double r = 15;
 
   final _rng = math.Random();
   late final Ticker _ticker;
   Duration _last = Duration.zero;
   Size _size = const Size(300, 500);
   List<Word> _pool = [];
+  late WordBag _bag;
   Word? _target;
   _FGate? _gate;
   double _y = 250;
@@ -74,7 +75,8 @@ class _FlyGameState extends State<FlyGame> with SingleTickerProviderStateMixin {
 
   void _start() {
     final s = AppScope.read(context);
-    _pool = GameWords.pick(s, 14, minLen: 3, maxLen: 8);
+    _pool = GameWords.pick(s, 22, minLen: 3, maxLen: 8);
+    _bag = WordBag(_pool);
     _score = 0;
     _over = false;
     _started = false;
@@ -85,9 +87,8 @@ class _FlyGameState extends State<FlyGame> with SingleTickerProviderStateMixin {
   }
 
   void _newGate(double x) {
-    _target = _pool[_rng.nextInt(_pool.length)];
-    var other = _pool[_rng.nextInt(_pool.length)];
-    if (other.id == _target!.id) other = _pool[(_pool.indexOf(other) + 1) % _pool.length];
+    _target = _bag.target();
+    final other = _bag.other(avoid: {_target!.id});
     final flip = _rng.nextBool();
     _gate = _FGate(x, flip ? _target! : other, flip ? other : _target!);
   }
@@ -95,7 +96,7 @@ class _FlyGameState extends State<FlyGame> with SingleTickerProviderStateMixin {
   void _flap() {
     if (_over) return;
     _started = true;
-    _vy = -430;
+    _vy = -390;
     HapticFeedback.selectionClick();
   }
 
@@ -105,9 +106,9 @@ class _FlyGameState extends State<FlyGame> with SingleTickerProviderStateMixin {
     _t += dt;
     final g = _gate;
     if (_started && !_over && g != null) {
-      _vy += 1250 * dt;
+      _vy += 1000 * dt;
       _y += _vy * dt;
-      g.x -= (150 + math.min(80, _score * 4)) * dt;
+      g.x -= (118 + math.min(50, _score * 3)) * dt;
       if (_y < r || _y > _size.height - r) {
         _die();
       } else if (birdX + r > g.x && birdX - r < g.x + gateW) {
@@ -307,16 +308,16 @@ class _FlyPainter extends CustomPainter {
     for (final e in [(g.top, g1), (g.bottom, g2)]) {
       final c = Offset(x + gateW / 2, e.$2);
       final board = RRect.fromRectAndRadius(
-        Rect.fromCenter(center: c, width: gateW - 10, height: 34),
-        const Radius.circular(10),
+        Rect.fromCenter(center: c, width: gateW - 8, height: 38),
+        const Radius.circular(11),
       );
       canvas.drawRRect(board, Paint()..color = const Color(0xFFFFE08A));
       paintCentered(
         canvas,
         e.$1.en,
         c,
-        const TextStyle(color: Color(0xFF3A2A06), fontSize: 16, fontWeight: FontWeight.w900),
-        maxWidth: gateW - 16,
+        const TextStyle(color: Color(0xFF3A2A06), fontSize: 17, fontWeight: FontWeight.w900),
+        maxWidth: gateW - 18,
       );
     }
   }

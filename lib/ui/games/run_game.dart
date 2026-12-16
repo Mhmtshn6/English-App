@@ -30,6 +30,9 @@ class _RunGameState extends State<RunGame> with SingleTickerProviderStateMixin {
   late final Ticker _ticker;
   Duration _last = Duration.zero;
   List<Word> _pool = [];
+  late WordBag _bag;
+  double _pop = 0;
+  bool _popGood = true;
   Word? _target;
   _Gate? _gate;
   int _lane = 1;
@@ -67,7 +70,8 @@ class _RunGameState extends State<RunGame> with SingleTickerProviderStateMixin {
 
   void _start() {
     final s = AppScope.read(context);
-    _pool = GameWords.pick(s, 14, minLen: 3, maxLen: 9);
+    _pool = GameWords.pick(s, 22, minLen: 3, maxLen: 9);
+    _bag = WordBag(_pool);
     _score = 0;
     _lives = 3;
     _over = false;
@@ -78,10 +82,10 @@ class _RunGameState extends State<RunGame> with SingleTickerProviderStateMixin {
   }
 
   void _newGate() {
-    _target = _pool[_rng.nextInt(_pool.length)];
-    final others = [..._pool]..remove(_target);
-    others.shuffle(_rng);
-    final ws = [_target!, others[0], others[1]]..shuffle(_rng);
+    _target = _bag.target();
+    final o1 = _bag.other(avoid: {_target!.id});
+    final o2 = _bag.other(avoid: {_target!.id, o1.id});
+    final ws = [_target!, o1, o2]..shuffle(_rng);
     _gate = _Gate(ws);
   }
 
@@ -90,6 +94,7 @@ class _RunGameState extends State<RunGame> with SingleTickerProviderStateMixin {
     _last = d;
     _t += dt * (_over ? 0.2 : 1);
     _feedback *= math.pow(0.02, dt).toDouble();
+    _pop = math.max(0, _pop - dt * 1.4);
     final g = _gate;
     if (!_over && g != null) {
       g.p += _speed * dt;
@@ -108,6 +113,8 @@ class _RunGameState extends State<RunGame> with SingleTickerProviderStateMixin {
     if (w.id == _target!.id) {
       _score++;
       _feedback = 1;
+      _pop = 1;
+      _popGood = true;
       _speed = math.min(0.75, _speed + 0.018);
       s.gameCorrect();
       HapticFeedback.selectionClick();
@@ -115,6 +122,8 @@ class _RunGameState extends State<RunGame> with SingleTickerProviderStateMixin {
     } else {
       _lives--;
       _feedback = -1;
+      _pop = 1;
+      _popGood = false;
       s.gameWrong(_target!);
       HapticFeedback.heavyImpact();
       if (_lives <= 0) {
@@ -168,7 +177,7 @@ class _RunGameState extends State<RunGame> with SingleTickerProviderStateMixin {
                       children: [
                         Positioned.fill(
                           child: CustomPaint(
-                            painter: _RunPainter(_gate, _t, _feedback),
+                            painter: _RunPainter(_gate, _t, _feedback, _lane, _pop, _popGood, _speed),
                           ),
                         ),
                         AnimatedPositioned(
@@ -218,11 +227,11 @@ class _RunGameState extends State<RunGame> with SingleTickerProviderStateMixin {
 
   /// Şeridin ekrandaki yatay merkezi; yol ufka doğru daralır.
   static double _laneX(int lane, double p, double w) {
-    final spread = 0.13 + (0.31 - 0.13) * p;
+    final spread = 0.15 + (0.34 - 0.15) * p;
     return w / 2 + (lane - 1) * spread * w;
   }
 
-  static double _laneXSpread(double p) => 0.13 + (0.31 - 0.13) * p;
+  static double _laneXSpread(double p) => 0.15 + (0.34 - 0.15) * p;
 
   static double _yAt(double p, double h) {
     final y0 = h * _horizon, y1 = h * 0.93;
@@ -234,7 +243,19 @@ class _RunPainter extends CustomPainter {
   final _Gate? gate;
   final double t;
   final double feedback;
-  _RunPainter(this.gate, this.t, this.feedback);
+  final int lane;
+  final double pop;
+  final bool popGood;
+  final double speed;
+  _RunPainter(
+    this.gate,
+    this.t,
+    this.feedback,
+    this.lane,
+    this.pop,
+    this.popGood,
+    this.speed,
+  );
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -251,6 +272,13 @@ class _RunPainter extends CustomPainter {
         ).createShader(Rect.fromLTWH(0, 0, w, h * 0.32)),
     );
     canvas.drawCircle(Offset(w * 0.78, h * 0.12), 22, Paint()..color = const Color(0xFFFFE08A));
+    final cl = Paint()..color = Colors.white.withValues(alpha: .85);
+    for (var i = 0; i < 3; i++) {
+      final cx = ((t * (9 + i * 4) + i * w / 2.4) % (w + 140)) - 70;
+      final cy = h * (0.05 + 0.055 * i);
+      canvas.drawOval(Rect.fromCenter(center: Offset(cx, cy), width: 78, height: 22), cl);
+      canvas.drawOval(Rect.fromCenter(center: Offset(cx + 18, cy - 9), width: 46, height: 22), cl);
+    }
     // tepeler
     final hills = Path()
       ..moveTo(0, h * 0.30)
@@ -305,35 +333,91 @@ class _RunPainter extends CustomPainter {
         canvas.drawCircle(Offset(x, y - 46 * sc), 16 * sc, Paint()..color = const Color(0xFF2F7F3A));
       }
     }
-    // kapı
+    // oyuncunun şeridi hafifçe parlar
+    final lp = Path()
+      ..moveTo(_RunGameState._laneX(lane, 0, w) - 0.07 * w, h * 0.30)
+      ..lineTo(_RunGameState._laneX(lane, 0, w) + 0.07 * w, h * 0.30)
+      ..lineTo(_RunGameState._laneX(lane, 1, w) + 0.15 * w, h)
+      ..lineTo(_RunGameState._laneX(lane, 1, w) - 0.15 * w, h)
+      ..close();
+    canvas.drawPath(lp, Paint()..color = Colors.white.withValues(alpha: .07));
+    // kapı: yolu kaplayan bir çerçeve, kelime levhaları asılı
     final g = gate;
     if (g != null) {
       final p = g.p.clamp(0.0, 1.06);
       final y = _RunGameState._yAt(p, h);
-      final sc = 0.45 + 0.55 * p;
-      for (var lane = 0; lane < 3; lane++) {
-        final x = _RunGameState._laneX(lane, p, w);
+      final sc = 0.5 + 0.5 * p;
+      const laneColors = [Color(0xFF3B6CF0), Color(0xFF0E9AA7), Color(0xFF9A4FD8)];
+      final xl = _RunGameState._laneX(0, p, w), xr = _RunGameState._laneX(2, p, w);
+      final beamY = y - 52 * sc;
+      final post = Paint()..color = const Color(0xFF6B4423);
+      final half = (_RunGameState._laneX(1, p, w) - _RunGameState._laneX(0, p, w)).abs() * 0.5 + 6 * sc;
+      canvas.drawRect(Rect.fromLTRB(xl - half - 10 * sc, beamY, xl - half, y + 30 * sc), post);
+      canvas.drawRect(Rect.fromLTRB(xr + half, beamY, xr + half + 10 * sc, y + 30 * sc), post);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTRB(xl - half - 16 * sc, beamY - 8 * sc, xr + half + 16 * sc, beamY + 6 * sc),
+          Radius.circular(6 * sc),
+        ),
+        Paint()..color = const Color(0xFF8B5A2B),
+      );
+      for (var ln = 0; ln < 3; ln++) {
+        final x = _RunGameState._laneX(ln, p, w);
+        final gap = (_RunGameState._laneX(1, p, w) - _RunGameState._laneX(0, p, w)).abs();
+        final cw = math.min(138 * sc, gap * 0.94), ch = 64 * sc;
         final r = RRect.fromRectAndRadius(
-          Rect.fromCenter(center: Offset(x, y), width: 112 * sc, height: 58 * sc),
-          Radius.circular(16 * sc),
+          Rect.fromCenter(center: Offset(x, y), width: cw, height: ch),
+          Radius.circular(18 * sc),
         );
-        canvas.drawRRect(r.shift(Offset(0, 4 * sc)), Paint()..color = Colors.black26);
-        canvas.drawRRect(r, Paint()..color = const Color(0xFF3B6CF0));
+        final rope = Paint()
+          ..color = const Color(0xFF3A2A12)
+          ..strokeWidth = 2 * sc;
+        canvas.drawLine(Offset(x - cw * .3, beamY + 6 * sc), Offset(x - cw * .3, y - ch / 2), rope);
+        canvas.drawLine(Offset(x + cw * .3, beamY + 6 * sc), Offset(x + cw * .3, y - ch / 2), rope);
+        canvas.drawRRect(r.shift(Offset(0, 5 * sc)), Paint()..color = Colors.black26);
+        canvas.drawRRect(r, Paint()..color = laneColors[ln]);
         canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromCenter(center: Offset(x, y - 20 * sc), width: 96 * sc, height: 10 * sc),
-            Radius.circular(5 * sc),
-          ),
-          Paint()..color = Colors.white.withValues(alpha: .22),
+          r.deflate(3 * sc),
+          Paint()
+            ..color = Colors.white.withValues(alpha: .35)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2 * sc,
         );
         paintCentered(
           canvas,
-          g.words[lane].en,
+          g.words[ln].en,
           Offset(x, y),
-          TextStyle(color: Colors.white, fontSize: 21 * sc, fontWeight: FontWeight.w800),
-          maxWidth: 104 * sc,
+          TextStyle(color: Colors.white, fontSize: 24 * sc, fontWeight: FontWeight.w800),
+          maxWidth: cw - 16 * sc,
         );
       }
+    }
+    // hız çizgileri
+    if (speed > 0.45) {
+      final sl = Paint()
+        ..color = Colors.white.withValues(alpha: .25 * ((speed - 0.45) / 0.3).clamp(0.0, 1.0))
+        ..strokeWidth = 2;
+      for (var k = 0; k < 8; k++) {
+        final yy = h * 0.35 + ((t * 700 + k * 90) % (h * 0.6));
+        canvas.drawLine(Offset(w * 0.04, yy), Offset(w * 0.04, yy + 26), sl);
+        canvas.drawLine(Offset(w * 0.96, yy), Offset(w * 0.96, yy + 26), sl);
+      }
+    }
+    // +1 / ✗ yükselen yazı
+    if (pop > 0.02) {
+      paintCentered(
+        canvas,
+        popGood ? '+1' : '✗',
+        Offset(_RunGameState._laneX(lane, 0.93, w), h * 0.93 - 96 - (1 - pop) * 60),
+        TextStyle(
+          color: (popGood ? const Color(0xFFFFE08A) : const Color(0xFFFF8A80))
+              .withValues(alpha: pop.clamp(0.0, 1.0)),
+          fontSize: 34,
+          fontWeight: FontWeight.w900,
+          shadows: const [Shadow(color: Colors.black54, blurRadius: 6)],
+        ),
+        maxWidth: 80,
+      );
     }
     // geri bildirim: kenar parlaması
     if (feedback.abs() > 0.05) {
