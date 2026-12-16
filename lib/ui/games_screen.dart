@@ -5,12 +5,18 @@ import '../logic/game_words.dart';
 import '../logic/stats.dart';
 import 'common.dart';
 import 'ghost.dart';
+import 'games/balloon_game.dart';
 import 'games/city_riddle_game.dart';
 import 'games/daily_word_game.dart';
+import 'games/fly_game.dart';
+import 'games/hunt_game.dart';
 import 'games/listen_game.dart';
 import 'games/match_game.dart';
 import 'games/memory_game.dart';
+import 'games/rain_game.dart';
+import 'games/run_game.dart';
 import 'games/scramble_game.dart';
+import 'games/tower_game.dart';
 
 class _GameInfo {
   final String key;
@@ -90,6 +96,56 @@ class GamesScreen extends StatelessWidget {
         (s) => rec('city', (v) => '$v / 8'),
       ),
     ];
+    final arcade = <_GameInfo>[
+      _GameInfo(
+        'balloon',
+        Icons.bubble_chart_rounded,
+        'Balon patlat',
+        'Doğru kelimeli balonu patlat.',
+        () => const BalloonGame(),
+        (s) => rec('balloon', (v) => '$v balon'),
+      ),
+      _GameInfo(
+        'rain',
+        Icons.water_drop_outlined,
+        'Kelime yağmuru',
+        'Sepetle doğru kelimeyi yakala.',
+        () => const RainGame(),
+        (s) => rec('rain', (v) => '$v kelime'),
+      ),
+      _GameInfo(
+        'run',
+        Icons.directions_run_rounded,
+        'Kelime koşusu',
+        'Doğru kapının şeridine geç.',
+        () => const RunGame(),
+        (s) => rec('run', (v) => '$v kapı'),
+      ),
+      _GameInfo(
+        'fly',
+        Icons.flight_rounded,
+        'Uçan Bubu',
+        'Doğru açıklıktan uç.',
+        () => const FlyGame(),
+        (s) => rec('fly', (v) => '$v kapı'),
+      ),
+      _GameInfo(
+        'tower',
+        Icons.apartment_rounded,
+        'Kule yap',
+        'Bildikçe çini kule yükselir.',
+        () => const TowerGame(),
+        (s) => rec('tower', (v) => '$v sn'),
+      ),
+      _GameInfo(
+        'hunt',
+        Icons.search_rounded,
+        'Kelime avı',
+        'Tabloda saklı kelimeleri bul.',
+        () => const HuntGame(),
+        (s) => rec('hunt', (v) => '$v sn'),
+      ),
+    ];
 
     // Günün kelimesi durumu
     final accents = [
@@ -103,6 +159,82 @@ class GamesScreen extends StatelessWidget {
     final today = dayKey(s.now);
     final dailyDone = dr != null && dr.day == today && dr.state.isNotEmpty;
     final dailyWon = dailyDone && dr.state == 'won';
+
+    Widget gridOf(List<_GameInfo> list, int off) =>
+GridView.count(
+              crossAxisCount: 2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+              childAspectRatio: 1.02,
+              children: [
+                for (final (i, g) in list.indexed)
+                  Material(
+                    color: accents[(i + off) % accents.length].withValues(alpha: .14),
+                    borderRadius: BorderRadius.circular(20),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: () => _open(context, g.build()),
+                      child: Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: accents[(i + off) % accents.length].withValues(
+                              alpha: .45,
+                            ),
+                            width: 1.5,
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              width: 46,
+                              height: 46,
+                              decoration: BoxDecoration(
+                                color: accents[(i + off) % accents.length],
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              child: Icon(g.icon, size: 26, color: Colors.white),
+                            ),
+                            const Spacer(),
+                            Text(
+                              g.name,
+                              style: t.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              g.desc,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: t.textTheme.bodySmall,
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              g.record(s),
+                              style: t.textTheme.labelSmall?.copyWith(
+                                color: t.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            );
+
+    Widget heading(String text) => Padding(
+      padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
+      child: Text(
+        text,
+        style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+      ),
+    );
 
     return Scaffold(
       appBar: AppBar(title: const Text('Oyunlar')),
@@ -175,90 +307,10 @@ class GamesScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
-              childAspectRatio: 1.02,
-              children: [
-                for (final (i, g) in games.indexed)
-                  Material(
-                    color: accents[i % accents.length].withValues(alpha: .14),
-                    borderRadius: BorderRadius.circular(20),
-                    clipBehavior: Clip.antiAlias,
-                    child: InkWell(
-                      onTap: () => _open(context, g.build()),
-                      child: Container(
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: accents[i % accents.length].withValues(
-                              alpha: .45,
-                            ),
-                            width: 1.5,
-                          ),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              width: 46,
-                              height: 46,
-                              decoration: BoxDecoration(
-                                color: accents[i % accents.length],
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              child: Icon(g.icon, size: 26, color: Colors.white),
-                            ),
-                            const Spacer(),
-                            Text(
-                              g.name,
-                              style: t.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              g.desc,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: t.textTheme.bodySmall,
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              g.record(s),
-                              style: t.textTheme.labelSmall?.copyWith(
-                                color: t.colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Row(
-                  children: [
-                    Icon(Icons.rocket_launch_outlined, color: t.colorScheme.primary),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        'Yakında: balon patlat, kelime yağmuru, kelime koşusu, uçan Bubu, kule yap ve kelime avı.',
-                        style: t.textTheme.bodyMedium,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            heading('Sakin oyunlar'),
+            gridOf(games, 0),
+            heading('Hareketli oyunlar'),
+            gridOf(arcade, games.length),
             const SizedBox(height: 10),
             Text(
               'Oyundaki cevaplar günlük hedefine sayılır. Bilemediğin kelimeler Zorlandıklarım\'a eklenir.',

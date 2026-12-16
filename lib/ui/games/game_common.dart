@@ -233,3 +233,80 @@ String sec(int tenths) => '${(tenths / 10).toStringAsFixed(1)} sn';
 
 /// "Bilmesem de" mesajları için kısa ad.
 String get gameGhost => ghostName;
+
+/// Hareketli oyunlarda üstte: Bubu'nun sorduğu soru ve kalan canlar.
+class ArcadeBar extends StatelessWidget {
+  final String prompt;
+  final int lives;
+  const ArcadeBar({super.key, required this.prompt, required this.lives});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    return Row(
+      children: [
+        Expanded(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            decoration: BoxDecoration(
+              color: t.colorScheme.primaryContainer,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                prompt,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                style: t.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  color: t.colorScheme.onPrimaryContainer,
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var i = 0; i < 3; i++)
+              Padding(
+                padding: const EdgeInsets.only(left: 2),
+                child: Icon(
+                  i < lives ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                  color: i < lives
+                      ? const Color(0xFFE24B4A)
+                      : t.colorScheme.outline,
+                  size: 24,
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Bir kareden diğerine geçen süre (saniye), çok büyük sıçramalar kırpılır.
+double frameDt(Duration now, Duration last) {
+  final d = (now - last).inMicroseconds / 1e6;
+  return d.clamp(0.0, 0.05);
+}
+
+/// Yazıyı verilen noktaya ortalayarak boyar.
+void paintCentered(
+  Canvas canvas,
+  String text,
+  Offset center,
+  TextStyle style, {
+  double maxWidth = 200,
+}) {
+  final tp = TextPainter(
+    text: TextSpan(text: text, style: style),
+    textDirection: TextDirection.ltr,
+    maxLines: 1,
+    ellipsis: '…',
+  )..layout(maxWidth: maxWidth);
+  tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));
+}
