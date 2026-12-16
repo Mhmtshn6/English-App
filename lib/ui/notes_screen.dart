@@ -2,11 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../services/notes_store.dart';
 import 'common.dart';
 import 'draw_screen.dart';
 import 'ghost.dart';
+import 'note_pdf.dart';
 import 'notes_ink.dart';
 
 /// Not rengi: 0 varsayılan, 1-5 pastel tonlar (koyu temada koyu karşılıkları).
@@ -463,6 +465,33 @@ class _NoteEditorState extends State<NoteEditor> with WidgetsBindingObserver {
     _flush();
   }
 
+  /// Notu (yazı, resim, çizim) PDF yapıp paylaşım penceresini açar.
+  Future<void> _sharePdf() async {
+    _debounce?.cancel();
+    _flush();
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.showSnackBar(
+      const SnackBar(content: Text('PDF hazırlanıyor...'), duration: Duration(seconds: 2)),
+    );
+    try {
+      final bytes = await buildNotePdf(_note);
+      var name = _note.title.replaceAll(RegExp(r'[^A-Za-z0-9ÇĞİÖŞÜçğıöşü _-]'), '').trim();
+      if (name.isEmpty) name = 'not';
+      if (name.length > 40) name = name.substring(0, 40);
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile.fromData(bytes, mimeType: 'application/pdf', name: '$name.pdf')],
+          fileNameOverrides: ['$name.pdf'],
+          subject: _note.title,
+        ),
+      );
+    } catch (e) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('PDF hazırlanamadı.')),
+      );
+    }
+  }
+
   Future<void> _delete() async {
     if (!await _askDelete(context) || !mounted) return;
     _debounce?.cancel();
@@ -480,6 +509,11 @@ class _NoteEditorState extends State<NoteEditor> with WidgetsBindingObserver {
         backgroundColor: Colors.transparent,
         scrolledUnderElevation: 0,
         actions: [
+          IconButton(
+            tooltip: 'PDF olarak paylaş',
+            icon: const Icon(Icons.picture_as_pdf_outlined),
+            onPressed: _sharePdf,
+          ),
           IconButton(
             tooltip: 'Not rengi',
             icon: const Icon(Icons.palette_outlined),

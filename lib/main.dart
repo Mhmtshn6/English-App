@@ -14,6 +14,7 @@ import 'ui/theme.dart';
 import 'ui/tour.dart';
 import 'logic/companion.dart';
 import 'ui/stats_screen.dart';
+import 'ui/games_screen.dart';
 import 'ui/notes_screen.dart';
 
 Future<void> main() async {
@@ -156,15 +157,17 @@ class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final pages = [
-      HomeScreen(openSettings: () => setState(() => _tab = 3)),
+      HomeScreen(openSettings: () => setState(() => _tab = 4)),
       const NotesScreen(),
       const StatsScreen(),
+      const GamesScreen(),
       const SettingsScreen(),
     ];
     const dests = [
       (Icons.home_outlined, Icons.home_rounded, 'Ana sayfa'),
-      (Icons.edit_note_outlined, Icons.edit_note_rounded, 'Not defterim'),
+      (Icons.edit_note_outlined, Icons.edit_note_rounded, 'Notlarım'),
       (Icons.home_work_outlined, Icons.home_work_rounded, 'Bubu evi'),
+      (Icons.sports_esports_outlined, Icons.sports_esports_rounded, 'Oyunlar'),
       (Icons.tune_outlined, Icons.tune_rounded, 'Ayarlar'),
     ];
     final body = IndexedStack(index: _tab, children: pages);

@@ -83,6 +83,35 @@ class InkText {
   );
 }
 
+/// Çizim sayfasına yerleştirilen resim (taşınır, boyu değişir).
+class InkImage {
+  final double x, y, w, h;
+  final String imageId;
+  const InkImage(this.x, this.y, this.w, this.h, this.imageId);
+
+  InkImage shifted(double dx, double dy) =>
+      InkImage(x + dx, y + dy, w, h, imageId);
+
+  InkImage withWidth(double nw) =>
+      InkImage(x, y, nw, nw * h / w, imageId);
+
+  Map<String, dynamic> toJson() => {
+    'x': double.parse(x.toStringAsFixed(1)),
+    'y': double.parse(y.toStringAsFixed(1)),
+    'w': double.parse(w.toStringAsFixed(1)),
+    'h': double.parse(h.toStringAsFixed(1)),
+    'i': imageId,
+  };
+
+  factory InkImage.fromJson(Map<String, dynamic> j) => InkImage(
+    (j['x'] as num).toDouble(),
+    (j['y'] as num).toDouble(),
+    (j['w'] as num).toDouble(),
+    (j['h'] as num).toDouble(),
+    (j['i'] ?? '') as String,
+  );
+}
+
 /// Yapılacaklar listesinde bir madde.
 class TodoItem {
   String text;
@@ -100,6 +129,7 @@ class NoteBlock {
   int pages; // sayfa sayısı (en fazla 20)
   int paper; // 0 beyaz, 1 krem, 2 kareli, 3 çizgili, 4 koyu
   List<InkText> texts;
+  List<InkImage> images; // çizim sayfasındaki resimler
 
   // Yazı biçimi (blok bazında).
   int style = 0; // 0 normal, 1 başlık, 2 alt başlık, 3 madde listesi, 4 alıntı
@@ -119,9 +149,11 @@ class NoteBlock {
     this.pages = 1,
     this.paper = 0,
     List<InkText>? texts,
+    List<InkImage>? images,
     List<TodoItem>? items,
   }) : strokes = strokes ?? [],
        texts = texts ?? [],
+       images = images ?? [],
        items = items ?? [];
 
   factory NoteBlock.text([String text = '']) =>
@@ -133,6 +165,7 @@ class NoteBlock {
     int pages = 1,
     int paper = 0,
     List<InkText>? texts,
+    List<InkImage>? images,
   }) => NoteBlock._(
     'draw',
     strokes: strokes,
@@ -140,10 +173,11 @@ class NoteBlock {
     pages: pages,
     paper: paper,
     texts: texts,
+    images: images,
   );
 
   /// Çizim bloğu boş mu (çizgi ve yazı yok)?
-  bool get drawEmpty => strokes.isEmpty && texts.isEmpty;
+  bool get drawEmpty => strokes.isEmpty && texts.isEmpty && images.isEmpty;
 
   double get height => pageH * pages;
   factory NoteBlock.todo() => NoteBlock._('todo', items: [TodoItem()]);
@@ -167,6 +201,7 @@ class NoteBlock {
       'pg': pages,
       'pp': paper,
       if (texts.isNotEmpty) 'tx': [for (final t in texts) t.toJson()],
+      if (images.isNotEmpty) 'im': [for (final i in images) i.toJson()],
     },
     if (type == 'todo')
       'td': [
@@ -190,6 +225,10 @@ class NoteBlock {
           texts: [
             for (final t in (j['tx'] as List? ?? const []))
               InkText.fromJson(t as Map<String, dynamic>),
+          ],
+          images: [
+            for (final i in (j['im'] as List? ?? const []))
+              InkImage.fromJson(i as Map<String, dynamic>),
           ],
         );
       case 'todo':
@@ -363,9 +402,13 @@ class NotesStore extends ChangeNotifier {
   Future<void> delete(Note n) async {
     notes.removeWhere((x) => x.id == n.id);
     for (final b in n.blocks) {
-      if (b.type == 'image') {
-        await _prefs?.remove('note_img:${b.imageId}');
-        _imgCache.remove(b.imageId);
+      final ids = [
+        if (b.type == 'image') b.imageId,
+        if (b.type == 'draw') for (final i in b.images) i.imageId,
+      ];
+      for (final id in ids) {
+        await _prefs?.remove('note_img:$id');
+        _imgCache.remove(id);
       }
     }
     await _persist();

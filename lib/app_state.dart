@@ -970,6 +970,7 @@ class AppState extends ChangeNotifier {
       stats.bestStreak,
       customWords.length,
       journeyPassed: journeyPassed,
+      gamesPlayed: settings.gamesPlayed,
     );
     for (final b in allBadges) {
       if (!stats.badges.contains(b.id) && b.test(ctx)) {
@@ -977,6 +978,36 @@ class AppState extends ChangeNotifier {
         freshBadges.add(b);
       }
     }
+  }
+
+  // ---------- Oyunlar ----------
+  int gameBest(String key) => settings.gameBest[key] ?? 0;
+  bool hasGameBest(String key) => settings.gameBest.containsKey(key);
+
+  /// Oyun bitti: oynama sayısı artar, rekorsa kaydedilir. Yeni rekorsa true.
+  Future<bool> gameFinished(
+    String key,
+    int score, {
+    bool higherBetter = true,
+  }) async {
+    final old = settings.gameBest[key];
+    final isBest = (old == null && (score > 0 || !higherBetter)) ||
+        (old != null && (higherBetter ? score > old : score < old));
+    if (isBest) settings.gameBest[key] = score;
+    settings.gamesPlayed++;
+    _checkBadges();
+    await _save();
+    notifyListeners();
+    return isBest;
+  }
+
+  /// Oyunda doğru bilinen kelime: günlük hedefe sayılır.
+  void gameCorrect() => quickAnswer(true);
+
+  /// Oyunda bilinemeyen kelime: günlük hedefe sayılır, Zorlandıklarım'a düşer.
+  void gameWrong(Word w) {
+    if (isSentence(w.id)) return;
+    answer(w.id, Grade.dontKnow);
   }
 
   // ---------- Kilit ekranı senkronu ----------

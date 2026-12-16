@@ -7,12 +7,14 @@ class BadgeContext {
   final int streak;
   final int customWords;
   final int journeyPassed; // Türkiye yolculuğunda geçilen il sayısı
+  final int gamesPlayed; // oynanan oyun sayısı
   const BadgeContext(
     this.stats,
     this.learned,
     this.streak,
     this.customWords, {
     this.journeyPassed = 0,
+    this.gamesPlayed = 0,
   });
 }
 
@@ -116,6 +118,27 @@ final List<Achievement> allBadges = [
     'Seviye 5',
     '5. seviyeye ulaş',
     (c) => c.stats.level >= 5,
+  ),
+  Achievement(
+    'play1',
+    '🎮',
+    'İlk Oyun',
+    'Bir kelime oyunu oyna',
+    (c) => c.gamesPlayed >= 1,
+  ),
+  Achievement(
+    'play10',
+    '🕹️',
+    'Oyun Meraklısı',
+    '10 oyun oyna',
+    (c) => c.gamesPlayed >= 10,
+  ),
+  Achievement(
+    'play50',
+    '🏅',
+    'Oyun Ustası',
+    '50 oyun oyna',
+    (c) => c.gamesPlayed >= 50,
   ),
   // Türkiye yolculuğu: her bölgeye ilk varış ve bölgeyi bitirme.
   for (final r in trRegions) ...[

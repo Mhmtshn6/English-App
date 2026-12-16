@@ -20,6 +20,9 @@ class AppSettings {
   String reviewLastDay;
   String likeAnswer; // '', 'yes', 'no' (Bi Bak'ı beğendin mi?)
   int tileColor; // 0 karışık, 1..6 tek renk (evdeki çini rengi)
+  Map<String, int> gameBest; // oyun rekorları
+  int gamesPlayed; // oynanan oyun sayısı
+  String dailyWord; // 'gün|kelimeId|durum|deneme' (Günün kelimesi)
   String likeLastDay;
   bool tts;
   ThemeMode themeMode;
@@ -116,6 +119,9 @@ class AppSettings {
     this.reviewLastDay = '',
     this.likeAnswer = '',
     this.tileColor = 0,
+    Map<String, int>? gameBest,
+    this.gamesPlayed = 0,
+    this.dailyWord = '',
     this.likeLastDay = '',
     this.tts = true,
     this.themeMode = ThemeMode.system,
@@ -130,7 +136,8 @@ class AppSettings {
     this.studyGroup = 'new',
     this.widgetGroup = 'auto',
     this.widgetMinutes = 0,
-  }) : levels = levels ?? {'A1', 'A2'};
+  }) : levels = levels ?? {'A1', 'A2'},
+       gameBest = gameBest ?? {};
 
   factory AppSettings.fromJson(Map<String, dynamic> j) => AppSettings(
     levels: {
@@ -149,6 +156,12 @@ class AppSettings {
     reviewLastDay: (j['reviewLastDay'] ?? '') as String,
     likeAnswer: (j['likeAnswer'] ?? '') as String,
     tileColor: (j['tileColor'] ?? 0) as int,
+    gameBest: {
+      for (final e in ((j['gameBest'] as Map?) ?? const {}).entries)
+        e.key as String: (e.value as num).toInt(),
+    },
+    gamesPlayed: (j['gamesPlayed'] ?? 0) as int,
+    dailyWord: (j['dailyWord'] ?? '') as String,
     likeLastDay: (j['likeLastDay'] ?? '') as String,
     tts: (j['tts'] ?? true) as bool,
     themeMode: ThemeMode.values[(j['theme'] ?? 0) as int],
@@ -180,6 +193,9 @@ class AppSettings {
     'reviewLastDay': reviewLastDay,
     'likeAnswer': likeAnswer,
     'tileColor': tileColor,
+    'gameBest': gameBest,
+    'gamesPlayed': gamesPlayed,
+    'dailyWord': dailyWord,
     'likeLastDay': likeLastDay,
     'tts': tts,
     'theme': themeMode.index,

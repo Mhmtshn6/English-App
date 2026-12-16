@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'ink_images.dart';
+
 import '../services/notes_store.dart';
 
 /// Çizim kâğıdı türleri ve çizgilerin boyanması (not içi önizleme ve tam ekran
@@ -101,6 +103,24 @@ void paintStrokes(Canvas canvas, List<NoteStroke> strokes, double scale) {
   }
 }
 
+/// Çizim sayfasındaki resimler (çizgilerin ve yazıların altında kalır).
+void paintImages(Canvas canvas, List<InkImage> images, double scale) {
+  for (final im in images) {
+    final src = InkImageCache.instance.peek(im.imageId);
+    final dst = Rect.fromLTWH(im.x * scale, im.y * scale, im.w * scale, im.h * scale);
+    if (src == null) {
+      canvas.drawRect(dst, Paint()..color = const Color(0xFFE5E7EB));
+      continue;
+    }
+    canvas.drawImageRect(
+      src,
+      Rect.fromLTWH(0, 0, src.width.toDouble(), src.height.toDouble()),
+      dst,
+      Paint()..filterQuality = FilterQuality.medium,
+    );
+  }
+}
+
 /// Çizime yerleştirilen yazıların boyanması.
 TextPainter inkTextPainter(InkText t, double scale) => TextPainter(
   text: TextSpan(
@@ -124,6 +144,7 @@ void paintTexts(Canvas canvas, List<InkText> texts, double scale) {
 class InkPainter extends CustomPainter {
   final List<NoteStroke> strokes;
   final List<InkText> texts;
+  final List<InkImage> images;
   final double scale;
   final int paper;
 
@@ -133,6 +154,7 @@ class InkPainter extends CustomPainter {
   // Seçim (taşıma/kopyalama): seçili öğeler (dx, dy) kadar kaydırılı çizilir.
   final Set<NoteStroke> selStrokes;
   final Set<InkText> selTexts;
+  final Set<InkImage> selImages;
   final Offset selDelta;
   final Rect? selRect;
   final List<Offset>? lasso;
@@ -146,9 +168,11 @@ class InkPainter extends CustomPainter {
     this.texts,
     this.scale,
     this.paper, {
+    this.images = const [],
     this.pageH,
     this.selStrokes = const {},
     this.selTexts = const {},
+    this.selImages = const {},
     this.selDelta = Offset.zero,
     this.selRect,
     this.lasso,
@@ -170,11 +194,17 @@ class InkPainter extends CustomPainter {
         }
       }
     }
-    final hasSel = selStrokes.isNotEmpty || selTexts.isNotEmpty;
+    final hasSel =
+        selStrokes.isNotEmpty || selTexts.isNotEmpty || selImages.isNotEmpty;
     if (!hasSel) {
+      paintImages(canvas, images, scale);
       paintStrokes(canvas, strokes, scale);
       paintTexts(canvas, texts, scale);
     } else {
+      paintImages(canvas, [
+        for (final i in images)
+          if (!selImages.contains(i)) i,
+      ], scale);
       paintStrokes(canvas, [
         for (final s in strokes)
           if (!selStrokes.contains(s)) s,
@@ -185,6 +215,10 @@ class InkPainter extends CustomPainter {
       ], scale);
       canvas.save();
       canvas.translate(selDelta.dx * scale, selDelta.dy * scale);
+      paintImages(canvas, [
+        for (final i in images)
+          if (selImages.contains(i)) i,
+      ], scale);
       paintStrokes(canvas, [
         for (final s in strokes)
           if (selStrokes.contains(s)) s,
@@ -206,6 +240,17 @@ class InkPainter extends CustomPainter {
           Paint()..color = const Color(0xFF3B82F6).withValues(alpha: .08),
         );
         _dashedRect(canvas, box, const Color(0xFF3B82F6));
+        if (selImages.length == 1 && selStrokes.isEmpty && selTexts.isEmpty) {
+          canvas.drawCircle(box.bottomRight, 9, Paint()..color = Colors.white);
+          canvas.drawCircle(
+            box.bottomRight,
+            9,
+            Paint()
+              ..color = const Color(0xFF3B82F6)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 2.5,
+          );
+        }
       }
       canvas.restore();
     }
@@ -270,19 +315,41 @@ class InkPainter extends CustomPainter {
 }
 
 /// Not içinde çizimin ilk sayfasının küçük, dokunulamaz görünümü.
-class DrawPreview extends StatelessWidget {
+class DrawPreview extends StatefulWidget {
   final NoteBlock block;
   const DrawPreview(this.block, {super.key});
+
+  @override
+  State<DrawPreview> createState() => _DrawPreviewState();
+}
+
+class _DrawPreviewState extends State<DrawPreview> {
+  @override
+  void initState() {
+    super.initState();
+    InkImageCache.instance.addListener(_changed);
+  }
+
+  @override
+  void dispose() {
+    InkImageCache.instance.removeListener(_changed);
+    super.dispose();
+  }
+
+  void _changed() {
+    if (mounted) setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) => ClipRect(
     child: LayoutBuilder(
       builder: (_, box) => CustomPaint(
         painter: InkPainter(
-          block.strokes,
-          block.texts,
+          widget.block.strokes,
+          widget.block.texts,
           box.maxWidth / 400,
-          block.paper,
+          widget.block.paper,
+          images: widget.block.images,
         ),
       ),
     ),

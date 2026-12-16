@@ -2,8 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../services/notes_store.dart';
+import 'ink_images.dart';
 import 'notes_ink.dart';
 
 enum _Tool { pen, pencil, brush, marker, eraser, select, text, hand }
@@ -20,8 +22,9 @@ int _kindOf(_Tool t) => switch (t) {
 class _Snap {
   final List<NoteStroke> strokes;
   final List<InkText> texts;
+  final List<InkImage> images;
   final int pages;
-  _Snap(this.strokes, this.texts, this.pages);
+  _Snap(this.strokes, this.texts, this.images, this.pages);
 }
 
 /// Kopyalanan öğeler (not defteri açık olduğu sürece başka sayfalara da
@@ -29,7 +32,8 @@ class _Snap {
 class _Clip {
   final List<NoteStroke> strokes;
   final List<InkText> texts;
-  _Clip(this.strokes, this.texts);
+  final List<InkImage> images;
+  _Clip(this.strokes, this.texts, this.images);
 }
 
 /// Tam ekran çizim: sayfa ekranı baştan sona kaplar, araçlar sağ kenardaki
@@ -77,6 +81,8 @@ class _DrawScreenState extends State<DrawScreen> {
   // Seçim
   final Set<NoteStroke> _selS = {};
   final Set<InkText> _selT = {};
+  final Set<InkImage> _selI = {};
+  bool _resizing = false;
   List<Offset>? _lasso;
   bool _dragging = false;
   Offset _dragStart = Offset.zero;
@@ -99,12 +105,24 @@ class _DrawScreenState extends State<DrawScreen> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    InkImageCache.instance.addListener(_imagesLoaded);
+  }
+
+  void _imagesLoaded() {
+    if (mounted) setState(() {});
+  }
+
+  @override
   void dispose() {
+    InkImageCache.instance.removeListener(_imagesLoaded);
     _scroll.dispose();
     super.dispose();
   }
 
-  bool get _hasSel => _selS.isNotEmpty || _selT.isNotEmpty;
+  bool get _hasSel =>
+      _selS.isNotEmpty || _selT.isNotEmpty || _selI.isNotEmpty;
 
   void _changed() {
     widget.onChanged();
@@ -112,7 +130,8 @@ class _DrawScreenState extends State<DrawScreen> {
   }
 
   // ---- Geri al / yinele ----
-  _Snap _now() => _Snap(List.of(_b.strokes), List.of(_b.texts), _b.pages);
+  _Snap _now() =>
+      _Snap(List.of(_b.strokes), List.of(_b.texts), List.of(_b.images), _b.pages);
 
   void _push() {
     _history.add(_now());
@@ -123,9 +142,11 @@ class _DrawScreenState extends State<DrawScreen> {
   void _restore(_Snap s) {
     _b.strokes = List.of(s.strokes);
     _b.texts = List.of(s.texts);
+    _b.images = List.of(s.images);
     _b.pages = s.pages;
     _selS.clear();
     _selT.clear();
+    _selI.clear();
   }
 
   void _doUndo() {
@@ -190,6 +211,10 @@ class _DrawScreenState extends State<DrawScreen> {
       final x = _textRect(t);
       r = r == null ? x : r.expandToInclude(x);
     }
+    for (final i in _selI) {
+      final x = Rect.fromLTWH(i.x, i.y, i.w, i.h);
+      r = r == null ? x : r.expandToInclude(x);
+    }
     return r;
   }
 
@@ -242,6 +267,7 @@ class _DrawScreenState extends State<DrawScreen> {
         if (hit != null) {
           setState(() {
             _selS.clear();
+            _selI.clear();
             _selT
               ..clear()
               ..add(hit);
@@ -252,7 +278,16 @@ class _DrawScreenState extends State<DrawScreen> {
         }
       case _Tool.select:
         final box = _selBounds;
-        if (_hasSel && box != null && box.inflate(10).contains(p)) {
+        if (_selI.length == 1 &&
+            _selS.isEmpty &&
+            _selT.isEmpty &&
+            box != null &&
+            (p - box.bottomRight).distance < 20) {
+          // Tek resim seçiliyken köşedeki tutamaçtan boyutu değişir.
+          _push();
+          _resizing = true;
+          _dragStart = p;
+        } else if (_hasSel && box != null && box.inflate(10).contains(p)) {
           setState(() {
             _dragging = true;
             _dragStart = p;
@@ -262,6 +297,7 @@ class _DrawScreenState extends State<DrawScreen> {
           setState(() {
             _selS.clear();
             _selT.clear();
+            _selI.clear();
             _lasso = [p];
           });
         }
@@ -286,6 +322,21 @@ class _DrawScreenState extends State<DrawScreen> {
     }
     final pt = _point(e);
     final p = Offset(pt[0], pt[1]);
+    if (_resizing && _selI.length == 1) {
+      final old = _selI.first;
+      final nw = math.max(40.0, math.min(400.0, p.dx - old.x));
+      final neu = old.withWidth(nw);
+      _b.images = [
+        for (final i in _b.images)
+          if (i == old) neu else i,
+      ];
+      setState(() {
+        _selI
+          ..clear()
+          ..add(neu);
+      });
+      return;
+    }
     if (_dragging) {
       setState(() => _selDelta = p - _dragStart);
       return;
@@ -304,6 +355,13 @@ class _DrawScreenState extends State<DrawScreen> {
 
   void _up(PointerEvent e) {
     if (_scrollsFinger(e)) return;
+    if (_resizing) {
+      _resizing = false;
+      final b = _selBounds;
+      if (b != null) _growToY(b.bottom);
+      _changed();
+      return;
+    }
     if (_dragging) {
       _dragging = false;
       if (_moved && _selDelta != Offset.zero) {
@@ -449,8 +507,9 @@ class _DrawScreenState extends State<DrawScreen> {
         (h.reduce(math.max) - h.reduce(math.min)) < 10;
     _selS.clear();
     _selT.clear();
+    _selI.clear();
     if (small) {
-      // Dokunuş: tek öğe seç (yazı ya da yakındaki çizgi).
+      // Dokunuş: tek öğe seç (yazı, yakındaki çizgi ya da resim).
       final t = _textAtPoint(end);
       if (t != null) {
         _selT.add(t);
@@ -470,7 +529,17 @@ class _DrawScreenState extends State<DrawScreen> {
             }
           }
         }
-        if (best != null) _selS.add(best);
+        if (best != null) {
+          _selS.add(best);
+        } else {
+          for (final im in _b.images) {
+            if (Rect.fromLTWH(im.x, im.y, im.w, im.h).contains(end)) {
+              _selI
+                ..clear()
+                ..add(im);
+            }
+          }
+        }
       }
     } else {
       for (final s in _b.strokes) {
@@ -483,6 +552,11 @@ class _DrawScreenState extends State<DrawScreen> {
       for (final t in _b.texts) {
         if (_inPoly(_textRect(t).center, poly)) _selT.add(t);
       }
+      for (final im in _b.images) {
+        if (_inPoly(Rect.fromLTWH(im.x, im.y, im.w, im.h).center, poly)) {
+          _selI.add(im);
+        }
+      }
     }
     setState(() {});
   }
@@ -493,6 +567,18 @@ class _DrawScreenState extends State<DrawScreen> {
     final d = _selDelta;
     final newS = <NoteStroke>{};
     final newT = <InkText>{};
+    final newI = <InkImage>{};
+    _b.images = [
+      for (final im in _b.images)
+        if (_selI.contains(im))
+          (() {
+            final n = im.shifted(d.dx, d.dy);
+            newI.add(n);
+            return n;
+          })()
+        else
+          im,
+    ];
     _b.strokes = [
       for (final s in _b.strokes)
         if (_selS.contains(s))
@@ -521,6 +607,9 @@ class _DrawScreenState extends State<DrawScreen> {
     _selT
       ..clear()
       ..addAll(newT);
+    _selI
+      ..clear()
+      ..addAll(newI);
     _selDelta = Offset.zero;
     final b = _selBounds;
     if (b != null) _growToY(b.bottom);
@@ -529,7 +618,7 @@ class _DrawScreenState extends State<DrawScreen> {
 
   void _copySel() {
     if (!_hasSel) return;
-    _clip = _Clip(List.of(_selS), List.of(_selT));
+    _clip = _Clip(List.of(_selS), List.of(_selT), List.of(_selI));
     setState(() {});
   }
 
@@ -544,8 +633,13 @@ class _DrawScreenState extends State<DrawScreen> {
       for (final t in _b.texts)
         if (!_selT.contains(t)) t,
     ];
+    _b.images = [
+      for (final i in _b.images)
+        if (!_selI.contains(i)) i,
+    ];
     _selS.clear();
     _selT.clear();
+    _selI.clear();
     _changed();
   }
 
@@ -568,6 +662,10 @@ class _DrawScreenState extends State<DrawScreen> {
       final r = _textRect(t);
       box = box == null ? r : box.expandToInclude(r);
     }
+    for (final i in c.images) {
+      final r = Rect.fromLTWH(i.x, i.y, i.w, i.h);
+      box = box == null ? r : box.expandToInclude(r);
+    }
     if (box == null) return;
     final viewTop = _scroll.hasClients ? _scroll.offset / _scale : 0.0;
     final dx = 24 - box.left;
@@ -575,17 +673,57 @@ class _DrawScreenState extends State<DrawScreen> {
     _push();
     final ns = [for (final s in c.strokes) s.shifted(dx, dy)];
     final nt = [for (final t in c.texts) t.shifted(dx, dy)];
+    final ni = [for (final i in c.images) i.shifted(dx, dy)];
     _b.strokes = [..._b.strokes, ...ns];
     _b.texts = [..._b.texts, ...nt];
+    _b.images = [..._b.images, ...ni];
     _selS
       ..clear()
       ..addAll(ns);
     _selT
       ..clear()
       ..addAll(nt);
+    _selI
+      ..clear()
+      ..addAll(ni);
     final b = _selBounds;
     if (b != null) _growToY(b.bottom);
     _changed();
+  }
+
+  /// Galeriden resim seçip görünen sayfaya koyar; seçili bırakır, hemen
+  /// sürüklenip büyütülebilir. Üstüne yazı yazılabilir, çizilebilir.
+  Future<void> _addImage() async {
+    try {
+      final f = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 1000,
+        imageQuality: 70,
+      );
+      if (f == null || !mounted) return;
+      final id = await NotesStore.instance.putImage(await f.readAsBytes());
+      final img = await InkImageCache.instance.load(id);
+      if (img == null || !mounted) return;
+      final w = math.min(220.0, 360.0);
+      final h = w * img.height / img.width;
+      final viewTop = _scroll.hasClients ? _scroll.offset / _scale : 0.0;
+      final ni = InkImage((400 - w) / 2, viewTop + 70, w, h, id);
+      _push();
+      _b.images = [..._b.images, ni];
+      _tool = _Tool.select;
+      _selS.clear();
+      _selT.clear();
+      _selI
+        ..clear()
+        ..add(ni);
+      _growToY(ni.y + ni.h);
+      _changed();
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Resim eklenemedi.')));
+    }
   }
 
   // ---- Yazı ----
@@ -756,6 +894,8 @@ class _DrawScreenState extends State<DrawScreen> {
                                 pageH: _b.pageH,
                                 selStrokes: _selS,
                                 selTexts: _selT,
+                                selImages: _selI,
+                                images: _b.images,
                                 selDelta: _selDelta,
                                 selRect: selBounds,
                                 lasso: _lasso,
@@ -1000,12 +1140,24 @@ class _DrawScreenState extends State<DrawScreen> {
                       if (x != _Tool.select) {
                         _selS.clear();
                         _selT.clear();
+                        _selI.clear();
                       }
                       // Silgiyi seçince boyut/tür paneli açılır.
                       _settingsOpen = x == _Tool.eraser;
                     }),
                     selected: _tool == x,
                   ),
+                _railButton(
+                  Icons.add_photo_alternate_outlined,
+                  'Resim ekle',
+                  () {
+                    setState(() {
+                      _railOpen = false;
+                      _settingsOpen = false;
+                    });
+                    _addImage();
+                  },
+                ),
                 const Divider(height: 8),
                 // Renk ve kalınlık
                 InkWell(
