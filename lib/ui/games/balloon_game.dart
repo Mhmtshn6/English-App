@@ -232,7 +232,7 @@ class _BalloonGameState extends State<BalloonGame>
                   child: GestureDetector(
                     onTapDown: (d) => _tap(d.localPosition),
                     child: Transform.translate(
-                      offset: Offset(math.sin(_shake * 40) * 6 * _shake, 0),
+                      offset: Offset(math.sin(_shake * 40) * 9 * _shake * _shake, 0),
                       child: CustomPaint(
                         size: _size,
                         painter: _BalloonPainter(

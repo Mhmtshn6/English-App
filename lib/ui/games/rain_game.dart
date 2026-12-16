@@ -318,6 +318,20 @@ class _RainPainter extends CustomPainter {
     );
     // sıçrama
     for (final s in splashes) {
+      if (s.good) {
+        final k = Curves.easeOutBack.transform((1 - s.life).clamp(0.0, 1.0));
+        paintCentered(
+          canvas,
+          '+1',
+          s.p.translate(0, -30 - 36 * (1 - s.life)),
+          TextStyle(
+            color: const Color(0xFFFFD36A).withValues(alpha: s.life.clamp(0.0, 1.0)),
+            fontSize: 12 + 14 * k,
+            fontWeight: FontWeight.w900,
+          ),
+          maxWidth: 80,
+        );
+      }
       final r = (1 - s.life) * 34 + 6;
       canvas.drawCircle(
         s.p,

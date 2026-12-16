@@ -44,6 +44,7 @@ class _FlyGameState extends State<FlyGame> with SingleTickerProviderStateMixin {
   double _y = 250;
   double _vy = 0;
   double _t = 0;
+  double _pop = 0;
   bool _started = false;
   bool _over = false;
   int _score = 0;
@@ -104,6 +105,7 @@ class _FlyGameState extends State<FlyGame> with SingleTickerProviderStateMixin {
     final dt = frameDt(d, _last);
     _last = d;
     _t += dt;
+    _pop = math.max(0, _pop - dt * 1.6);
     final g = _gate;
     if (_started && !_over && g != null) {
       _vy += 1000 * dt;
@@ -133,6 +135,7 @@ class _FlyGameState extends State<FlyGame> with SingleTickerProviderStateMixin {
     final s = AppScope.read(context);
     if (chosen.id == _target!.id) {
       _score++;
+      _pop = 1;
       s.gameCorrect();
       Speech.say(chosen.en, online: s.settings.online);
     } else {
@@ -206,6 +209,22 @@ class _FlyGameState extends State<FlyGame> with SingleTickerProviderStateMixin {
                             ),
                           ),
                         ),
+                        if (_pop > 0)
+                          Positioned(
+                            left: birdX - 20,
+                            top: _y - 60 - 40 * (1 - _pop),
+                            child: Opacity(
+                              opacity: _pop.clamp(0.0, 1.0),
+                              child: Text(
+                                '+1',
+                                style: TextStyle(
+                                  color: const Color(0xFFFFE08A),
+                                  fontSize: 14 + 14 * Curves.easeOutBack.transform(1 - _pop),
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                            ),
+                          ),
                         if (!_started && !_over)
                           Positioned(
                             left: 0,
