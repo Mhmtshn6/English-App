@@ -12,6 +12,7 @@ import 'speak_screen.dart';
 import '../logic/companion.dart';
 import 'ios_widget_guide.dart';
 import 'today_path.dart';
+import 'daily_word_card.dart';
 import 'packs_screen.dart';
 import 'quick_screen.dart';
 import 'study_screen.dart';
@@ -201,6 +202,8 @@ class HomeScreen extends StatelessWidget {
                     // ---- Bugünün yolu (şehir, görev) ve kelime kartları ----
                     // Günlük görev bitince kelime kartları üste çıkar.
                     if (s.todayTask.complete) ...[
+                      const DailyWordCard(),
+                      const SizedBox(height: 8),
                       const IdiomCard(),
                       const SizedBox(height: 8),
                       const HomeCard(),
@@ -212,6 +215,8 @@ class HomeScreen extends StatelessWidget {
                     ),
                     if (!s.todayTask.complete) ...[
                       const SizedBox(height: 12),
+                      const DailyWordCard(),
+                      const SizedBox(height: 8),
                       const IdiomCard(),
                       const SizedBox(height: 8),
                       const HomeCard(),
