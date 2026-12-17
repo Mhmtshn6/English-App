@@ -64,8 +64,8 @@ final grammarTopics = <GrammarTopic>[
     'plural',
     'Başlangıç',
     'Çoğul isimler',
-    'Çoğu isme -s eklenir. s, x, ch, sh ile bitenlere -es gelir. Ünsüz + y ile bitenlerde y düşer, -ies olur. Bazıları düzensizdir: man → men, child → children, foot → feet.',
-    ['book → books', 'box → boxes, city → cities', 'child → children, man → men'],
+    'Çoğu isme -s eklenir. s, x, z, ch, sh ile bitenlere -es gelir. Ünsüz + y ile bitenlerde y düşer, -ies olur (baby → babies), ama sesli + y sadece -s alır (boy → boys). Bazıları düzensizdir: man → men, child → children, foot → feet. Sheep ve fish gibi bazıları aynı kalır.',
+    ['book → books', 'box → boxes, city → cities, boy → boys', 'child → children, man → men, sheep → sheep'],
     [
       _q('One book, two ___.', ['books', 'bookes', 'bookies']),
       _q('One box, three ___.', ['boxes', 'boxs', 'boxies']),
@@ -98,7 +98,7 @@ final grammarTopics = <GrammarTopic>[
     'possessive',
     'Başlangıç',
     'my / your / his / her',
-    'Sahiplik bildirir ve isimden önce gelir: my (benim), your (senin), his (onun, erkek), her (onun, kadın), its (onun, şey), our (bizim), their (onların).',
+    'Sahiplik bildirir ve isimden önce gelir: my (benim), your (senin), his (onun, erkek), her (onun, kadın), its (onun, şey), our (bizim), their (onların). Dikkat: its sahiplik bildirir (kesme işareti yok), it's ise "it is" demektir.',
     ['This is Ali. His car is new.', 'Mary has a cat. Her cat is white.', 'We love our teacher.'],
     [
       _q('This is Ali. ___ car is new.', ['His', 'Her', 'My']),
@@ -166,8 +166,8 @@ final grammarTopics = <GrammarTopic>[
     'present_simple',
     'A1',
     'Geniş zaman (present simple)',
-    'Alışkanlık ve genel doğruları anlatır. I, you, we, they ile fiil yalın kalır. he, she, it ile fiile -s / -es gelir: she drinks, he goes.',
-    ['She drinks tea every morning.', 'They play football on Sundays.', 'He goes to school by bus.'],
+    'Alışkanlık ve genel doğruları anlatır. I, you, we, they ile fiil yalın kalır. he, she, it ile fiile -s gelir: she drinks. -ch, -sh, -ss, -x, -o ile bitenlere -es gelir (watches, goes). Ünsüz + y ile bitenlerde y düşer, -ies olur (study → studies). Have özel: he has.',
+    ['She drinks tea every morning.', 'They play football on Sundays.', 'He goes to school by bus.', 'She studies English.'],
     [
       _q('She ___ tea every morning.', ['drinks', 'drink', 'drinking']),
       _q('They ___ football on Sundays.', ['play', 'plays', 'playing']),
