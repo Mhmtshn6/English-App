@@ -17,6 +17,7 @@ import 'games/rain_game.dart';
 import 'games/run_game.dart';
 import 'games/scramble_game.dart';
 import 'games/quiz_games.dart';
+import 'grammar_screen.dart';
 import 'games/sentence_game.dart';
 import 'games/tower_game.dart';
 
@@ -157,6 +158,19 @@ class GamesScreen extends StatelessWidget {
           make: (s) => meaningQuiz(s, 80),
         ),
         (s) => rec('speed', (v) => '$v kelime'),
+      ),
+      _GameInfo(
+        'grammar_daily',
+        Icons.spellcheck_rounded,
+        'Günlük dilbilgisi',
+        'Her gün 5 yeni dilbilgisi sorusu.',
+        () => QuizGame(
+          gameKey: 'grammar_daily',
+          title: 'Günlük dilbilgisi',
+          hint: 'Doğru seçeneği bul.',
+          make: dailyGrammar,
+        ),
+        (s) => rec('grammar_daily', (v) => '$v / 5'),
       ),
       _GameInfo(
         'duel',

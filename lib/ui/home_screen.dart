@@ -13,6 +13,7 @@ import '../logic/companion.dart';
 import 'ios_widget_guide.dart';
 import 'today_path.dart';
 import 'daily_word_card.dart';
+import 'grammar_screen.dart';
 import 'packs_screen.dart';
 import 'quick_screen.dart';
 import 'study_screen.dart';
@@ -255,6 +256,8 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ],
 
+                    const SizedBox(height: 8),
+                    const GrammarCard(),
                     // ---- Diğer çalışma yolları (tek satır) ----
                     const SizedBox(height: 8),
                     Card(
