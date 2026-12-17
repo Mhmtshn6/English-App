@@ -98,7 +98,7 @@ final grammarTopics = <GrammarTopic>[
     'possessive',
     'Başlangıç',
     'my / your / his / her',
-    'Sahiplik bildirir ve isimden önce gelir: my (benim), your (senin), his (onun, erkek), her (onun, kadın), its (onun, şey), our (bizim), their (onların). Dikkat: its sahiplik bildirir (kesme işareti yok), it's ise "it is" demektir.',
+    'Sahiplik bildirir ve isimden önce gelir: my (benim), your (senin), his (onun, erkek), her (onun, kadın), its (onun, şey), our (bizim), their (onların). Dikkat: its sahiplik bildirir (kesme işareti yok), it\'s ise "it is" demektir.',
     ['This is Ali. His car is new.', 'Mary has a cat. Her cat is white.', 'We love our teacher.'],
     [
       _q('This is Ali. ___ car is new.', ['His', 'Her', 'My']),
