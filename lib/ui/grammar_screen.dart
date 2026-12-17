@@ -40,6 +40,17 @@ class GrammarScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Text(
+              'Anlatımlar ve sorular Bi Bak için hazırlandı. Kurallar, '
+              'Cambridge Dictionary ve British Council LearnEnglish '
+              'dilbilgisi sayfalarına bakılarak kontrol edildi.',
+              style: t.textTheme.bodySmall?.copyWith(
+                color: t.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
           Card(
             color: t.colorScheme.primaryContainer,
             child: ListTile(
