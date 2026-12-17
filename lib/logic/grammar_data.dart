@@ -138,7 +138,7 @@ final grammarTopics = <GrammarTopic>[
       _q('Birds ___ fly.', ['can', 'cans', 'can to']),
       _q('She can ___ English.', ['speak', 'speaks', 'speaking']),
       _q('He ___ swim.', ['can', 'cans', 'is can']),
-      _q('I ___ not hear you.', ['can', 'cans', 'am can']),
+      _q("I can't ___ you.", ['hear', 'hears', 'hearing']),
       _q('___ you help me?', ['Can', 'Do', 'Are']),
       _q('Fish can\'t ___ on land.', ['walk', 'walks', 'walking']),
       _q('My brother can ___ the piano.', ['play', 'plays', 'playing']),
@@ -227,7 +227,7 @@ final grammarTopics = <GrammarTopic>[
       _q('___ are you late? The bus was slow.', ['Why', 'Who', 'Where']),
       _q('___ old are you?', ['How', 'What', 'Who']),
       _q('___ much is this bag?', ['How', 'What', 'When']),
-      _q('___ is the weather today? Sunny.', ['How', 'Who', 'Where']),
+      _q('___ is the weather like today? Sunny.', ['What', 'Who', 'Where']),
     ],
   ),
 ];
