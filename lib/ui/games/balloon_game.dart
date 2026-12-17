@@ -58,6 +58,7 @@ class _BalloonGameState extends State<BalloonGame>
   final List<_Spark> _sparks = [];
   double _spawn = 0;
   double _t = 0;
+  double _slow = 0;
   int _score = 0;
   int _lives = 3;
   bool _over = false;
@@ -94,6 +95,7 @@ class _BalloonGameState extends State<BalloonGame>
     _score = 0;
     _lives = 3;
     _over = false;
+    _slow = 0;
     _spawn = 0;
     _newTarget();
     setState(() {});
@@ -104,8 +106,12 @@ class _BalloonGameState extends State<BalloonGame>
   }
 
   void _tick(Duration d) {
-    final dt = frameDt(d, _last);
+    var dt = frameDt(d, _last);
     _last = d;
+    if (_slow > 0) {
+      _slow -= dt;
+      dt *= .5;
+    }
     _t += dt;
     if (_over) {
       setState(() {});
@@ -222,7 +228,21 @@ class _BalloonGameState extends State<BalloonGame>
             prompt: target == null ? '' : '"${target.tr}" hangisi?',
             lives: _lives,
           ),
-          const SizedBox(height: 10),
+          Align(
+            alignment: Alignment.centerRight,
+            child: JokerButton(
+              kind: 'slow',
+              icon: Icons.slow_motion_video_rounded,
+              label: 'Yavaşlat',
+              enabled: _slow <= 0 && !_over,
+              onUse: () async {
+                if (await AppScope.read(context).useJoker('slow')) {
+                  setState(() => _slow = 8);
+                }
+              },
+            ),
+          ),
+          const SizedBox(height: 6),
           Expanded(
             child: LayoutBuilder(
               builder: (_, box) {

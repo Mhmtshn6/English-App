@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app_state.dart';
 import '../../logic/companion.dart';
 import '../common.dart';
 import '../ghost.dart';
@@ -330,4 +331,93 @@ double textWidth(String text, TextStyle style) {
     maxLines: 1,
   )..layout();
   return tp.width;
+}
+
+/// Joker düğmesi: kalan hakkı rozet olarak gösterir. Hak bitince bilgi verir
+/// (ileride burada ödüllü reklam teklif edilecek).
+class JokerButton extends StatelessWidget {
+  final String kind;
+  final IconData icon;
+  final String label;
+  final bool enabled;
+  final VoidCallback onUse;
+  const JokerButton({
+    super.key,
+    required this.kind,
+    required this.icon,
+    required this.label,
+    required this.onUse,
+    this.enabled = true,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final left = s.jokerLeft(kind);
+    final t = Theme.of(context);
+    return Opacity(
+      opacity: enabled ? 1 : .45,
+      child: Material(
+        color: t.colorScheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(16),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: !enabled
+              ? null
+              : () async {
+                  if (left <= 0) {
+                    final ok = await s.grantJokerByAd(kind);
+                    if (ok) return onUse();
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Bugünkü hakkın bitti, yarın yenilenir. (Reklamla ek hak yakında)',
+                          ),
+                        ),
+                      );
+                    return;
+                  }
+                  onUse();
+                },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 18, color: t.colorScheme.onSecondaryContainer),
+                const SizedBox(width: 6),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 13,
+                    color: t.colorScheme.onSecondaryContainer,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
+                  decoration: BoxDecoration(
+                    color: left > 0 ? t.colorScheme.primary : t.colorScheme.outline,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    left > 0 ? '$left' : '▶',
+                    style: TextStyle(
+                      color: t.colorScheme.onPrimary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

@@ -45,6 +45,7 @@ class _FlyGameState extends State<FlyGame> with SingleTickerProviderStateMixin {
   double _vy = 0;
   double _t = 0;
   double _pop = 0;
+  bool _shield = false;
   bool _started = false;
   bool _over = false;
   int _score = 0;
@@ -80,6 +81,7 @@ class _FlyGameState extends State<FlyGame> with SingleTickerProviderStateMixin {
     _bag = WordBag(_pool);
     _score = 0;
     _over = false;
+    _shield = false;
     _started = false;
     _vy = 0;
     _y = _size.height / 2;
@@ -146,8 +148,16 @@ class _FlyGameState extends State<FlyGame> with SingleTickerProviderStateMixin {
 
   Future<void> _die() async {
     if (_over) return;
-    _over = true;
     HapticFeedback.heavyImpact();
+    if (_shield) {
+      _shield = false;
+      _vy = 0;
+      _y = _size.height / 2;
+      final g = _gate;
+      if (g != null) g.x = math.max(g.x, birdX + r + 30);
+      return;
+    }
+    _over = true;
     final s = AppScope.read(context);
     final rec = await s.gameFinished('fly', _score);
     if (!mounted) return;
@@ -172,7 +182,21 @@ class _FlyGameState extends State<FlyGame> with SingleTickerProviderStateMixin {
             prompt: target == null ? '' : '"${target.tr}" hangisi?',
             lives: _over ? 0 : 3,
           ),
-          const SizedBox(height: 10),
+          Align(
+            alignment: Alignment.centerRight,
+            child: JokerButton(
+              kind: 'shield',
+              icon: Icons.shield_rounded,
+              label: 'Kalkan',
+              enabled: !_shield && !_over,
+              onUse: () async {
+                if (await AppScope.read(context).useJoker('shield')) {
+                  setState(() => _shield = true);
+                }
+              },
+            ),
+          ),
+          const SizedBox(height: 6),
           Expanded(
             child: LayoutBuilder(
               builder: (_, box) {
@@ -202,10 +226,22 @@ class _FlyGameState extends State<FlyGame> with SingleTickerProviderStateMixin {
                           top: _y - 40,
                           child: Transform.rotate(
                             angle: (_vy / 1000).clamp(-0.3, 0.4),
-                            child: Ghost.of(
+                            child: Container(
+                              decoration: _shield
+                                  ? BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: const Color(0xFF7FD6FF),
+                                        width: 3,
+                                      ),
+                                      color: const Color(0x337FD6FF),
+                                    )
+                                  : null,
+                              child: Ghost.of(
                               context,
                               size: 60,
                               mood: _over ? GhostMood.sad : GhostMood.happy,
+                            ),
                             ),
                           ),
                         ),

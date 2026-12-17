@@ -24,6 +24,7 @@ class AppSettings {
   int gamesPlayed; // oynanan oyun sayısı
   String dailyWord; // 'gün|kelimeId|durum|deneme' (Günün kelimesi)
   String likeLastDay;
+  String jokers; // 'gün|tr:1,letter:1' (kalan joker hakları)
   bool tts;
   ThemeMode themeMode;
   // Renk teması (AppPalette.id)
@@ -123,6 +124,7 @@ class AppSettings {
     this.gamesPlayed = 0,
     this.dailyWord = '',
     this.likeLastDay = '',
+    this.jokers = '',
     this.tts = true,
     this.themeMode = ThemeMode.system,
     this.palette = 'lacivert',
@@ -163,6 +165,7 @@ class AppSettings {
     gamesPlayed: (j['gamesPlayed'] ?? 0) as int,
     dailyWord: (j['dailyWord'] ?? '') as String,
     likeLastDay: (j['likeLastDay'] ?? '') as String,
+    jokers: (j['jokers'] ?? '') as String,
     tts: (j['tts'] ?? true) as bool,
     themeMode: ThemeMode.values[(j['theme'] ?? 0) as int],
     palette: (j['palette'] ?? 'lacivert') as String,
@@ -197,6 +200,7 @@ class AppSettings {
     'gamesPlayed': gamesPlayed,
     'dailyWord': dailyWord,
     'likeLastDay': likeLastDay,
+    'jokers': jokers,
     'tts': tts,
     'theme': themeMode.index,
     'palette': palette,

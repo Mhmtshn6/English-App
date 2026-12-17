@@ -1001,6 +1001,37 @@ class AppState extends ChangeNotifier {
     return isBest;
   }
 
+  // ---- Joker hakları (günlük; ileride reklamla ek hak verilecek) ----
+  static const jokerFree = {'tr': 1, 'letter': 1, 'half': 2, 'slow': 2, 'shield': 1};
+
+  Map<String, int> _jokerMap() {
+    final p = settings.jokers.split('|');
+    if (p.length < 2 || p.first != dayKey(now)) return Map.of(jokerFree);
+    final m = Map.of(jokerFree);
+    for (final e in p[1].split(',')) {
+      final kv = e.split(':');
+      if (kv.length == 2) m[kv[0]] = int.tryParse(kv[1]) ?? 0;
+    }
+    return m;
+  }
+
+  int jokerLeft(String k) => _jokerMap()[k] ?? 0;
+
+  /// Hak varsa bir tane harcar.
+  Future<bool> useJoker(String k) async {
+    final m = _jokerMap();
+    if ((m[k] ?? 0) <= 0) return false;
+    m[k] = m[k]! - 1;
+    await updateSettings(
+      (x) => x.jokers =
+          '${dayKey(now)}|${m.entries.map((e) => '${e.key}:${e.value}').join(',')}',
+    );
+    return true;
+  }
+
+  /// İleride ödüllü reklam izleyince ek hak verecek (şimdilik kapalı).
+  Future<bool> grantJokerByAd(String k) async => false;
+
   /// Oyunda doğru bilinen kelime: günlük hedefe sayılır.
   void gameCorrect() => quickAnswer(true);
 

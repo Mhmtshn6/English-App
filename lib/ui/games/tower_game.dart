@@ -43,6 +43,7 @@ class _TowerGameState extends State<TowerGame>
   int _mistakes = 0;
   String? _picked;
   bool _locked = false;
+  final Set<String> _gone = {};
   int? _falling; // devrilen bloğun rengi indeksi
   double _fallT = 0;
   final _sw = Stopwatch();
@@ -104,6 +105,7 @@ class _TowerGameState extends State<TowerGame>
     _opts = [_cur!, ...GameWords.distractors(s, _cur!, 3)]..shuffle();
     _picked = null;
     _locked = false;
+    _gone.clear();
     setState(() {});
   }
 
@@ -261,6 +263,20 @@ class _TowerGameState extends State<TowerGame>
           ),
           const SizedBox(height: 10),
           if (cur != null) ...[
+            Align(
+              alignment: Alignment.centerRight,
+              child: JokerButton(
+                kind: 'half',
+                icon: Icons.filter_2_rounded,
+                label: '2 şık sil',
+                enabled: _picked == null && _gone.isEmpty,
+                onUse: () async {
+                  if (!await AppScope.read(context).useJoker('half')) return;
+                  final wrong = _opts.where((o) => o.id != cur.id).toList()..shuffle();
+                  setState(() => _gone.addAll(wrong.take(2).map((o) => o.id)));
+                },
+              ),
+            ),
             Text(
               cur.tr,
               style: t.textTheme.headlineMedium?.copyWith(
@@ -279,14 +295,16 @@ class _TowerGameState extends State<TowerGame>
                 children: [
                   for (final o in _opts)
                     OptionTile(
-                      text: o.en,
+                      text: _gone.contains(o.id) ? '—' : o.en,
                       english: true,
                       color: _picked == null
                           ? null
                           : (o.id == cur.id
                                 ? c.green
                                 : (o.id == _picked ? c.bole : null)),
-                      onTap: _picked == null ? () => _answer(o) : null,
+                      onTap: _picked == null && !_gone.contains(o.id)
+                          ? () => _answer(o)
+                          : null,
                     ),
                 ],
               ),

@@ -31,6 +31,8 @@ class _DailyWordGameState extends State<DailyWordGame> {
   final Map<String, _L> _keys = {};
   bool _over = false;
   bool _won = false;
+  bool _trHint = false;
+  final Set<int> _letterHints = {};
   bool _init = false;
 
   @override
@@ -50,6 +52,8 @@ class _DailyWordGameState extends State<DailyWordGame> {
     _keys.clear();
     _over = false;
     _won = false;
+    _trHint = false;
+    _letterHints.clear();
     if (practice) {
       final c = GameWords.dailyCandidates(s);
       _target = c.isEmpty ? null : c[math.Random().nextInt(c.length)];
@@ -62,6 +66,26 @@ class _DailyWordGameState extends State<DailyWordGame> {
       }
     }
     setState(() {});
+  }
+
+  Future<void> _useTr() async {
+    if (_trHint) return;
+    if (await AppScope.read(context).useJoker('tr')) setState(() => _trHint = true);
+  }
+
+  Future<void> _useLetter() async {
+    final t = _target;
+    if (t == null || _over) return;
+    final known = <int>{..._letterHints};
+    for (final g in _guesses) {
+      for (var i = 0; i < cols; i++) {
+        if (g[i] == t.en[i]) known.add(i);
+      }
+    }
+    final free = [for (var i = 0; i < cols; i++) if (!known.contains(i)) i];
+    if (free.isEmpty) return;
+    if (!await AppScope.read(context).useJoker('letter')) return;
+    setState(() => _letterHints.add(free[math.Random().nextInt(free.length)]));
   }
 
   String _today(AppState s) => s.settings.dailyWord.split('|').first;
@@ -257,13 +281,53 @@ class _DailyWordGameState extends State<DailyWordGame> {
                 ? (_won
                       ? 'Bildin! ${target.en} = ${target.tr}'
                       : 'Kelime: ${target.en} = ${target.tr}')
-                : '5 harfli İngilizce kelime. İpucu: anlamı "${target.tr}"',
+                : (_trHint
+                      ? '5 harfli İngilizce kelime. Anlamı: "${target.tr}"'
+                      : '5 harfli İngilizce kelime. Jokerle ipucu al.'),
             textAlign: TextAlign.center,
             style: t.textTheme.bodyMedium?.copyWith(
               color: _over ? null : t.colorScheme.onSurfaceVariant,
               fontWeight: _over ? FontWeight.w800 : null,
             ),
           ),
+          if (!_over) ...[
+            const SizedBox(height: 10),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                JokerButton(
+                  kind: 'tr',
+                  icon: Icons.translate_rounded,
+                  label: 'Türkçe ipucu',
+                  enabled: !_trHint,
+                  onUse: _useTr,
+                ),
+                JokerButton(
+                  kind: 'letter',
+                  icon: Icons.abc_rounded,
+                  label: '1 harf aç',
+                  onUse: _useLetter,
+                ),
+              ],
+            ),
+            if (_letterHints.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  [
+                    for (final i in (_letterHints.toList()..sort()))
+                      '${i + 1}. harf: ${target.en[i].toUpperCase()}',
+                  ].join('  ·  '),
+                  textAlign: TextAlign.center,
+                  style: t.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: t.colorScheme.primary,
+                  ),
+                ),
+              ),
+          ],
           const SizedBox(height: 12),
           Center(
             child: SizedBox(
