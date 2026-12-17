@@ -167,6 +167,12 @@ class _FlyGameState extends State<FlyGame> with SingleTickerProviderStateMixin {
       line: rec ? null : 'Rekorun: ${s.gameBest('fly')}',
       record: rec,
       onAgain: _start,
+      onRevive: () {
+        _over = false;
+        _vy = 0;
+        _y = _size.height / 2;
+        _newGate(_size.width + 120);
+      },
     );
   }
 

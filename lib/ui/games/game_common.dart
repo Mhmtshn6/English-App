@@ -109,7 +109,9 @@ Future<void> showGameEnd(
   String? line,
   bool record = false,
   required VoidCallback onAgain,
+  VoidCallback? onRevive,
 }) async {
+  final st = AppScope.read(context);
   await showDialog<void>(
     context: context,
     barrierDismissible: false,
@@ -126,6 +128,16 @@ Future<void> showGameEnd(
       ),
       actionsAlignment: MainAxisAlignment.center,
       actions: [
+        if (onRevive != null && st.jokerLeft('revive') > 0)
+          FilledButton.tonalIcon(
+            onPressed: () async {
+              if (!await st.useJoker('revive')) return;
+              if (c.mounted) Navigator.pop(c);
+              onRevive();
+            },
+            icon: const Icon(Icons.favorite_rounded, size: 18),
+            label: Text('Devam et (${st.jokerLeft('revive')})'),
+          ),
         TextButton(
           onPressed: () {
             Navigator.pop(c);

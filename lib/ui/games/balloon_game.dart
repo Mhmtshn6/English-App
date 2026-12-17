@@ -212,6 +212,12 @@ class _BalloonGameState extends State<BalloonGame>
       line: rec ? null : 'Rekorun: ${s.gameBest('balloon')}',
       record: rec,
       onAgain: _start,
+      onRevive: () {
+        _over = false;
+        _lives = 1;
+        _bs.clear();
+        _spawn = 0;
+      },
     );
   }
 

@@ -16,6 +16,8 @@ import 'games/memory_game.dart';
 import 'games/rain_game.dart';
 import 'games/run_game.dart';
 import 'games/scramble_game.dart';
+import 'games/quiz_games.dart';
+import 'games/sentence_game.dart';
 import 'games/tower_game.dart';
 
 class _GameInfo {
@@ -94,6 +96,81 @@ class GamesScreen extends StatelessWidget {
         'İngilizce ipucundan şehri bil.',
         () => const CityRiddleGame(),
         (s) => rec('city', (v) => '$v / 8'),
+      ),
+      _GameInfo(
+        'sentence',
+        Icons.short_text_rounded,
+        'Cümle kur',
+        'Karışık kelimelerden cümleyi sırala.',
+        () => const SentenceGame(),
+        (s) => rec('sentence', (v) => '$v / 6'),
+      ),
+      _GameInfo(
+        'fill',
+        Icons.edit_note_rounded,
+        'Boşluk doldur',
+        'Cümledeki eksik kelimeyi seç.',
+        () => QuizGame(
+          gameKey: 'fill',
+          title: 'Boşluk doldur',
+          hint: 'Eksik kelimeyi seç.',
+          make: fillQuiz,
+        ),
+        (s) => rec('fill', (v) => '$v / 10'),
+      ),
+      _GameInfo(
+        'opposite',
+        Icons.swap_horiz_rounded,
+        'Zıtını bul',
+        'Kelimenin zıt anlamlısını seç.',
+        () => QuizGame(
+          gameKey: 'opposite',
+          title: 'Zıtını bul',
+          hint: 'Zıt anlamlısı hangisi?',
+          make: oppositeQuiz,
+        ),
+        (s) => rec('opposite', (v) => '$v / 10'),
+      ),
+      _GameInfo(
+        'emoji',
+        Icons.emoji_emotions_outlined,
+        'Resimli tahmin',
+        'Resme bak, İngilizcesini bul.',
+        () => QuizGame(
+          gameKey: 'emoji',
+          title: 'Resimli tahmin',
+          hint: 'Resmin İngilizcesi ne?',
+          make: emojiQuiz,
+        ),
+        (s) => rec('emoji', (v) => '$v / 10'),
+      ),
+      _GameInfo(
+        'speed',
+        Icons.timer_outlined,
+        'Hız turu',
+        '60 saniyede kaç kelime bilirsin?',
+        () => QuizGame(
+          gameKey: 'speed',
+          title: 'Hız turu',
+          hint: 'Hızlı ol!',
+          mode: QuizMode.speed,
+          make: (s) => meaningQuiz(s, 80),
+        ),
+        (s) => rec('speed', (v) => '$v kelime'),
+      ),
+      _GameInfo(
+        'duel',
+        Icons.people_alt_rounded,
+        'Düello',
+        'Telefonu arkadaşınla paylaş, sırayla cevaplayın.',
+        () => QuizGame(
+          gameKey: 'duel',
+          title: 'Düello',
+          hint: 'Sıra sende!',
+          mode: QuizMode.duel,
+          make: (s) => meaningQuiz(s, 10),
+        ),
+        (s) => '2 kişilik',
       ),
     ];
     final arcade = <_GameInfo>[

@@ -168,6 +168,12 @@ class _RainGameState extends State<RainGame>
           line: rec ? null : 'Rekorun: ${s.gameBest('rain')}',
           record: rec,
           onAgain: _start,
+          onRevive: () {
+            _over = false;
+            _lives = 1;
+            _drops.clear();
+            _spawn = 0;
+          },
         );
       }
     }

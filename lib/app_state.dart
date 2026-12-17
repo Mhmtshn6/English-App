@@ -1002,7 +1002,7 @@ class AppState extends ChangeNotifier {
   }
 
   // ---- Joker hakları (günlük; ileride reklamla ek hak verilecek) ----
-  static const jokerFree = {'tr': 1, 'letter': 1, 'half': 2, 'slow': 2, 'shield': 1};
+  static const jokerFree = {'tr': 1, 'letter': 1, 'half': 2, 'slow': 2, 'shield': 1, 'revive': 1};
 
   Map<String, int> _jokerMap() {
     final p = settings.jokers.split('|');

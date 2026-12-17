@@ -38,6 +38,7 @@ class _RunGameState extends State<RunGame> with SingleTickerProviderStateMixin {
   int _lane = 1;
   double _speed = 0.32;
   double _t = 0;
+  double _slow = 0;
   double _feedback = 0; // >0 doğru, <0 yanlış
   int _score = 0;
   int _lives = 3;
@@ -75,6 +76,7 @@ class _RunGameState extends State<RunGame> with SingleTickerProviderStateMixin {
     _score = 0;
     _lives = 3;
     _over = false;
+    _slow = 0;
     _speed = 0.32;
     _lane = 1;
     _newGate();
@@ -90,8 +92,12 @@ class _RunGameState extends State<RunGame> with SingleTickerProviderStateMixin {
   }
 
   void _tick(Duration d) {
-    final dt = frameDt(d, _last);
+    var dt = frameDt(d, _last);
     _last = d;
+    if (_slow > 0) {
+      _slow -= dt;
+      dt *= .5;
+    }
     _t += dt * (_over ? 0.2 : 1);
     _feedback *= math.pow(0.02, dt).toDouble();
     _pop = math.max(0, _pop - dt * 1.4);
@@ -136,6 +142,11 @@ class _RunGameState extends State<RunGame> with SingleTickerProviderStateMixin {
           line: rec ? null : 'Rekorun: ${s.gameBest('run')}',
           record: rec,
           onAgain: _start,
+          onRevive: () {
+            _over = false;
+            _lives = 1;
+            _newGate();
+          },
         );
       }
     }
@@ -158,7 +169,21 @@ class _RunGameState extends State<RunGame> with SingleTickerProviderStateMixin {
             prompt: target == null ? '' : '"${target.tr}" hangisi?',
             lives: _lives,
           ),
-          const SizedBox(height: 10),
+          Align(
+            alignment: Alignment.centerRight,
+            child: JokerButton(
+              kind: 'slow',
+              icon: Icons.slow_motion_video_rounded,
+              label: 'Yavaşlat',
+              enabled: _slow <= 0 && !_over,
+              onUse: () async {
+                if (await AppScope.read(context).useJoker('slow')) {
+                  setState(() => _slow = 8);
+                }
+              },
+            ),
+          ),
+          const SizedBox(height: 6),
           Expanded(
             child: LayoutBuilder(
               builder: (_, box) {
