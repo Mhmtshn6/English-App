@@ -46,9 +46,14 @@ class IslandScreen extends StatelessWidget {
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
-                    const Positioned(
+                    Positioned(
                       bottom: 0,
-                      child: IslandArt(width: 230, glow: true),
+                      child: IslandArt(
+                        width: 230,
+                        glow: true,
+                        variant: index,
+                        finale: isl.finale,
+                      ),
                     ),
                     Positioned(
                       bottom: 62,

@@ -30,6 +30,10 @@ class _WorldScreenState extends State<WorldScreen>
     vsync: this,
     duration: const Duration(milliseconds: 1800),
   )..repeat(reverse: true);
+  late final AnimationController _sky = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 90),
+  )..repeat();
   int _at = 0;
   bool _init = false;
 
@@ -48,6 +52,7 @@ class _WorldScreenState extends State<WorldScreen>
   @override
   void dispose() {
     _bob.dispose();
+    _sky.dispose();
     _scroll.dispose();
     super.dispose();
   }
@@ -152,12 +157,20 @@ class _WorldScreenState extends State<WorldScreen>
               ),
               child: Stack(
                 children: [
-                  Positioned.fill(child: CustomPaint(painter: SkyPainter())),
+                  Positioned.fill(
+                    child: RepaintBoundary(
+                      child: AnimatedBuilder(
+                        animation: _sky,
+                        builder: (_, _) =>
+                            CustomPaint(painter: SkyPainter(_sky.value)),
+                      ),
+                    ),
+                  ),
                   Positioned.fill(
                     child: CustomPaint(
                       painter: _PathPainter([
                         for (var i = 0; i < w.islands.length; i++) center(i),
-                      ]),
+                      ], _at),
                     ),
                   ),
                   for (var i = 0; i < w.islands.length; i++)
@@ -167,6 +180,7 @@ class _WorldScreenState extends State<WorldScreen>
                       width: 150,
                       child: _IslandNode(
                         index: i,
+                        variant: i,
                         island: w.islands[i],
                         icon: _icon(w.islands[i]),
                         done: done[i],
@@ -204,6 +218,7 @@ class _WorldScreenState extends State<WorldScreen>
 
 class _IslandNode extends StatelessWidget {
   final int index;
+  final int variant;
   final GrammarIsland island;
   final IconData icon;
   final bool done;
@@ -213,6 +228,7 @@ class _IslandNode extends StatelessWidget {
   final VoidCallback onTap;
   const _IslandNode({
     required this.index,
+    required this.variant,
     required this.island,
     required this.icon,
     required this.done,
@@ -236,13 +252,18 @@ class _IslandNode extends StatelessWidget {
           children: [
             SizedBox(
               width: 130,
-              height: 100,
+              height: 115,
               child: Stack(
                 children: [
-                  IslandArt(done: done, glow: isNext),
+                  IslandArt(
+                    done: done,
+                    glow: isNext,
+                    variant: variant,
+                    finale: island.finale,
+                  ),
                   Positioned(
-                    left: 76,
-                    top: 34,
+                    left: 50,
+                    top: 68,
                     child: Container(
                       width: 30,
                       height: 30,
@@ -330,31 +351,42 @@ class _IslandNode extends StatelessWidget {
 /// Adalar arasındaki noktalı rota.
 class _PathPainter extends CustomPainter {
   final List<Offset> pts;
-  _PathPainter(this.pts);
+  final int at;
+  _PathPainter(this.pts, this.at);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final path = Path()..moveTo(pts.first.dx, pts.first.dy);
+    // Her ada çifti arası ayrı bir parça: gidilen yol altın, kalanı beyaz.
     for (var i = 1; i < pts.length; i++) {
       final a = pts[i - 1], b = pts[i];
       final mid = Offset((a.dx + b.dx) / 2, (a.dy + b.dy) / 2);
-      path.quadraticBezierTo(a.dx, mid.dy, mid.dx, mid.dy);
-      path.quadraticBezierTo(b.dx, mid.dy, b.dx, b.dy);
-    }
-    final paint = Paint()
-      ..color = Colors.white.withValues(alpha: .55)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3
-      ..strokeCap = StrokeCap.round;
-    for (final PathMetric m in path.computeMetrics()) {
-      var d = 0.0;
-      while (d < m.length) {
-        canvas.drawPath(m.extractPath(d, d + 7), paint);
-        d += 17;
+      final path = Path()
+        ..moveTo(a.dx, a.dy)
+        ..quadraticBezierTo(a.dx, mid.dy, mid.dx, mid.dy)
+        ..quadraticBezierTo(b.dx, mid.dy, b.dx, b.dy);
+      final walked = i <= at;
+      final color = walked ? const Color(0xFFFFD54F) : Colors.white;
+      final halo = Paint()
+        ..color = color.withValues(alpha: walked ? .22 : .10)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 9
+        ..strokeCap = StrokeCap.round;
+      final dash = Paint()
+        ..color = color.withValues(alpha: walked ? .95 : .55)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round;
+      canvas.drawPath(path, halo);
+      for (final PathMetric m in path.computeMetrics()) {
+        var d = 0.0;
+        while (d < m.length) {
+          canvas.drawPath(m.extractPath(d, d + 7), dash);
+          d += 17;
+        }
       }
     }
   }
 
   @override
-  bool shouldRepaint(_PathPainter old) => old.pts != pts;
+  bool shouldRepaint(_PathPainter old) => old.pts != pts || old.at != at;
 }
