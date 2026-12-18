@@ -523,7 +523,7 @@ final grammarTopics = <GrammarTopic>[
     'ing_to',
     'A2',
     'Fiil + -ing / to',
-    'Bazı fiillerden sonra gelen fiil -ing alır: enjoy, finish, stop, be good at (I enjoy swimming). Bazılarından sonra to + fiil gelir: want, need, hope, decide, would like (She wants to be a doctor). like, love, hate her ikisini de alır. can, must, should gibi yardımcı fiillerden sonra ise to olmadan yalın fiil gelir: She can run.',
+    'Bazı fiillerden sonra gelen fiil -ing alır: enjoy, finish, mind, be good at (I enjoy swimming). Bazılarından sonra to + fiil gelir: want, need, hope, decide, would like (She wants to be a doctor). like, love, hate her ikisini de alır. can, must, should gibi yardımcı fiillerden sonra ise to olmadan yalın fiil gelir: She can run.',
     ['I enjoy swimming.', 'She wants to be a doctor.', 'She can run very fast.'],
     [
       _q('I enjoy ___.', ['swimming', 'to swim', 'swim']),
@@ -557,7 +557,7 @@ final grammarTopics = <GrammarTopic>[
     'pp_adverbs',
     'B1',
     'for / since / just / already / yet',
-    'for: süre (for three years). since: başlangıç noktası (since 2015, since Monday). just: az önce. already: çoktan (olumlu cümlede). yet: henüz (olumsuz ve soru cümlesinde, cümle sonunda). Bunlar en çok present perfect ile kullanılır.',
+    'for: süre (for three years). since: başlangıç noktası (since 2015, since Monday). just: az önce. already: çoktan (çoğunlukla olumlu cümlede). yet: henüz (olumsuz ve soru cümlesinde, cümle sonunda). Bunlar en çok present perfect ile kullanılır.',
     ['I have lived here since 2015.', 'She has worked here for three years.', "I haven't finished yet."],
     [
       _q('I have lived here ___ 2015.', ['since', 'for', 'ago']),
