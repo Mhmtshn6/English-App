@@ -17,7 +17,7 @@ class IslandArt extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: width,
-      height: width * 100 / 130,
+      height: width * 115 / 130,
       child: CustomPaint(painter: _IslandPainter(done, glow)),
     );
   }
@@ -42,6 +42,11 @@ class _IslandPainter extends CustomPainter {
           ).createShader(Rect.fromCircle(center: const Offset(65, 46), radius: 62)),
       );
     }
+    // Altta süzülme gölgesi
+    canvas.drawOval(
+      const Rect.fromLTWH(30, 104, 70, 9),
+      Paint()..color = const Color(0x33000000),
+    );
     // Kaya
     final rock = Path()
       ..moveTo(14, 50)
@@ -57,6 +62,14 @@ class _IslandPainter extends CustomPainter {
           colors: [Color(0xFF9C7A52), Color(0xFF5A4330)],
         ).createShader(const Rect.fromLTWH(14, 50, 102, 50)),
     );
+    // Kaya çatlakları
+    final crack = Paint()
+      ..color = const Color(0x445A4330)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(const Offset(48, 66), const Offset(54, 84), crack);
+    canvas.drawLine(const Offset(80, 68), const Offset(74, 88), crack);
     // Çimen
     canvas.drawOval(
       const Rect.fromLTWH(8, 26, 114, 50),

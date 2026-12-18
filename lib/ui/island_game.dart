@@ -412,13 +412,51 @@ class _IslandGameState extends State<IslandGame> {
           ),
         );
     }
+    if (_checked) {
+      final right = switch (st.kind) {
+        StepKind.write => st.answers.first,
+        StepKind.order => st.text,
+        _ => _right,
+      };
+      body.add(const SizedBox(height: 16));
+      body.add(
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: (_ok ? c.green : c.bole).withValues(alpha: .14),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: _ok ? c.green : c.bole),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                _ok ? Icons.check_circle_rounded : Icons.cancel_rounded,
+                color: _ok ? c.green : c.bole,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  _ok ? 'Doğru!' : 'Doğrusu: $right',
+                  style: t.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     return GameShell(
       title: _isl.name,
       trailing: '${_i + 1} / ${_steps.length}',
       progress: _i / _steps.length,
       say: _say,
       mood: _mood,
-      child: ListView(children: body),
+      child: ListView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        children: body,
+      ),
     );
   }
 }

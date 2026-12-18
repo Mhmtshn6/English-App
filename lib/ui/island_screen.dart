@@ -32,7 +32,7 @@ class IslandScreen extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF1B2559), Color(0xFF3B5BA8), Color(0xFF5CC3E8)],
+            colors: [Color(0xFF14285F), Color(0xFF1C3D8F), Color(0xFF3F8FC4)],
             stops: [0, .45, 1],
           ),
         ),
@@ -61,8 +61,9 @@ class IslandScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: t.colorScheme.surface.withValues(alpha: .94),
-                  borderRadius: BorderRadius.circular(24),
+                  color: t.colorScheme.surface,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: t.colorScheme.outlineVariant),
                 ),
                 child: Column(
                   children: [

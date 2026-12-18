@@ -146,7 +146,7 @@ class _WorldScreenState extends State<WorldScreen>
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Color(0xFF1B2559), Color(0xFF3B5BA8), Color(0xFF5CC3E8)],
+                  colors: [Color(0xFF14285F), Color(0xFF1C3D8F), Color(0xFF3F8FC4)],
                   stops: [0, .5, 1],
                 ),
               ),
@@ -249,9 +249,10 @@ class _IslandNode extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         shape: BoxShape.circle,
-                        boxShadow: const [
-                          BoxShadow(color: Colors.black26, blurRadius: 3, offset: Offset(0, 2)),
-                        ],
+                        border: Border.all(
+                          color: const Color(0xFF1C3D8F),
+                          width: 1.5,
+                        ),
                       ),
                       child: Icon(icon, size: 18, color: const Color(0xFF3B5BA8)),
                     ),
@@ -287,8 +288,14 @@ class _IslandNode extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: t.colorScheme.surface.withValues(alpha: .93),
+                color: t.colorScheme.surface,
                 borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: isNext
+                      ? const Color(0xFFFFC107)
+                      : t.colorScheme.outlineVariant,
+                  width: isNext ? 2 : 1,
+                ),
               ),
               child: Text(
                 island.name,
