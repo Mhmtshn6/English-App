@@ -10,75 +10,15 @@ import 'common.dart';
 import 'ghost.dart';
 import 'games/game_common.dart';
 
-/// Ada kapısı: adın, kısa bilgi ve Başla düğmesi.
-class IslandScreen extends StatelessWidget {
-  final GrammarWorld world;
-  final int index;
-  const IslandScreen(this.world, this.index, {super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final s = AppScope.of(context);
-    final t = Theme.of(context);
-    final isl = world.islands[index];
-    final n = islandCount(isl);
-    final key = world.key(index);
-    return Scaffold(
-      appBar: AppBar(title: Text('${index + 1}. ${isl.name}')),
-      body: Readable(
-        max: 560,
-        child: ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
-            Center(
-              child: Ghost.of(context, size: 96, mood: GhostMood.happy),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              islandKindLabel(isl.kind, finale: isl.finale),
-              textAlign: TextAlign.center,
-              style: t.textTheme.labelLarge?.copyWith(color: t.colorScheme.primary),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              isl.tip,
-              textAlign: TextAlign.center,
-              style: t.textTheme.bodyLarge?.copyWith(height: 1.5),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              s.hasGameBest(key)
-                  ? 'En iyi: ${s.gameBest(key)} / $n'
-                  : '$n soru',
-              textAlign: TextAlign.center,
-              style: t.textTheme.bodyMedium?.copyWith(
-                color: t.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(height: 22),
-            FilledButton.icon(
-              onPressed: () => Navigator.of(context).pushReplacement(
-                MaterialPageRoute<void>(builder: (_) => IslandGame(world, index)),
-              ),
-              icon: const Icon(Icons.flight_takeoff_rounded),
-              label: const Text('Başla'),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 int islandCount(GrammarIsland i) => i.finale ? 10 : i.steps.length;
 
 String islandKindLabel(StepKind k, {bool finale = false}) {
-  if (finale) return 'Final adası';
+  if (finale) return 'Karışık sorular';
   return switch (k) {
-    StepKind.choice => 'Şıklı ada',
-    StepKind.listen => 'Dinleme adası',
-    StepKind.write => 'Yazma adası',
-    StepKind.order => 'Cümle adası',
+    StepKind.choice => 'Şıklı sorular',
+    StepKind.listen => 'Dinleyerek cevapla',
+    StepKind.write => 'Yazarak cevapla',
+    StepKind.order => 'Cümleyi sıraya diz',
   };
 }
 

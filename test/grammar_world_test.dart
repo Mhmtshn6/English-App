@@ -4,12 +4,20 @@ import 'package:kelime_kilidi/logic/grammar_world.dart';
 void main() {
   test('evren: ada ve sorular tutarli', () {
     for (final w in grammarWorlds) {
-      expect(w.islands.length, 10);
+      expect(w.islands.length, 11);
       final finals = w.islands.where((i) => i.finale).length;
       expect(finals, 1);
       for (final i in w.islands) {
         if (i.finale) continue;
         expect(i.steps.length, greaterThanOrEqualTo(6), reason: i.name);
+        if (i.kind == StepKind.choice) {
+          expect(i.lesson, isNotEmpty, reason: 'ders eksik: ${i.name}');
+          for (final p in i.lesson) {
+            expect(p.title, isNotEmpty);
+            expect(p.body.length, greaterThan(30), reason: p.title);
+            expect(p.examples, isNotEmpty, reason: p.title);
+          }
+        }
         for (final s in i.steps) {
           expect(s.kind, i.kind, reason: s.text);
           switch (s.kind) {
