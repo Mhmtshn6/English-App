@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../logic/grammar_data.dart';
 import '../logic/grammar_map.dart';
+import '../logic/grammar_world.dart';
+import 'world_screen.dart';
 import '../logic/stats.dart';
 import 'common.dart';
 import 'games/quiz_games.dart';
@@ -96,6 +98,19 @@ class GrammarScreen extends StatelessWidget {
               ),
             ),
           ),
+          for (final wd in grammarWorlds)
+            Card(
+              color: t.colorScheme.tertiaryContainer,
+              child: ListTile(
+                leading: const Icon(Icons.public_rounded),
+                title: Text('${wd.title} evreni'),
+                subtitle: Text('${wd.islands.length} ada · ${wd.blurb}'),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => WorldScreen(wd)),
+                ),
+              ),
+            ),
           for (final u in grammarUnits) ...[
             _UnitHeader(u),
             for (final l in grammarLevels.where((e) => e.unit == u))
