@@ -142,7 +142,7 @@ class _IslandGameState extends State<IslandGame> {
       _mood = GhostMood.happy;
     } else {
       HapticFeedback.heavyImpact();
-      _say = 'Olsun, doğrusu: $right';
+      _say = 'Olsun, bir dahaki sefere!';
       _mood = GhostMood.sad;
     }
     setState(() {
