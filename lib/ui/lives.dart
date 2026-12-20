@@ -53,7 +53,10 @@ Future<void> showOutOfLives(BuildContext context) async {
     context: context,
     barrierDismissible: false,
     builder: (c) => AlertDialog(
-      icon: Ghost.of(c, size: 80, mood: GhostMood.sad),
+      icon: Center(
+        heightFactor: 1,
+        child: Ghost.of(c, size: 80, mood: GhostMood.sad),
+      ),
       title: const Text('Canım bitti', textAlign: TextAlign.center),
       content: const Text(
         'Biraz dinlenmem lazım. Canlar dolunca kaldığımız yerden devam ederiz.',

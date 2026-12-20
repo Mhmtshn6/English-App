@@ -189,10 +189,13 @@ class _IslandGameState extends State<IslandGame> {
       context: context,
       barrierDismissible: false,
       builder: (c) => AlertDialog(
-        icon: Ghost.of(
-          c,
-          size: 80,
-          mood: passed ? GhostMood.party : GhostMood.sad,
+        icon: Center(
+          heightFactor: 1,
+          child: Ghost.of(
+            c,
+            size: 80,
+            mood: passed ? GhostMood.party : GhostMood.sad,
+          ),
         ),
         title: Text('$_score / ${_steps.length}', textAlign: TextAlign.center),
         content: Text(

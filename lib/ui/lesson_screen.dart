@@ -46,7 +46,10 @@ class _LessonScreenState extends State<LessonScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        icon: Ghost.of(c, size: 90, mood: GhostMood.happy),
+        icon: Center(
+          heightFactor: 1,
+          child: Ghost.of(c, size: 90, mood: GhostMood.happy),
+        ),
         title: const Text('Anladın mı?', textAlign: TextAlign.center),
         content: const Text(
           'Takıldığın bir yer varsa daha basit anlatayım.',

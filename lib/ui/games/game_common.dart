@@ -122,11 +122,11 @@ Future<void> showGameEnd(
     context: context,
     barrierDismissible: false,
     builder: (c) => AlertDialog(
-      icon: Ghost.of(
+      icon: Center(heightFactor: 1, child: Ghost.of(
         c,
         size: 80,
         mood: record ? GhostMood.party : GhostMood.happy,
-      ),
+      )),
       title: Text(title, textAlign: TextAlign.center),
       content: Text(
         [if (record) 'Yeni rekor!', ?line].join('\n'),
