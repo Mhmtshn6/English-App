@@ -256,7 +256,7 @@ final placeTimeWorld = GrammarWorld(
         _o("The keys are on the table", "Anahtarlar masanın üstünde."),
         _o("Please close the window", "Lütfen pencereyi kapat."),
         _o("Don't use your phone here", "Burada telefonunu kullanma."),
-        _o("We meet at six on Friday", "Cuma altıda buluşuyoruz."),
+        _o("We meet on Friday evening", "Cuma akşamı buluşuyoruz."),
         _o("The school is next to the park", "Okul parkın yanında."),
         _o("Let's play a game", "Hadi bir oyun oynayalım."),
       ],

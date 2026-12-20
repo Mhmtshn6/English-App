@@ -69,8 +69,8 @@ final modalsWorld = GrammarWorld(
         _c("I think you should ___ her.", ["call", "calling", "to call"]),
         _c("He has a cold. He ___ go swimming.", [
           "shouldn't",
-          "should",
-          "has to",
+          "should to",
+          "has",
         ]),
       ],
       lesson: [
@@ -156,7 +156,7 @@ final modalsWorld = GrammarWorld(
       StepKind.choice,
       "Kibar istek ve teklif.",
       [
-        _c("Would you like ___ tea?", ["some", "to some", "a"]),
+        _c("Would you like ___ tea?", ["some", "to some", "many"]),
         _c("I would like ___ a table for two.", ["to book", "book", "booking"]),
         _c("___ you like to dance?", ["Would", "Do", "Are"]),
         _c("I'd ___ to speak to the manager.", ["like", "liking", "likes"]),

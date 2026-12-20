@@ -233,7 +233,7 @@ final pastSimpleWorld = GrammarWorld(
         _c('I ___ see him yesterday.', ["didn't", "don't", "wasn't"]),
         _c("She didn't ___ to the party.", ['come', 'came', 'comes']),
         _c("We didn't ___ TV last night.", ['watch', 'watched', 'watching']),
-        _c('He ___ like the film.', ["didn't", "doesn't did", "weren't"]),
+        _c('He ___ like the film.', ["didn't", "doesn't", "wasn't"]),
         _c("They didn't ___ breakfast.", ['have', 'had', 'has']),
         _c("I didn't ___ anything.", ['buy', 'bought', 'buys']),
         _c('It ___ cold yesterday.', ["wasn't", "didn't", "weren't"]),

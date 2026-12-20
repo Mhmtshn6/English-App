@@ -13,13 +13,13 @@ final pastContinuousWorld = GrammarWorld(
       [
         _c("At nine last night I ___ TV.", [
           "was watching",
-          "watched was",
+          "watch",
           "am watching",
         ]),
         _c("The children ___ in the garden all afternoon.", [
           "were playing",
           "was playing",
-          "are play",
+          "are playing",
         ]),
         _c("It ___ when we went out.", [
           "was snowing",
@@ -54,15 +54,11 @@ final pastContinuousWorld = GrammarWorld(
           "was ringing",
           "rings",
         ]),
-        _c("While I ___ home, I met Ali.", [
-          "was walking",
-          "walk",
-          "walked to",
-        ]),
+        _c("While I ___ home, I met Ali.", ["was walking", "walk", "walks"]),
         _c("She broke her arm while she ___.", [
           "was skiing",
           "skies",
-          "skied was",
+          "is skiing",
         ]),
         _c("We were eating when the lights ___ out.", [
           "went",
@@ -72,8 +68,8 @@ final pastContinuousWorld = GrammarWorld(
         _c("He ___ when I saw him.", ["was running", "runs", "is running"]),
         _c("___ I was reading, my brother was sleeping.", [
           "While",
-          "When did",
           "During",
+          "Then",
         ]),
       ],
       lesson: [
@@ -105,11 +101,7 @@ final pastContinuousWorld = GrammarWorld(
           "sing",
           "are singing",
         ]),
-        _c("She got up, washed and ___ breakfast.", [
-          "had",
-          "was having",
-          "have",
-        ]),
+        _c("She got up, washed and ___ breakfast.", ["had", "has", "have"]),
         _c("Everyone ___ when the singer arrived.", [
           "was dancing",
           "dances",
@@ -122,13 +114,13 @@ final pastContinuousWorld = GrammarWorld(
         ]),
         _c("While we ___ TV, someone knocked.", [
           "were watching",
-          "watched is",
+          "are watching",
           "watch",
         ]),
         _c("He didn't hear you because he ___ to music.", [
           "was listening",
           "listens",
-          "is listen",
+          "is listening",
         ]),
       ],
       lesson: [

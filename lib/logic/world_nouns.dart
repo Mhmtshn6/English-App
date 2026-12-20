@@ -13,7 +13,7 @@ final nounsWorld = GrammarWorld(
       [
         _c("I have ___ orange.", ["an", "a", "some"]),
         _c("He is ___ doctor.", ["a", "an", "some"]),
-        _c("She eats ___ egg every morning.", ["an", "a", "the an"]),
+        _c("She eats ___ egg every morning.", ["an", "a", "some"]),
         _c("We waited for ___ hour.", ["an", "a", "some"]),
         _c("My uncle works at ___ university.", ["a", "an", "some"]),
         _c("It is ___ old house.", ["an", "a", "some"]),
@@ -80,7 +80,7 @@ final nounsWorld = GrammarWorld(
         _c("We visited two ___.", ["cities", "citys", "city"]),
         _c("Five ___ are in the park.", ["children", "childs", "childrens"]),
         _c("Brush your ___.", ["teeth", "tooths", "teeths"]),
-        _c("Many ___ like coffee.", ["people", "persons is", "peoples is"]),
+        _c("Many ___ like coffee.", ["people", "peoples", "person"]),
       ],
       lesson: [
         LessonPage(

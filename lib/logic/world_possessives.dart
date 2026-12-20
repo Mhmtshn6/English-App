@@ -69,7 +69,7 @@ final possessivesWorld = GrammarWorld(
         _c("My ___ names are Ali and Efe.", [
           "brothers'",
           "brother",
-          "brotherses",
+          "brothers's",
         ]),
         _c("The ___ toys are on the floor.", [
           "children's",

@@ -168,8 +168,8 @@ final futureWorld = GrammarWorld(
         ]),
         _c('She is pregnant. She ___ have a baby.', [
           'is going to',
-          'going',
-          'has to will',
+          'is going',
+          'will to',
         ]),
         _c('He has saved money. He ___ buy a bike.', [
           'is going to',

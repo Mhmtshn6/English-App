@@ -273,7 +273,7 @@ final haveCanWorld = GrammarWorld(
       "Kelimeleri doğru sıraya diz.",
       [
         _o("I have two brothers", "İki erkek kardeşim var."),
-        _o("Can you help me please", "Lütfen bana yardım eder misin?"),
+        _o("Can you help me", "Bana yardım edebilir misin?"),
         _o("There is a book on the desk", "Sırada bir kitap var."),
         _o("She has got long hair", "Uzun saçları var."),
         _o("We can't go out today", "Bugün dışarı çıkamayız."),
