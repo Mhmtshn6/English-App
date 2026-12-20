@@ -1,6 +1,11 @@
 /// Dilbilgisi evrenleri: her evren bir konudur, içinde adalar vardır. Her ada
 /// bir alt konu ya da bir soru türüdür. Konu adalarında önce kısa bir ders,
 /// sonra sorular gelir.
+
+library;
+
+part 'world_past_simple.dart';
+
 enum StepKind { choice, listen, write, order }
 
 /// Bir adadaki tek soru.
@@ -84,15 +89,15 @@ class GrammarWorld {
   String key(int i) => 'wi_${id}_${i + 1}';
 }
 
-final grammarWorlds = <GrammarWorld>[presentSimpleWorld];
+final grammarWorlds = <GrammarWorld>[presentSimpleWorld, pastSimpleWorld];
 
 final presentSimpleWorld = GrammarWorld(
   'present_simple',
-  'Geniş zaman',
+  'Present Simple',
   'Alışkanlıklar ve genel doğrular: I work, she works.',
   [
     GrammarIsland(
-      'Konu girişi adası',
+      'Introduction',
       StepKind.choice,
       'Geniş zaman nedir, ne için kullanılır, nasıl kurulur? Önce kısa bir tur atalım.',
       [
@@ -150,7 +155,7 @@ final presentSimpleWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
-      'I, you, we, they adası',
+      'I, You, We, They',
       StepKind.choice,
       'Bu öznelerde fiile hiçbir şey eklenmez.',
       [
@@ -189,7 +194,7 @@ final presentSimpleWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
-      'He, she, it adası',
+      'He, She, It',
       StepKind.choice,
       'Tek kişi ya da tek şey: fiilin sonuna -s gelir.',
       [
@@ -227,7 +232,7 @@ final presentSimpleWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
-      '-es ve -ies adası',
+      '-es and -ies',
       StepKind.choice,
       'Bazı fiillerin sonuna -s yerine -es ya da -ies gelir.',
       [
@@ -268,7 +273,7 @@ final presentSimpleWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
-      'Olumsuz adası',
+      'Negatives',
       StepKind.choice,
       "Olumsuz için don't ve doesn't kullanılır.",
       [
@@ -306,7 +311,7 @@ final presentSimpleWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
-      'Soru adası',
+      'Questions',
       StepKind.choice,
       'Soru için cümlenin başına Do ya da Does gelir.',
       [
@@ -345,7 +350,7 @@ final presentSimpleWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
-      'Sıklık adası',
+      'Adverbs of Frequency',
       StepKind.choice,
       'always, usually, never gibi kelimeler işin ne kadar sık yapıldığını söyler.',
       [
@@ -382,7 +387,7 @@ final presentSimpleWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
-      'Dinleme adası',
+      'Listening',
       StepKind.listen,
       'Cümleyi dinle, duyduğun cümleyi seç. Tekrar dinlemek için hoparlör düğmesine bas.',
       [
@@ -419,7 +424,7 @@ final presentSimpleWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
-      'Yazma adası',
+      'Writing',
       StepKind.write,
       'Boşluğa doğru kelimeyi kendin yaz. Büyük ya da küçük harf fark etmez.',
       [
@@ -434,7 +439,7 @@ final presentSimpleWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
-      'Cümle adası',
+      'Word Order',
       StepKind.order,
       'Karışık kelimelere dokunarak cümleyi doğru sıraya diz.',
       [
@@ -447,7 +452,7 @@ final presentSimpleWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
-      'Geçiş sınavı adası',
+      'Final Test',
       StepKind.choice,
       'Evrenin son adası: bütün soru türlerinden karışık 10 soru. En az 8 doğru yapmadan evren bitmiş sayılmaz.',
       [],

@@ -63,7 +63,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'plural',
     'Başlangıç',
-    'Çoğul isimler',
+    'Plural Nouns',
     'Çoğu isme -s eklenir. s, x, z, ch, sh ile bitenlere -es gelir. Ünsüz + y ile bitenlerde y düşer, -ies olur (baby → babies), ama sesli + y sadece -s alır (boy → boys). Bazıları düzensizdir: man → men, child → children, foot → feet. Sheep ve fish gibi bazıları aynı kalır.',
     ['book → books', 'box → boxes, city → cities, boy → boys', 'child → children, man → men, sheep → sheep'],
     [
@@ -165,7 +165,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'present_simple',
     'A1',
-    'Geniş zaman (present simple)',
+    'Present Simple',
     'Alışkanlık ve genel doğruları anlatır. I, you, we, they ile fiil yalın kalır. he, she, it ile fiile -s gelir: she drinks. -ch, -sh, -ss, -x, -o ile bitenlere -es gelir (watches, goes). Ünsüz + y ile bitenlerde y düşer, -ies olur (study → studies). Have özel: he has.',
     ['She drinks tea every morning.', 'They play football on Sundays.', 'He goes to school by bus.', 'She studies English.'],
     [
@@ -182,7 +182,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'do_does',
     'A1',
-    'do / does: soru ve olumsuz',
+    'do / does',
     'Geniş zamanda soru ve olumsuz için yardımcı fiil gerekir: I, you, we, they ile do / don\'t; he, she, it ile does / doesn\'t. Bunlardan sonra fiil yalın kalır (s almaz).',
     ['Do you like pizza?', 'Does she play tennis?', 'He doesn\'t like fish.'],
     [
@@ -199,7 +199,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'continuous',
     'A1',
-    'Şimdiki zaman (-ing)',
+    'Present Continuous',
     'Şu anda olan şeyleri anlatır: am / is / are + fiil-ing. Look! (Bak!) ve now (şimdi) gibi kelimeler ipucudur.',
     ['I am reading a book now.', 'She is writing a letter.', 'They are playing football.'],
     [
@@ -216,7 +216,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'wh',
     'A1',
-    'Soru kelimeleri',
+    'Wh- Questions',
     'What (ne), where (nerede), who (kim), when (ne zaman), why (neden), how (nasıl), how much / how many (ne kadar / kaç tane), how old (kaç yaşında).',
     ['What is your name?', 'Where do you live?', 'How old are you?'],
     [
@@ -250,7 +250,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'past_simple',
     'A2',
-    'Geçmiş zaman (past simple)',
+    'Past Simple',
     'Bitmiş eylemleri anlatır. Düzenli fiillere -ed eklenir (play → played). Düzensiz fiillerin kendi biçimi vardır (go → went, buy → bought). Soru ve olumsuzda did / didn\'t kullanılır ve fiil yalın kalır: Did you go? I didn\'t go.',
     ['I watched a movie last night.', 'She went to Ankara yesterday.', 'Did you close the door?'],
     [
@@ -267,7 +267,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'comparative',
     'A2',
-    'Karşılaştırma (-er, more)',
+    'Comparatives',
     'İki şeyi karşılaştırırken kısa sıfatlara -er eklenir (tall → taller), sonra than gelir. Sessiz + y ile bitenlerde y düşer, -ier olur (easy → easier). Tek sesli + tek ünsüzde ünsüz ikilenir (hot → hotter). Uzun sıfatlarda more kullanılır (more interesting). Düzensiz: good → better.',
     ['A car is faster than a bike.', 'This book is more interesting than that one.', 'Today is hotter than yesterday.'],
     [
@@ -284,7 +284,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'superlative',
     'A2',
-    'En üstünlük (-est, most)',
+    'Superlatives',
     'Üç ya da daha çok şey arasında "en" anlamı için sıfata the + -est eklenir (the tallest). Uzun sıfatlarda the most kullanılır (the most interesting). Sessiz + y: -iest (happy → happiest). Düzensiz: good → best.',
     ['He is the tallest boy in the class.', 'This is the most interesting film.', 'She is the best student.'],
     [
@@ -335,7 +335,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'prepositions',
     'Başlangıç',
-    'in / on / under / next to / between',
+    'Prepositions of Place',
     'Yer bildiren edatlar: in (içinde), on (üstünde, yüzeyde), under (altında), next to (yanında), between (arasında).',
     ['The cat is in the box.', 'The lamp is on the table.', 'The bank is between the school and the market.'],
     [
@@ -352,7 +352,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'imperative',
     'Başlangıç',
-    'Emir cümleleri',
+    'Imperatives',
     'Emir ve rica cümleleri fiilin yalın haliyle başlar: Open your book. Olumsuzu için başa Don\'t konur: Don\'t be late. Nazik olmak için please eklenir.',
     ['Open your book, please.', 'Don\'t be late!', 'Turn right at the bank.'],
     [
@@ -386,7 +386,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'like',
     'A1',
-    'like / don\'t like',
+    "like / don't like",
     'Sevdiğin ya da sevmediğin şeyleri anlatır. I, you, we, they ile like; he, she, it ile likes. Olumsuz: don\'t like / doesn\'t like (sonrasında fiil yalın). Like + isim ya da fiil-ing: I like swimming.',
     ['I like pizza.', 'She likes music.', 'He doesn\'t like fish.'],
     [
@@ -437,7 +437,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'possessive_s',
     'A1',
-    "'s (kime ait)",
+    "Possessive 's",
     "Bir şeyin kime ait olduğunu söylemek için sahip + 's + eşya kullanılır: Ali's book. Sahip çoğulsa ve s ile bitiyorsa sadece kesme işareti gelir: the boys' room. s ile bitmeyen düzensiz çoğullarda yine 's kullanılır: the children's toys. Kime ait? sorusu Whose...? ile sorulur.",
     ["This is Ali's book.", "The boys' room is big.", "The children's toys are new."],
     [
@@ -454,7 +454,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'time_prep',
     'A1',
-    'at / in / on (zaman)',
+    'at / in / on (Time)',
     'at: saatler ve belirli anlar (at 9 o\'clock, at night, at noon). on: günler ve tarihler (on Monday, on 5 June). in: aylar, yıllar, mevsimler ve günün bölümleri (in May, in 2005, in winter, in the morning). Dikkat: at night ama in the morning.',
     ['at 9 o\'clock, at night', 'on Monday, on 5 June', 'in May, in 2005, in winter, in the morning'],
     [
@@ -471,7 +471,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'ed_ing_adj',
     'A2',
-    '-ed / -ing sıfatları',
+    '-ed / -ing Adjectives',
     '-ed ile biten sıfat, kişinin NE HİSSETTİĞİNİ anlatır: I am bored (Sıkılıyorum). -ing ile biten sıfat, hissi YARATAN şeyi ya da kişiyi anlatır: The film is boring (Film sıkıcı). Aynı kökten gelirler: bored / boring, interested / interesting, excited / exciting, tired / tiring, surprised / surprising.',
     ['I am bored. The film is boring.', 'She is excited about the trip. The trip is exciting.'],
     [
@@ -488,7 +488,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'past_cont',
     'A2',
-    'Past continuous (was / were + -ing)',
+    'Past Continuous',
     'Geçmişte belirli bir anda sürmekte olan işi anlatır: was / were + fiil-ing. I, he, she, it ile was; you, we, they ile were. Uzun süren iş past continuous, onu bölen kısa olay past simple olur: I was cooking when the phone rang. İki iş aynı anda sürüyorsa while kullanılır.',
     ['I was watching TV at 8 o\'clock.', 'She was cooking when the phone rang.', 'While I was washing the dishes, I broke a glass.'],
     [
@@ -505,7 +505,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'purpose',
     'A2',
-    'to + fiil (amaç)',
+    'Infinitive of Purpose',
     'Bir şeyi NEDEN yaptığımızı anlatmak için to + yalın fiil kullanılır: I went to the shop to buy milk (Süt almak için dükkâna gittim). Bu anlamda for + fiil kullanılmaz. Why? sorusuna kısa cevap da To... diye başlayabilir.',
     ['I went to the shop to buy milk.', 'She is learning English to get a better job.', 'Why are you studying? To pass the exam.'],
     [
@@ -522,7 +522,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'ing_to',
     'A2',
-    'Fiil + -ing / to',
+    'Verb + -ing / to',
     'Bazı fiillerden sonra gelen fiil -ing alır: enjoy, finish, mind, be good at (I enjoy swimming). Bazılarından sonra to + fiil gelir: want, need, hope, decide, would like (She wants to be a doctor). like, love, hate her ikisini de alır. can, must, should gibi yardımcı fiillerden sonra ise to olmadan yalın fiil gelir: She can run.',
     ['I enjoy swimming.', 'She wants to be a doctor.', 'She can run very fast.'],
     [
@@ -539,7 +539,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'present_perfect',
     'B1',
-    'Present perfect (have / has + V3)',
+    'Present Perfect',
     "Geçmişte olmuş ama şu anla bağlantısı olan işleri anlatır: have / has + fiilin üçüncü hali (past participle). Deneyim (I have been to Paris), şu anda görünen sonuç (I have lost my keys) ve hâlâ süren durumlar için kullanılır. Ne zaman olduğunu söyleyen yesterday, last week, in 2010 gibi kesin zaman ifadeleriyle kullanılmaz; onlarla past simple gelir.",
     ['I have been to Paris.', "She has lost her keys. (Şimdi bulamıyor.)", 'I went to Paris last year.'],
     [
@@ -573,7 +573,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'conditional1',
     'B1',
-    'If cümleleri: gerçek durum',
+    'First Conditional',
     'Gerçekleşmesi mümkün durumlar için: If + present simple, will + yalın fiil (If it rains, we will stay at home). Her zaman doğru olan genel gerçeklerde iki tarafta da present simple kullanılır (If you heat ice, it melts). If kısmında will kullanılmaz.',
     ['If it rains, we will stay at home.', 'If you heat ice, it melts.', "If you don't hurry, you will miss the train."],
     [
@@ -590,7 +590,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'conditional2',
     'B1',
-    'If cümleleri: hayali durum',
+    'Second Conditional',
     'Şu an gerçek olmayan ya da çok zor olan durumlar için: If + past simple, would + yalın fiil (If I were rich, I would buy a big house). If cümlesinde be fiili her özneyle were olabilir: If I were you... (Yerinde olsam...). Öğüt vermede çok kullanılır.',
     ['If I were rich, I would buy a big house.', 'If I had a car, I would drive to work.', 'If I were you, I would take the job.'],
     [
@@ -607,7 +607,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'passive',
     'B1',
-    'Passive (edilgen çatı)',
+    'Passive Voice',
     'İşi yapan kişi önemli değilse ya da bilinmiyorsa edilgen kullanılır: be + past participle. Geniş zamanda am / is / are + V3 (English is spoken here), geçmiş zamanda was / were + V3 (The window was broken). İşi yapanı belirtmek istersek by kullanırız: painted by Leonardo.',
     ['English is spoken all over the world.', 'The window was broken yesterday.', 'The Mona Lisa was painted by Leonardo da Vinci.'],
     [
@@ -624,7 +624,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'modals_duty',
     'B1',
-    "must / mustn't / have to / should",
+    'must / have to / should',
     "must / have to: zorunluluk (She has to wear a uniform). mustn't: yasak, yapmamalısın (You mustn't smoke here). don't have to: gerek yok, zorunlu değil (You don't have to come early). should: öneri, tavsiye (You should rest). Bunlardan sonra fiil yalın gelir; must ve should'dan sonra to kullanılmaz.",
     ["You mustn't smoke here.", "You don't have to come early.", 'You look tired. You should rest.'],
     [
@@ -675,7 +675,7 @@ final grammarTopics = <GrammarTopic>[
   GrammarTopic(
     'tags',
     'B1',
-    'Question tags (…, değil mi?)',
+    'Question Tags',
     "Cümlenin sonuna eklenen kısa sorudur; onay almak için kullanılır. Olumlu cümlenin tag'i olumsuz, olumsuz cümlenin tag'i olumlu olur: You are a student, aren't you? Tag, cümledeki yardımcı fiili kullanır; yardımcı fiil yoksa do / does / did gelir: She likes tea, doesn't she?",
     ["You are a student, aren't you?", "She likes tea, doesn't she?", 'They aren\'t here, are they?'],
     [

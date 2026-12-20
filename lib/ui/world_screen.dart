@@ -90,7 +90,7 @@ class _WorldScreenState extends State<WorldScreen>
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          SnackBar(content: Text('Önce ${w.islands[i - 1].name} bitsin.')),
+          SnackBar(content: Text('Önce ${w.islands[i - 1].name} adasını bitir.')),
         );
       return;
     }

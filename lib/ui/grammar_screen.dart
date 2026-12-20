@@ -144,7 +144,7 @@ class _GrammarScreenState extends State<GrammarScreen> {
                             Text(
                               at == 0
                                   ? '${w.title} evreninde ilk adan: ${w.islands[at].name}. Başlayalım mı?'
-                                  : '${w.title} evreninde ${w.islands[at].name}nda kalmıştın. Devam edelim mi?',
+                                  : '${w.title} evreninde ${w.islands[at].name} adasında kalmıştın. Devam edelim mi?',
                               textAlign: TextAlign.center,
                               style: t.textTheme.bodyLarge?.copyWith(
                                 height: 1.5,
@@ -179,6 +179,24 @@ class _GrammarScreenState extends State<GrammarScreen> {
     nav.push(MaterialPageRoute<void>(builder: (_) => IslandScreen(w, at)));
   }
 
+  /// Evrenler sırayla açılır: öncekinin son sınavı geçilmiş olmalı.
+  void _openWorld(GrammarWorld w) {
+    final s = AppScope.read(context);
+    final i = grammarWorlds.indexOf(w);
+    if (i > 0) {
+      final prev = grammarWorlds[i - 1];
+      if (!islandDone(s, prev, prev.islands.length - 1)) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(content: Text('Önce ${prev.title} evrenini bitir.')),
+          );
+        return;
+      }
+    }
+    _push(WorldScreen(w));
+  }
+
   void _push(Widget page) =>
       Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
 
@@ -198,7 +216,7 @@ class _GrammarScreenState extends State<GrammarScreen> {
           '${w.title} evreni',
           '${[for (var i = 0; i < w.islands.length; i++) i].where((i) => islandDone(s, w, i)).length} / ${w.islands.length} ada',
           finale: true,
-          () => _push(WorldScreen(w)),
+          () => _openWorld(w),
         ),
       _Place(
         'Günlük dilbilgisi',
