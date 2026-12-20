@@ -144,6 +144,112 @@ final pastContinuousWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
+      "Negatives and Questions",
+      StepKind.choice,
+      "wasn't doing, were you doing?",
+      [
+        _c("I ___ watching TV. I was reading.", [
+          "wasn't",
+          "weren't",
+          "didn't",
+        ]),
+        _c("___ you sleeping at ten?", ["Were", "Was", "Did"]),
+        _c("What ___ he doing in the garden?", ["was", "were", "did"]),
+        _c("The boys ___ listening to the teacher.", [
+          "weren't",
+          "wasn't",
+          "didn't",
+        ]),
+        _c("Was she ___ when you arrived?", ["cooking", "cook", "cooked"]),
+        _c("Why ___ they laughing?", ["were", "was", "did"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Sürmüyordu, sürüyor muydu?",
+          "Olumsuzda was ve were sonrasına not gelir. Soruda was ya da were öznenin önüne geçer.",
+          examples: [
+            ("I wasn't sleeping.", "Uyumuyordum."),
+            ("Were you working?", "Çalışıyor muydun?"),
+            ("What was she doing?", "O ne yapıyordu?"),
+          ],
+          say: "Aynı kural, yine!",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Past Simple or Continuous",
+      StepKind.choice,
+      "Bitti mi, sürüyor muydu?",
+      [
+        _c("While I ___ dinner, the lights went out.", [
+          "was cooking",
+          "cooked",
+          "cook",
+        ]),
+        _c("She ___ the door and left.", ["opened", "was opening", "opens"]),
+        _c("We were playing football when it ___ to rain.", [
+          "started",
+          "was starting",
+          "starts",
+        ]),
+        _c("At eight last night I ___ for my exam.", [
+          "was studying",
+          "study",
+          "am studying",
+        ]),
+        _c("When he saw me, he ___.", ["smiled", "was smile", "smiles"]),
+        _c("I ___ TV when you called.", [
+          "was watching",
+          "watch",
+          "am watching",
+        ]),
+      ],
+      lesson: [
+        LessonPage(
+          "İkisinden hangisi?",
+          "Kısa ve biten olay için Past Simple, o sırada devam eden iş için Past Continuous kullanılır.",
+          examples: [
+            (
+              "I was having a shower when the phone rang.",
+              "Telefon çaldığında duş alıyordum.",
+            ),
+            ("He broke his arm yesterday.", "Dün kolunu kırdı."),
+            ("It was raining all morning.", "Bütün sabah yağmur yağıyordu."),
+          ],
+          say: "Uzun iş mi, kısa olay mı?",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Spelling and Forms",
+      StepKind.choice,
+      "running, making, lying.",
+      [
+        _c("The dog was ___ around the table.", [
+          "running",
+          "runing",
+          "runinng",
+        ]),
+        _c("He was ___ his bike home.", ["riding", "rideing", "ridding"]),
+        _c("We were ___ by the pool.", ["lying", "lieing", "liing"]),
+        _c("She was ___ in the sea.", ["swimming", "swiming", "swimmming"]),
+        _c("They were ___ a new house.", ["building", "buildding", "buildng"]),
+        _c("I was ___ to my friend.", ["writing", "writeing", "writting"]),
+      ],
+      lesson: [
+        LessonPage(
+          "-ing yazımı hatırlatma",
+          "Sondaki sessiz e düşer: make, making. Kısa fiilde son harf ikiye katlanır: run, running. ie ile biten fiiller y alır: lie, lying.",
+          examples: [
+            ("He was making a cake.", "Pasta yapıyordu."),
+            ("They were running in the park.", "Parkta koşuyorlardı."),
+            ("She was lying on the sofa.", "Kanepede uzanıyordu."),
+          ],
+          say: "Harflere dikkat.",
+        ),
+      ],
+    ),
+    GrammarIsland(
       "Listening",
       StepKind.listen,
       "Cümleyi dinle, duyduğunu seç.",

@@ -129,6 +129,117 @@ final comparisonWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
+      "Spelling Rules",
+      StepKind.choice,
+      "bigger, happier, nicest.",
+      [
+        _c("An elephant is ___ than a horse.", ["bigger", "biger", "more big"]),
+        _c("This exercise is ___ than that one.", [
+          "easier",
+          "easyer",
+          "more easy",
+        ]),
+        _c("Summer is ___ than spring.", ["hotter", "hoter", "more hot"]),
+        _c("Your house is ___ than mine.", ["nicer", "niceer", "more nice"]),
+        _c("It is the ___ day of the year.", [
+          "longest",
+          "longgest",
+          "most long",
+        ]),
+        _c("He is the ___ student in class.", [
+          "laziest",
+          "lazyest",
+          "most lazy",
+        ]),
+      ],
+      lesson: [
+        LessonPage(
+          "Sıfata ek nasıl gelir?",
+          "Kısa sıfata -er ve -est gelir. e ile bitene sadece r, y ile biten y harfini i yapar, kısa sessiz harf çiftlenir: big, bigger.",
+          examples: [
+            ("My bag is bigger than yours.", "Çantam seninkinden büyük."),
+            ("Today is hotter than yesterday.", "Bugün dünden sıcak."),
+            ("She is the happiest girl here.", "Buradaki en mutlu kız o."),
+          ],
+          say: "Harf oyunu!",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Less and Least",
+      StepKind.choice,
+      "Daha az, en az.",
+      [
+        _c("A bike is ___ expensive than a car.", ["less", "least", "fewer"]),
+        _c("This is the ___ difficult question of all.", [
+          "least",
+          "less",
+          "lesser",
+        ]),
+        _c("The second test was less ___ than the first.", [
+          "difficult",
+          "more difficult",
+          "most difficult",
+        ]),
+        _c("I drink less coffee ___ my father.", ["than", "as", "that"]),
+        _c("Of all the seats, this is the ___ comfortable.", [
+          "least",
+          "less",
+          "little",
+        ]),
+        _c("Walking is less ___ than cycling.", [
+          "tiring",
+          "more tiring",
+          "tiringer",
+        ]),
+      ],
+      lesson: [
+        LessonPage(
+          "less ve the least",
+          "Daha az demek için less ... than, en az demek için the least kullanılır. Sıfat ek almaz.",
+          examples: [
+            (
+              "This film is less interesting than the book.",
+              "Bu film kitaptan daha az ilginç.",
+            ),
+            ("It is the least expensive hotel.", "En az pahalı otel bu."),
+            ("I have less time than you.", "Senden daha az zamanım var."),
+          ],
+          tip: "less cheaper denmez.",
+          say: "Tersine çevir.",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Comparison Mix",
+      StepKind.choice,
+      "Hepsi bir arada.",
+      [
+        _c("She runs faster ___ me.", ["than", "as", "then"]),
+        _c("It's ___ best film I know.", ["the", "a", "than"]),
+        _c("My phone is as ___ as yours.", ["good", "better", "best"]),
+        _c("January is ___ than April here.", ["colder", "coldest", "cold"]),
+        _c("Who is the ___ person in your family?", ["oldest", "older", "old"]),
+        _c("This road is ___ dangerous than that one.", [
+          "more",
+          "most",
+          "much as",
+        ]),
+      ],
+      lesson: [
+        LessonPage(
+          "İki mi, hepsi mi?",
+          "İki şeyi karşılaştırırken comparative ve than, bir grubun içinden birini seçerken the ve superlative kullanılır.",
+          examples: [
+            ("Ali is taller than Can.", "Ali Can'dan uzun."),
+            ("Ali is the tallest in the family.", "Ali ailedeki en uzun kişi."),
+            ("Ali is as tall as his father.", "Ali babası kadar uzun."),
+          ],
+          say: "Kaç şey var?",
+        ),
+      ],
+    ),
+    GrammarIsland(
       "Listening",
       StepKind.listen,
       "Cümleyi dinle, duyduğunu seç.",

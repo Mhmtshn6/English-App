@@ -98,6 +98,103 @@ final verbPatternsWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
+      "Like, Love, Enjoy",
+      StepKind.choice,
+      "Sevdiklerini anlatma.",
+      [
+        _c("We enjoy ___ in the sea.", ["swimming", "to swim", "swim"]),
+        _c("I'd like ___ home now.", ["to go", "going", "go"]),
+        _c("My father doesn't mind ___ the dishes.", [
+          "washing",
+          "to wash",
+          "wash",
+        ]),
+        _c("Would you like ___ with us?", ["to come", "coming", "come"]),
+        _c("She finished ___ her report.", ["writing", "to write", "write"]),
+        _c("They love ___ video games.", ["playing", "play", "played"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Sevmek ve -ing",
+          "enjoy sonrasında mutlaka -ing gelir. like, love, hate sonrasında -ing çok yaygındır. would like ise to ister.",
+          examples: [
+            ("I enjoy reading.", "Okumaktan keyif alırım."),
+            ("She loves dancing.", "Dans etmeyi çok sever."),
+            ("I would like to dance.", "Dans etmek istiyorum."),
+          ],
+          tip: "I enjoy to read denmez.",
+          say: "Neyi seversin?",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Verb + Object + To",
+      StepKind.choice,
+      "Birinden bir şey istemek.",
+      [
+        _c("I want him ___ the truth.", ["to tell", "tell", "telling"]),
+        _c("She asked me ___ the window.", ["to close", "close", "closing"]),
+        _c("The teacher told us ___ talk.", ["not to", "to not be", "don't"]),
+        _c("My parents let me ___ out late.", ["stay", "to stay", "staying"]),
+        _c("This song makes me ___ happy.", ["feel", "to feel", "feeling"]),
+        _c("Do you want ___ help you?", ["me to", "that I", "I to"]),
+      ],
+      lesson: [
+        LessonPage(
+          "want me to",
+          "want, ask, tell, would like fiillerinden sonra kişi ve to ile fiil gelebilir. Olumsuzda not to kullanılır. make ve let sonrasında to yoktur.",
+          examples: [
+            ("I want you to stay.", "Kalmanı istiyorum."),
+            ("He asked me to help.", "Benden yardım etmemi istedi."),
+            ("My mum let me go.", "Annem gitmeme izin verdi."),
+          ],
+          tip: "I want that you come denmez.",
+          say: "Kim yapacak?",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Stop, Remember, Try",
+      StepKind.choice,
+      "Anlamı değiştiren fiiller.",
+      [
+        _c("I was tired, so I stopped ___ a rest. (dinlenmek için)", [
+          "to have",
+          "having",
+          "had",
+        ]),
+        _c("Please stop ___ so much noise.", ["making", "to make", "make"]),
+        _c("Don't forget ___ the lights when you leave.", [
+          "to turn off",
+          "turning off",
+          "turn off",
+        ]),
+        _c("I remember ___ this film years ago.", [
+          "watching",
+          "to watch",
+          "watch",
+        ]),
+        _c("He tried ___ the heavy box, but he couldn't.", [
+          "to lift",
+          "lift",
+          "lifted",
+        ]),
+        _c("She kept ___ until she was tired.", ["running", "to run", "run"]),
+      ],
+      lesson: [
+        LessonPage(
+          "to mu -ing mi fark eder",
+          "stop smoking sigarayı bırakmak, stop to smoke sigara içmek için durmaktır. remember to unutmadan yapmak, remember -ing yaptığını hatırlamaktır.",
+          examples: [
+            ("He stopped smoking.", "Sigarayı bıraktı."),
+            ("He stopped to drink water.", "Su içmek için durdu."),
+            ("Remember to lock the door.", "Kapıyı kilitlemeyi unutma."),
+          ],
+          say: "Anlam değişiyor!",
+        ),
+      ],
+    ),
+    GrammarIsland(
       "Listening",
       StepKind.listen,
       "Cümleyi dinle, duyduğunu seç.",

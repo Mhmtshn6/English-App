@@ -129,6 +129,101 @@ final passiveWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
+      "Past Participle",
+      StepKind.choice,
+      "Edilgen için üçüncü hal.",
+      [
+        _c("The book was ___ by a young writer.", [
+          "written",
+          "wrote",
+          "write",
+        ]),
+        _c("Rice is ___ in China.", ["grown", "grew", "grow"]),
+        _c("The thief was ___ last night.", ["caught", "catched", "catch"]),
+        _c("These cakes are ___ every morning.", ["made", "maked", "make"]),
+        _c("The bridge was ___ a hundred years ago.", [
+          "built",
+          "builded",
+          "build",
+        ]),
+        _c("Spanish is ___ in many countries.", ["spoken", "spoke", "speak"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Edilgenin yapı taşı",
+          "Passive her zaman be ile fiilin üçüncü halinden oluşur. Düzenli fiiller -ed alır; make made, build built, write written, speak spoken gibi fiiller ezberlenir.",
+          examples: [
+            ("This house was built in 1950.", "Bu ev 1950'de yapıldı."),
+            ("English is spoken here.", "Burada İngilizce konuşulur."),
+            ("These bags are made in Italy.", "Bu çantalar İtalya'da yapılır."),
+          ],
+          say: "be + V3, hiç unutma.",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Negatives and Questions",
+      StepKind.choice,
+      "Edilgende olumsuz ve soru.",
+      [
+        _c("The food ___ cooked. It was raw.", ["wasn't", "didn't", "doesn't"]),
+        _c("___ this car made in Japan?", ["Was", "Did", "Has"]),
+        _c("Where ___ these photos taken?", ["were", "did", "was"]),
+        _c("Credit cards ___ accepted here. Please pay cash.", [
+          "aren't",
+          "don't",
+          "isn't",
+        ]),
+        _c("___ the letters sent yesterday?", ["Were", "Was", "Did"]),
+        _c("When ___ the telephone invented?", ["was", "did", "is"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Yapılmadı mı?",
+          "Olumsuzda be fiilinden sonra not gelir. Soruda be fiili öznenin önüne geçer. do ya da did kullanılmaz.",
+          examples: [
+            ("The room wasn't cleaned.", "Oda temizlenmedi."),
+            ("Is breakfast included?", "Kahvaltı dahil mi?"),
+            ("When was it built?", "Ne zaman yapıldı?"),
+          ],
+          say: "did yok burada!",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "By Whom",
+      StepKind.choice,
+      "Kim tarafından?",
+      [
+        _c("The picture was drawn ___ my little sister.", [
+          "by",
+          "with",
+          "from",
+        ]),
+        _c("The bread was cut ___ a knife.", ["with", "by", "from"]),
+        _c("Hamlet was written ___ Shakespeare.", ["by", "with", "of"]),
+        _c("The ground was covered ___ snow.", ["with", "at", "to"]),
+        _c("This phone was invented by ___.", ["them", "they", "their"]),
+        _c("The match was watched ___ millions of people.", [
+          "by",
+          "with",
+          "from",
+        ]),
+      ],
+      lesson: [
+        LessonPage(
+          "by ile yapan kişi",
+          "İşi kimin yaptığını söylemek istersek cümlenin sonuna by ile ekleriz. Kullanılan alet için with gelir.",
+          examples: [
+            ("The song was sung by a child.", "Şarkıyı bir çocuk söyledi."),
+            ("The door was opened with a key.", "Kapı bir anahtarla açıldı."),
+            ("It was painted by my aunt.", "Onu teyzem boyadı."),
+          ],
+          say: "Yapan kim?",
+        ),
+      ],
+    ),
+    GrammarIsland(
       "Listening",
       StepKind.listen,
       "Cümleyi dinle, duyduğunu seç.",

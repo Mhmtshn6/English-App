@@ -107,11 +107,11 @@ class GrammarWorld {
 
 final grammarWorlds = <GrammarWorld>[
   beWorld,
+  presentSimpleWorld,
   nounsWorld,
   possessivesWorld,
   placeTimeWorld,
   haveCanWorld,
-  presentSimpleWorld,
   presentContinuousWorld,
   pastSimpleWorld,
   pastContinuousWorld,
@@ -128,7 +128,7 @@ final grammarWorlds = <GrammarWorld>[
 
 final presentSimpleWorld = GrammarWorld(
   'present_simple',
-  'Present Simple',
+  'Present Simple: Verbs',
   'Alışkanlıklar ve genel doğrular: I work, she works.',
   [
     GrammarIsland(

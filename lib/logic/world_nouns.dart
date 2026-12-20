@@ -107,6 +107,93 @@ final nounsWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
+      "Some or A",
+      StepKind.choice,
+      "Tekil için a, an; çoğul ve sayılamayan için some.",
+      [
+        _c("There is ___ egg in the fridge.", ["an", "a", "some"]),
+        _c("I need ___ milk for my coffee.", ["some", "a", "an"]),
+        _c("She bought ___ new shoes.", ["some", "a", "an"]),
+        _c("He is reading ___ book.", ["a", "an", "some"]),
+        _c("We had ___ rice for dinner.", ["some", "a", "an"]),
+        _c("Can I have ___ orange?", ["an", "a", "some"]),
+      ],
+      lesson: [
+        LessonPage(
+          "a mı some mu?",
+          "Sayılabilen tek şeyin önüne a ya da an gelir. Birden fazla şeyin ya da sayılamayan bir şeyin önüne some gelir.",
+          examples: [
+            ("I have an apple.", "Bir elmam var."),
+            ("I have some apples.", "Birkaç elmam var."),
+            ("She wants some water.", "Biraz su istiyor."),
+          ],
+          say: "Saymayı dene!",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Irregular Plurals",
+      StepKind.choice,
+      "child, children gibi özel çoğullar.",
+      [
+        _c("I can see two ___ on the bridge.", ["men", "mans", "man"]),
+        _c("The baby has two ___ now.", ["teeth", "tooths", "toothes"]),
+        _c("Five ___ are waiting at the door.", [
+          "children",
+          "childs",
+          "childrens",
+        ]),
+        _c("There are three ___ in the kitchen!", ["mice", "mouses", "mouse"]),
+        _c("Many ___ work in this hospital.", ["women", "womans", "woman"]),
+        _c("The farmer has forty ___.", ["sheep", "sheeps", "sheepes"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Ezberlenecek çoğullar",
+          "Bazı isimler -s almaz, tamamen değişir: man men, woman women, child children, foot feet, tooth teeth, mouse mice. Sheep ve fish çoğu zaman aynı kalır.",
+          examples: [
+            ("Three children are playing.", "Üç çocuk oynuyor."),
+            ("My feet are cold.", "Ayaklarım üşüdü."),
+            ("There are two women outside.", "Dışarıda iki kadın var."),
+          ],
+          tip: "childs ya da mans denmez.",
+          say: "Bunlar kurala uymaz.",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Article Mix",
+      StepKind.choice,
+      "a, an, the ya da hiçbiri.",
+      [
+        _c("I have a cat and a bird. ___ cat is white.", ["The", "A", "An"]),
+        _c("___ moon is beautiful tonight.", ["The", "A", "An"]),
+        _c("She is ___ honest person.", ["an", "a", "the"]),
+        _c("He goes to ___ university near my house.", ["a", "an", "some"]),
+        _c("Can you open ___ door, please? (bu odanın kapısı)", [
+          "the",
+          "a",
+          "an",
+        ]),
+        _c("I want to be ___ actor.", ["an", "a", "the"]),
+      ],
+      lesson: [
+        LessonPage(
+          "İlk kez mi, biliniyor mu?",
+          "Bir şeyden ilk kez söz ederken a, an; aynı şeyden tekrar söz ederken the kullanılır. Genel konuşurken çoğulların önüne bir şey gelmez.",
+          examples: [
+            (
+              "I saw a dog. The dog was black.",
+              "Bir köpek gördüm. Köpek siyahtı.",
+            ),
+            ("Cats like milk.", "Kediler süt sever."),
+            ("The sun is hot.", "Güneş sıcaktır."),
+          ],
+          say: "Hikaye gibi düşün.",
+        ),
+      ],
+    ),
+    GrammarIsland(
       "Listening",
       StepKind.listen,
       "Cümleyi dinle, duyduğunu seç.",

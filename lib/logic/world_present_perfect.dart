@@ -115,6 +115,94 @@ final presentPerfectWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
+      "Irregular V3",
+      StepKind.choice,
+      "been, gone, seen, eaten.",
+      [
+        _c("I have never ___ sushi.", ["eaten", "ate", "eat"]),
+        _c("She has ___ to work already.", ["gone", "went", "go"]),
+        _c("Have you ever ___ a camel?", ["ridden", "rode", "ride"]),
+        _c("They have ___ all the milk.", ["drunk", "drank", "drink"]),
+        _c("He has ___ his wallet.", ["lost", "losed", "lose"]),
+        _c("I've ___ her before.", ["seen", "saw", "see"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Üçüncü hal",
+          "Present Perfect, have ya da has ile fiilin üçüncü halini ister. Düzensiz fiiller ezberlenir: go gone, see seen, eat eaten, write written, do done.",
+          examples: [
+            ("I have seen this film.", "Bu filmi gördüm."),
+            ("She has written a letter.", "Bir mektup yazdı."),
+            ("We have done our work.", "İşimizi yaptık."),
+          ],
+          tip: "I have went denmez.",
+          say: "V3 listesi!",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Negatives and Questions",
+      StepKind.choice,
+      "haven't, hasn't, Have you?",
+      [
+        _c("She ___ arrived yet.", ["hasn't", "haven't", "doesn't"]),
+        _c("___ you finished your homework?", ["Have", "Has", "Do"]),
+        _c("___ your brother ever visited London?", ["Has", "Have", "Did"]),
+        _c("We ___ seen him since Monday.", ["haven't", "hasn't", "don't"]),
+        _c("Has it stopped raining? Yes, it ___.", ["has", "have", "is"]),
+        _c("How long ___ you lived here?", ["have", "has", "are"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Perfect olumsuz ve soru",
+          "Olumsuzda haven't ya da hasn't, soruda Have ya da Has öznenin önüne geçer. Kısa cevapta yine have, has kullanılır.",
+          examples: [
+            ("I haven't finished yet.", "Daha bitirmedim."),
+            ("Has he called you?", "Seni aradı mı?"),
+            ("Have you had lunch?", "Öğle yemeği yedin mi?"),
+          ],
+          say: "do gerekmez!",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Gone or Been",
+      StepKind.choice,
+      "Gitti mi, gidip geldi mi?",
+      [
+        _c("Ali isn't in the office. He has ___ home.", ["gone", "been", "go"]),
+        _c("I have ___ to Japan twice. It was great.", [
+          "been",
+          "gone",
+          "went",
+        ]),
+        _c("Where is Mum? She has ___ to the market.", [
+          "gone",
+          "been",
+          "goes",
+        ]),
+        _c("Have you ever ___ to Cappadocia?", ["been", "gone", "went"]),
+        _c("You're back! Where have you ___?", ["been", "gone", "went"]),
+        _c("They have ___ on holiday. Their house is empty.", [
+          "gone",
+          "been",
+          "went",
+        ]),
+      ],
+      lesson: [
+        LessonPage(
+          "gone ile been farkı",
+          "has gone, gitti ve hâlâ orada demektir. has been, gidip geri döndü demektir.",
+          examples: [
+            ("She has gone to Paris.", "Paris'e gitti, şu an orada."),
+            ("She has been to Paris.", "Paris'te bulunmuşluğu var."),
+            ("I have been to the shop.", "Dükkana gidip geldim."),
+          ],
+          say: "Geri geldi mi?",
+        ),
+      ],
+    ),
+    GrammarIsland(
       "Listening",
       StepKind.listen,
       "Cümleyi dinle, duyduğunu seç.",

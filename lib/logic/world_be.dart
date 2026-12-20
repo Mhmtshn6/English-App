@@ -3,7 +3,7 @@ part of 'grammar_world.dart';
 
 final beWorld = GrammarWorld(
   "be",
-  "Am, Is, Are",
+  "Present Simple: To Be",
   "Olmak fiili: I am, she is, they are.",
   [
     GrammarIsland(
@@ -100,6 +100,87 @@ final beWorld = GrammarWorld(
           ],
           tip: "Sıra: soru kelimesi + am/is/are + özne.",
           say: "Merak zamanı!",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Short Answers",
+      StepKind.choice,
+      "Yes, I am. No, she isn't.",
+      [
+        _c("Are you a student? Yes, I ___.", ["am", "is", "are"]),
+        _c("Is your mother at home? No, she ___.", [
+          "isn't",
+          "aren't",
+          "'m not",
+        ]),
+        _c("Are the boys outside? Yes, they ___.", ["are", "is", "am"]),
+        _c("Is it your bag? Yes, ___ is.", ["it", "he", "she"]),
+        _c("Are we late? No, we ___.", ["aren't", "isn't", "'m not"]),
+        _c("Is Tom a pilot? Yes, ___ is.", ["he", "it", "they"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Kısa cevap nasıl verilir?",
+          "Soruyu evet ya da hayır diye cevaplarken özne ve am, is, are tekrar edilir. Olumlu cevapta kısaltma yapılmaz.",
+          examples: [
+            ("Are you busy? Yes, I am.", "Meşgul müsün? Evet."),
+            ("Is he here? No, he isn't.", "O burada mı? Hayır."),
+            ("Are they ready? Yes, they are.", "Hazırlar mı? Evet."),
+          ],
+          tip: "Yes, I'm denmez. Yes, I am denir.",
+          say: "Kısa ve net!",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Age, Jobs and Feelings",
+      StepKind.choice,
+      "Yaş, meslek ve duygu anlatmak.",
+      [
+        _c("My sister ___ ten years old.", ["is", "has", "have"]),
+        _c("I ___ thirsty. Can I have some water?", ["am", "have", "do"]),
+        _c("He is ___ engineer.", ["an", "a", "the"]),
+        _c("___ you cold? Close the window.", ["Are", "Do", "Have"]),
+        _c("The children ___ afraid of the dog.", ["are", "is", "has"]),
+        _c("Elif is ___ nurse.", ["a", "an", "some"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Yaş ve duygu anlatırken",
+          "İngilizcede yaş, açlık, üşüme gibi durumlar have ile değil am, is, are ile anlatılır. I am twenty, I am cold denir.",
+          examples: [
+            ("I am twenty years old.", "Yirmi yaşındayım."),
+            ("She is hungry.", "O aç."),
+            ("We are cold.", "Üşüyoruz."),
+          ],
+          tip: "I have 20 years denmez.",
+          say: "Türkçeden farklı, dikkat!",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Be Mix",
+      StepKind.choice,
+      "Olumlu, olumsuz, soru bir arada.",
+      [
+        _c("Ali and I ___ neighbours.", ["are", "am", "is"]),
+        _c("The news ___ good today.", ["is", "are", "am"]),
+        _c("These apples ___ very sweet.", ["are", "is", "am"]),
+        _c("Where ___ your brother?", ["is", "are", "am"]),
+        _c("I ___ not sure about that.", ["am", "is", "are"]),
+        _c("How ___ your parents?", ["are", "is", "am"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Toparlama: am, is, are",
+          "Önce özneyi bul, sonra doğru biçimi seç. Olumsuzda not ekle, soruda am, is, are kelimesini başa al.",
+          examples: [
+            ("This city is beautiful.", "Bu şehir güzel."),
+            ("These shoes aren't mine.", "Bu ayakkabılar benim değil."),
+            ("Why is the door open?", "Kapı neden açık?"),
+          ],
+          say: "Son tekrar!",
         ),
       ],
     ),

@@ -97,6 +97,120 @@ final haveCanWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
+      "Don't Have and Do You Have?",
+      StepKind.choice,
+      "have için olumsuz ve soru.",
+      [
+        _c("He ___ have a job.", ["doesn't", "don't", "isn't"]),
+        _c("We ___ have much time.", ["don't", "doesn't", "aren't"]),
+        _c("___ your sister have a bike?", ["Does", "Do", "Has"]),
+        _c("___ you have any questions?", ["Do", "Does", "Are"]),
+        _c("Does the hotel ___ a pool?", ["have", "has", "having"]),
+        _c("Do you have a dog? No, I ___.", ["don't", "haven't", "doesn't"]),
+      ],
+      lesson: [
+        LessonPage(
+          "have ile olumsuz ve soru",
+          "have fiilinin olumsuzu don't have ya da doesn't have, sorusu Do you have ya da Does she have biçimindedir. does varsa fiil have olarak kalır.",
+          examples: [
+            ("I don't have a car.", "Arabam yok."),
+            ("She doesn't have any brothers.", "Hiç erkek kardeşi yok."),
+            ("Do you have a pen?", "Kalemin var mı?"),
+          ],
+          tip: "Does he has denmez.",
+          say: "does gelince has gider.",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Could",
+      StepKind.choice,
+      "Geçmişte yapabilmek ve rica.",
+      [
+        _c("He ___ read when he was four.", ["could", "can", "cans"]),
+        _c("Yesterday I ___ find my keys. I looked everywhere.", [
+          "couldn't",
+          "can't",
+          "don't",
+        ]),
+        _c("Could you ___ the window, please?", ["open", "to open", "opening"]),
+        _c("My grandfather could ___ three languages.", [
+          "speak",
+          "spoke",
+          "to speak",
+        ]),
+        _c("Now I can drive, but last year I ___.", [
+          "couldn't",
+          "can't",
+          "could",
+        ]),
+        _c("___ you tell me the time, please? (çok kibar)", [
+          "Could",
+          "Do",
+          "Are",
+        ]),
+      ],
+      lesson: [
+        LessonPage(
+          "could: yapabilirdim, yapabilir misin?",
+          "could, can fiilinin geçmişidir. Ayrıca kibar rica için de kullanılır. Ardından yalın fiil gelir.",
+          examples: [
+            (
+              "I could swim when I was five.",
+              "Beş yaşındayken yüzebiliyordum.",
+            ),
+            ("She couldn't sleep last night.", "Dün gece uyuyamadı."),
+            (
+              "Could you help me, please?",
+              "Bana yardım edebilir misin, lütfen?",
+            ),
+          ],
+          tip: "could to swim denmez.",
+          say: "Kibar ol!",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "There Was, There Were",
+      StepKind.choice,
+      "Geçmişte var olanlar.",
+      [
+        _c("There ___ a big tree in our garden years ago.", [
+          "was",
+          "were",
+          "are",
+        ]),
+        _c("There ___ two letters for you yesterday.", ["were", "was", "is"]),
+        _c("___ there a bank near your old house?", ["Was", "Were", "Did"]),
+        _c("There ___ any chairs, so we stood.", [
+          "weren't",
+          "wasn't",
+          "didn't",
+        ]),
+        _c("There was ___ water in the bottle.", ["some", "a", "many"]),
+        _c("How many students ___ there in your class last year?", [
+          "were",
+          "was",
+          "did",
+        ]),
+      ],
+      lesson: [
+        LessonPage(
+          "vardı, yoktu",
+          "Geçmişte bir şeyin var olduğunu there was (tekil) ve there were (çoğul) ile söyleriz. Olumsuzu there wasn't, there weren't olur.",
+          examples: [
+            ("There was a cinema here.", "Burada bir sinema vardı."),
+            (
+              "There were many people at the party.",
+              "Partide çok insan vardı.",
+            ),
+            ("There wasn't any milk.", "Hiç süt yoktu."),
+          ],
+          say: "Geçmişe bakalım.",
+        ),
+      ],
+    ),
+    GrammarIsland(
       "Listening",
       StepKind.listen,
       "Cümleyi dinle, duyduğunu seç.",

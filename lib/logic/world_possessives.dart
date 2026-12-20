@@ -3,7 +3,7 @@ part of 'grammar_world.dart';
 
 final possessivesWorld = GrammarWorld(
   "possessives",
-  "This, That and My",
+  "Demonstratives and Possessives",
   "İşaret ve sahiplik: this, these, my, Ali's.",
   [
     GrammarIsland(
@@ -100,6 +100,87 @@ final possessivesWorld = GrammarWorld(
             ("Is this yours?", "Bu senin mi?"),
           ],
           say: "Bu kimin?",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "That and Those",
+      StepKind.choice,
+      "Uzaktaki şeyler.",
+      [
+        _c("Look at ___ star up there.", ["that", "this", "these"]),
+        _c("___ mountains over there are very high.", [
+          "Those",
+          "These",
+          "That",
+        ]),
+        _c("___ is my pen, here in my hand.", ["This", "That", "Those"]),
+        _c("Who are ___ people across the street?", ["those", "that", "this"]),
+        _c("___ shoes I am wearing are new.", ["These", "This", "That"]),
+        _c("Is ___ your bag over there?", ["that", "these", "those"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Yakın mı uzak mı?",
+          "Yanındaki şey için this ve these, uzaktaki şey için that ve those kullanılır. That tekil, those çoğuldur.",
+          examples: [
+            ("That is my house.", "Şuradaki benim evim."),
+            ("Those are my friends.", "Şunlar benim arkadaşlarım."),
+            ("Is that your car?", "Şu araba senin mi?"),
+          ],
+          say: "Parmağınla göster!",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "His, Her, Their",
+      StepKind.choice,
+      "Kimin olduğuna göre sahiplik.",
+      [
+        _c("Mert is washing ___ car.", ["his", "her", "their"]),
+        _c("Zeynep forgot ___ keys.", ["her", "his", "its"]),
+        _c("The students opened ___ books.", ["their", "his", "her"]),
+        _c("The cat is licking ___ paw.", ["its", "it's", "their"]),
+        _c("My wife and I love ___ garden.", ["our", "their", "her"]),
+        _c("You should call ___ mother.", ["your", "you", "yours"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Sahibine bak",
+          "his erkek, her kadın, its hayvan ya da eşya, their birden fazla kişi içindir. Seçim sahip olana göre yapılır, sahip olunan şeye göre değil.",
+          examples: [
+            ("Ali loves his mother.", "Ali annesini seviyor."),
+            ("Ayşe is with her brother.", "Ayşe erkek kardeşiyle."),
+            ("They sold their car.", "Arabalarını sattılar."),
+          ],
+          tip: "its ile it's karışmasın: it's, it is demektir.",
+          say: "Kimin? Ona bak.",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Mine and Yours",
+      StepKind.choice,
+      "Benimki, seninki.",
+      [
+        _c("This isn't my coat. ___ is black.", ["Mine", "My", "Me"]),
+        _c("Is this ___ umbrella?", ["your", "yours", "you"]),
+        _c("The blue bike is ___.", ["hers", "her", "she"]),
+        _c("We paid for it. It's ___.", ["ours", "our", "us"]),
+        _c("Their garden is bigger than ___.", ["ours", "our", "we"]),
+        _c("Whose is this? It's ___.", ["his", "he", "him"]),
+      ],
+      lesson: [
+        LessonPage(
+          "mine, yours, hers",
+          "İsmi tekrar söylememek için mine, yours, his, hers, ours, theirs kullanılır. Bunlardan sonra isim gelmez.",
+          examples: [
+            ("This book is mine.", "Bu kitap benim."),
+            ("Is this pen yours?", "Bu kalem senin mi?"),
+            ("That house is theirs.", "Şu ev onların."),
+          ],
+          tip: "mine bag denmez. my bag ya da mine denir.",
+          say: "Tek başına durur.",
         ),
       ],
     ),

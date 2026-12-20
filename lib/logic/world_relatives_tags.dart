@@ -3,7 +3,7 @@ part of 'grammar_world.dart';
 
 final relativesTagsWorld = GrammarWorld(
   "relatives_tags",
-  "Relatives and Tags",
+  "Relative Clauses and Question Tags",
   "who, which, where ve \"değil mi?\" soruları.",
   [
     GrammarIsland(
@@ -124,6 +124,105 @@ final relativesTagsWorld = GrammarWorld(
             ),
           ],
           say: "Virgül varsa that yok.",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "That or Nothing",
+      StepKind.choice,
+      "that ve atlanan zamirler.",
+      [
+        _c("The bus ___ goes to the centre is number ten.", [
+          "that",
+          "who",
+          "where",
+        ]),
+        _c("The girl ___ sits next to me is very funny.", [
+          "who",
+          "which",
+          "whose",
+        ]),
+        _c("Is this the key ___ you lost?", ["that", "who", "where"]),
+        _c("I know a man ___ can fix it.", ["who", "which", "whose"]),
+        _c("Everything ___ he said was true.", ["that", "who", "whose"]),
+        _c("The people ___ live upstairs are noisy.", [
+          "who",
+          "which",
+          "where",
+        ]),
+      ],
+      lesson: [
+        LessonPage(
+          "that ne zaman, ne zaman hiç?",
+          "that insan ve eşya için who ya da which yerine kullanılabilir. Zamirden sonra başka bir özne geliyorsa zamir atlanabilir.",
+          examples: [
+            ("This is the film that I like.", "Sevdiğim film bu."),
+            ("This is the film I like.", "Sevdiğim film bu."),
+            ("She is the woman that helped me.", "Bana yardım eden kadın o."),
+          ],
+          say: "Kısaltma vakti.",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "More Question Tags",
+      StepKind.choice,
+      "I am, let's, emir cümleleri.",
+      [
+        _c("I'm next, ___ I?", ["aren't", "amn't", "isn't"]),
+        _c("Let's have a break, ___ we?", ["shall", "will", "do"]),
+        _c("Open the window, ___ you?", ["will", "shall", "do"]),
+        _c("She never eats meat, ___ she?", ["does", "doesn't", "is"]),
+        _c("You've finished, ___ you?", ["haven't", "don't", "aren't"]),
+        _c("Nothing happened, ___ it?", ["did", "didn't", "does"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Özel soru ekleri",
+          "I am cümlesinin eki aren't I olur. Let's cümlesinin eki shall we, emir cümlesinin eki will you olur. never gibi olumsuz kelimeler cümleyi olumsuz yapar.",
+          examples: [
+            ("I am late, aren't I?", "Geç kaldım, değil mi?"),
+            ("Let's go, shall we?", "Gidelim, olur mu?"),
+            ("He never calls, does he?", "Hiç aramaz, değil mi?"),
+          ],
+          tip: "amn't I denmez.",
+          say: "Bunlar özel!",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Relative and Tag Mix",
+      StepKind.choice,
+      "Karışık tekrar.",
+      [
+        _c("This is the town ___ my mother was born.", [
+          "where",
+          "which",
+          "who",
+        ]),
+        _c("I have a friend ___ father is a pilot.", ["whose", "who", "which"]),
+        _c("The phone ___ I bought is already broken.", [
+          "which",
+          "who",
+          "whose",
+        ]),
+        _c("He can swim, ___ he?", ["can't", "doesn't", "isn't"]),
+        _c("They went home early, ___ they?", ["didn't", "don't", "weren't"]),
+        _c("The weather isn't great, ___ it?", ["is", "isn't", "does"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Son tekrar: ek ve zamir",
+          "İnsan için who, eşya için which, yer için where, sahiplik için whose. Soru ekinde yardımcı fiil aynı kalır, olumluluk tersine döner.",
+          examples: [
+            ("That is the house where I grew up.", "Büyüdüğüm ev orası."),
+            ("You know Ali, don't you?", "Ali'yi tanıyorsun, değil mi?"),
+            (
+              "The boy whose bike was stolen is here.",
+              "Bisikleti çalınan çocuk burada.",
+            ),
+          ],
+          say: "Hepsini hatırla!",
         ),
       ],
     ),

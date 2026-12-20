@@ -122,6 +122,111 @@ final modalsWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
+      "Can, May, Might",
+      StepKind.choice,
+      "İzin ve ihtimal.",
+      [
+        _c("Take an umbrella. It ___ rain.", ["might", "must to", "is"]),
+        _c("___ I ask you a question?", ["May", "Am", "Do"]),
+        _c("He might ___ late today.", ["be", "is", "to be"]),
+        _c("I'm not sure. She ___ know the answer.", ["may", "mays", "is may"]),
+        _c("You ___ use your phone here. It's allowed.", [
+          "can",
+          "can to",
+          "are",
+        ]),
+        _c("We might not ___ tonight.", ["go", "going", "to go"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Belki ve izin",
+          "might ve may belki olacağını, can ve may izin istemeyi anlatır. Hepsinden sonra yalın fiil gelir ve -s almazlar.",
+          examples: [
+            ("It might rain tonight.", "Bu gece yağmur yağabilir."),
+            ("May I come in?", "İçeri girebilir miyim?"),
+            ("She may be at work.", "İşte olabilir."),
+          ],
+          tip: "He mights denmez.",
+          say: "Emin değilsen might.",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Would Like and Could",
+      StepKind.choice,
+      "Kibar istek ve teklif.",
+      [
+        _c("Would you like ___ tea?", ["some", "to some", "a"]),
+        _c("I would like ___ a table for two.", ["to book", "book", "booking"]),
+        _c("___ you like to dance?", ["Would", "Do", "Are"]),
+        _c("I'd ___ to speak to the manager.", ["like", "liking", "likes"]),
+        _c("Would you like a biscuit? Yes, ___.", ["please", "I like", "I do"]),
+        _c("Could you ___ me the salt, please?", [
+          "pass",
+          "to pass",
+          "passing",
+        ]),
+      ],
+      lesson: [
+        LessonPage(
+          "would like",
+          "would like, want fiilinin kibar halidir. Ardından isim ya da to ile fiil gelir. Would you like teklif etmek için kullanılır.",
+          examples: [
+            ("I would like a coffee.", "Bir kahve rica ediyorum."),
+            ("Would you like to sit down?", "Oturmak ister misiniz?"),
+            ("I'd like to pay by card.", "Kartla ödemek istiyorum."),
+          ],
+          tip: "I would like go denmez.",
+          say: "Kibarlık kazandırır.",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Modal Mix",
+      StepKind.choice,
+      "Doğru yardımcıyı seç.",
+      [
+        _c("You have a bad cough. You ___ see a doctor.", [
+          "should",
+          "used to",
+          "might to",
+        ]),
+        _c("Drivers ___ stop at a red light.", ["must", "might", "would"]),
+        _c("My sister ___ play the piano very well.", [
+          "can",
+          "must to",
+          "should to",
+        ]),
+        _c("You ___ park here. There is a big no parking sign.", [
+          "mustn't",
+          "don't have to",
+          "might not to",
+        ]),
+        _c("Tomorrow is Sunday, so I ___ get up early.", [
+          "don't have to",
+          "mustn't",
+          "shouldn't to",
+        ]),
+        _c("I ___ play in this park as a child.", [
+          "used to",
+          "use to",
+          "am used",
+        ]),
+      ],
+      lesson: [
+        LessonPage(
+          "Hangi yardımcı ne der?",
+          "must zorunluluk, should tavsiye, can yetenek, might ihtimal anlatır. Cümledeki duruma bakarak seçilir.",
+          examples: [
+            ("You must wear a seat belt.", "Emniyet kemeri takmak zorundasın."),
+            ("You should drink more water.", "Daha çok su içmelisin."),
+            ("I can cook.", "Yemek yapabilirim."),
+          ],
+          say: "Anlama bak!",
+        ),
+      ],
+    ),
+    GrammarIsland(
       "Listening",
       StepKind.listen,
       "Cümleyi dinle, duyduğunu seç.",

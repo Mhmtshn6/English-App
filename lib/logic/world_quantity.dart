@@ -97,6 +97,91 @@ final quantityWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
+      "How Much, How Many",
+      StepKind.choice,
+      "Miktar sorma.",
+      [
+        _c("How ___ eggs do we need?", ["many", "much", "any"]),
+        _c("How ___ money do you have?", ["much", "many", "any"]),
+        _c("How ___ is this bag?", ["much", "many", "cost"]),
+        _c("How many ___ are there in the room?", [
+          "chairs",
+          "chair",
+          "furniture",
+        ]),
+        _c("How much ___ do you drink a day?", ["water", "waters", "glasses"]),
+        _c("How ___ times have you been there?", ["many", "much", "long"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Kaç tane, ne kadar?",
+          "Sayılan çoğullar için How many, sayılamayanlar için How much kullanılır. Fiyat sorarken de How much denir.",
+          examples: [
+            ("How many brothers do you have?", "Kaç erkek kardeşin var?"),
+            ("How much sugar do you want?", "Ne kadar şeker istersin?"),
+            ("How much is this shirt?", "Bu gömlek ne kadar?"),
+          ],
+          say: "Say ya da ölç!",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Too and Enough",
+      StepKind.choice,
+      "Fazla ve yeterli.",
+      [
+        _c("The box is ___ heavy. I can't lift it.", [
+          "too",
+          "enough",
+          "very much",
+        ]),
+        _c("Is the room big ___ for five people?", ["enough", "too", "much"]),
+        _c("I ate ___ much cake. I feel sick.", ["too", "enough", "very"]),
+        _c("We don't have ___ time. Hurry up!", ["enough", "too", "many"]),
+        _c("There are too ___ people here.", ["many", "much", "enough"]),
+        _c("There is too ___ noise.", ["much", "many", "enough"]),
+      ],
+      lesson: [
+        LessonPage(
+          "too ve enough",
+          "too gereğinden fazla demektir ve sıfattan önce gelir. enough yeterli demektir; sıfattan sonra, isimden önce gelir.",
+          examples: [
+            ("This tea is too hot.", "Bu çay fazla sıcak."),
+            ("He isn't old enough to drive.", "Araba sürecek yaşta değil."),
+            ("We have enough food.", "Yeterince yemeğimiz var."),
+          ],
+          tip: "enough big denmez. big enough denir.",
+          say: "Yerine dikkat!",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Containers",
+      StepKind.choice,
+      "a bottle of, a cup of.",
+      [
+        _c("Can I have a glass ___ water?", ["of", "with", "from"]),
+        _c("We need two ___ of bread.", ["loaves", "loaf", "loafs"]),
+        _c("She drinks three cups of ___ a day.", ["tea", "teas", "a tea"]),
+        _c("He gave me a ___ of advice.", ["piece", "glass", "bottle"]),
+        _c("I bought a ___ of chocolate.", ["bar", "cup", "loaf"]),
+        _c("Two ___ of orange juice, please.", ["glasses", "glass", "glasss"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Sayılmayanı saymak",
+          "Sayılamayan şeyleri kap ya da parça adıyla sayarız: a glass of water, two cups of tea, a piece of bread. Çoğul eki kaba gelir.",
+          examples: [
+            ("I want a cup of coffee.", "Bir fincan kahve istiyorum."),
+            ("She bought two bottles of milk.", "İki şişe süt aldı."),
+            ("Would you like a slice of cake?", "Bir dilim pasta ister misin?"),
+          ],
+          tip: "two waters yerine two glasses of water.",
+          say: "Kabı say!",
+        ),
+      ],
+    ),
+    GrammarIsland(
       "Listening",
       StepKind.listen,
       "Cümleyi dinle, duyduğunu seç.",

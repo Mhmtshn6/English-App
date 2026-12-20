@@ -32,6 +32,24 @@ const moreLessonHelp = <String, LessonHelp>{
     "Who is that?",
     "O kim?",
   ),
+  "Kısa cevap nasıl verilir?": LessonHelp(
+    "Sorudaki kelime cevapta geri döner. Are you sorusuna I am, is he sorusuna he is ile cevap verirsin.",
+    "Soruda are you varsa cevapta I am.",
+    "Is it cold? Yes, it is.",
+    "Hava soğuk mu? Evet.",
+  ),
+  "Yaş ve duygu anlatırken": LessonHelp(
+    "Kendin ya da başkası nasıl diye anlatıyorsan be kullanırsın. Meslek söylerken başına a ya da an da gelir: He is a cook.",
+    "Nasılsın, kaç yaşındasın, ne iş yapıyorsun: hep be.",
+    "My father is a cook.",
+    "Babam aşçı.",
+  ),
+  "Toparlama: am, is, are": LessonHelp(
+    "Tek şey için is, birden fazla şey için are kullanılır. This tekildir, these çoğuldur.",
+    "Bir tane ise is, çok ise are.",
+    "My keys are on the table.",
+    "Anahtarlarım masanın üstünde.",
+  ),
   "a ve an": LessonHelp(
     "Meslek söylerken de a / an gerekir.",
     "a, e, i, o, u sesiyle başlıyorsa an.",
@@ -62,6 +80,24 @@ const moreLessonHelp = <String, LessonHelp>{
     "three men",
     "üç adam",
   ),
+  "a mı some mu?": LessonHelp(
+    "Kendine bir, iki, üç diye sayabiliyor musun diye sor. Sayabiliyorsan ve tekse a, an; değilse some.",
+    "Tek ise a, çok ya da sayılmaz ise some.",
+    "We need some bread.",
+    "Biraz ekmeğe ihtiyacımız var.",
+  ),
+  "Ezberlenecek çoğullar": LessonHelp(
+    "Bu kelimeler eskiden kalma biçimlerdir, tek tek öğrenilir. Sık kullanılan altı tanesini bilmek çoğu zaman yeter.",
+    "Kelime değişir, sonuna s gelmez.",
+    "Brush your teeth.",
+    "Dişlerini fırçala.",
+  ),
+  "İlk kez mi, biliniyor mu?": LessonHelp(
+    "Dinleyen hangisinden söz ettiğini biliyorsa the. Bilmiyorsa a, an. Bütün türden söz ediyorsan hiçbir şey koyma.",
+    "Hangisi belli ise the.",
+    "I have a bike. The bike is old.",
+    "Bir bisikletim var. Bisiklet eski.",
+  ),
   "this, that, these, those": LessonHelp(
     "Telefonda kendini tanıtırken de this kullanılır: This is Ayşe.",
     "Yakınsa this, uzaksa that. Çoksa these, those.",
@@ -86,6 +122,24 @@ const moreLessonHelp = <String, LessonHelp>{
     "That bag is hers.",
     "O çanta onun.",
   ),
+  "Yakın mı uzak mı?": LessonHelp(
+    "Elinle dokunabiliyorsan this ya da these, uzaktan gösteriyorsan that ya da those. Sonra tek mi çok mu diye bak.",
+    "Uzak ve tek that, uzak ve çok those.",
+    "Look at those birds.",
+    "Şu kuşlara bak.",
+  ),
+  "Sahibine bak": LessonHelp(
+    "Cümledeki sahibi bul. Ali ise his, Ayşe ise her, ikisi birden ise their.",
+    "Sahip kimse kelime ona göre seçilir.",
+    "The dog is eating its food.",
+    "Köpek mamasını yiyor.",
+  ),
+  "mine, yours, hers": LessonHelp(
+    "my, your, her kelimelerinden sonra mutlaka isim gelir. mine, yours, hers ise ismin yerine geçer.",
+    "Arkasında isim varsa my, yoksa mine.",
+    "Her phone is old, but mine is new.",
+    "Onun telefonu eski ama benimki yeni.",
+  ),
   "Yer edatları": LessonHelp(
     "Şehir ve ülkede in: in Izmir, in Turkey.",
     "Kutunun içine, üstüne, altına bak: in, on, under.",
@@ -103,6 +157,24 @@ const moreLessonHelp = <String, LessonHelp>{
     "Fiille başla. Yapma diyorsan Don't ekle.",
     "Be careful!",
     "Dikkat et!",
+  ),
+  "Nerede tam olarak?": LessonHelp(
+    "between için iki ayrı şey gerekir. opposite ise yüz yüze duran şeyler içindir.",
+    "İki şeyin ortası between.",
+    "The park is behind the station.",
+    "Park istasyonun arkasında.",
+  ),
+  "Bir yere doğru hareket": LessonHelp(
+    "in bir şeyin içinde durmayı, into ise içine girmeyi anlatır. Hareket varsa into seç.",
+    "Girmek into, çıkmak out of.",
+    "Take the milk out of the fridge.",
+    "Sütü buzdolabından çıkar.",
+  ),
+  "Saat, gün, ay": LessonHelp(
+    "Bir an için at, bir gün için on, uzun bir süre için in diye düşün.",
+    "Saat at, gün on, ay in.",
+    "See you next week.",
+    "Haftaya görüşürüz.",
   ),
   "have / has": LessonHelp(
     "doesn't ve Does'tan sonra has değil have gelir.",
@@ -128,6 +200,24 @@ const moreLessonHelp = <String, LessonHelp>{
     "There isn't a lift.",
     "Asansör yok.",
   ),
+  "have ile olumsuz ve soru": LessonHelp(
+    "he, she, it için does kullanılır ve -s does kelimesine geçer. Bu yüzden asıl fiil yalın kalır.",
+    "does varsa have.",
+    "Does your house have a garden?",
+    "Evinin bahçesi var mı?",
+  ),
+  "could: yapabilirdim, yapabilir misin?": LessonHelp(
+    "Zaman geçmişse can yerine could kullanırsın. Şimdi bir şey isterken could demek can demekten daha kibardır.",
+    "Geçmiş ya da kibarlık: could.",
+    "Could I sit here?",
+    "Buraya oturabilir miyim?",
+  ),
+  "vardı, yoktu": LessonHelp(
+    "İsme bak: bir tane ya da sayılamayan ise was, birden fazla ise were.",
+    "Tek was, çok were.",
+    "Were there any shops?",
+    "Hiç dükkan var mıydı?",
+  ),
   "O sırada ne oluyordu?": LessonHelp(
     "Saat ya da süre söylenir: at five, all day.",
     "\"-yordu\" diyebiliyorsan was / were + -ing.",
@@ -145,6 +235,24 @@ const moreLessonHelp = <String, LessonHelp>{
     "Manzara -yordu, olay -di.",
     "Birds were singing when I woke up.",
     "Uyandığımda kuşlar ötüyordu.",
+  ),
+  "Sürmüyordu, sürüyor muydu?": LessonHelp(
+    "did kullanılmaz, çünkü cümlede zaten was ya da were var. Soru yaparken onu başa alman yeter.",
+    "was were yer değiştirir, did gelmez.",
+    "Were they waiting for us?",
+    "Bizi mi bekliyorlardı?",
+  ),
+  "İkisinden hangisi?": LessonHelp(
+    "Sahneyi film gibi düşün. Arkada süren şey was doing, birden olan şey düz geçmiş zamandır.",
+    "Süren was doing, birden olan V2.",
+    "She was walking home when she saw a fox.",
+    "Eve yürürken bir tilki gördü.",
+  ),
+  "-ing yazımı hatırlatma": LessonHelp(
+    "Tek heceli ve sessiz, sesli, sessiz diye biten fiilde son harf çiftlenir. w, x, y çiftlenmez.",
+    "e düşer, kısa fiil çiftlenir.",
+    "I was writing a letter.",
+    "Mektup yazıyordum.",
   ),
   "Sayılan ve sayılmayan": LessonHelp(
     "Saymak için kap ya da parça kullanılır: a glass of water.",
@@ -170,6 +278,24 @@ const moreLessonHelp = <String, LessonHelp>{
     "Few people came.",
     "Çok az kişi geldi.",
   ),
+  "Kaç tane, ne kadar?": LessonHelp(
+    "many kelimesinden sonra gelen isim çoğuldur ve sonunda çoğu zaman s vardır. much sonrasında isim tekil kalır.",
+    "Çoğul isim many, sayılmaz isim much.",
+    "How many people are there?",
+    "Kaç kişi var?",
+  ),
+  "too ve enough": LessonHelp(
+    "İsimlerle too much ya da too many kullanılır. Sayılmayana too much, sayılana too many.",
+    "too önde, enough sıfatın arkasında.",
+    "There are too many cars.",
+    "Çok fazla araba var.",
+  ),
+  "Sayılmayanı saymak": LessonHelp(
+    "of kelimesinden sonraki şey tekil ve s almadan kalır. Sayıyı kap taşır.",
+    "Kap çoğul olur, içindeki olmaz.",
+    "He ate three pieces of bread.",
+    "Üç parça ekmek yedi.",
+  ),
   "-er than / more than": LessonHelp(
     "y ile bitenlerde -ier gelir: happy → happier. Kısa sıfatta son harf çiftlenebilir: big → bigger.",
     "Kısa kelime er alır, uzun kelime more alır.",
@@ -193,6 +319,24 @@ const moreLessonHelp = <String, LessonHelp>{
     "\"Kadar\" demek için as ... as.",
     "He runs as fast as a horse.",
     "At kadar hızlı koşar.",
+  ),
+  "Sıfata ek nasıl gelir?": LessonHelp(
+    "nice sadece r alır, happy happier olur, hot son harfini çiftler ve hotter olur.",
+    "y gider i gelir, kısa sıfat çiftlenir.",
+    "This question is easier than the last one.",
+    "Bu soru öncekinden kolay.",
+  ),
+  "less ve the least": LessonHelp(
+    "more artışı, less azalışı gösterir. İkisinde de sıfat olduğu gibi kalır.",
+    "less sonrası sıfat ek almaz.",
+    "The bus is less comfortable than the train.",
+    "Otobüs trenden daha az rahat.",
+  ),
+  "İki mi, hepsi mi?": LessonHelp(
+    "than görüyorsan -er ya da more, the görüyorsan -est ya da most, as as arasında ise sıfat yalın.",
+    "than iki şey, the en, as eşit.",
+    "Nothing is better than home.",
+    "Hiçbir şey evden iyi değildir.",
   ),
   "have / has + V3": LessonHelp(
     "ever \"hiç\", never \"asla, hiç ...medim\" demektir.",
@@ -218,6 +362,24 @@ const moreLessonHelp = <String, LessonHelp>{
     "We moved two years ago.",
     "İki yıl önce taşındık.",
   ),
+  "Üçüncü hal": LessonHelp(
+    "İkinci hal düz geçmiş zamanda, üçüncü hal have ve has ile kullanılır. saw tek başına, seen ise have ile gelir.",
+    "have varsa V3.",
+    "He has eaten all the cake.",
+    "Pastanın hepsini yedi.",
+  ),
+  "Perfect olumsuz ve soru": LessonHelp(
+    "have burada yardımcı fiildir, soruyu kendisi kurar. Bu yüzden Do you have finished denmez.",
+    "Soru için have başa geçer.",
+    "What have you done?",
+    "Ne yaptın?",
+  ),
+  "gone ile been farkı": LessonHelp(
+    "Kişi karşındaysa gone kullanamazsın, çünkü gone orada olduğunu söyler. Deneyim anlatırken been kullanılır.",
+    "Hâlâ orada gone, döndü been.",
+    "Tom isn't here. He has gone home.",
+    "Tom burada değil. Eve gitti.",
+  ),
   "must / have to": LessonHelp(
     "must'tan sonra to gelmez.",
     "Mecbursan: must ya da have to.",
@@ -241,6 +403,24 @@ const moreLessonHelp = <String, LessonHelp>{
     "Eskidendi, artık değil: used to.",
     "He didn't use to like fish.",
     "Eskiden balık sevmezdi.",
+  ),
+  "Belki ve izin": LessonHelp(
+    "will kesine yakın, might ise belki demektir. May I ifadesi Can I ifadesinden daha resmidir.",
+    "Belki: might ya da may.",
+    "I might visit you on Sunday.",
+    "Pazar günü sana uğrayabilirim.",
+  ),
+  "would like": LessonHelp(
+    "like ile would like aynı değildir. like genel olarak sevmek, would like şimdi istemek demektir.",
+    "would like to + fiil.",
+    "Would you like some help?",
+    "Yardım ister misiniz?",
+  ),
+  "Hangi yardımcı ne der?": LessonHelp(
+    "Kural ya da yasa ise must, fikir veriyorsan should, becerin ise can, emin değilsen might.",
+    "Kural must, öğüt should.",
+    "You mustn't smoke here.",
+    "Burada sigara içmemelisin, yasak.",
   ),
   "Her zaman doğru": LessonHelp(
     "Burada if yerine when de denebilir.",
@@ -266,6 +446,24 @@ const moreLessonHelp = <String, LessonHelp>{
     "If I find it, I will keep it.",
     "Bulursam saklarım.",
   ),
+  "if ile when farkı": LessonHelp(
+    "Akşam olacağı kesin, o yüzden when it gets dark. Yağmur belli değil, o yüzden if it rains.",
+    "Kesin when, belki if.",
+    "I'll help you if I can.",
+    "Yapabilirsem sana yardım ederim.",
+  ),
+  "unless ne demek?": LessonHelp(
+    "Cümleyi if not ile kur, sonra if not yerine unless koy. if you don't study, unless you study olur.",
+    "unless = -mazsa.",
+    "He won't wake up unless you call him.",
+    "Onu aramazsan uyanmaz.",
+  ),
+  "Yerinde olsam": LessonHelp(
+    "Gerçekte o kişi olamazsın, bu yüzden hayali koşul yapısı kullanılır: were ve would.",
+    "If I were you, I would + fiil.",
+    "If I were you, I would tell the truth.",
+    "Yerinde olsam doğruyu söylerdim.",
+  ),
   "Kim yaptığı önemli değilse": LessonHelp(
     "Türkçedeki -il / -in ekine benzer.",
     "Yapılan şey başa, sonra is / are + V3.",
@@ -283,6 +481,24 @@ const moreLessonHelp = <String, LessonHelp>{
     "Özne yapıyorsa active.",
     "The boy kicked the ball.",
     "Çocuk topa vurdu.",
+  ),
+  "Edilgenin yapı taşı": LessonHelp(
+    "Zamanı be fiili gösterir, asıl iş V3 ile söylenir. is made şimdi, was made geçmiş.",
+    "Zaman be'de, iş V3'te.",
+    "The window was broken.",
+    "Cam kırıldı.",
+  ),
+  "Yapılmadı mı?": LessonHelp(
+    "Edilgen cümlede zaten be vardır, soruyu ve olumsuzu o taşır.",
+    "be başa geçer.",
+    "Were you invited to the party?",
+    "Partiye davet edildin mi?",
+  ),
+  "by ile yapan kişi": LessonHelp(
+    "Canlı ya da yapan taraf by ile, araç ise with ile söylenir. Yapan belli değilse ya da önemsizse hiç yazılmaz.",
+    "Kişi by, alet with.",
+    "The town was damaged by the storm.",
+    "Kasaba fırtınadan zarar gördü.",
   ),
   "Amaç bildirme": LessonHelp(
     "for ardından isim alır: for a coffee. Fiille to kullanılır.",
@@ -307,6 +523,24 @@ const moreLessonHelp = <String, LessonHelp>{
     "His: -ed. Sebep: -ing.",
     "The game was exciting.",
     "Maç heyecanlıydı.",
+  ),
+  "Sevmek ve -ing": LessonHelp(
+    "Genel zevkten söz ediyorsan -ing, şu anki istekten söz ediyorsan would like to kullan.",
+    "Zevk -ing, istek would like to.",
+    "He hates waking up early.",
+    "Erken uyanmaktan nefret eder.",
+  ),
+  "want me to": LessonHelp(
+    "Türkçedeki senin gelmeni istiyorum cümlesi İngilizcede want you to come biçiminde kurulur.",
+    "want + kişi + to + fiil.",
+    "She told him not to be late.",
+    "Ona geç kalmamasını söyledi.",
+  ),
+  "to mu -ing mi fark eder": LessonHelp(
+    "to çoğunlukla henüz yapılacak işi, -ing ise yapılmış ya da süren işi gösterir.",
+    "to ileriye, -ing geriye bakar.",
+    "I remember meeting her.",
+    "Onunla tanıştığımı hatırlıyorum.",
   ),
   "Kim, hangi şey, neresi": LessonHelp(
     "Türkçedeki \"-en, -dığı\" yapısının karşılığıdır.",
@@ -337,5 +571,23 @@ const moreLessonHelp = <String, LessonHelp>{
     "Virgül arasında who ya da which kullan.",
     "Ali, who is shy, said nothing.",
     "Utangaç olan Ali bir şey demedi.",
+  ),
+  "that ne zaman, ne zaman hiç?": LessonHelp(
+    "that sonrasında hemen fiil geliyorsa atlanamaz. that I, that you gibi özne geliyorsa atılabilir.",
+    "Arkasında özne varsa atılabilir.",
+    "The man you saw is my uncle.",
+    "Gördüğün adam benim amcam.",
+  ),
+  "Özel soru ekleri": LessonHelp(
+    "never, nobody, hardly gibi kelimeler cümlede not varmış gibi davranır. Bu yüzden ek olumlu olur.",
+    "never varsa ek olumlu.",
+    "Close the door, will you?",
+    "Kapıyı kapat, olur mu?",
+  ),
+  "Son tekrar: ek ve zamir": LessonHelp(
+    "Önce boşluktan önceki kelimeye bak: kişi mi, eşya mı, yer mi. Ekte ise cümlenin yardımcı fiilini bul.",
+    "Kişi who, yer where.",
+    "It was a great day, wasn't it?",
+    "Harika bir gündü, değil mi?",
   ),
 };

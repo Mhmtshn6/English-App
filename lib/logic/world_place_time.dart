@@ -87,6 +87,106 @@ final placeTimeWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
+      "Next to, Between, Behind",
+      StepKind.choice,
+      "Konum anlatan diğer kelimeler.",
+      [
+        _c("The shop is ___ the bank and the café.", [
+          "between",
+          "next",
+          "behind",
+        ]),
+        _c("She is standing next ___ the window.", ["to", "of", "at"]),
+        _c("The garden is in front ___ the house.", ["of", "to", "at"]),
+        _c("I can't see you. You are ___ the tree.", [
+          "behind",
+          "between",
+          "in front",
+        ]),
+        _c("We sit face to face. You sit ___ me.", [
+          "opposite",
+          "between",
+          "behind",
+        ]),
+        _c("The lamp is ___ to the bed.", ["next", "beside", "between"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Nerede tam olarak?",
+          "next to yanında, between iki şeyin arasında, behind arkasında, in front of önünde, opposite karşısında demektir.",
+          examples: [
+            ("The bank is next to the school.", "Banka okulun yanında."),
+            (
+              "He is sitting between Ali and Can.",
+              "Ali ile Can'ın arasında oturuyor.",
+            ),
+            ("The car is in front of the house.", "Araba evin önünde."),
+          ],
+          say: "Haritayı gözünde canlandır.",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Movement",
+      StepKind.choice,
+      "into, out of, up, down, across.",
+      [
+        _c("He took his phone out ___ his pocket.", ["of", "from to", "at"]),
+        _c("The children ran ___ the classroom.", ["into", "onto", "at"]),
+        _c("Let's go ___ the cinema tonight.", ["to", "at", "in"]),
+        _c("I'm tired. I want to go ___.", ["home", "to home", "at home to"]),
+        _c("We swam ___ the river to the other side.", [
+          "across",
+          "between",
+          "at",
+        ]),
+        _c("Walk ___ the stairs to the top floor.", ["up", "down", "on to"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Bir yere doğru hareket",
+          "to bir yere gidişi, into içeri girişi, out of dışarı çıkışı, across karşıdan karşıya geçişi anlatır. home kelimesinin önüne to gelmez.",
+          examples: [
+            ("I go to school by bus.", "Okula otobüsle giderim."),
+            ("The cat jumped into the box.", "Kedi kutunun içine atladı."),
+            ("She walked across the street.", "Caddenin karşısına yürüdü."),
+          ],
+          tip: "go to home denmez.",
+          say: "Hareket varsa bunlar!",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Time Mix",
+      StepKind.choice,
+      "in, on, at bir arada.",
+      [
+        _c("My birthday is ___ 5 June.", ["on", "in", "at"]),
+        _c("It snows a lot ___ winter.", ["in", "on", "at"]),
+        _c("I usually sleep ___ midnight.", ["at", "in", "on"]),
+        _c("I have a test ___ Monday morning.", ["on", "in", "at"]),
+        _c("He moved here ___ 2020.", ["in", "on", "at"]),
+        _c("We are going on holiday ___ week. (gelecek)", [
+          "next",
+          "on next",
+          "in next",
+        ]),
+      ],
+      lesson: [
+        LessonPage(
+          "Saat, gün, ay",
+          "Saatler için at, günler ve tarihler için on, aylar, yıllar ve mevsimler için in kullanılır. this, next, last, every ile bu kelimeler kullanılmaz.",
+          examples: [
+            ("The film starts at eight.", "Film sekizde başlıyor."),
+            ("I was born in May.", "Mayıs'ta doğdum."),
+            ("We meet on Friday evening.", "Cuma akşamı buluşuyoruz."),
+          ],
+          tip: "on next Monday denmez.",
+          say: "Küçükten büyüğe: at, on, in.",
+        ),
+      ],
+    ),
+    GrammarIsland(
       "Listening",
       StepKind.listen,
       "Cümleyi dinle, duyduğunu seç.",

@@ -90,7 +90,9 @@ class _WorldScreenState extends State<WorldScreen>
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          SnackBar(content: Text('Önce ${w.islands[i - 1].name} adasını bitir.')),
+          SnackBar(
+            content: Text('Önce ${w.islands[i - 1].name} adasını bitir.'),
+          ),
         );
       return;
     }
@@ -129,21 +131,26 @@ class _WorldScreenState extends State<WorldScreen>
     return Scaffold(
       extendBodyBehindAppBar: false,
       appBar: AppBar(
-        title: Text(w.title),
-        actions: [
-          const LivesBadge(),
-          Center(
-            child: Padding(
-              padding: const EdgeInsets.only(right: 16),
-              child: Text(
-                '${done.where((d) => d).length} / ${w.islands.length} ada',
-                style: t.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
+        toolbarHeight: 72,
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              w.title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: t.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+                height: 1.15,
               ),
             ),
-          ),
-        ],
+            Text(
+              '${done.where((d) => d).length} / ${w.islands.length} ada',
+              style: t.textTheme.labelMedium,
+            ),
+          ],
+        ),
+        actions: const [LivesBadge(), SizedBox(width: 8)],
       ),
       body: SingleChildScrollView(
         controller: _scroll,

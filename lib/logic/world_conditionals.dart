@@ -136,6 +136,134 @@ final conditionalsWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
+      "When or If",
+      StepKind.choice,
+      "Kesin mi, olabilir mi?",
+      [
+        _c("___ I am eighteen, I will learn to drive. (kesin)", [
+          "When",
+          "If",
+          "Unless",
+        ]),
+        _c("___ I win the lottery, I'll travel the world.", [
+          "If",
+          "When",
+          "While",
+        ]),
+        _c("I'll text you when I ___ there.", ["get", "will get", "got"]),
+        _c("If she ___ late, we will start without her.", [
+          "is",
+          "will be",
+          "would be",
+        ]),
+        _c("The lights come on when it ___ dark.", ["gets", "will get", "got"]),
+        _c("If you ___ hungry, there's soup on the table.", [
+          "are",
+          "will be",
+          "would be",
+        ]),
+      ],
+      lesson: [
+        LessonPage(
+          "if ile when farkı",
+          "when olacağından emin olduğun şeyler, if ise olup olmayacağı belli olmayan şeyler için kullanılır. İkisinden sonra da will gelmez.",
+          examples: [
+            (
+              "When I get home, I will call you.",
+              "Eve varınca seni arayacağım.",
+            ),
+            (
+              "If it rains, we will stay in.",
+              "Yağmur yağarsa içeride kalacağız.",
+            ),
+            ("If you heat ice, it melts.", "Buzu ısıtırsan erir."),
+          ],
+          tip: "when I will arrive denmez.",
+          say: "Emin misin?",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "Unless",
+      StepKind.choice,
+      "Eğer ... -mazsa.",
+      [
+        _c("You won't pass ___ you study.", ["unless", "if", "when"]),
+        _c("I'll be there ___ the bus is late. (geç kalmazsa)", [
+          "unless",
+          "if",
+          "so",
+        ]),
+        _c("Unless you ___ now, you'll miss the train.", [
+          "leave",
+          "don't leave",
+          "will leave",
+        ]),
+        _c("___ you don't eat, you will feel weak.", ["If", "Unless", "Or"]),
+        _c("Don't call me ___ it's important.", [
+          "unless",
+          "if not is",
+          "without",
+        ]),
+        _c("We'll have a picnic unless it ___.", [
+          "rains",
+          "doesn't rain",
+          "will rain",
+        ]),
+      ],
+      lesson: [
+        LessonPage(
+          "unless ne demek?",
+          "unless, if not anlamına gelir. unless olan yan cümlede ayrıca not kullanılmaz.",
+          examples: [
+            (
+              "You will be late unless you hurry.",
+              "Acele etmezsen geç kalacaksın.",
+            ),
+            ("I won't go unless you come.", "Sen gelmezsen gitmem."),
+            ("Unless it rains, we will walk.", "Yağmur yağmazsa yürüyeceğiz."),
+          ],
+          tip: "unless you don't denmez.",
+          say: "İçinde olumsuzluk saklı.",
+        ),
+      ],
+    ),
+    GrammarIsland(
+      "If I Were You",
+      StepKind.choice,
+      "Tavsiye verme.",
+      [
+        _c("If I ___ you, I would apologise.", ["were", "am", "will be"]),
+        _c("If I were you, I ___ take that job.", ["would", "will", "am"]),
+        _c("If I were you, I ___ eat so much sugar.", [
+          "wouldn't",
+          "won't",
+          "don't",
+        ]),
+        _c("What ___ you do if you were me?", ["would", "will", "are"]),
+        _c("If I were you, I would ___ a doctor.", ["see", "to see", "saw"]),
+        _c("___ I were you, I'd wear a coat.", ["If", "When", "Unless"]),
+      ],
+      lesson: [
+        LessonPage(
+          "Yerinde olsam",
+          "Tavsiye verirken If I were you, I would kalıbı kullanılır. Bu kalıpta I ile de were kullanmak yaygındır.",
+          examples: [
+            ("If I were you, I would rest.", "Yerinde olsam dinlenirdim."),
+            (
+              "If I were you, I wouldn't buy it.",
+              "Yerinde olsam onu almazdım.",
+            ),
+            (
+              "What would you do if you were me?",
+              "Benim yerimde olsan ne yapardın?",
+            ),
+          ],
+          say: "Akıl verme zamanı.",
+        ),
+      ],
+    ),
+    GrammarIsland(
       "Listening",
       StepKind.listen,
       "Cümleyi dinle, duyduğunu seç.",
