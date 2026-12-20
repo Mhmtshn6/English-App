@@ -11,6 +11,7 @@ import '../../services/speech.dart';
 import '../common.dart';
 import '../ghost.dart';
 import '../lives.dart';
+import '../quiz_scene.dart';
 import 'game_common.dart';
 
 /// Tek bir test sorusu.
@@ -166,7 +167,9 @@ class _QuizGameState extends State<QuizGame> {
       final a = _duel[0], b = _duel[1];
       await showGameEnd(
         context,
-        title: a == b ? 'Berabere!' : (a > b ? '1. oyuncu kazandı!' : '2. oyuncu kazandı!'),
+        title: a == b
+            ? 'Berabere!'
+            : (a > b ? '1. oyuncu kazandı!' : '2. oyuncu kazandı!'),
         line: '1. oyuncu: $a · 2. oyuncu: $b',
         onAgain: _start,
       );
@@ -197,74 +200,85 @@ class _QuizGameState extends State<QuizGame> {
     final t = Theme.of(context);
     final c = Cini.of(context);
     final q = _q;
+    final items = <Widget>[
+      if (_isDuel)
+        Center(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            decoration: BoxDecoration(
+              color: _i % 2 == 0
+                  ? t.colorScheme.primaryContainer
+                  : t.colorScheme.tertiaryContainer,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Text(
+              'Sıra: ${_i % 2 + 1}. oyuncu   (${_duel[0]} - ${_duel[1]})',
+              style: const TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ),
+        ),
+      const SizedBox(height: 14),
+      Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          color: t.colorScheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(22),
+        ),
+        child: Column(
+          children: [
+            Text(
+              q.prompt,
+              textAlign: TextAlign.center,
+              style: t.textTheme.headlineMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            if (q.sub != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                q.sub!,
+                textAlign: TextAlign.center,
+                style: t.textTheme.bodyMedium?.copyWith(
+                  color: t.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+      const SizedBox(height: 16),
+      for (var k = 0; k < q.options.length; k++) ...[
+        OptionTile(
+          letter: widget.livesGame ? 'ABCD'[k] : null,
+          text: q.options[k],
+          english: q.english,
+          color: _picked == null
+              ? null
+              : (k == q.answer ? c.green : (k == _picked ? c.bole : null)),
+          onTap: _picked == null ? () => _answer(k) : null,
+        ),
+        const SizedBox(height: 10),
+      ],
+    ];
+    if (widget.livesGame) {
+      return QuizScene(
+        title: widget.title,
+        counter: '${_i + 1} / ${_qs.length}',
+        current: _i,
+        total: _qs.length,
+        say: _say,
+        mood: _mood,
+        variant: _qs.length,
+        children: items,
+      );
+    }
     return GameShell(
       title: widget.title,
       trailing: _speed ? '$_left sn · $_score' : '${_i + 1} / ${_qs.length}',
-      extra: widget.livesGame ? const LivesBadge() : null,
       progress: _speed ? _left / 60 : _i / _qs.length,
       say: _say,
       mood: _mood,
-      child: ListView(
-        children: [
-          if (_isDuel)
-            Center(
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                decoration: BoxDecoration(
-                  color: _i % 2 == 0
-                      ? t.colorScheme.primaryContainer
-                      : t.colorScheme.tertiaryContainer,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text(
-                  'Sıra: ${_i % 2 + 1}. oyuncu   (${_duel[0]} - ${_duel[1]})',
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
-              ),
-            ),
-          const SizedBox(height: 14),
-          Container(
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: t.colorScheme.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(22),
-            ),
-            child: Column(
-              children: [
-                Text(
-                  q.prompt,
-                  textAlign: TextAlign.center,
-                  style: t.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                if (q.sub != null) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    q.sub!,
-                    textAlign: TextAlign.center,
-                    style: t.textTheme.bodyMedium?.copyWith(
-                      color: t.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          for (var k = 0; k < q.options.length; k++) ...[
-            OptionTile(
-              text: q.options[k],
-              english: q.english,
-              color: _picked == null
-                  ? null
-                  : (k == q.answer ? c.green : (k == _picked ? c.bole : null)),
-              onTap: _picked == null ? () => _answer(k) : null,
-            ),
-            const SizedBox(height: 10),
-          ],
-        ],
-      ),
+      child: ListView(children: items),
     );
   }
 }
@@ -298,7 +312,10 @@ List<QuizQ> fillQuiz(AppState s) {
   final ws = [
     for (final w in GameWords.pool(s, minLen: 3, maxLen: 10))
       if (w.ex.isNotEmpty &&
-          RegExp('\\b${RegExp.escape(w.en)}', caseSensitive: false).hasMatch(w.ex))
+          RegExp(
+            '\\b${RegExp.escape(w.en)}',
+            caseSensitive: false,
+          ).hasMatch(w.ex))
         w,
   ]..shuffle(_rng);
   final pool = GameWords.pool(s);
@@ -322,14 +339,43 @@ List<QuizQ> fillQuiz(AppState s) {
 }
 
 const _opp = {
-  'hot': 'cold', 'big': 'small', 'happy': 'sad', 'fast': 'slow', 'old': 'young',
-  'good': 'bad', 'up': 'down', 'open': 'close', 'day': 'night', 'full': 'empty',
-  'easy': 'difficult', 'heavy': 'light', 'rich': 'poor', 'clean': 'dirty',
-  'early': 'late', 'strong': 'weak', 'tall': 'short', 'long': 'short',
-  'new': 'old', 'near': 'far', 'wet': 'dry', 'dark': 'light', 'loud': 'quiet',
-  'true': 'false', 'win': 'lose', 'buy': 'sell', 'love': 'hate', 'start': 'finish',
-  'push': 'pull', 'laugh': 'cry', 'come': 'go', 'in': 'out', 'always': 'never',
-  'sweet': 'sour', 'thick': 'thin', 'safe': 'dangerous', 'hard': 'soft',
+  'hot': 'cold',
+  'big': 'small',
+  'happy': 'sad',
+  'fast': 'slow',
+  'old': 'young',
+  'good': 'bad',
+  'up': 'down',
+  'open': 'close',
+  'day': 'night',
+  'full': 'empty',
+  'easy': 'difficult',
+  'heavy': 'light',
+  'rich': 'poor',
+  'clean': 'dirty',
+  'early': 'late',
+  'strong': 'weak',
+  'tall': 'short',
+  'long': 'short',
+  'new': 'old',
+  'near': 'far',
+  'wet': 'dry',
+  'dark': 'light',
+  'loud': 'quiet',
+  'true': 'false',
+  'win': 'lose',
+  'buy': 'sell',
+  'love': 'hate',
+  'start': 'finish',
+  'push': 'pull',
+  'laugh': 'cry',
+  'come': 'go',
+  'in': 'out',
+  'always': 'never',
+  'sweet': 'sour',
+  'thick': 'thin',
+  'safe': 'dangerous',
+  'hard': 'soft',
 };
 
 /// Zıtını bul.
@@ -347,14 +393,46 @@ List<QuizQ> oppositeQuiz(AppState s) {
 }
 
 const _emoji = {
-  '🍎': 'apple', '🐶': 'dog', '🐱': 'cat', '🚗': 'car', '🏠': 'house',
-  '☀️': 'sun', '🌙': 'moon', '⭐': 'star', '🌳': 'tree', '🌸': 'flower',
-  '📖': 'book', '✏️': 'pencil', '⚽': 'ball', '🎂': 'cake', '🍞': 'bread',
-  '🥛': 'milk', '🐟': 'fish', '🐦': 'bird', '🚌': 'bus', '✈️': 'plane',
-  '🚲': 'bicycle', '⏰': 'clock', '🔑': 'key', '👑': 'crown', '🍌': 'banana',
-  '🍕': 'pizza', '☔': 'umbrella', '🎸': 'guitar', '📞': 'phone', '👓': 'glasses',
-  '🌧️': 'rain', '❄️': 'snow', '🔥': 'fire', '🐴': 'horse', '🐘': 'elephant',
-  '🦁': 'lion', '🐝': 'bee', '🍇': 'grape', '🥕': 'carrot', '🚪': 'door',
+  '🍎': 'apple',
+  '🐶': 'dog',
+  '🐱': 'cat',
+  '🚗': 'car',
+  '🏠': 'house',
+  '☀️': 'sun',
+  '🌙': 'moon',
+  '⭐': 'star',
+  '🌳': 'tree',
+  '🌸': 'flower',
+  '📖': 'book',
+  '✏️': 'pencil',
+  '⚽': 'ball',
+  '🎂': 'cake',
+  '🍞': 'bread',
+  '🥛': 'milk',
+  '🐟': 'fish',
+  '🐦': 'bird',
+  '🚌': 'bus',
+  '✈️': 'plane',
+  '🚲': 'bicycle',
+  '⏰': 'clock',
+  '🔑': 'key',
+  '👑': 'crown',
+  '🍌': 'banana',
+  '🍕': 'pizza',
+  '☔': 'umbrella',
+  '🎸': 'guitar',
+  '📞': 'phone',
+  '👓': 'glasses',
+  '🌧️': 'rain',
+  '❄️': 'snow',
+  '🔥': 'fire',
+  '🐴': 'horse',
+  '🐘': 'elephant',
+  '🦁': 'lion',
+  '🐝': 'bee',
+  '🍇': 'grape',
+  '🥕': 'carrot',
+  '🚪': 'door',
 };
 
 /// Resimli tahmin.

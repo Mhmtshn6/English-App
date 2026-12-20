@@ -19,8 +19,6 @@ class GameShell extends StatelessWidget {
   final String? say;
   final GhostMood mood;
 
-  /// Başlık çubuğunda ek gösterge (ör. can).
-  final Widget? extra;
   const GameShell({
     super.key,
     required this.title,
@@ -29,7 +27,6 @@ class GameShell extends StatelessWidget {
     this.progress,
     this.say,
     this.mood = GhostMood.idle,
-    this.extra,
   });
 
   @override
@@ -39,7 +36,6 @@ class GameShell extends StatelessWidget {
       appBar: AppBar(
         title: Text(title),
         actions: [
-          ?extra,
           if (trailing != null)
             Padding(
               padding: const EdgeInsets.only(right: 12),
@@ -80,10 +76,8 @@ class GameShell extends StatelessWidget {
                       child: TweenAnimationBuilder<double>(
                         tween: Tween(end: progress!.clamp(0.0, 1.0)),
                         duration: const Duration(milliseconds: 350),
-                        builder: (_, v, _) => LinearProgressIndicator(
-                          value: v,
-                          minHeight: 10,
-                        ),
+                        builder: (_, v, _) =>
+                            LinearProgressIndicator(value: v, minHeight: 10),
                       ),
                     ),
                   ),
@@ -122,11 +116,14 @@ Future<void> showGameEnd(
     context: context,
     barrierDismissible: false,
     builder: (c) => AlertDialog(
-      icon: Center(heightFactor: 1, child: Ghost.of(
-        c,
-        size: 80,
-        mood: record ? GhostMood.party : GhostMood.happy,
-      )),
+      icon: Center(
+        heightFactor: 1,
+        child: Ghost.of(
+          c,
+          size: 80,
+          mood: record ? GhostMood.party : GhostMood.happy,
+        ),
+      ),
       title: Text(title, textAlign: TextAlign.center),
       content: Text(
         [if (record) 'Yeni rekor!', ?line].join('\n'),
@@ -171,6 +168,9 @@ class OptionTile extends StatelessWidget {
   final Color? color;
   final bool selected;
   final bool english;
+
+  /// Şıkkın başındaki harf (A, B, C).
+  final String? letter;
   const OptionTile({
     super.key,
     required this.text,
@@ -178,6 +178,7 @@ class OptionTile extends StatelessWidget {
     this.color,
     this.selected = false,
     this.english = false,
+    this.letter,
   });
 
   @override
@@ -206,7 +207,8 @@ class OptionTile extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: color ??
+                color:
+                    color ??
                     (selected
                         ? t.colorScheme.primary
                         : t.colorScheme.outlineVariant),
@@ -215,6 +217,29 @@ class OptionTile extends StatelessWidget {
             ),
             child: Row(
               children: [
+                if (letter != null) ...[
+                  ExcludeSemantics(
+                    child: Container(
+                      width: 32,
+                      height: 32,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: color ?? t.colorScheme.primary,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        letter!,
+                        style: TextStyle(
+                          color: color != null
+                              ? Colors.white
+                              : t.colorScheme.onPrimary,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                ],
                 Expanded(
                   child: Text(
                     text,
@@ -293,7 +318,9 @@ class ArcadeBar extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(left: 2),
                 child: Icon(
-                  i < lives ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                  i < lives
+                      ? Icons.favorite_rounded
+                      : Icons.favorite_border_rounded,
                   color: i < lives
                       ? const Color(0xFFE24B4A)
                       : t.colorScheme.outline,
@@ -329,7 +356,10 @@ void paintCentered(
     maxLines: 1,
   )..layout();
   if (tp.width > maxWidth) {
-    final size = ((st.fontSize ?? 14) * maxWidth / tp.width * 0.93).clamp(9.0, 200.0);
+    final size = ((st.fontSize ?? 14) * maxWidth / tp.width * 0.93).clamp(
+      9.0,
+      200.0,
+    );
     st = st.copyWith(fontSize: size);
     tp = TextPainter(
       text: TextSpan(text: text, style: st),
@@ -417,9 +447,14 @@ class JokerButton extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7,
+                    vertical: 1,
+                  ),
                   decoration: BoxDecoration(
-                    color: left > 0 ? t.colorScheme.primary : t.colorScheme.outline,
+                    color: left > 0
+                        ? t.colorScheme.primary
+                        : t.colorScheme.outline,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(

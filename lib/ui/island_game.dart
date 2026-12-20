@@ -10,6 +10,7 @@ import 'common.dart';
 import 'ghost.dart';
 import 'games/game_common.dart';
 import 'lives.dart';
+import 'quiz_scene.dart';
 
 int islandCount(GrammarIsland i) => i.finale ? 10 : i.steps.length;
 
@@ -301,15 +302,6 @@ class _IslandGameState extends State<IslandGame> {
     );
   }
 
-  Widget _card(ThemeData t, List<Widget> kids) => Container(
-    padding: const EdgeInsets.all(18),
-    decoration: BoxDecoration(
-      color: t.colorScheme.surfaceContainerHighest,
-      borderRadius: BorderRadius.circular(22),
-    ),
-    child: Column(children: kids),
-  );
-
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
@@ -319,20 +311,23 @@ class _IslandGameState extends State<IslandGame> {
     switch (st.kind) {
       case StepKind.choice:
         body.add(
-          _card(t, [
-            Text(
-              st.text,
-              textAlign: TextAlign.center,
-              style: t.textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w800,
+          QuestionCard(
+            children: [
+              Text(
+                st.text,
+                textAlign: TextAlign.center,
+                style: t.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
               ),
-            ),
-          ]),
+            ],
+          ),
         );
         body.add(const SizedBox(height: 16));
         for (var k = 0; k < _opts.length; k++) {
           body.add(
             OptionTile(
+              letter: 'ABCD'[k],
               text: _opts[k],
               color: _picked == null
                   ? null
@@ -346,21 +341,24 @@ class _IslandGameState extends State<IslandGame> {
         }
       case StepKind.listen:
         body.add(
-          _card(t, [
-            IconButton.filledTonal(
-              iconSize: 44,
-              onPressed: _speak,
-              icon: const Icon(Icons.volume_up_rounded),
-              tooltip: 'Tekrar dinle',
-            ),
-            const SizedBox(height: 8),
-            Text('Ne duydun?', style: t.textTheme.titleMedium),
-          ]),
+          QuestionCard(
+            children: [
+              IconButton.filledTonal(
+                iconSize: 44,
+                onPressed: _speak,
+                icon: const Icon(Icons.volume_up_rounded),
+                tooltip: 'Tekrar dinle',
+              ),
+              const SizedBox(height: 8),
+              Text('Ne duydun?', style: t.textTheme.titleMedium),
+            ],
+          ),
         );
         body.add(const SizedBox(height: 16));
         for (var k = 0; k < _opts.length; k++) {
           body.add(
             OptionTile(
+              letter: 'ABCD'[k],
               text: _opts[k],
               color: _picked == null
                   ? null
@@ -374,25 +372,27 @@ class _IslandGameState extends State<IslandGame> {
         }
       case StepKind.write:
         body.add(
-          _card(t, [
-            Text(
-              st.text,
-              textAlign: TextAlign.center,
-              style: t.textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            if (st.tr != null) ...[
-              const SizedBox(height: 8),
+          QuestionCard(
+            children: [
               Text(
-                st.tr!,
+                st.text,
                 textAlign: TextAlign.center,
-                style: t.textTheme.bodyMedium?.copyWith(
-                  color: t.colorScheme.onSurfaceVariant,
+                style: t.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
                 ),
               ),
+              if (st.tr != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  st.tr!,
+                  textAlign: TextAlign.center,
+                  style: t.textTheme.bodyMedium?.copyWith(
+                    color: t.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
             ],
-          ]),
+          ),
         );
         body.add(const SizedBox(height: 16));
         body.add(
@@ -541,19 +541,18 @@ class _IslandGameState extends State<IslandGame> {
         ),
       );
     }
-    return GameShell(
+    return QuizScene(
       title: _isl.name,
-      trailing: _i < _review
+      counter: _i < _review
           ? 'Tekrar ${_i + 1} / $_review'
           : '${_i - _review + 1} / $_total',
-      progress: _i / _steps.length,
+      current: _i,
+      total: _steps.length,
       say: _say,
       mood: _mood,
-      extra: const LivesBadge(),
-      child: ListView(
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        children: body,
-      ),
+      variant: widget.index,
+      finale: _isl.finale,
+      children: body,
     );
   }
 }
