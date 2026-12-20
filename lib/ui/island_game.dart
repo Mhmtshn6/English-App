@@ -222,7 +222,7 @@ class _IslandGameState extends State<IslandGame> {
         title: Text('$_score / $_total', textAlign: TextAlign.center),
         content: Text(
           [
-            if (rec) 'Yeni rekor!',
+            if (rec && passed) 'Yeni rekor!',
             passed
                 ? (_isl.finale
                       ? '${widget.world.title} evrenini tamamladın!'

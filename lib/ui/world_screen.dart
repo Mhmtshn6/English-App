@@ -129,7 +129,7 @@ class _WorldScreenState extends State<WorldScreen>
     return Scaffold(
       extendBodyBehindAppBar: false,
       appBar: AppBar(
-        title: Text('${w.title} evreni'),
+        title: Text(w.title),
         actions: [
           const LivesBadge(),
           Center(
