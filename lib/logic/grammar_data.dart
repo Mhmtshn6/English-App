@@ -31,7 +31,11 @@ final grammarTopics = <GrammarTopic>[
     'Başlangıç',
     'am / is / are',
     'İngilizcede "olmak" fiili özneye göre değişir: I → am, he / she / it → is, you / we / they → are. Çoğul isimlerde de are kullanılır.',
-    ['I am a student. (Ben öğrenciyim.)', 'She is happy. (O mutlu.)', 'They are at home. (Onlar evde.)'],
+    [
+      'I am a student. (Ben öğrenciyim.)',
+      'She is happy. (O mutlu.)',
+      'They are at home. (Onlar evde.)',
+    ],
     [
       _q('I ___ a student.', ['am', 'is', 'are']),
       _q('She ___ happy.', ['is', 'am', 'are']),
@@ -48,7 +52,11 @@ final grammarTopics = <GrammarTopic>[
     'Başlangıç',
     'a / an',
     'Sayılabilir tek bir şeyden önce a ya da an kullanılır. Kelime sesli harf SESİYLE başlıyorsa an, değilse a gelir. Önemli olan yazılış değil, söylenişteki ilk sestir.',
-    ['a book, a dog', 'an apple, an egg', 'an hour (h okunmaz), a university (ilk ses "yu")'],
+    [
+      'a book, a dog',
+      'an apple, an egg',
+      'an hour (h okunmaz), a university (ilk ses "yu")',
+    ],
     [
       _q('I have ___ apple.', ['an', 'a']),
       _q('She is ___ teacher.', ['a', 'an']),
@@ -65,7 +73,11 @@ final grammarTopics = <GrammarTopic>[
     'Başlangıç',
     'Plural Nouns',
     'Çoğu isme -s eklenir. s, x, z, ch, sh ile bitenlere -es gelir. Ünsüz + y ile bitenlerde y düşer, -ies olur (baby → babies), ama sesli + y sadece -s alır (boy → boys). Bazıları düzensizdir: man → men, child → children, foot → feet. Sheep ve fish gibi bazıları aynı kalır.',
-    ['book → books', 'box → boxes, city → cities, boy → boys', 'child → children, man → men, sheep → sheep'],
+    [
+      'book → books',
+      'box → boxes, city → cities, boy → boys',
+      'child → children, man → men, sheep → sheep',
+    ],
     [
       _q('One book, two ___.', ['books', 'bookes', 'bookies']),
       _q('One box, three ___.', ['boxes', 'boxs', 'boxies']),
@@ -82,10 +94,18 @@ final grammarTopics = <GrammarTopic>[
     'Başlangıç',
     'this / that / these / those',
     'Yakındaki tek şey: this. Uzaktaki tek şey: that. Yakındaki çok şey: these. Uzaktaki çok şey: those.',
-    ['This is my pen. (elimdeki)', 'That is a tree. (şuradaki)', 'These are my shoes. / Those are birds.'],
+    [
+      'This is my pen. (elimdeki)',
+      'That is a tree. (şuradaki)',
+      'These are my shoes. / Those are birds.',
+    ],
     [
       _q('(yakında, tek) ___ is my pen.', ['This', 'That', 'These']),
-      _q('(uzakta, tek) ___ is a big tree over there.', ['That', 'This', 'These']),
+      _q('(uzakta, tek) ___ is a big tree over there.', [
+        'That',
+        'This',
+        'These',
+      ]),
       _q('(yakında, çok) ___ are my shoes.', ['These', 'Those', 'This']),
       _q('(uzakta, çok) ___ are birds in the sky.', ['Those', 'These', 'That']),
       _q('___ cat here is mine.', ['This', 'These', 'Those']),
@@ -99,7 +119,11 @@ final grammarTopics = <GrammarTopic>[
     'Başlangıç',
     'my / your / his / her',
     'Sahiplik bildirir ve isimden önce gelir: my (benim), your (senin), his (onun, erkek), her (onun, kadın), its (onun, şey), our (bizim), their (onların). Dikkat: its sahiplik bildirir (kesme işareti yok), it\'s ise "it is" demektir.',
-    ['This is Ali. His car is new.', 'Mary has a cat. Her cat is white.', 'We love our teacher.'],
+    [
+      'This is Ali. His car is new.',
+      'Mary has a cat. Her cat is white.',
+      'We love our teacher.',
+    ],
     [
       _q('This is Ali. ___ car is new.', ['His', 'Her', 'My']),
       _q('Mary has a cat. ___ cat is white.', ['Her', 'His', 'Its']),
@@ -150,7 +174,11 @@ final grammarTopics = <GrammarTopic>[
     'A1',
     'there is / there are',
     '"Var" demektir. Tek ve sayılamayan isimlerle there is, çoğul isimlerle there are kullanılır. Soru: Is there ...? / Are there ...?',
-    ['There is a book on the table.', 'There are three cats in the garden.', 'Is there a bank near here?'],
+    [
+      'There is a book on the table.',
+      'There are three cats in the garden.',
+      'Is there a bank near here?',
+    ],
     [
       _q('There ___ a book on the table.', ['is', 'are', 'have']),
       _q('There ___ three cats in the garden.', ['are', 'is', 'have']),
@@ -167,7 +195,12 @@ final grammarTopics = <GrammarTopic>[
     'A1',
     'Present Simple',
     'Alışkanlık ve genel doğruları anlatır. I, you, we, they ile fiil yalın kalır. he, she, it ile fiile -s gelir: she drinks. -ch, -sh, -ss, -x, -o ile bitenlere -es gelir (watches, goes). Ünsüz + y ile bitenlerde y düşer, -ies olur (study → studies). Have özel: he has.',
-    ['She drinks tea every morning.', 'They play football on Sundays.', 'He goes to school by bus.', 'She studies English.'],
+    [
+      'She drinks tea every morning.',
+      'They play football on Sundays.',
+      'He goes to school by bus.',
+      'She studies English.',
+    ],
     [
       _q('She ___ tea every morning.', ['drinks', 'drink', 'drinking']),
       _q('They ___ football on Sundays.', ['play', 'plays', 'playing']),
@@ -201,7 +234,11 @@ final grammarTopics = <GrammarTopic>[
     'A1',
     'Present Continuous',
     'Şu anda olan şeyleri anlatır: am / is / are + fiil-ing. Look! (Bak!) ve now (şimdi) gibi kelimeler ipucudur.',
-    ['I am reading a book now.', 'She is writing a letter.', 'They are playing football.'],
+    [
+      'I am reading a book now.',
+      'She is writing a letter.',
+      'They are playing football.',
+    ],
     [
       _q('I ___ reading a book now.', ['am', 'is', 'are']),
       _q('She is ___ a letter.', ['writing', 'writes', 'write']),
@@ -210,7 +247,11 @@ final grammarTopics = <GrammarTopic>[
       _q('We are ___ dinner.', ['having', 'have', 'haves']),
       _q('He ___ sleeping.', ['is', 'are', 'am']),
       _q('What are you ___?', ['doing', 'do', 'does']),
-      _q('The kids ___ in the garden.', ['are playing', 'is playing', 'playing are']),
+      _q('The kids ___ in the garden.', [
+        'are playing',
+        'is playing',
+        'playing are',
+      ]),
     ],
   ),
   GrammarTopic(
@@ -235,7 +276,11 @@ final grammarTopics = <GrammarTopic>[
     'A2',
     'was / were',
     'Geçmişte "olmak" için was ve were kullanılır: I, he, she, it → was; you, we, they → were. Olumsuzu wasn\'t / weren\'t, soru: Was he...? / Were you...?',
-    ['I was at home yesterday.', 'They were happy last year.', 'Were you at school?'],
+    [
+      'I was at home yesterday.',
+      'They were happy last year.',
+      'Were you at school?',
+    ],
     [
       _q('I ___ at home yesterday.', ['was', 'were', 'am']),
       _q('They ___ happy last year.', ['were', 'was', 'are']),
@@ -252,7 +297,11 @@ final grammarTopics = <GrammarTopic>[
     'A2',
     'Past Simple',
     'Bitmiş eylemleri anlatır. Düzenli fiillere -ed eklenir (play → played). Düzensiz fiillerin kendi biçimi vardır (go → went, buy → bought). Soru ve olumsuzda did / didn\'t kullanılır ve fiil yalın kalır: Did you go? I didn\'t go.',
-    ['I watched a movie last night.', 'She went to Ankara yesterday.', 'Did you close the door?'],
+    [
+      'I watched a movie last night.',
+      'She went to Ankara yesterday.',
+      'Did you close the door?',
+    ],
     [
       _q('I ___ a movie last night.', ['watched', 'watch', 'watching']),
       _q('She ___ to Ankara yesterday.', ['went', 'goed', 'goes']),
@@ -269,16 +318,32 @@ final grammarTopics = <GrammarTopic>[
     'A2',
     'Comparatives',
     'İki şeyi karşılaştırırken kısa sıfatlara -er eklenir (tall → taller), sonra than gelir. Sessiz + y ile bitenlerde y düşer, -ier olur (easy → easier). Tek sesli + tek ünsüzde ünsüz ikilenir (hot → hotter). Uzun sıfatlarda more kullanılır (more interesting). Düzensiz: good → better.',
-    ['A car is faster than a bike.', 'This book is more interesting than that one.', 'Today is hotter than yesterday.'],
+    [
+      'A car is faster than a bike.',
+      'This book is more interesting than that one.',
+      'Today is hotter than yesterday.',
+    ],
     [
       _q('A car is ___ than a bike.', ['faster', 'more fast', 'fastest']),
-      _q('This book is ___ than that one.', ['more interesting', 'interestinger', 'most interesting']),
+      _q('This book is ___ than that one.', [
+        'more interesting',
+        'interestinger',
+        'most interesting',
+      ]),
       _q('My brother is ___ than me.', ['taller', 'more tall', 'tallest']),
       _q('Today is ___ than yesterday.', ['hotter', 'hoter', 'more hot']),
       _q('English is ___ than math for me.', ['easier', 'more easy', 'easyer']),
-      _q('This bag is ___ than that bag.', ['cheaper', 'more cheap', 'cheapest']),
+      _q('This bag is ___ than that bag.', [
+        'cheaper',
+        'more cheap',
+        'cheapest',
+      ]),
       _q('She is ___ than her sister.', ['younger', 'more young', 'youngest']),
-      _q('The red car is ___ than the blue one.', ['more expensive', 'expensiver', 'most expensive']),
+      _q('The red car is ___ than the blue one.', [
+        'more expensive',
+        'expensiver',
+        'most expensive',
+      ]),
     ],
   ),
   GrammarTopic(
@@ -286,14 +351,30 @@ final grammarTopics = <GrammarTopic>[
     'A2',
     'Superlatives',
     'Üç ya da daha çok şey arasında "en" anlamı için sıfata the + -est eklenir (the tallest). Uzun sıfatlarda the most kullanılır (the most interesting). Sessiz + y: -iest (happy → happiest). Düzensiz: good → best.',
-    ['He is the tallest boy in the class.', 'This is the most interesting film.', 'She is the best student.'],
+    [
+      'He is the tallest boy in the class.',
+      'This is the most interesting film.',
+      'She is the best student.',
+    ],
     [
       _q('He is the ___ boy in the class.', ['tallest', 'taller', 'most tall']),
-      _q('This is the ___ film I know.', ['most interesting', 'more interesting', 'interestingest']),
+      _q('This is the ___ film I know.', [
+        'most interesting',
+        'more interesting',
+        'interestingest',
+      ]),
       _q('Summer is the ___ season.', ['hottest', 'hotter', 'most hot']),
-      _q('She is the ___ student in our school.', ['best', 'goodest', 'most good']),
+      _q('She is the ___ student in our school.', [
+        'best',
+        'goodest',
+        'most good',
+      ]),
       _q('Who is the ___ runner?', ['fastest', 'faster', 'most fast']),
-      _q('It is the ___ day of my life.', ['happiest', 'happyest', 'most happy']),
+      _q('It is the ___ day of my life.', [
+        'happiest',
+        'happyest',
+        'most happy',
+      ]),
       _q('That was the ___ story.', ['funniest', 'funnyest', 'most funny']),
       _q('Ali is the ___ of all.', ['youngest', 'younger', 'most young']),
     ],
@@ -303,7 +384,11 @@ final grammarTopics = <GrammarTopic>[
     'A2',
     'will / going to',
     'Gelecek için iki yol var. Going to (am/is/are going to + fiil) önceden verilmiş karar ya da görünen işaret için, will + fiil ise anlık karar, teklif ve tahmin için kullanılır. İkisinden sonra da fiil yalın kalır.',
-    ['I will call you tomorrow.', 'She is going to visit her uncle.', 'Look at those clouds! It is going to rain.'],
+    [
+      'I will call you tomorrow.',
+      'She is going to visit her uncle.',
+      'Look at those clouds! It is going to rain.',
+    ],
     [
       _q('I ___ call you tomorrow.', ['will', 'am', 'did']),
       _q('She is ___ to visit her uncle.', ['going', 'will', 'go']),
@@ -311,7 +396,11 @@ final grammarTopics = <GrammarTopic>[
       _q('We are going to ___ a picnic.', ['have', 'having', 'had']),
       _q('They ___ going to buy a house.', ['are', 'is', 'will']),
       _q('I ___ help you with the bags.', ['will', 'am', 'do']),
-      _q('Look at those clouds! It is going to ___.', ['rain', 'rains', 'raining']),
+      _q('Look at those clouds! It is going to ___.', [
+        'rain',
+        'rains',
+        'raining',
+      ]),
       _q('He will not ___ late.', ['be', 'is', 'been']),
     ],
   ),
@@ -320,7 +409,11 @@ final grammarTopics = <GrammarTopic>[
     'A2',
     'some / any / much / many',
     'Some olumlu cümlede ve teklifte (Would you like some tea?), any soru ve olumsuzda kullanılır. Sayılabilen çoğul isimlerle many, sayılamayanlarla much gelir. How many + çoğul, how much + sayılamayan.',
-    ['There is some milk in the fridge.', 'Do you have any brothers?', 'How much water do you drink? / How many books do you have?'],
+    [
+      'There is some milk in the fridge.',
+      'Do you have any brothers?',
+      'How much water do you drink? / How many books do you have?',
+    ],
     [
       _q('There is ___ milk in the fridge.', ['some', 'any', 'many']),
       _q('Do you have ___ brothers?', ['any', 'some', 'much']),
@@ -337,13 +430,25 @@ final grammarTopics = <GrammarTopic>[
     'Başlangıç',
     'Prepositions of Place',
     'Yer bildiren edatlar: in (içinde), on (üstünde, yüzeyde), under (altında), next to (yanında), between (arasında).',
-    ['The cat is in the box.', 'The lamp is on the table.', 'The bank is between the school and the market.'],
+    [
+      'The cat is in the box.',
+      'The lamp is on the table.',
+      'The bank is between the school and the market.',
+    ],
     [
       _q('The cat is ___ the box. (içinde)', ['in', 'on', 'under']),
       _q('The ball is ___ the chair. (altında)', ['under', 'on', 'in']),
       _q('The lamp is ___ the table. (üstünde)', ['on', 'under', 'between']),
-      _q('The bank is ___ the school and the market. (arasında)', ['between', 'next to', 'in']),
-      _q('My house is ___ the park. (yanında)', ['next to', 'between', 'under']),
+      _q('The bank is ___ the school and the market. (arasında)', [
+        'between',
+        'next to',
+        'in',
+      ]),
+      _q('My house is ___ the park. (yanında)', [
+        'next to',
+        'between',
+        'under',
+      ]),
       _q('She sits ___ the sofa.', ['on', 'in', 'between']),
       _q('The keys are ___ my bag. (içinde)', ['in', 'on', 'between']),
       _q('The picture is ___ the wall.', ['on', 'in', 'under']),
@@ -405,7 +510,11 @@ final grammarTopics = <GrammarTopic>[
     'A1',
     'a / an / the',
     'Bir şeyden ilk kez söz ederken a / an kullanılır. Aynı şeyden tekrar söz ederken ya da dinleyen hangisi olduğunu biliyorsa the gelir. Dünyada tek olan şeylerde (the sun, the moon) ve en üstünlük derecesinde (the best) the kullanılır. Genel olarak çoğul isimlerde, sayılamayan isimlerde ve öğün adlarında (breakfast) çoğu zaman artikel kullanılmaz.',
-    ['I have a dog. The dog is brown.', 'The sun is hot.', 'I like music. (genel anlamda, artikel yok)'],
+    [
+      'I have a dog. The dog is brown.',
+      'The sun is hot.',
+      'I like music. (genel anlamda, artikel yok)',
+    ],
     [
       _q('I have a cat. ___ cat is white.', ['The', 'A', 'An']),
       _q('___ sun is hot.', ['The', 'A', 'An']),
@@ -414,7 +523,11 @@ final grammarTopics = <GrammarTopic>[
       _q('I need ___ umbrella.', ['an', 'a', 'the']),
       _q('Ali is ___ engineer.', ['an', 'a', 'the']),
       _q('___ moon is bright tonight.', ['The', 'A', 'An']),
-      _q('We have ___ at eight every day.', ['breakfast', 'a breakfast', 'an breakfast']),
+      _q('We have ___ at eight every day.', [
+        'breakfast',
+        'a breakfast',
+        'an breakfast',
+      ]),
     ],
   ),
   GrammarTopic(
@@ -422,7 +535,11 @@ final grammarTopics = <GrammarTopic>[
     'A2',
     'a few / a little',
     'Sayılabilen isimlerin (apple, friend) çoğulu olur; onlarla a few (birkaç) kullanılır. Sayılamayan isimlerin (milk, water, time, information, advice) çoğulu olmaz, a / an almaz; onlarla a little (az miktar) kullanılır. Sayılamayanlar için miktar bir ölçü kabıyla söylenir: a glass of water, a piece of advice.',
-    ['I have a few friends.', 'There is a little milk in the fridge.', 'Can I have a piece of advice?'],
+    [
+      'I have a few friends.',
+      'There is a little milk in the fridge.',
+      'Can I have a piece of advice?',
+    ],
     [
       _q('I have ___ friends here.', ['a few', 'a little', 'a']),
       _q('There is ___ milk in the fridge.', ['a little', 'a few', 'many']),
@@ -430,7 +547,11 @@ final grammarTopics = <GrammarTopic>[
       _q('She bought ___ apples.', ['a few', 'a little', 'a']),
       _q('There is a little ___ in the bowl.', ['rice', 'eggs', 'books']),
       _q('I need some ___.', ['information', 'informations', 'an information']),
-      _q("We have ___ time before the film. Let's have a coffee.", ['a little', 'a few', 'many']),
+      _q("We have ___ time before the film. Let's have a coffee.", [
+        'a little',
+        'a few',
+        'many',
+      ]),
       _q('Can you give me a piece of ___?', ['advice', 'advices', 'an advice']),
     ],
   ),
@@ -439,16 +560,36 @@ final grammarTopics = <GrammarTopic>[
     'A1',
     "Possessive 's",
     "Bir şeyin kime ait olduğunu söylemek için sahip + 's + eşya kullanılır: Ali's book. Sahip çoğulsa ve s ile bitiyorsa sadece kesme işareti gelir: the boys' room. s ile bitmeyen düzensiz çoğullarda yine 's kullanılır: the children's toys. Kime ait? sorusu Whose...? ile sorulur.",
-    ["This is Ali's book.", "The boys' room is big.", "The children's toys are new."],
+    [
+      "This is Ali's book.",
+      "The boys' room is big.",
+      "The children's toys are new.",
+    ],
     [
       _q('This is ___ book.', ["Ali's", 'Alis', "Alis'"]),
       _q('The ___ tail is long. (one cat)', ["cat's", "cats'", 'cats']),
       _q('The ___ room is big. (two boys)', ["boys'", "boy's", 'boys']),
-      _q('The ___ toys are new. (many children)', ["children's", "childrens'", "childs'"]),
+      _q('The ___ toys are new. (many children)', [
+        "children's",
+        "childrens'",
+        "childs'",
+      ]),
       _q('Whose bag is this? It is ___.', ["Sara's", 'Saras', 'Sara']),
-      _q('My ___ name is Ben. (one friend)', ["friend's", 'friends', "friends'"]),
-      _q('The ___ office is on the first floor. (many teachers)', ["teachers'", "teacher's", 'teachers']),
-      _q('___ phone is new. (my sister)', ["My sister's", 'My sisters', 'My sister']),
+      _q('My ___ name is Ben. (one friend)', [
+        "friend's",
+        'friends',
+        "friends'",
+      ]),
+      _q('The ___ office is on the first floor. (many teachers)', [
+        "teachers'",
+        "teacher's",
+        'teachers',
+      ]),
+      _q('___ phone is new. (my sister)', [
+        "My sister's",
+        'My sisters',
+        'My sister',
+      ]),
     ],
   ),
   GrammarTopic(
@@ -456,7 +597,11 @@ final grammarTopics = <GrammarTopic>[
     'A1',
     'at / in / on (Time)',
     'at: saatler ve belirli anlar (at 9 o\'clock, at night, at noon). on: günler ve tarihler (on Monday, on 5 June). in: aylar, yıllar, mevsimler ve günün bölümleri (in May, in 2005, in winter, in the morning). Dikkat: at night ama in the morning.',
-    ['at 9 o\'clock, at night', 'on Monday, on 5 June', 'in May, in 2005, in winter, in the morning'],
+    [
+      'at 9 o\'clock, at night',
+      'on Monday, on 5 June',
+      'in May, in 2005, in winter, in the morning',
+    ],
     [
       _q("The class starts ___ 9 o'clock.", ['at', 'in', 'on']),
       _q('My birthday is ___ May.', ['in', 'on', 'at']),
@@ -473,7 +618,10 @@ final grammarTopics = <GrammarTopic>[
     'A2',
     '-ed / -ing Adjectives',
     '-ed ile biten sıfat, kişinin NE HİSSETTİĞİNİ anlatır: I am bored (Sıkılıyorum). -ing ile biten sıfat, hissi YARATAN şeyi ya da kişiyi anlatır: The film is boring (Film sıkıcı). Aynı kökten gelirler: bored / boring, interested / interesting, excited / exciting, tired / tiring, surprised / surprising.',
-    ['I am bored. The film is boring.', 'She is excited about the trip. The trip is exciting.'],
+    [
+      'I am bored. The film is boring.',
+      'She is excited about the trip. The trip is exciting.',
+    ],
     [
       _q('The film is ___.', ['boring', 'bored']),
       _q('I am ___ in music.', ['interested', 'interesting']),
@@ -490,16 +638,44 @@ final grammarTopics = <GrammarTopic>[
     'A2',
     'Past Continuous',
     'Geçmişte belirli bir anda sürmekte olan işi anlatır: was / were + fiil-ing. I, he, she, it ile was; you, we, they ile were. Uzun süren iş past continuous, onu bölen kısa olay past simple olur: I was cooking when the phone rang. İki iş aynı anda sürüyorsa while kullanılır.',
-    ['I was watching TV at 8 o\'clock.', 'She was cooking when the phone rang.', 'While I was washing the dishes, I broke a glass.'],
     [
-      _q("I ___ TV at 8 o'clock last night.", ['was watching', 'were watching', 'watching']),
-      _q('They ___ football when it started to rain.', ['were playing', 'was playing', 'is playing']),
+      'I was watching TV at 8 o\'clock.',
+      'She was cooking when the phone rang.',
+      'While I was washing the dishes, I broke a glass.',
+    ],
+    [
+      _q("I ___ TV at 8 o'clock last night.", [
+        'was watching',
+        'were watching',
+        'watching',
+      ]),
+      _q('They ___ football when it started to rain.', [
+        'were playing',
+        'was playing',
+        'is playing',
+      ]),
       _q('She was cooking when the phone ___.', ['rang', 'ring', 'rings']),
-      _q('While I ___ the dishes, I broke a glass.', ['was washing', 'were washing', 'am washing']),
-      _q('He ___ when I called him.', ['was sleeping', 'were sleeping', 'sleeps']),
+      _q('While I ___ the dishes, I broke a glass.', [
+        'was washing',
+        'were washing',
+        'am washing',
+      ]),
+      _q('He ___ when I called him.', [
+        'was sleeping',
+        'were sleeping',
+        'sleeps',
+      ]),
       _q('What ___ you doing at ten?', ['were', 'was', 'are']),
-      _q('I ___ a shower when you called.', ['was taking', 'were taking', 'take']),
-      _q('He fell while he ___ a bike.', ['was riding', 'were riding', 'rides']),
+      _q('I ___ a shower when you called.', [
+        'was taking',
+        'were taking',
+        'take',
+      ]),
+      _q('He fell while he ___ a bike.', [
+        'was riding',
+        'were riding',
+        'rides',
+      ]),
     ],
   ),
   GrammarTopic(
@@ -507,13 +683,25 @@ final grammarTopics = <GrammarTopic>[
     'A2',
     'Infinitive of Purpose',
     'Bir şeyi NEDEN yaptığımızı anlatmak için to + yalın fiil kullanılır: I went to the shop to buy milk (Süt almak için dükkâna gittim). Bu anlamda for + fiil kullanılmaz. Why? sorusuna kısa cevap da To... diye başlayabilir.',
-    ['I went to the shop to buy milk.', 'She is learning English to get a better job.', 'Why are you studying? To pass the exam.'],
+    [
+      'I went to the shop to buy milk.',
+      'She is learning English to get a better job.',
+      'Why are you studying? To pass the exam.',
+    ],
     [
       _q('I went to the shop ___ milk.', ['to buy', 'for buy', 'buying']),
-      _q('She is learning English ___ a new job.', ['to get', 'for get', 'getting']),
+      _q('She is learning English ___ a new job.', [
+        'to get',
+        'for get',
+        'getting',
+      ]),
       _q('He uses a pen ___ write.', ['to', 'for', 'by']),
       _q('They came here ___ their friends.', ['to see', 'for see', 'seeing']),
-      _q('I opened the window ___ some fresh air.', ['to get', 'for get', 'getting']),
+      _q('I opened the window ___ some fresh air.', [
+        'to get',
+        'for get',
+        'getting',
+      ]),
       _q('Why are you studying? ___ pass the exam.', ['To', 'For', 'By']),
       _q('She saves money ___ a car.', ['to buy', 'for buy', 'buying']),
       _q('He went to the bank ___ money.', ['to get', 'for get', 'getting']),
@@ -524,7 +712,11 @@ final grammarTopics = <GrammarTopic>[
     'A2',
     'Verb + -ing / to',
     'Bazı fiillerden sonra gelen fiil -ing alır: enjoy, finish, mind, be good at (I enjoy swimming). Bazılarından sonra to + fiil gelir: want, need, hope, decide, would like (She wants to be a doctor). like, love, hate her ikisini de alır. can, must, should gibi yardımcı fiillerden sonra ise to olmadan yalın fiil gelir: She can run.',
-    ['I enjoy swimming.', 'She wants to be a doctor.', 'She can run very fast.'],
+    [
+      'I enjoy swimming.',
+      'She wants to be a doctor.',
+      'She can run very fast.',
+    ],
     [
       _q('I enjoy ___.', ['swimming', 'to swim', 'swim']),
       _q('She wants ___ a doctor.', ['to be', 'being', 'be']),
@@ -541,10 +733,18 @@ final grammarTopics = <GrammarTopic>[
     'B1',
     'Present Perfect',
     "Geçmişte olmuş ama şu anla bağlantısı olan işleri anlatır: have / has + fiilin üçüncü hali (past participle). Deneyim (I have been to Paris), şu anda görünen sonuç (I have lost my keys) ve hâlâ süren durumlar için kullanılır. Ne zaman olduğunu söyleyen yesterday, last week, in 2010 gibi kesin zaman ifadeleriyle kullanılmaz; onlarla past simple gelir.",
-    ['I have been to Paris.', "She has lost her keys. (Şimdi bulamıyor.)", 'I went to Paris last year.'],
+    [
+      'I have been to Paris.',
+      "She has lost her keys. (Şimdi bulamıyor.)",
+      'I went to Paris last year.',
+    ],
     [
       _q('She has ___ to London three times.', ['been', 'went', 'go']),
-      _q("I ___ my keys. I can't find them.", ['have lost', 'has lost', 'am losing']),
+      _q("I ___ my keys. I can't find them.", [
+        'have lost',
+        'has lost',
+        'am losing',
+      ]),
       _q('They ___ lived here for ten years.', ['have', 'has', 'did']),
       _q('Have you ever ___ sushi?', ['eaten', 'ate', 'eat']),
       _q('We ___ seen that film.', ['have', 'has', 'are']),
@@ -558,7 +758,11 @@ final grammarTopics = <GrammarTopic>[
     'B1',
     'for / since / just / already / yet',
     'for: süre (for three years). since: başlangıç noktası (since 2015, since Monday). just: az önce. already: çoktan (çoğunlukla olumlu cümlede). yet: henüz (olumsuz ve soru cümlesinde, cümle sonunda). Bunlar en çok present perfect ile kullanılır.',
-    ['I have lived here since 2015.', 'She has worked here for three years.', "I haven't finished yet."],
+    [
+      'I have lived here since 2015.',
+      'She has worked here for three years.',
+      "I haven't finished yet.",
+    ],
     [
       _q('I have lived here ___ 2015.', ['since', 'for', 'ago']),
       _q('She has worked here ___ three years.', ['for', 'since', 'from']),
@@ -575,16 +779,36 @@ final grammarTopics = <GrammarTopic>[
     'B1',
     'First Conditional',
     'Gerçekleşmesi mümkün durumlar için: If + present simple, will + yalın fiil (If it rains, we will stay at home). Her zaman doğru olan genel gerçeklerde iki tarafta da present simple kullanılır (If you heat ice, it melts). If kısmında will kullanılmaz.',
-    ['If it rains, we will stay at home.', 'If you heat ice, it melts.', "If you don't hurry, you will miss the train."],
+    [
+      'If it rains, we will stay at home.',
+      'If you heat ice, it melts.',
+      "If you don't hurry, you will miss the train.",
+    ],
     [
       _q('If it rains, we ___ at home.', ['will stay', 'would stay', 'stayed']),
       _q('If you heat ice, it ___.', ['melts', 'melted', 'would melt']),
-      _q('If she ___ hard, she will pass the exam.', ['studies', 'will study', 'studied']),
+      _q('If she ___ hard, she will pass the exam.', [
+        'studies',
+        'will study',
+        'studied',
+      ]),
       _q('I will call you if I ___ time.', ['have', 'will have', 'would have']),
-      _q('If you ___ the bus, you will be late.', ['miss', 'will miss', 'missed']),
+      _q('If you ___ the bus, you will be late.', [
+        'miss',
+        'will miss',
+        'missed',
+      ]),
       _q('If he comes, I ___ him.', ['will help', 'would help', 'helped']),
-      _q('We will go to the beach if the weather ___ nice.', ['is', 'will be', 'would be']),
-      _q("If you don't hurry, you ___ the train.", ['will miss', 'would miss', 'missed']),
+      _q('We will go to the beach if the weather ___ nice.', [
+        'is',
+        'will be',
+        'would be',
+      ]),
+      _q("If you don't hurry, you ___ the train.", [
+        'will miss',
+        'would miss',
+        'missed',
+      ]),
     ],
   ),
   GrammarTopic(
@@ -592,16 +816,36 @@ final grammarTopics = <GrammarTopic>[
     'B1',
     'Second Conditional',
     'Şu an gerçek olmayan ya da çok zor olan durumlar için: If + past simple, would + yalın fiil (If I were rich, I would buy a big house). If cümlesinde be fiili her özneyle were olabilir: If I were you... (Yerinde olsam...). Öğüt vermede çok kullanılır.',
-    ['If I were rich, I would buy a big house.', 'If I had a car, I would drive to work.', 'If I were you, I would take the job.'],
+    [
+      'If I were rich, I would buy a big house.',
+      'If I had a car, I would drive to work.',
+      'If I were you, I would take the job.',
+    ],
     [
       _q('If I ___ rich, I would buy a big house.', ['were', 'am', 'will be']),
-      _q('If I had a car, I ___ to work by car.', ['would drive', 'will drive', 'drove']),
+      _q('If I had a car, I ___ to work by car.', [
+        'would drive',
+        'will drive',
+        'drove',
+      ]),
       _q('I would help you if I ___ time.', ['had', 'have', 'would have']),
       _q('If she ___ here, she would help us.', ['were', 'is', 'will be']),
-      _q('What would you do if you ___ a million pounds?', ['won', 'win', 'will win']),
+      _q('What would you do if you ___ a million pounds?', [
+        'won',
+        'win',
+        'will win',
+      ]),
       _q('If I ___ you, I would take the job.', ['were', 'am', 'will be']),
-      _q('He ___ happier if he had more friends.', ['would be', 'will be', 'is']),
-      _q('If we lived near the sea, we ___ swim every day.', ['would', 'will', 'did']),
+      _q('He ___ happier if he had more friends.', [
+        'would be',
+        'will be',
+        'is',
+      ]),
+      _q('If we lived near the sea, we ___ swim every day.', [
+        'would',
+        'will',
+        'did',
+      ]),
     ],
   ),
   GrammarTopic(
@@ -609,16 +853,32 @@ final grammarTopics = <GrammarTopic>[
     'B1',
     'Passive Voice',
     'İşi yapan kişi önemli değilse ya da bilinmiyorsa edilgen kullanılır: be + past participle. Geniş zamanda am / is / are + V3 (English is spoken here), geçmiş zamanda was / were + V3 (The window was broken). İşi yapanı belirtmek istersek by kullanırız: painted by Leonardo.',
-    ['English is spoken all over the world.', 'The window was broken yesterday.', 'The Mona Lisa was painted by Leonardo da Vinci.'],
     [
-      _q('English ___ all over the world.', ['is spoken', 'speaks', 'is speaking']),
-      _q('The window ___ yesterday.', ['was broken', 'is broken', 'were broken']),
+      'English is spoken all over the world.',
+      'The window was broken yesterday.',
+      'The Mona Lisa was painted by Leonardo da Vinci.',
+    ],
+    [
+      _q('English ___ all over the world.', [
+        'is spoken',
+        'speaks',
+        'is speaking',
+      ]),
+      _q('The window ___ yesterday.', [
+        'was broken',
+        'is broken',
+        'were broken',
+      ]),
       _q('These cars ___ in Turkey.', ['are made', 'is made', 'make']),
       _q('The letter ___ by Ali.', ['was written', 'wrote', 'is wrote']),
       _q('The room ___ every day.', ['is cleaned', 'cleans', 'clean']),
       _q('My phone ___ last week.', ['was stolen', 'were stolen', 'stole']),
       _q('The books ___ by many students.', ['are read', 'is read', 'reads']),
-      _q('The Mona Lisa ___ by Leonardo da Vinci.', ['was painted', 'painted', 'is painting']),
+      _q('The Mona Lisa ___ by Leonardo da Vinci.', [
+        'was painted',
+        'painted',
+        'is painting',
+      ]),
     ],
   ),
   GrammarTopic(
@@ -626,16 +886,44 @@ final grammarTopics = <GrammarTopic>[
     'B1',
     'must / have to / should',
     "must / have to: zorunluluk (She has to wear a uniform). mustn't: yasak, yapmamalısın (You mustn't smoke here). don't have to: gerek yok, zorunlu değil (You don't have to come early). should: öneri, tavsiye (You should rest). Bunlardan sonra fiil yalın gelir; must ve should'dan sonra to kullanılmaz.",
-    ["You mustn't smoke here.", "You don't have to come early.", 'You look tired. You should rest.'],
     [
-      _q("You ___ smoke here. It is forbidden.", ["mustn't", "don't have to", 'should']),
-      _q('You ___ come early. The class starts at ten.', ["don't have to", "mustn't", 'must']),
+      "You mustn't smoke here.",
+      "You don't have to come early.",
+      'You look tired. You should rest.',
+    ],
+    [
+      _q("You ___ smoke here. It is forbidden.", [
+        "mustn't",
+        "don't have to",
+        'should',
+      ]),
+      _q('You ___ come early. The class starts at ten.', [
+        "don't have to",
+        "mustn't",
+        'must',
+      ]),
       _q('You look tired. You ___ rest.', ['should', "mustn't", 'ought']),
       _q('She ___ wear a uniform at school.', ['has to', 'have to', 'must to']),
-      _q("I ___ get up early on Sundays. It's my day off.", ["don't have to", "mustn't", 'must']),
-      _q('Drivers ___ stop at a red light.', ['must', "mustn't", "don't have to"]),
-      _q('He ___ study more if he wants to pass.', ['should', 'shoulds', 'should to']),
-      _q('We ___ be late for the exam!', ["mustn't", "don't have to", 'should']),
+      _q("I ___ get up early on Sundays. It's my day off.", [
+        "don't have to",
+        "mustn't",
+        'must',
+      ]),
+      _q('Drivers ___ stop at a red light.', [
+        'must',
+        "mustn't",
+        "don't have to",
+      ]),
+      _q('He ___ study more if he wants to pass.', [
+        'should',
+        'shoulds',
+        'should to',
+      ]),
+      _q('We ___ be late for the exam!', [
+        "mustn't",
+        "don't have to",
+        'should',
+      ]),
     ],
   ),
   GrammarTopic(
@@ -643,15 +931,35 @@ final grammarTopics = <GrammarTopic>[
     'B1',
     'used to',
     'Geçmişte sürekli yaptığımız ama artık yapmadığımız işler ve geçmişte doğru olup artık doğru olmayan durumlar için: used to + yalın fiil (I used to play football). Olumsuz ve soruda did kullanılır ve use to yazılır: I didn\'t use to..., Did you use to...?',
-    ['I used to play football when I was a child.', 'She used to live in Ankara.', "We didn't use to have a car."],
     [
-      _q('I ___ play football when I was a child.', ['used to', 'use to', 'am used to']),
-      _q('She ___ live in Ankara, but now she lives in Izmir.', ['used to', 'uses to', 'is used to']),
+      'I used to play football when I was a child.',
+      'She used to live in Ankara.',
+      "We didn't use to have a car.",
+    ],
+    [
+      _q('I ___ play football when I was a child.', [
+        'used to',
+        'use to',
+        'am used to',
+      ]),
+      _q('She ___ live in Ankara, but now she lives in Izmir.', [
+        'used to',
+        'uses to',
+        'is used to',
+      ]),
       _q('Did you ___ walk to school?', ['use to', 'used to', 'using to']),
       _q("We didn't ___ have a car.", ['use to', 'used to', 'using to']),
-      _q('He ___ smoke, but he stopped last year.', ['used to', 'is used to', 'uses to']),
+      _q('He ___ smoke, but he stopped last year.', [
+        'used to',
+        'is used to',
+        'uses to',
+      ]),
       _q('There ___ be a cinema here.', ['used to', 'use to', 'is used to']),
-      _q('My grandfather ___ tell us stories every night.', ['used to', 'use to', 'was used to']),
+      _q('My grandfather ___ tell us stories every night.', [
+        'used to',
+        'use to',
+        'was used to',
+      ]),
       _q('___ you use to play chess?', ['Did', 'Do', 'Were']),
     ],
   ),
@@ -660,11 +968,19 @@ final grammarTopics = <GrammarTopic>[
     'B1',
     'who / which / where / whose',
     'Bir ismi açıklayan cümle parçasını bağlar. who: kişiler (the man who lives next door). which: nesneler (the book which I bought). where: yerler (the restaurant where we had dinner). whose: kime ait olduğu (the girl whose sister is a singer). that hem kişi hem nesne için kullanılabilir.',
-    ['The man who lives next door is a doctor.', 'This is the book which I bought yesterday.', 'That is the restaurant where we had dinner.'],
+    [
+      'The man who lives next door is a doctor.',
+      'This is the book which I bought yesterday.',
+      'That is the restaurant where we had dinner.',
+    ],
     [
       _q('The man ___ lives next door is a doctor.', ['who', 'which', 'where']),
       _q('This is the book ___ I bought yesterday.', ['which', 'who', 'where']),
-      _q('That is the restaurant ___ we had dinner.', ['where', 'who', 'which']),
+      _q('That is the restaurant ___ we had dinner.', [
+        'where',
+        'who',
+        'which',
+      ]),
       _q('She is the girl ___ sister is a singer.', ['whose', 'who', 'which']),
       _q('I like films ___ make me laugh.', ['that', 'who', 'where']),
       _q('The woman ___ called you is my aunt.', ['who', 'which', 'where']),
@@ -677,7 +993,11 @@ final grammarTopics = <GrammarTopic>[
     'B1',
     'Question Tags',
     "Cümlenin sonuna eklenen kısa sorudur; onay almak için kullanılır. Olumlu cümlenin tag'i olumsuz, olumsuz cümlenin tag'i olumlu olur: You are a student, aren't you? Tag, cümledeki yardımcı fiili kullanır; yardımcı fiil yoksa do / does / did gelir: She likes tea, doesn't she?",
-    ["You are a student, aren't you?", "She likes tea, doesn't she?", 'They aren\'t here, are they?'],
+    [
+      "You are a student, aren't you?",
+      "She likes tea, doesn't she?",
+      'They aren\'t here, are they?',
+    ],
     [
       _q('You are a student, ___?', ["aren't you", 'are you', "don't you"]),
       _q('She likes tea, ___?', ["doesn't she", "isn't she", 'does she']),

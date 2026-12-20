@@ -21,12 +21,7 @@ class HouseRules {
   static const tilesPerRoom = 15;
 
   /// Evin odaları (sırayla tamamlanır). Ev bitince yeni kat başlar.
-  static const rooms = [
-    'Giriş',
-    'Mutfak',
-    'Oturma odası',
-    'Yatak odası',
-  ];
+  static const rooms = ['Giriş', 'Mutfak', 'Oturma odası', 'Yatak odası'];
 
   static int get tilesPerFloor => tilesPerRoom * rooms.length;
 

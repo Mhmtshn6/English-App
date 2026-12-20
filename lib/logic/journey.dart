@@ -15,11 +15,12 @@ const cityWordLevel = 'SEHIR';
 /// Her şehrin kelimeleri (assets/tr_words.json). Şehir görülünce normal
 /// çalışmaya katılır.
 Future<List<Word>> loadCityWords() async {
-  final list = jsonDecode(await rootBundle.loadString('assets/tr_words.json'))
-      as List;
+  final list =
+      jsonDecode(await rootBundle.loadString('assets/tr_words.json')) as List;
   return [
     for (final e in list.cast<Map<String, dynamic>>())
-      for (final (i, w) in (e['w'] as List).cast<Map<String, dynamic>>().indexed)
+      for (final (i, w)
+          in (e['w'] as List).cast<Map<String, dynamic>>().indexed)
         Word(
           id: 'city_${e['p']}_$i',
           en: w['en'] as String,
@@ -66,13 +67,83 @@ class TrRegion {
 }
 
 const trRegions = <TrRegion>[
-  TrRegion('marmara', 'Marmara', '🌉', [10, 11, 16, 17, 22, 34, 39, 41, 54, 59, 77]),
+  TrRegion('marmara', 'Marmara', '🌉', [
+    10,
+    11,
+    16,
+    17,
+    22,
+    34,
+    39,
+    41,
+    54,
+    59,
+    77,
+  ]),
   TrRegion('ege', 'Ege', '🫒', [3, 9, 20, 35, 43, 45, 48, 64]),
   TrRegion('akdeniz', 'Akdeniz', '🍊', [1, 7, 15, 31, 32, 33, 46, 80]),
-  TrRegion('ic', 'İç Anadolu', '🌾', [6, 18, 26, 38, 40, 42, 50, 51, 58, 66, 68, 70, 71]),
-  TrRegion('karadeniz', 'Karadeniz', '🍵', [5, 8, 14, 19, 28, 29, 37, 52, 53, 55, 57, 60, 61, 67, 69, 74, 78, 81]),
-  TrRegion('dogu', 'Doğu Anadolu', '🏔️', [4, 12, 13, 23, 24, 25, 30, 36, 44, 49, 62, 65, 75, 76]),
-  TrRegion('gdogu', 'Güneydoğu Anadolu', '🥜', [2, 21, 27, 47, 56, 63, 72, 73, 79]),
+  TrRegion('ic', 'İç Anadolu', '🌾', [
+    6,
+    18,
+    26,
+    38,
+    40,
+    42,
+    50,
+    51,
+    58,
+    66,
+    68,
+    70,
+    71,
+  ]),
+  TrRegion('karadeniz', 'Karadeniz', '🍵', [
+    5,
+    8,
+    14,
+    19,
+    28,
+    29,
+    37,
+    52,
+    53,
+    55,
+    57,
+    60,
+    61,
+    67,
+    69,
+    74,
+    78,
+    81,
+  ]),
+  TrRegion('dogu', 'Doğu Anadolu', '🏔️', [
+    4,
+    12,
+    13,
+    23,
+    24,
+    25,
+    30,
+    36,
+    44,
+    49,
+    62,
+    65,
+    75,
+    76,
+  ]),
+  TrRegion('gdogu', 'Güneydoğu Anadolu', '🥜', [
+    2,
+    21,
+    27,
+    47,
+    56,
+    63,
+    72,
+    73,
+    79,
+  ]),
 ];
 
 TrRegion regionOf(int plate) =>

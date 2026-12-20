@@ -4,6 +4,8 @@
 
 library;
 
+part 'world_future.dart';
+part 'world_present_continuous.dart';
 part 'world_past_simple.dart';
 
 enum StepKind { choice, listen, write, order }
@@ -89,7 +91,12 @@ class GrammarWorld {
   String key(int i) => 'wi_${id}_${i + 1}';
 }
 
-final grammarWorlds = <GrammarWorld>[presentSimpleWorld, pastSimpleWorld];
+final grammarWorlds = <GrammarWorld>[
+  presentSimpleWorld,
+  pastSimpleWorld,
+  presentContinuousWorld,
+  futureWorld,
+];
 
 final presentSimpleWorld = GrammarWorld(
   'present_simple',
@@ -354,23 +361,49 @@ final presentSimpleWorld = GrammarWorld(
       StepKind.choice,
       'always, usually, never gibi kelimeler işin ne kadar sık yapıldığını söyler.',
       [
-        _c('I ___ drink tea in the morning. (her sabah)', ['always', 'never', 'rarely']),
+        _c('I ___ drink tea in the morning. (her sabah)', [
+          'always',
+          'never',
+          'rarely',
+        ]),
         _c('He ___ eats fish. (hiçbir zaman)', ['never', 'always', 'usually']),
-        _c('They ___ play football on Sundays. (genellikle)', ['usually', 'never', 'rarely']),
-        _c('We ___ go to the cinema. (bazen)', ['sometimes', 'some time', 'sometime']),
-        _c('My brother is ___ hungry. (sık sık)', ['often', 'offen', 'ofently']),
+        _c('They ___ play football on Sundays. (genellikle)', [
+          'usually',
+          'never',
+          'rarely',
+        ]),
+        _c('We ___ go to the cinema. (bazen)', [
+          'sometimes',
+          'some time',
+          'sometime',
+        ]),
+        _c('My brother is ___ hungry. (sık sık)', [
+          'often',
+          'offen',
+          'ofently',
+        ]),
         _c('He ___ watches TV. (nadiren)', ['rarely', 'rare', 'rarelly']),
         _c('I ___ eat breakfast. (çoğu zaman)', ['usually', 'usual', 'usualy']),
-        _c('She is ___ at home on Sundays. (her zaman)', ['always', 'alway', 'allways']),
+        _c('She is ___ at home on Sundays. (her zaman)', [
+          'always',
+          'alway',
+          'allways',
+        ]),
       ],
       lesson: [
         LessonPage(
           'Ne sıklıkla?',
           'Bir işin ne kadar sık yapıldığını söyleyen kelimeler: always (her zaman), usually (genellikle), often (sık sık), sometimes (bazen), rarely (nadiren), never (hiçbir zaman).',
           examples: [
-            ('I always drink tea in the morning.', 'Sabahları her zaman çay içerim.'),
+            (
+              'I always drink tea in the morning.',
+              'Sabahları her zaman çay içerim.',
+            ),
             ('He rarely eats fish.', 'Nadiren balık yer.'),
-            ('We never watch TV at night.', 'Geceleri hiç televizyon izlemeyiz.'),
+            (
+              'We never watch TV at night.',
+              'Geceleri hiç televizyon izlemeyiz.',
+            ),
           ],
           say: 'Yüzde yüzden sıfıra doğru sıralanır.',
         ),
@@ -428,14 +461,29 @@ final presentSimpleWorld = GrammarWorld(
       StepKind.write,
       'Boşluğa doğru kelimeyi kendin yaz. Büyük ya da küçük harf fark etmez.',
       [
-        _w('She ___ (drink) tea every morning.', ['drinks'], tr: 'O her sabah çay içer.'),
-        _w('They ___ (play) football on Sundays.', ['play'], tr: 'Onlar pazar günleri futbol oynar.'),
-        _w('He ___ (go) to school by bus.', ['goes'], tr: 'O okula otobüsle gider.'),
-        _w('My sister ___ (study) English.', ['studies'], tr: 'Kız kardeşim İngilizce çalışır.'),
-        _w('I ___ like fish. (kısa olumsuz)', ["don't", 'do not'], tr: 'Ben balığı sevmem.'),
-        _w('She ___ (watch) TV at night.', ['watches'], tr: 'O geceleri televizyon izler.'),
+        _w('She ___ (drink) tea every morning.', [
+          'drinks',
+        ], tr: 'O her sabah çay içer.'),
+        _w('They ___ (play) football on Sundays.', [
+          'play',
+        ], tr: 'Onlar pazar günleri futbol oynar.'),
+        _w('He ___ (go) to school by bus.', [
+          'goes',
+        ], tr: 'O okula otobüsle gider.'),
+        _w('My sister ___ (study) English.', [
+          'studies',
+        ], tr: 'Kız kardeşim İngilizce çalışır.'),
+        _w('I ___ like fish. (kısa olumsuz)', [
+          "don't",
+          'do not',
+        ], tr: 'Ben balığı sevmem.'),
+        _w('She ___ (watch) TV at night.', [
+          'watches',
+        ], tr: 'O geceleri televizyon izler.'),
         _w('___ you like tea? (do / does)', ['do'], tr: 'Çay sever misin?'),
-        _w('He ___ (have) a new phone.', ['has'], tr: 'Onun yeni bir telefonu var.'),
+        _w('He ___ (have) a new phone.', [
+          'has',
+        ], tr: 'Onun yeni bir telefonu var.'),
       ],
     ),
     GrammarIsland(
@@ -444,7 +492,10 @@ final presentSimpleWorld = GrammarWorld(
       'Karışık kelimelere dokunarak cümleyi doğru sıraya diz.',
       [
         _o('She drinks tea every morning', 'O her sabah çay içer.'),
-        _o('They play football on Sundays', 'Onlar pazar günleri futbol oynar.'),
+        _o(
+          'They play football on Sundays',
+          'Onlar pazar günleri futbol oynar.',
+        ),
         _o("He doesn't like fish", 'O balığı sevmez.'),
         _o('Do you live in Izmir', "İzmir'de mi yaşıyorsun?"),
         _o('My mother works in a bank', 'Annem bankada çalışır.'),

@@ -51,8 +51,9 @@ class GrammarLevel {
   };
 
   String get title => switch (kind) {
-    LevelKind.lesson || LevelKind.practice || LevelKind.quiz =>
-      '${topic!.title} · $label',
+    LevelKind.lesson ||
+    LevelKind.practice ||
+    LevelKind.quiz => '${topic!.title} · $label',
     LevelKind.review => 'Bölüm ${unit.no} tekrarı',
     LevelKind.boss => 'Bölüm ${unit.no} sınavı',
   };
@@ -60,15 +61,36 @@ class GrammarLevel {
 
 const grammarUnits = <GrammarUnit>[
   GrammarUnit(1, 'Be and Nouns', ['be', 'a_an', 'plural']),
-  GrammarUnit(2, 'Demonstratives and Possessives', ['this_that', 'possessive', 'possessive_s']),
-  GrammarUnit(3, 'Prepositions and Imperatives', ['prepositions', 'time_prep', 'imperative']),
+  GrammarUnit(2, 'Demonstratives and Possessives', [
+    'this_that',
+    'possessive',
+    'possessive_s',
+  ]),
+  GrammarUnit(3, 'Prepositions and Imperatives', [
+    'prepositions',
+    'time_prep',
+    'imperative',
+  ]),
   GrammarUnit(4, 'Have and Can', ['have', 'have_got', 'can', 'there']),
   GrammarUnit(5, 'Present Simple', ['present_simple', 'do_does', 'like']),
-  GrammarUnit(6, 'Present Continuous and Questions', ['continuous', 'wh', 'articles']),
+  GrammarUnit(6, 'Present Continuous and Questions', [
+    'continuous',
+    'wh',
+    'articles',
+  ]),
   GrammarUnit(7, 'Past Tenses', ['past_be', 'past_simple', 'past_cont']),
-  GrammarUnit(8, 'Comparison and Quantity', ['comparative', 'superlative', 'quantity', 'countable']),
+  GrammarUnit(8, 'Comparison and Quantity', [
+    'comparative',
+    'superlative',
+    'quantity',
+    'countable',
+  ]),
   GrammarUnit(9, 'Future and Purpose', ['future', 'purpose', 'ing_to']),
-  GrammarUnit(10, 'Present Perfect', ['present_perfect', 'pp_adverbs', 'used_to']),
+  GrammarUnit(10, 'Present Perfect', [
+    'present_perfect',
+    'pp_adverbs',
+    'used_to',
+  ]),
   GrammarUnit(11, 'Conditionals', ['conditional1', 'conditional2']),
   GrammarUnit(12, 'Passive and Modals', ['passive', 'modals_duty']),
   GrammarUnit(13, 'Relatives and Tags', ['relative', 'tags', 'ed_ing_adj']),

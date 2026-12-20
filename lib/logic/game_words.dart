@@ -47,17 +47,24 @@ class GameWords {
     Set<String> exclude = const {},
   }) {
     final rng = math.Random();
-    final all = pool(s, minLen: minLen, maxLen: maxLen)
-        .where((w) => !exclude.contains(w.id))
-        .toList();
+    final all = pool(
+      s,
+      minLen: minLen,
+      maxLen: maxLen,
+    ).where((w) => !exclude.contains(w.id)).toList();
     var preferred = [
       for (final w in all)
         if (s.settings.levels.contains(w.lvl) || _isSeen(s, w)) w,
     ];
     if (preferred.length < n + 4) preferred = all;
-    final seen = [for (final w in preferred) if (_isSeen(s, w)) w]..shuffle(rng);
-    final fresh = [for (final w in preferred) if (!_isSeen(s, w)) w]
-      ..shuffle(rng);
+    final seen = [
+      for (final w in preferred)
+        if (_isSeen(s, w)) w,
+    ]..shuffle(rng);
+    final fresh = [
+      for (final w in preferred)
+        if (!_isSeen(s, w)) w,
+    ]..shuffle(rng);
     final out = <Word>[];
     final trs = <String>{};
     void add(Word w) {
@@ -82,15 +89,16 @@ class GameWords {
   /// Yanlış şıklar için aynı havuzdan rastgele kelimeler.
   static List<Word> distractors(AppState s, Word target, int n) {
     final rng = math.Random();
-    final others = pool(s)
-        .where(
-          (w) =>
-              w.id != target.id &&
-              w.en != target.en &&
-              w.tr.toLowerCase() != target.tr.toLowerCase(),
-        )
-        .toList()
-      ..shuffle(rng);
+    final others =
+        pool(s)
+            .where(
+              (w) =>
+                  w.id != target.id &&
+                  w.en != target.en &&
+                  w.tr.toLowerCase() != target.tr.toLowerCase(),
+            )
+            .toList()
+          ..shuffle(rng);
     return others.take(n).toList();
   }
 
@@ -107,13 +115,19 @@ class GameWords {
         if (_cefr.contains(w.lvl)) w,
     ]..sort((a, b) => a.en.compareTo(b.en));
     final mine = s.settings.levels.where(_cefr.contains).toSet();
-    var out = [for (final w in five) if (mine.contains(w.lvl)) w];
+    var out = [
+      for (final w in five)
+        if (mine.contains(w.lvl)) w,
+    ];
     if (out.length < 15) {
       // Seviyeni genişlet: A1'den başlayıp B2'ye kadar ekle.
       final allowed = {...mine};
       for (final l in _cefr.take(4)) {
         allowed.add(l);
-        out = [for (final w in five) if (allowed.contains(w.lvl)) w];
+        out = [
+          for (final w in five)
+            if (allowed.contains(w.lvl)) w,
+        ];
         if (out.length >= 15) break;
       }
     }
@@ -139,21 +153,20 @@ class GameWords {
     }
     final c = dailyCandidates(s);
     if (c.isEmpty) return null;
-    final h = today.codeUnits.fold<int>(17, (a, b) => (a * 31 + b) & 0x7fffffff);
+    final h = today.codeUnits.fold<int>(
+      17,
+      (a, b) => (a * 31 + b) & 0x7fffffff,
+    );
     // Son birkaç günün kelimesi tekrar etmesin diye gün sayısıyla kaydır.
     final w = c[h % c.length];
     s.settings.dailyWord = '$today|${w.id}||0';
     return w;
   }
 
-  static Future<void> saveDaily(
-    AppState s,
-    Word w,
-    String state,
-    int tries,
-  ) => s.updateSettings(
-    (x) => x.dailyWord = '${dayKey(s.now)}|${w.id}|$state|$tries',
-  );
+  static Future<void> saveDaily(AppState s, Word w, String state, int tries) =>
+      s.updateSettings(
+        (x) => x.dailyWord = '${dayKey(s.now)}|${w.id}|$state|$tries',
+      );
 
   // ------------------------------------------------------------------
   // Şehir bilmecesi
@@ -180,7 +193,10 @@ class GameWords {
     final names = {city, _fold(city)};
     var out = text;
     for (final n in names) {
-      out = out.replaceAll(RegExp(RegExp.escape(n), caseSensitive: false), 'this city');
+      out = out.replaceAll(
+        RegExp(RegExp.escape(n), caseSensitive: false),
+        'this city',
+      );
     }
     return out;
   }
