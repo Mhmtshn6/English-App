@@ -5,6 +5,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test('yanlis soru listeye girer, dogru bilinince cikar', () async {
+    SharedPreferences.setMockInitialValues({});
+    final s = AppState();
+    await s.load(assetJson: '[]');
+    await s.markGrammar('a', false);
+    await s.markGrammar('b', false);
+    await s.markGrammar('a', false);
+    expect(s.settings.grammarWrong, ['b', 'a']);
+    await s.markGrammar('b', true);
+    expect(s.settings.grammarWrong, ['a']);
+  });
+
   test('can: azalir, sure dolunca yenilenir, reklam gunde bir', () async {
     SharedPreferences.setMockInitialValues({});
     var now = DateTime(2026, 12, 20, 10);

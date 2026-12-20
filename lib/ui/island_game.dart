@@ -36,6 +36,20 @@ String islandKindLabel(StepKind k, {bool finale = false}) {
   };
 }
 
+String stepId(IslandStep s) => '${s.kind.name}:${s.text}';
+
+/// Sorulara geçmeden tekrar sorulacaklar: bu evrende daha önce yanlış
+/// yapılan en eski [max] soru.
+List<IslandStep> reviewSteps(AppState s, GrammarWorld w, {int max = 3}) {
+  final byId = {
+    for (final i in w.islands)
+      for (final st in i.steps) stepId(st): st,
+  };
+  return [for (final id in s.settings.grammarWrong) ?byId[id]]
+      .take(max)
+      .toList();
+}
+
 /// Ada oyunu: şıklı, dinleme, yazma ve cümle sıralama soruları.
 class IslandGame extends StatefulWidget {
   final GrammarWorld world;
@@ -49,6 +63,10 @@ class _IslandGameState extends State<IslandGame> {
   List<IslandStep> _steps = [];
   int _i = 0;
   int _score = 0;
+
+  /// Baştaki tekrar sorularının sayısı (puana sayılmaz).
+  int _review = 0;
+  int get _total => _steps.length - _review;
   bool _init = false;
 
   List<String> _opts = [];
@@ -95,7 +113,9 @@ class _IslandGameState extends State<IslandGame> {
   }
 
   void _start() {
-    _steps = _build();
+    final old = reviewSteps(AppScope.read(context), widget.world);
+    _review = old.length;
+    _steps = [...old, ..._build()];
     _i = 0;
     _score = 0;
     _load();
@@ -126,6 +146,7 @@ class _IslandGameState extends State<IslandGame> {
       StepKind.write => 'Boşluğa doğru kelimeyi yaz.',
       StepKind.order => 'Kelimelere dokunarak cümleyi kur.',
     };
+    if (_i < _review) _say = 'Önce tekrar: bunu kaçırmıştın.';
     _mood = GhostMood.idle;
     setState(() {});
     if (st.kind == StepKind.listen) {
@@ -148,8 +169,9 @@ class _IslandGameState extends State<IslandGame> {
 
   Future<void> _resolve(bool ok, String right) async {
     final s = AppScope.read(context);
+    s.markGrammar(stepId(_st), ok);
     if (ok) {
-      _score++;
+      if (_i >= _review) _score++;
       s.gameCorrect();
       HapticFeedback.selectionClick();
       _say = praise();
@@ -197,7 +219,7 @@ class _IslandGameState extends State<IslandGame> {
             mood: passed ? GhostMood.party : GhostMood.sad,
           ),
         ),
-        title: Text('$_score / ${_steps.length}', textAlign: TextAlign.center),
+        title: Text('$_score / $_total', textAlign: TextAlign.center),
         content: Text(
           [
             if (rec) 'Yeni rekor!',
@@ -521,7 +543,9 @@ class _IslandGameState extends State<IslandGame> {
     }
     return GameShell(
       title: _isl.name,
-      trailing: '${_i + 1} / ${_steps.length}',
+      trailing: _i < _review
+          ? 'Tekrar ${_i + 1} / $_review'
+          : '${_i - _review + 1} / $_total',
       progress: _i / _steps.length,
       say: _say,
       mood: _mood,

@@ -26,6 +26,7 @@ class AppSettings {
   String likeLastDay;
   String jokers; // 'gün|tr:1,letter:1' (kalan joker hakları)
   String grammarLives; // 'can|sonKayıpMs|reklamGünü' (dilbilgisi canı)
+  List<String> grammarWrong; // yanlış yapılan ada soruları (tekrar sorulacak)
   bool tts;
   ThemeMode themeMode;
   // Renk teması (AppPalette.id)
@@ -127,6 +128,7 @@ class AppSettings {
     this.likeLastDay = '',
     this.jokers = '',
     this.grammarLives = '',
+    List<String>? grammarWrong,
     this.tts = true,
     this.themeMode = ThemeMode.system,
     this.palette = 'lacivert',
@@ -141,7 +143,8 @@ class AppSettings {
     this.widgetGroup = 'auto',
     this.widgetMinutes = 0,
   }) : levels = levels ?? {'A1', 'A2'},
-       gameBest = gameBest ?? {};
+       gameBest = gameBest ?? {},
+       grammarWrong = grammarWrong ?? [];
 
   factory AppSettings.fromJson(Map<String, dynamic> j) => AppSettings(
     levels: {
@@ -169,6 +172,7 @@ class AppSettings {
     likeLastDay: (j['likeLastDay'] ?? '') as String,
     jokers: (j['jokers'] ?? '') as String,
     grammarLives: (j['grammarLives'] ?? '') as String,
+    grammarWrong: [...(j['grammarWrong'] as List? ?? const []).cast<String>()],
     tts: (j['tts'] ?? true) as bool,
     themeMode: ThemeMode.values[(j['theme'] ?? 0) as int],
     palette: (j['palette'] ?? 'lacivert') as String,
@@ -205,6 +209,7 @@ class AppSettings {
     'likeLastDay': likeLastDay,
     'jokers': jokers,
     'grammarLives': grammarLives,
+    'grammarWrong': grammarWrong,
     'tts': tts,
     'theme': themeMode.index,
     'palette': palette,

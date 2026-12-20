@@ -1076,6 +1076,16 @@ class AppState extends ChangeNotifier {
     return true;
   }
 
+  /// Yanlış yapılan ada sorusu listeye girer (en çok 30), doğru bilinince çıkar.
+  Future<void> markGrammar(String id, bool ok) async {
+    if (ok && !settings.grammarWrong.contains(id)) return;
+    await updateSettings((x) {
+      x.grammarWrong.remove(id);
+      if (!ok) x.grammarWrong.add(id);
+      if (x.grammarWrong.length > 30) x.grammarWrong.removeAt(0);
+    });
+  }
+
   /// Oyunda doğru bilinen kelime: günlük hedefe sayılır.
   void gameCorrect() => quickAnswer(true);
 
