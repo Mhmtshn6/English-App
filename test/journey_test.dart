@@ -24,9 +24,9 @@ void main() {
       expect(c['n'], trCityNames[i], reason: 'plaka ${i + 1}');
       expect((c['b'] as List).length, 2);
     }
-    final map =
-        jsonDecode(File('assets/tr_map.json').readAsStringSync())
-            as Map<String, dynamic>;
+    final map = jsonDecode(
+      File('assets/tr_map.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final provinces = (map['provinces'] as List).cast<Map<String, dynamic>>();
     expect(provinces.map((e) => e['p']).toList(), [
       for (var i = 1; i <= journeyTotal; i++) i,

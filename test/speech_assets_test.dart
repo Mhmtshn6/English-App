@@ -10,7 +10,11 @@ void main() {
       final name = recordedSpeech[t];
       expect(name, isNotNull, reason: 'kayit yok (tool/speech_make.py): $t');
       for (final a in ['us', 'uk']) {
-        expect(File('assets/speech/$a/$name.mp3').existsSync(), isTrue, reason: t);
+        expect(
+          File('assets/speech/$a/$name.mp3').existsSync(),
+          isTrue,
+          reason: t,
+        );
       }
     }
   });

@@ -5,11 +5,9 @@ import 'package:flutter/material.dart';
 
 import '../app_state.dart';
 import '../logic/grammar_data.dart';
-import '../logic/grammar_map.dart';
 import '../logic/grammar_world.dart';
 import 'world_screen.dart';
 import '../logic/stats.dart';
-import 'common.dart';
 import 'games/quiz_games.dart';
 import 'ghost.dart';
 import 'island_art.dart';
@@ -31,34 +29,6 @@ List<QuizQ> dailyGrammar(AppState s) {
   return [for (final g in all.take(5)) grammarQ(g, r)];
 }
 
-/// Bir seviyeyi açar: Anla bir ders sayfasıdır, diğerleri test.
-void openGrammarLevel(BuildContext context, GrammarLevel l) {
-  final nav = Navigator.of(context);
-  if (l.kind == LevelKind.lesson) {
-    nav.push(MaterialPageRoute<void>(builder: (_) => GrammarLessonScreen(l)));
-    return;
-  }
-  nav.push(
-    MaterialPageRoute<void>(
-      builder: (_) => QuizGame(
-        gameKey: l.key,
-        livesGame: true,
-        title: l.title,
-        hint: 'Doğru seçeneği bul.',
-        make: (s) {
-          final r = math.Random();
-          final pool = l.topic != null
-              ? [...l.topic!.qs]
-              : [for (final t in l.unit.topics) ...t.qs];
-          pool.shuffle(r);
-          final n = l.kind == LevelKind.quiz ? pool.length : l.max;
-          return [for (final g in pool.take(n)) grammarQ(g, r)];
-        },
-      ),
-    ),
-  );
-}
-
 /// Dilbilgisinin dışarıdan görünüşü: gökyüzünde evren ve bölüm adaları.
 class GrammarScreen extends StatefulWidget {
   const GrammarScreen({super.key});
@@ -69,6 +39,13 @@ class GrammarScreen extends StatefulWidget {
 class _GrammarScreenState extends State<GrammarScreen> {
   static const _gap = 190.0;
   static const _top = 100.0;
+  ScrollController? _scroll;
+
+  @override
+  void dispose() {
+    _scroll?.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -179,22 +156,46 @@ class _GrammarScreenState extends State<GrammarScreen> {
     nav.push(MaterialPageRoute<void>(builder: (_) => IslandScreen(w, at)));
   }
 
-  /// Evrenler sırayla açılır: öncekinin son sınavı geçilmiş olmalı.
+  /// Evrenler sırayla açılır: ilki, öncekinin sınavı geçilen ya da içinde
+  /// ilerleme olan evren açıktır.
+  bool _open(AppState s, GrammarWorld w) {
+    final i = grammarWorlds.indexOf(w);
+    if (i <= 0) return true;
+    final prev = grammarWorlds[i - 1];
+    if (islandDone(s, prev, prev.islands.length - 1)) return true;
+    return [for (var k = 0; k < w.islands.length; k++) w.key(k)]
+        .any(s.hasGameBest);
+  }
+
   void _openWorld(GrammarWorld w) {
     final s = AppScope.read(context);
-    final i = grammarWorlds.indexOf(w);
-    if (i > 0) {
-      final prev = grammarWorlds[i - 1];
-      if (!islandDone(s, prev, prev.islands.length - 1)) {
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(content: Text('Önce ${prev.title} evrenini bitir.')),
-          );
-        return;
-      }
+    if (!_open(s, w)) {
+      final prev = grammarWorlds[grammarWorlds.indexOf(w) - 1];
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text('Önce ${prev.title} evrenini bitir.')),
+        );
+      return;
     }
     _push(WorldScreen(w));
+  }
+
+  _Place _place(AppState s, GrammarWorld w, int n) {
+    final count = w.islands.length;
+    var done = 0;
+    for (var i = 0; i < count; i++) {
+      if (islandDone(s, w, i)) done++;
+    }
+    return _Place(
+      w.title,
+      '$done / $count ada',
+      variant: n,
+      finale: true,
+      done: done == count,
+      locked: !_open(s, w),
+      () => _openWorld(w),
+    );
   }
 
   void _push(Widget page) =>
@@ -211,13 +212,6 @@ class _GrammarScreenState extends State<GrammarScreen> {
       return Scaffold(appBar: appBar, body: const LivesRest());
     }
     final nodes = <_Place>[
-      for (final w in grammarWorlds)
-        _Place(
-          '${w.title} evreni',
-          '${[for (var i = 0; i < w.islands.length; i++) i].where((i) => islandDone(s, w, i)).length} / ${w.islands.length} ada',
-          finale: true,
-          () => _openWorld(w),
-        ),
       _Place(
         'Günlük dilbilgisi',
         'Her gün 5 soru',
@@ -232,21 +226,20 @@ class _GrammarScreenState extends State<GrammarScreen> {
           ),
         ),
       ),
-      for (final u in grammarUnits)
-        _Place(
-          u.title,
-          '${grammarLevels.where((l) => l.unit == u && s.hasGameBest(l.key)).length} / ${grammarLevels.where((l) => l.unit == u).length} seviye',
-          variant: u.no,
-          done: grammarLevels
-              .where((l) => l.unit == u)
-              .every((l) => s.hasGameBest(l.key)),
-          () => _push(GrammarUnitScreen(u)),
-        ),
+      for (var n = 0; n < grammarWorlds.length; n++)
+        _place(s, grammarWorlds[n], n),
     ];
+    // Daha önce kaydırılmadıysa kalınan evrenden başla.
+    final at = grammarWorlds.indexWhere(
+      (w) => !islandDone(s, w, w.islands.length - 1),
+    );
+    _scroll ??= ScrollController(initialScrollOffset: at <= 0 ? 0 : at * _gap);
+    final current = at < 0 ? nodes.length - 1 : at + 1;
     final t = Theme.of(context);
     return Scaffold(
       appBar: appBar,
       body: SingleChildScrollView(
+        controller: _scroll,
         child: LayoutBuilder(
           builder: (context, box) {
             final wd = box.maxWidth;
@@ -276,7 +269,7 @@ class _GrammarScreenState extends State<GrammarScreen> {
                     child: CustomPaint(
                       painter: PathPainter([
                         for (var i = 0; i < nodes.length; i++) center(i),
-                      ], 0),
+                      ], current),
                     ),
                   ),
                   for (var i = 0; i < nodes.length; i++)
@@ -291,12 +284,15 @@ class _GrammarScreenState extends State<GrammarScreen> {
                           onTap: nodes[i].open,
                           child: Column(
                             children: [
-                              IslandArt(
-                                width: nodes[i].finale ? 170 : 130,
-                                variant: nodes[i].variant,
-                                finale: nodes[i].finale,
-                                done: nodes[i].done,
-                                glow: i == 0,
+                              Opacity(
+                                opacity: nodes[i].locked ? .5 : 1,
+                                child: IslandArt(
+                                  width: nodes[i].finale ? 150 : 130,
+                                  variant: nodes[i].variant,
+                                  finale: nodes[i].finale,
+                                  done: nodes[i].done,
+                                  glow: i == current,
+                                ),
                               ),
                               Container(
                                 padding: const EdgeInsets.symmetric(
@@ -321,9 +317,22 @@ class _GrammarScreenState extends State<GrammarScreen> {
                                         fontWeight: FontWeight.w800,
                                       ),
                                     ),
-                                    Text(
-                                      nodes[i].sub,
-                                      style: t.textTheme.bodySmall,
+                                    Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        if (nodes[i].locked) ...[
+                                          const Icon(
+                                            Icons.lock_rounded,
+                                            size: 14,
+                                            semanticLabel: 'Kilitli',
+                                          ),
+                                          const SizedBox(width: 4),
+                                        ],
+                                        Text(
+                                          nodes[i].sub,
+                                          style: t.textTheme.bodySmall,
+                                        ),
+                                      ],
                                     ),
                                   ],
                                 ),
@@ -364,6 +373,7 @@ class _Place {
   final int variant;
   final bool finale;
   final bool done;
+  final bool locked;
   final VoidCallback open;
   const _Place(
     this.name,
@@ -372,200 +382,8 @@ class _Place {
     this.variant = 0,
     this.finale = false,
     this.done = false,
+    this.locked = false,
   });
-}
-
-/// Bir bölümün numaralı seviyeleri; sırayla açılır.
-class GrammarUnitScreen extends StatelessWidget {
-  final GrammarUnit unit;
-  const GrammarUnitScreen(this.unit, {super.key});
-
-  static const _xs = [-0.55, 0.0, 0.55, 0.0];
-
-  @override
-  Widget build(BuildContext context) {
-    final s = AppScope.of(context);
-    final ls = grammarLevels.where((l) => l.unit == unit).toList();
-    final next = ls.where((l) => !s.hasGameBest(l.key)).firstOrNull;
-    return Scaffold(
-      appBar: AppBar(title: Text(unit.title), actions: const [LivesBadge()]),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          for (final l in ls)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Align(
-                alignment: Alignment(_xs[l.n % 4], 0),
-                child: _Node(
-                  l,
-                  isNext: l == next,
-                  locked: l != next && !s.hasGameBest(l.key),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Node extends StatelessWidget {
-  final GrammarLevel l;
-  final bool isNext;
-  final bool locked;
-  const _Node(this.l, {required this.isNext, required this.locked});
-
-  int _stars(AppState s) {
-    if (l.kind == LevelKind.lesson) return 0;
-    final r = s.gameBest(l.key) / l.max;
-    return r >= 0.9 ? 3 : (r >= 0.6 ? 2 : 1);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final s = AppScope.of(context);
-    final t = Theme.of(context);
-    final c = Cini.of(context);
-    final done = s.hasGameBest(l.key);
-    final stars = done ? _stars(s) : 0;
-    final bg = done
-        ? c.green
-        : (isNext
-              ? t.colorScheme.primary
-              : t.colorScheme.surfaceContainerHighest);
-    final fg = done || isNext ? Colors.white : t.colorScheme.onSurface;
-    final Widget face = locked
-        ? Icon(Icons.lock_rounded, color: fg, size: 26)
-        : switch (l.kind) {
-            LevelKind.boss => Icon(
-              Icons.emoji_events_rounded,
-              color: fg,
-              size: 30,
-            ),
-            LevelKind.review => Icon(Icons.replay_rounded, color: fg, size: 28),
-            _ => Text(
-              '${l.n}',
-              style: TextStyle(
-                color: fg,
-                fontSize: 22,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          };
-    return Semantics(
-      button: true,
-      label: 'Seviye ${l.n}, ${l.title}${done ? ', tamamlandı' : ''}',
-      child: InkWell(
-        borderRadius: BorderRadius.circular(40),
-        onTap: locked ? null : () => openGrammarLevel(context, l),
-        child: SizedBox(
-          width: 150,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 68,
-                height: 68,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: bg,
-                  shape: BoxShape.circle,
-                  border: isNext
-                      ? Border.all(
-                          color: t.colorScheme.primaryContainer,
-                          width: 5,
-                        )
-                      : null,
-                ),
-                child: face,
-              ),
-              const SizedBox(height: 4),
-              Text(
-                l.kind == LevelKind.review || l.kind == LevelKind.boss
-                    ? l.label
-                    : '${l.label} · ${l.topic!.title}',
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: t.textTheme.bodySmall,
-              ),
-              if (done && l.kind != LevelKind.lesson)
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (var i = 0; i < 3; i++)
-                      Icon(
-                        i < stars
-                            ? Icons.star_rounded
-                            : Icons.star_outline_rounded,
-                        size: 16,
-                        color: i < stars ? Colors.amber : t.colorScheme.outline,
-                      ),
-                  ],
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Anla seviyesi: kural ve örnekler.
-class GrammarLessonScreen extends StatelessWidget {
-  final GrammarLevel level;
-  const GrammarLessonScreen(this.level, {super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final g = level.topic!;
-    final t = Theme.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(g.title)),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(
-            'Seviye ${level.n} · ${g.level}',
-            style: t.textTheme.labelLarge?.copyWith(
-              color: t.colorScheme.primary,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(g.rule, style: t.textTheme.bodyLarge?.copyWith(height: 1.5)),
-          const SizedBox(height: 16),
-          Text(
-            'Örnekler',
-            style: t.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 8),
-          for (final e in g.examples)
-            Container(
-              margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: t.colorScheme.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Text(e, style: t.textTheme.bodyLarge),
-            ),
-          const SizedBox(height: 18),
-          FilledButton.icon(
-            onPressed: () async {
-              final s = AppScope.read(context);
-              await s.gameFinished(level.key, 1);
-              if (context.mounted) Navigator.of(context).pop();
-            },
-            icon: const Icon(Icons.check_rounded),
-            label: const Text('Anladım'),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 /// Ana sayfadaki Dilbilgisi kartı.

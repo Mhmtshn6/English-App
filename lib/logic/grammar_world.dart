@@ -4,6 +4,20 @@
 
 library;
 
+part 'world_relatives_tags.dart';
+part 'world_verb_patterns.dart';
+part 'world_passive.dart';
+part 'world_conditionals.dart';
+part 'world_modals.dart';
+part 'world_present_perfect.dart';
+part 'world_comparison.dart';
+part 'world_quantity.dart';
+part 'world_past_continuous.dart';
+part 'world_have_can.dart';
+part 'world_place_time.dart';
+part 'world_possessives.dart';
+part 'world_nouns.dart';
+part 'world_be.dart';
 part 'world_future.dart';
 part 'world_present_continuous.dart';
 part 'world_past_simple.dart';
@@ -92,10 +106,24 @@ class GrammarWorld {
 }
 
 final grammarWorlds = <GrammarWorld>[
+  beWorld,
+  nounsWorld,
+  possessivesWorld,
+  placeTimeWorld,
+  haveCanWorld,
   presentSimpleWorld,
-  pastSimpleWorld,
   presentContinuousWorld,
+  pastSimpleWorld,
+  pastContinuousWorld,
   futureWorld,
+  quantityWorld,
+  comparisonWorld,
+  presentPerfectWorld,
+  modalsWorld,
+  conditionalsWorld,
+  passiveWorld,
+  verbPatternsWorld,
+  relativesTagsWorld,
 ];
 
 final presentSimpleWorld = GrammarWorld(
@@ -156,7 +184,7 @@ final presentSimpleWorld = GrammarWorld(
             ('I read books.', 'Kitap okurum. (genelde)'),
             ('I am reading a book.', 'Şu an kitap okuyorum.'),
           ],
-          tip: 'Bu ada kolay: sorular sadece fikri anladığını kontrol ediyor.',
+          tip: 'now ya da right now görürsen geniş zaman kullanma.',
           say: 'Sıra sorularda!',
         ),
       ],
@@ -374,20 +402,16 @@ final presentSimpleWorld = GrammarWorld(
         ]),
         _c('We ___ go to the cinema. (bazen)', [
           'sometimes',
-          'some time',
-          'sometime',
+          'never',
+          'always',
         ]),
-        _c('My brother is ___ hungry. (sık sık)', [
-          'often',
-          'offen',
-          'ofently',
-        ]),
-        _c('He ___ watches TV. (nadiren)', ['rarely', 'rare', 'rarelly']),
-        _c('I ___ eat breakfast. (çoğu zaman)', ['usually', 'usual', 'usualy']),
+        _c('My brother is ___ hungry. (sık sık)', ['often', 'never', 'rarely']),
+        _c('He ___ watches TV. (nadiren)', ['rarely', 'always', 'usually']),
+        _c('I ___ eat breakfast. (çoğu zaman)', ['usually', 'never', 'rarely']),
         _c('She is ___ at home on Sundays. (her zaman)', [
           'always',
-          'alway',
-          'allways',
+          'never',
+          'rarely',
         ]),
       ],
       lesson: [

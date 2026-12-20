@@ -1,3 +1,5 @@
+import 'lesson_help_more.dart';
+
 /// Ders sayfalarına ek anlatım. Anahtar, sayfanın başlığıdır.
 /// [more]: sayfada gösterilen ayrıntı. [easy]: "anlamadım" denince gösterilen
 /// daha basit anlatım ve bir örnek.
@@ -10,6 +12,7 @@ class LessonHelp {
 }
 
 const lessonHelp = <String, LessonHelp>{
+  ...moreLessonHelp,
   'Geniş zaman nedir?': LessonHelp(
     'Üç işi vardır: alışkanlık (her sabah çay içerim), sürekli durum (bankada çalışıyor) ve değişmeyen gerçek (su 100 derecede kaynar). Ortak nokta: iş tek seferlik değil.',
     'Kendine şunu sor: "Bu işi hep mi yaparım?" Cevap evetse geniş zaman kullan.',

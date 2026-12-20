@@ -52,9 +52,21 @@ void main() {
     for (final p in AppPalette.values) {
       for (final b in Brightness.values) {
         final s = themeFor(p, b).colorScheme;
-        expect(ratio(s.primary, s.surface), greaterThan(4.5), reason: '$p $b primary');
-        expect(ratio(s.onPrimary, s.primary), greaterThan(4.5), reason: '$p $b onPrimary');
-        expect(ratio(s.secondary, s.surface), greaterThan(3), reason: '$p $b secondary');
+        expect(
+          ratio(s.primary, s.surface),
+          greaterThan(4.5),
+          reason: '$p $b primary',
+        );
+        expect(
+          ratio(s.onPrimary, s.primary),
+          greaterThan(4.5),
+          reason: '$p $b onPrimary',
+        );
+        expect(
+          ratio(s.secondary, s.surface),
+          greaterThan(3),
+          reason: '$p $b secondary',
+        );
       }
     }
   });

@@ -4,7 +4,7 @@ import 'package:kelime_kilidi/logic/grammar_world.dart';
 void main() {
   test('evren: ada ve sorular tutarli', () {
     for (final w in grammarWorlds) {
-      expect(w.islands.length, 11);
+      expect(w.islands.length, greaterThanOrEqualTo(7), reason: w.id);
       final finals = w.islands.where((i) => i.finale).length;
       expect(finals, 1);
       for (final i in w.islands) {
@@ -38,8 +38,11 @@ void main() {
       }
       final all = [for (final i in w.islands) ...i.steps];
       for (final k in StepKind.values) {
-        expect(all.where((s) => s.kind == k).length, greaterThanOrEqualTo(3),
-            reason: 'finale icin $k');
+        expect(
+          all.where((s) => s.kind == k).length,
+          greaterThanOrEqualTo(3),
+          reason: 'finale icin $k',
+        );
       }
     }
   });

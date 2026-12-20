@@ -52,7 +52,9 @@ void main() {
   });
 
   test('havuz bitince eskiler tekrar gelir (görev boş kalmaz)', () {
-    final all = {for (final w in [...pool.words, ...pool.sentences]) w.id};
+    final all = {
+      for (final w in [...pool.words, ...pool.sentences]) w.id,
+    };
     final ids = pool.pickDay(used: all, knownEn: {}, rng: math.Random(3));
     expect(ids.length, 5);
   });
@@ -70,11 +72,21 @@ void main() {
   test('cümle dizme ve boşluk', () {
     const s = 'Had I known, I would have called you.';
     expect(sentenceTokens(s), [
-      'Had', 'I', 'known', 'I', 'would', 'have', 'called', 'you',
+      'Had',
+      'I',
+      'known',
+      'I',
+      'would',
+      'have',
+      'called',
+      'you',
     ]);
     expect(sentenceEnd(s), '.');
     expect(orderMatches(sentenceTokens(s), s), isTrue);
-    expect(orderMatches(['I', 'Had', ...sentenceTokens(s).skip(2)], s), isFalse);
+    expect(
+      orderMatches(['I', 'Had', ...sentenceTokens(s).skip(2)], s),
+      isFalse,
+    );
     expect(blankSentence(s, 'known'), 'Had I _____, I would have called you.');
     expect(
       blankSentence("You needn't have bought me a present.", "needn't"),
@@ -90,7 +102,10 @@ void main() {
     expect(nextQuestion(hardSentence, 0, null, rng), TaskQ.translation);
     for (var i = 0; i < 50; i++) {
       expect(nextQuestion(hardWord, 1, TaskQ.spell, rng), isNot(TaskQ.spell));
-      expect(questionTypes(hardSentence), contains(nextQuestion(hardSentence, 2, null, rng)));
+      expect(
+        questionTypes(hardSentence),
+        contains(nextQuestion(hardSentence, 2, null, rng)),
+      );
     }
   });
 }
