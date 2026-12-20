@@ -5,13 +5,15 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../logic/recorded_speech.dart';
 import 'pronunciation.dart';
 
 /// İngilizce telaffuz.
 ///
 /// Tek kelimelerde (internet açıksa) önce Wiktionary'deki gerçek insan sesi
 /// kaydı çalınır; cümleler, ifadeler ve her türlü hata durumunda cihazın
-/// ses motoru (TTS) kullanılır. TTS'te Android'de Google motoru ve en doğal
+/// ses motoru (TTS) kullanılır. Dilbilgisi cümlelerinin hazır doğal ses
+/// kaydı uygulamanın içindedir (bkz. tool/speech_make.py). TTS'te Android'de Google motoru ve en doğal
 /// İngilizce ses seçilir.
 class Speech {
   static final FlutterTts _tts = FlutterTts();
@@ -109,6 +111,16 @@ class Speech {
     final gen = ++_gen;
     await _stopAll();
     final prefs = await _ensurePrefs();
+    // Hazır kaydı olan cümleler (dilbilgisi) uygulamanın içinden çalınır.
+    final recorded = recordedSpeech[t];
+    if (recorded != null) {
+      final ok = await _play(
+        AssetSource('speech/$_accent/$recorded.mp3'),
+        gen,
+        rate: _slow ? 0.8 : 1,
+      );
+      if (ok || gen != _gen) return;
+    }
     if (online && _useRecordings && Pronunciation.isSingleWord(t)) {
       try {
         final url = await Pronunciation.urlFor(t, _accent, prefs: prefs);
@@ -146,19 +158,21 @@ class Speech {
     } catch (_) {}
   }
 
-  static Future<bool> _playUrl(String url, int gen) async {
+  static Future<bool> _playUrl(String url, int gen) =>
+      _play(UrlSource(url, mimeType: 'audio/mpeg'), gen);
+
+  static Future<bool> _play(Source source, int gen, {double rate = 1}) async {
     try {
       final p = _player ??= AudioPlayer();
       await p.setReleaseMode(ReleaseMode.stop);
-      await p
-          .play(UrlSource(url, mimeType: 'audio/mpeg'))
-          .timeout(const Duration(seconds: 8));
+      await p.play(source).timeout(const Duration(seconds: 8));
+      await p.setPlaybackRate(rate);
       if (gen != _gen) {
         await p.stop();
       }
       return true;
     } catch (e) {
-      debugPrint('play $url: $e');
+      debugPrint('play $source: $e');
       try {
         await _player?.stop();
       } catch (_) {}
