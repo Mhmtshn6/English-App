@@ -18,6 +18,9 @@ class GameShell extends StatelessWidget {
   /// Bubu'nun söylediği kısa söz (boşsa gösterilmez) ve ruh hali.
   final String? say;
   final GhostMood mood;
+
+  /// Başlık çubuğunda ek gösterge (ör. can).
+  final Widget? extra;
   const GameShell({
     super.key,
     required this.title,
@@ -26,6 +29,7 @@ class GameShell extends StatelessWidget {
     this.progress,
     this.say,
     this.mood = GhostMood.idle,
+    this.extra,
   });
 
   @override
@@ -35,6 +39,7 @@ class GameShell extends StatelessWidget {
       appBar: AppBar(
         title: Text(title),
         actions: [
+          ?extra,
           if (trailing != null)
             Padding(
               padding: const EdgeInsets.only(right: 12),
@@ -110,6 +115,7 @@ Future<void> showGameEnd(
   bool record = false,
   required VoidCallback onAgain,
   VoidCallback? onRevive,
+  String backLabel = 'Oyunlar',
 }) async {
   final st = AppScope.read(context);
   await showDialog<void>(
@@ -143,7 +149,7 @@ Future<void> showGameEnd(
             Navigator.pop(c);
             Navigator.pop(context);
           },
-          child: const Text('Oyunlar'),
+          child: Text(backLabel),
         ),
         FilledButton(
           onPressed: () {

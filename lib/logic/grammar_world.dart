@@ -447,9 +447,9 @@ final presentSimpleWorld = GrammarWorld(
       ],
     ),
     GrammarIsland(
-      'Final adası',
+      'Geçiş sınavı adası',
       StepKind.choice,
-      'Evrenin son adası: bütün soru türlerinden karışık 10 soru. Başarırsan Geniş zaman evrenini tamamlarsın.',
+      'Evrenin son adası: bütün soru türlerinden karışık 10 soru. En az 8 doğru yapmadan evren bitmiş sayılmaz.',
       [],
       finale: true,
     ),

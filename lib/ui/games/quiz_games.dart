@@ -10,6 +10,7 @@ import '../../models/word.dart';
 import '../../services/speech.dart';
 import '../common.dart';
 import '../ghost.dart';
+import '../lives.dart';
 import 'game_common.dart';
 
 /// Tek bir test sorusu.
@@ -40,6 +41,9 @@ class QuizGame extends StatefulWidget {
   final String hint;
   final QuizMode mode;
   final List<QuizQ> Function(AppState s) make;
+
+  /// Dilbilgisi testi: yanlış cevap can götürür.
+  final bool livesGame;
   const QuizGame({
     super.key,
     required this.gameKey,
@@ -47,6 +51,7 @@ class QuizGame extends StatefulWidget {
     required this.hint,
     required this.make,
     this.mode = QuizMode.rounds,
+    this.livesGame = false,
   });
   @override
   State<QuizGame> createState() => _QuizGameState();
@@ -129,10 +134,16 @@ class _QuizGameState extends State<QuizGame> {
       HapticFeedback.heavyImpact();
       _say = 'Olsun, doğrusu ${q.options[q.answer]}.';
       _mood = GhostMood.sad;
+      if (widget.livesGame) await s.loseLife();
+      if (!mounted) return;
     }
     setState(() {});
     await Future<void>.delayed(Duration(milliseconds: _speed ? 380 : 1200));
     if (!mounted) return;
+    if (widget.livesGame && s.grammarLives == 0) {
+      await showOutOfLives(context);
+      return;
+    }
     if (_i + 1 >= _qs.length) {
       _timer?.cancel();
       await _finish();
@@ -168,7 +179,10 @@ class _QuizGameState extends State<QuizGame> {
       title: _speed ? '$_score kelime' : '$_score / ${_qs.length}',
       line: rec ? null : 'Rekorun: ${s.gameBest(widget.gameKey)}',
       record: rec,
-      onAgain: _start,
+      backLabel: widget.livesGame ? 'Haritaya dön' : 'Oyunlar',
+      onAgain: () => widget.livesGame && s.grammarLives == 0
+          ? showOutOfLives(context)
+          : _start(),
     );
   }
 
@@ -186,6 +200,7 @@ class _QuizGameState extends State<QuizGame> {
     return GameShell(
       title: widget.title,
       trailing: _speed ? '$_left sn · $_score' : '${_i + 1} / ${_qs.length}',
+      extra: widget.livesGame ? const LivesBadge() : null,
       progress: _speed ? _left / 60 : _i / _qs.length,
       say: _say,
       mood: _mood,

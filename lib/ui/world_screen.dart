@@ -9,6 +9,7 @@ import 'ghost.dart';
 import 'island_art.dart';
 import 'island_game.dart';
 import 'island_screen.dart';
+import 'lives.dart';
 
 /// Evren haritası: yüzen adalar gökyüzünde sıralanır, Bubu adadan adaya uçar
 /// ve bulunduğu adada dinlenir.
@@ -57,11 +58,7 @@ class _WorldScreenState extends State<WorldScreen>
     super.dispose();
   }
 
-  bool _done(AppState s, int i) {
-    final key = w.key(i);
-    return s.hasGameBest(key) &&
-        s.gameBest(key) * 10 >= islandCount(w.islands[i]) * 6;
-  }
+  bool _done(AppState s, int i) => islandDone(s, w, i);
 
   int _target(AppState s) {
     for (var i = 0; i < w.islands.length; i++) {
@@ -88,9 +85,17 @@ class _WorldScreenState extends State<WorldScreen>
   }
 
   Future<void> _open(int i) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => IslandScreen(w, i)),
-    );
+    final state = AppScope.read(context);
+    if (!islandOpen(state, w, i)) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text('Önce ${w.islands[i - 1].name} bitsin.')),
+        );
+      return;
+    }
+    await Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => IslandScreen(w, i)));
     if (!mounted) return;
     final s = AppScope.read(context);
     setState(() => _at = _target(s));
@@ -126,12 +131,15 @@ class _WorldScreenState extends State<WorldScreen>
       appBar: AppBar(
         title: Text('${w.title} evreni'),
         actions: [
+          const LivesBadge(),
           Center(
             child: Padding(
               padding: const EdgeInsets.only(right: 16),
               child: Text(
                 '${done.where((d) => d).length} / ${w.islands.length} ada',
-                style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+                style: t.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
               ),
             ),
           ),
@@ -151,7 +159,11 @@ class _WorldScreenState extends State<WorldScreen>
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Color(0xFF14285F), Color(0xFF1C3D8F), Color(0xFF3F8FC4)],
+                  colors: [
+                    Color(0xFF14285F),
+                    Color(0xFF1C3D8F),
+                    Color(0xFF3F8FC4),
+                  ],
                   stops: [0, .5, 1],
                 ),
               ),
@@ -168,7 +180,7 @@ class _WorldScreenState extends State<WorldScreen>
                   ),
                   Positioned.fill(
                     child: CustomPaint(
-                      painter: _PathPainter([
+                      painter: PathPainter([
                         for (var i = 0; i < w.islands.length; i++) center(i),
                       ], _at),
                     ),
@@ -185,6 +197,7 @@ class _WorldScreenState extends State<WorldScreen>
                         icon: _icon(w.islands[i]),
                         done: done[i],
                         isNext: i == next,
+                        locked: !islandOpen(s, w, i),
                         stars: done[i] ? _stars(s, i) : 0,
                         green: c.green,
                         onTap: () => _open(i),
@@ -202,7 +215,11 @@ class _WorldScreenState extends State<WorldScreen>
                           offset: Offset(0, (_bob.value - .5) * 8),
                           child: child,
                         ),
-                        child: Ghost.of(context, size: 54, mood: GhostMood.happy),
+                        child: Ghost.of(
+                          context,
+                          size: 54,
+                          mood: GhostMood.happy,
+                        ),
                       ),
                     ),
                   ),
@@ -223,6 +240,7 @@ class _IslandNode extends StatelessWidget {
   final IconData icon;
   final bool done;
   final bool isNext;
+  final bool locked;
   final int stars;
   final Color green;
   final VoidCallback onTap;
@@ -233,6 +251,7 @@ class _IslandNode extends StatelessWidget {
     required this.icon,
     required this.done,
     required this.isNext,
+    required this.locked,
     required this.stars,
     required this.green,
     required this.onTap,
@@ -243,7 +262,8 @@ class _IslandNode extends StatelessWidget {
     final t = Theme.of(context);
     return Semantics(
       button: true,
-      label: '${index + 1}. ${island.name}${done ? ', tamamlandı' : ''}',
+      label:
+          '${index + 1}. ${island.name}${done ? ', tamamlandı' : ''}${locked ? ', kilitli' : ''}',
       child: InkWell(
         borderRadius: BorderRadius.circular(30),
         onTap: onTap,
@@ -255,11 +275,14 @@ class _IslandNode extends StatelessWidget {
               height: 115,
               child: Stack(
                 children: [
-                  IslandArt(
-                    done: done,
-                    glow: isNext,
-                    variant: variant,
-                    finale: island.finale,
+                  Opacity(
+                    opacity: locked ? .55 : 1,
+                    child: IslandArt(
+                      done: done,
+                      glow: isNext,
+                      variant: variant,
+                      finale: island.finale,
+                    ),
                   ),
                   Positioned(
                     left: 50,
@@ -275,7 +298,11 @@ class _IslandNode extends StatelessWidget {
                           width: 1.5,
                         ),
                       ),
-                      child: Icon(icon, size: 18, color: const Color(0xFF3B5BA8)),
+                      child: Icon(
+                        locked ? Icons.lock_rounded : icon,
+                        size: 18,
+                        color: const Color(0xFF3B5BA8),
+                      ),
                     ),
                   ),
                   Positioned(
@@ -286,12 +313,18 @@ class _IslandNode extends StatelessWidget {
                       height: 26,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: done ? green : (isNext ? const Color(0xFFFFC107) : Colors.white),
+                        color: done
+                            ? green
+                            : (isNext ? const Color(0xFFFFC107) : Colors.white),
                         shape: BoxShape.circle,
                         border: Border.all(color: Colors.white, width: 2),
                       ),
                       child: done
-                          ? const Icon(Icons.check_rounded, size: 16, color: Colors.white)
+                          ? const Icon(
+                              Icons.check_rounded,
+                              size: 16,
+                              color: Colors.white,
+                            )
                           : Text(
                               '${index + 1}',
                               style: const TextStyle(
@@ -323,7 +356,9 @@ class _IslandNode extends StatelessWidget {
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: t.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w800),
+                style: t.textTheme.bodySmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
               ),
             ),
             if (done)
@@ -334,7 +369,9 @@ class _IslandNode extends StatelessWidget {
                   children: [
                     for (var i = 0; i < 3; i++)
                       Icon(
-                        i < stars ? Icons.star_rounded : Icons.star_outline_rounded,
+                        i < stars
+                            ? Icons.star_rounded
+                            : Icons.star_outline_rounded,
                         size: 16,
                         color: i < stars ? Colors.amber : Colors.white70,
                       ),
@@ -349,10 +386,10 @@ class _IslandNode extends StatelessWidget {
 }
 
 /// Adalar arasındaki noktalı rota.
-class _PathPainter extends CustomPainter {
+class PathPainter extends CustomPainter {
   final List<Offset> pts;
   final int at;
-  _PathPainter(this.pts, this.at);
+  PathPainter(this.pts, this.at);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -388,5 +425,5 @@ class _PathPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_PathPainter old) => old.pts != pts || old.at != at;
+  bool shouldRepaint(PathPainter old) => old.pts != pts || old.at != at;
 }

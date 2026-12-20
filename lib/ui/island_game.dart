@@ -9,8 +9,22 @@ import '../services/speech.dart';
 import 'common.dart';
 import 'ghost.dart';
 import 'games/game_common.dart';
+import 'lives.dart';
 
 int islandCount(GrammarIsland i) => i.finale ? 10 : i.steps.length;
+
+/// Adayı geçmek için gereken doğru sayısı: sınavda 8, diğerlerinde %60.
+int islandPass(GrammarIsland i) =>
+    i.finale ? 8 : (islandCount(i) * 6 + 9) ~/ 10;
+
+bool islandDone(AppState s, GrammarWorld w, int i) {
+  final key = w.key(i);
+  return s.hasGameBest(key) && s.gameBest(key) >= islandPass(w.islands[i]);
+}
+
+/// Adalar sırayla açılır.
+bool islandOpen(AppState s, GrammarWorld w, int i) =>
+    i == 0 || islandDone(s, w, i - 1) || islandDone(s, w, i);
 
 String islandKindLabel(StepKind k, {bool finale = false}) {
   if (finale) return 'Karışık sorular';
@@ -144,6 +158,8 @@ class _IslandGameState extends State<IslandGame> {
       HapticFeedback.heavyImpact();
       _say = 'Olsun, bir dahaki sefere!';
       _mood = GhostMood.sad;
+      await s.loseLife();
+      if (!mounted) return;
     }
     setState(() {
       _checked = true;
@@ -155,6 +171,10 @@ class _IslandGameState extends State<IslandGame> {
       await _finish();
       return;
     }
+    if (s.grammarLives == 0) {
+      await showOutOfLives(context);
+      return;
+    }
     _i++;
     _load();
   }
@@ -164,13 +184,49 @@ class _IslandGameState extends State<IslandGame> {
     final key = widget.world.key(widget.index);
     final rec = await s.gameFinished(key, _score);
     if (!mounted) return;
-    await showGameEnd(
-      context,
-      title: '$_score / ${_steps.length}',
-      line: rec ? null : 'Rekorun: ${s.gameBest(key)}',
-      record: rec,
-      onAgain: _start,
+    final passed = _score >= islandPass(_isl);
+    final again = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (c) => AlertDialog(
+        icon: Ghost.of(
+          c,
+          size: 80,
+          mood: passed ? GhostMood.party : GhostMood.sad,
+        ),
+        title: Text('$_score / ${_steps.length}', textAlign: TextAlign.center),
+        content: Text(
+          [
+            if (rec) 'Yeni rekor!',
+            passed
+                ? (_isl.finale
+                      ? '${widget.world.title} evrenini tamamladın!'
+                      : 'Ada tamam, sıradaki açıldı.')
+                : 'Geçmek için ${islandPass(_isl)} doğru gerekiyor.',
+          ].join('\n'),
+          textAlign: TextAlign.center,
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c, true),
+            child: const Text('Tekrar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: const Text('Haritaya dön'),
+          ),
+        ],
+      ),
     );
+    if (!mounted) return;
+    if (s.grammarLives == 0) {
+      await showOutOfLives(context);
+    } else if (again == true) {
+      _start();
+    } else {
+      Navigator.of(context).pop();
+    }
   }
 
   void _pick(int k) {
@@ -195,7 +251,12 @@ class _IslandGameState extends State<IslandGame> {
     _resolve(ok, st.text);
   }
 
-  Widget _chip(String text, VoidCallback? f, ThemeData t, {bool placed = false}) {
+  Widget _chip(
+    String text,
+    VoidCallback? f,
+    ThemeData t, {
+    bool placed = false,
+  }) {
     return Material(
       color: placed
           ? t.colorScheme.primaryContainer
@@ -237,7 +298,9 @@ class _IslandGameState extends State<IslandGame> {
             Text(
               st.text,
               textAlign: TextAlign.center,
-              style: t.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+              style: t.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
             ),
           ]),
         );
@@ -290,7 +353,9 @@ class _IslandGameState extends State<IslandGame> {
             Text(
               st.text,
               textAlign: TextAlign.center,
-              style: t.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+              style: t.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
             ),
             if (st.tr != null) ...[
               const SizedBox(height: 8),
@@ -324,7 +389,9 @@ class _IslandGameState extends State<IslandGame> {
                         ? c.green.withValues(alpha: .25)
                         : c.bole.withValues(alpha: .25))
                   : null,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
             ),
           ),
         );
@@ -342,7 +409,9 @@ class _IslandGameState extends State<IslandGame> {
           Text(
             st.tr ?? '',
             textAlign: TextAlign.center,
-            style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+            style: t.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
           ),
         );
         body.add(const SizedBox(height: 14));
@@ -453,6 +522,7 @@ class _IslandGameState extends State<IslandGame> {
       progress: _i / _steps.length,
       say: _say,
       mood: _mood,
+      extra: const LivesBadge(),
       child: ListView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         children: body,

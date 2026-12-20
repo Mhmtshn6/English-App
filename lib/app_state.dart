@@ -1032,6 +1032,50 @@ class AppState extends ChangeNotifier {
   /// İleride ödüllü reklam izleyince ek hak verecek (şimdilik kapalı).
   Future<bool> grantJokerByAd(String k) async => false;
 
+  // ---- Dilbilgisi canı: her yanlış bir can götürür ----
+  static const maxLives = 5;
+  static const livesWait = Duration(minutes: 30);
+
+  (int, int, String) _lives() {
+    final p = settings.grammarLives.split('|');
+    if (p.length < 3) return (maxLives, 0, '');
+    final lost = int.tryParse(p[1]) ?? 0;
+    final full = now.millisecondsSinceEpoch - lost >= livesWait.inMilliseconds;
+    return (full ? maxLives : int.tryParse(p[0]) ?? maxLives, lost, p[2]);
+  }
+
+  int get grammarLives => _lives().$1;
+
+  /// Can bitince canların dolmasına kalan süre.
+  Duration get livesRefillIn {
+    final left = _lives().$2 +
+        livesWait.inMilliseconds -
+        now.millisecondsSinceEpoch;
+    return Duration(milliseconds: left < 0 ? 0 : left);
+  }
+
+  /// Bir can götürür, kalanı döndürür.
+  Future<int> loseLife() async {
+    final (n, _, ad) = _lives();
+    final left = n > 0 ? n - 1 : 0;
+    await updateSettings(
+      (x) => x.grammarLives = '$left|${now.millisecondsSinceEpoch}|$ad',
+    );
+    return left;
+  }
+
+  /// Reklamla doldurma günde bir kez.
+  bool get adRefillAvailable => _lives().$3 != dayKey(now);
+
+  /// Ödüllü reklam bittiğinde çağrılır.
+  Future<bool> refillLivesByAd() async {
+    if (!adRefillAvailable) return false;
+    await updateSettings(
+      (x) => x.grammarLives = '$maxLives|0|${dayKey(now)}',
+    );
+    return true;
+  }
+
   /// Oyunda doğru bilinen kelime: günlük hedefe sayılır.
   void gameCorrect() => quickAnswer(true);
 

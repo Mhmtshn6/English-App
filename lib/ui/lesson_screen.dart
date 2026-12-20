@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_state.dart';
 import '../logic/grammar_world.dart';
+import '../logic/lesson_help.dart';
 import '../services/speech.dart';
 import 'common.dart';
 import 'ghost.dart';
@@ -39,6 +40,37 @@ class _LessonScreenState extends State<LessonScreen> {
       builder: (_) => IslandGame(widget.world, widget.index),
     ),
   );
+
+  /// Ders bitti: Bubu anlaşılıp anlaşılmadığını sorar.
+  Future<void> _ask() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        icon: Ghost.of(c, size: 90, mood: GhostMood.happy),
+        title: const Text('Anladın mı?', textAlign: TextAlign.center),
+        content: const Text(
+          'Takıldığın bir yer varsa daha basit anlatayım.',
+          textAlign: TextAlign.center,
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          OutlinedButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: const Text('Anlamadım'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(c, true),
+            child: const Text('Anladım'),
+          ),
+        ],
+      ),
+    );
+    if (ok == null || !mounted) return;
+    if (ok) return _toQuestions();
+    final ready = await Navigator.of(context)
+        .push<bool>(MaterialPageRoute<bool>(builder: (_) => _HelpScreen(_isl)));
+    if (ready == true && mounted) _toQuestions();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -104,8 +136,8 @@ class _LessonScreenState extends State<LessonScreen> {
                         Expanded(
                           flex: 2,
                           child: FilledButton(
-                            onPressed: last ? _toQuestions : () => _go(_p + 1),
-                            child: Text(last ? 'Sorulara geç' : 'İleri'),
+                            onPressed: last ? _ask : () => _go(_p + 1),
+                            child: Text(last ? 'Bitirdim' : 'İleri'),
                           ),
                         ),
                       ],
@@ -134,10 +166,16 @@ class _Page extends StatelessWidget {
       children: [
         Text(
           page.title,
-          style: t.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+          style: t.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
         ),
         const SizedBox(height: 10),
         Text(page.body, style: t.textTheme.bodyLarge?.copyWith(height: 1.55)),
+        if (lessonHelp[page.title] case final help?) ...[
+          const SizedBox(height: 10),
+          Text(help.more, style: t.textTheme.bodyLarge?.copyWith(height: 1.55)),
+        ],
         const SizedBox(height: 16),
         for (final e in page.examples)
           Padding(
@@ -172,7 +210,10 @@ class _Page extends StatelessWidget {
                           ],
                         ),
                       ),
-                      Icon(Icons.volume_up_rounded, color: t.colorScheme.primary),
+                      Icon(
+                        Icons.volume_up_rounded,
+                        color: t.colorScheme.primary,
+                      ),
                     ],
                   ),
                 ),
@@ -208,6 +249,110 @@ class _Page extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// "Anlamadım": hangi yer olduğunu sorar, o yeri basitçe anlatır.
+class _HelpScreen extends StatefulWidget {
+  final GrammarIsland island;
+  const _HelpScreen(this.island);
+  @override
+  State<_HelpScreen> createState() => _HelpScreenState();
+}
+
+class _HelpScreenState extends State<_HelpScreen> {
+  String? _open;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    final s = AppScope.read(context);
+    final help = lessonHelp[_open];
+    return Scaffold(
+      appBar: AppBar(title: const Text('Bir daha anlatayım')),
+      body: SafeArea(
+        child: Readable(
+          max: 560,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              GhostSays(
+                help == null
+                    ? 'Hangi yeri anlamadın? Dokun, basitçe anlatayım.'
+                    : 'Şöyle düşün.',
+                size: 56,
+                mood: GhostMood.happy,
+              ),
+              const SizedBox(height: 12),
+              for (final p in widget.island.lesson)
+                if (lessonHelp.containsKey(p.title)) ...[
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: OutlinedButton.icon(
+                      onPressed: () => setState(() => _open = p.title),
+                      icon: Icon(
+                        _open == p.title
+                            ? Icons.lightbulb_rounded
+                            : Icons.help_outline_rounded,
+                      ),
+                      label: Text(p.title, textAlign: TextAlign.center),
+                    ),
+                  ),
+                  if (_open == p.title)
+                    Container(
+                      margin: const EdgeInsets.only(bottom: 14),
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: t.colorScheme.tertiaryContainer,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            help!.easy,
+                            style: t.textTheme.titleMedium?.copyWith(
+                              height: 1.5,
+                              color: t.colorScheme.onTertiaryContainer,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          InkWell(
+                            onTap: () =>
+                                Speech.say(help.en, online: s.settings.online),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    '${help.en}\n${help.tr}',
+                                    style: t.textTheme.bodyLarge?.copyWith(
+                                      height: 1.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: t.colorScheme.onTertiaryContainer,
+                                    ),
+                                  ),
+                                ),
+                                Icon(
+                                  Icons.volume_up_rounded,
+                                  color: t.colorScheme.onTertiaryContainer,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              const SizedBox(height: 8),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: const Text('Şimdi anladım, sorulara geç'),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
