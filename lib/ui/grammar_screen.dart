@@ -347,9 +347,7 @@ class _GrammarScreenState extends State<GrammarScreen> {
                     right: 20,
                     bottom: 16,
                     child: Text(
-                      'Anlatımlar ve sorular Bi Bak için hazırlandı. Kurallar, '
-                      'Cambridge Dictionary ve British Council LearnEnglish '
-                      'dilbilgisi sayfalarına bakılarak kontrol edildi.',
+                      'Anlatımlar ve sorular Bi Bak için hazırlandı.',
                       textAlign: TextAlign.center,
                       style: t.textTheme.bodySmall?.copyWith(
                         color: Colors.white,
