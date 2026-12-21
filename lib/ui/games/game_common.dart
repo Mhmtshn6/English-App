@@ -129,31 +129,43 @@ Future<void> showGameEnd(
         [if (record) 'Yeni rekor!', ?line].join('\n'),
         textAlign: TextAlign.center,
       ),
-      actionsAlignment: MainAxisAlignment.center,
+      actionsPadding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
       actions: [
-        if (onRevive != null && st.jokerLeft('revive') > 0)
-          FilledButton.tonalIcon(
-            onPressed: () async {
-              if (!await st.useJoker('revive')) return;
-              if (c.mounted) Navigator.pop(c);
-              onRevive();
-            },
-            icon: const Icon(Icons.favorite_rounded, size: 18),
-            label: Text('Devam et (${st.jokerLeft('revive')})'),
+        SizedBox(
+          width: double.infinity,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (onRevive != null && st.jokerLeft('revive') > 0) ...[
+                FilledButton.tonalIcon(
+                  onPressed: () async {
+                    if (!await st.useJoker('revive')) return;
+                    if (c.mounted) Navigator.pop(c);
+                    onRevive();
+                  },
+                  icon: const Icon(Icons.favorite_rounded, size: 18),
+                  label: Text('Devam et (${st.jokerLeft('revive')})'),
+                ),
+                const SizedBox(height: 8),
+              ],
+              FilledButton(
+                onPressed: () {
+                  Navigator.pop(c);
+                  onAgain();
+                },
+                child: const Text('Tekrar'),
+              ),
+              const SizedBox(height: 4),
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(c);
+                  Navigator.pop(context);
+                },
+                child: Text(backLabel),
+              ),
+            ],
           ),
-        TextButton(
-          onPressed: () {
-            Navigator.pop(c);
-            Navigator.pop(context);
-          },
-          child: Text(backLabel),
-        ),
-        FilledButton(
-          onPressed: () {
-            Navigator.pop(c);
-            onAgain();
-          },
-          child: const Text('Tekrar'),
         ),
       ],
     ),
