@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'picture.dart';
+
 import 'ghost.dart';
 import 'island_art.dart';
 import 'lives.dart';
@@ -157,7 +159,10 @@ class QuizScene extends StatelessWidget {
 /// Soru metninin durduğu kart.
 class QuestionCard extends StatelessWidget {
   final List<Widget> children;
-  const QuestionCard({super.key, required this.children});
+
+  /// Sorunun konusunu gösteren küçük resim (isteğe bağlı).
+  final String? picture;
+  const QuestionCard({super.key, required this.children, this.picture});
 
   @override
   Widget build(BuildContext context) {
@@ -172,7 +177,15 @@ class QuestionCard extends StatelessWidget {
       ),
       child: DefaultTextStyle.merge(
         style: TextStyle(color: c.onPrimaryContainer),
-        child: Column(children: children),
+        child: Column(
+          children: [
+            if (picture != null) ...[
+              PictureBadge(picture!, key: ValueKey(picture), size: 44),
+              const SizedBox(height: 10),
+            ],
+            ...children,
+          ],
+        ),
       ),
     );
   }

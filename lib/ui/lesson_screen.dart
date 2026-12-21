@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../logic/grammar_world.dart';
 import '../logic/lesson_help.dart';
+import '../logic/pictures.dart';
 import '../services/speech.dart';
 import 'common.dart';
 import 'ghost.dart';
 import 'island_game.dart';
+import 'picture.dart';
 
 /// Sayfa sayfa konu anlatımı. Son sayfadan sonra ada soruları başlar.
 class LessonScreen extends StatefulWidget {
@@ -164,9 +166,17 @@ class _Page extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     final s = AppScope.read(context);
+    final hero = [for (final e in page.examples) pictureFor(e.$1)]
+        .nonNulls
+        .firstOrNull;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
       children: [
+        if (hero != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Center(child: PictureBadge(hero, size: 60)),
+          ),
         Text(
           page.title,
           style: t.textTheme.headlineSmall?.copyWith(
@@ -180,44 +190,51 @@ class _Page extends StatelessWidget {
           Text(help.more, style: t.textTheme.bodyLarge?.copyWith(height: 1.55)),
         ],
         const SizedBox(height: 16),
-        for (final e in page.examples)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Material(
-              color: t.colorScheme.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(16),
-              child: InkWell(
+        for (final (k, e) in page.examples.indexed)
+          Reveal(
+            index: k,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Material(
+                color: t.colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(16),
-                onTap: () => Speech.say(e.$1, online: s.settings.online),
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              e.$1,
-                              style: t.textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w800,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(16),
+                  onTap: () => Speech.say(e.$1, online: s.settings.online),
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Row(
+                      children: [
+                        if (pictureFor(e.$1) case final pic?) ...[
+                          PictureBadge(pic, size: 30, bob: false),
+                          const SizedBox(width: 12),
+                        ],
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                e.$1,
+                                style: t.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              e.$2,
-                              style: t.textTheme.bodyMedium?.copyWith(
-                                color: t.colorScheme.onSurfaceVariant,
+                              const SizedBox(height: 2),
+                              Text(
+                                e.$2,
+                                style: t.textTheme.bodyMedium?.copyWith(
+                                  color: t.colorScheme.onSurfaceVariant,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                      Icon(
-                        Icons.volume_up_rounded,
-                        color: t.colorScheme.primary,
-                      ),
-                    ],
+                        Icon(
+                          Icons.volume_up_rounded,
+                          color: t.colorScheme.primary,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

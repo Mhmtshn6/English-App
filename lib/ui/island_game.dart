@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../app_state.dart';
 import '../logic/grammar_world.dart';
+import '../logic/pictures.dart';
 import '../services/speech.dart';
 import 'common.dart';
 import 'ghost.dart';
@@ -312,6 +313,7 @@ class _IslandGameState extends State<IslandGame> {
       case StepKind.choice:
         body.add(
           QuestionCard(
+            picture: pictureFor(st.text),
             children: [
               Text(
                 st.text,
@@ -373,6 +375,7 @@ class _IslandGameState extends State<IslandGame> {
       case StepKind.write:
         body.add(
           QuestionCard(
+            picture: pictureFor(st.text),
             children: [
               Text(
                 st.text,
