@@ -10,7 +10,8 @@ import 'feedback_sheet.dart';
 import 'ghost.dart';
 
 /// Davet bağlantısı: Android'de Play sayfası, diğerlerinde uygulama sitesi.
-String get inviteLink => !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+String get inviteLink =>
+    !kIsWeb && defaultTargetPlatform == TargetPlatform.android
     ? 'https://play.google.com/store/apps/details?id=com.msahinweb.bibak'
     : siteUrl;
 
@@ -26,12 +27,12 @@ Future<void> maybeAskLike(BuildContext context) async {
   final liked = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
-      icon: Ghost.of(c, size: 80, mood: GhostMood.happy),
-      title: const Text('Bi Bak\'ı beğendin mi?', textAlign: TextAlign.center),
-      content: Text(
-        '$ghostName merak ediyor!',
-        textAlign: TextAlign.center,
+      icon: Center(
+        heightFactor: 1,
+        child: Ghost.of(c, size: 80, mood: GhostMood.happy),
       ),
+      title: const Text('Bi Bak\'ı beğendin mi?', textAlign: TextAlign.center),
+      content: Text('$ghostName merak ediyor!', textAlign: TextAlign.center),
       actionsAlignment: MainAxisAlignment.center,
       actions: [
         TextButton(
@@ -52,7 +53,10 @@ Future<void> maybeAskLike(BuildContext context) async {
     await showDialog<void>(
       context: context,
       builder: (c) => AlertDialog(
-        icon: Ghost.of(c, size: 80, mood: GhostMood.party),
+        icon: Center(
+          heightFactor: 1,
+          child: Ghost.of(c, size: 80, mood: GhostMood.party),
+        ),
         title: const Text('Yaşasın!', textAlign: TextAlign.center),
         content: const Text(
           'Çok sevindim. Bana şöyle destek olabilirsin:',

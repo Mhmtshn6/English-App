@@ -317,7 +317,10 @@ class _TaskScreenState extends State<TaskScreen> {
   Future<void> _celebrate(String title, String body) => showDialog<void>(
     context: context,
     builder: (c) => AlertDialog(
-      icon: Ghost.of(c, size: 80, mood: GhostMood.party),
+      icon: Center(
+        heightFactor: 1,
+        child: Ghost.of(c, size: 80, mood: GhostMood.party),
+      ),
       title: Text(title, textAlign: TextAlign.center),
       content: Text(body, textAlign: TextAlign.center),
       actions: [
