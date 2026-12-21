@@ -92,18 +92,19 @@ Yeni: 18 dilbilgisi evreni (ders, soru, dinleme, yazma), küçük resimler ve an
 
 ## Ekran görüntüleri (iPhone 6.9", 1320 × 2868)
 
-Hazır: `C:\Users\mehme\Desktop\Magaza-Gorselleri\AppStore-1320x2868\01.png ... 08.png` (üst yazılı). Sıra:
+Hazır: `C:\Users\mehme\Desktop\Magaza-Gorselleri\AppStore-1320x2868\01.png ... 09.png` (üst yazılı). Sıra:
 
-1. Günlük hedef ve seri: "Günlük hedefin ve serin hep gözünün önünde"
-2. Dilbilgisi evrenleri: "18 dilbilgisi evreni, her biri bir konu"
-3. Ada haritası: "Adadan adaya ilerle, konuyu adım adım öğren"
-4. Resimli ders: "Kısa, resimli konu anlatımı"
-5. Soru ekranı: "Soru, dinleme, yazma ve cümle kurma"
-6. Türkiye turu: "Türkiye'yi gezerek İngilizce öğren"
-7. Oyunlar: "12 küçük oyunla kelimeleri pekiştir"
-8. Bubu'nun evi: "Bubu'nun evini çinilerle döşe"
+1. Kilit ekranı widget'ı (gerçek iPhone görüntüsü): "Her bakışta bir kelime"
+2. Günlük hedef ve seri: "Günlük hedefin ve serin hep gözünün önünde"
+3. Dilbilgisi evrenleri: "18 dilbilgisi evreni, her biri bir konu"
+4. Ada haritası: "Adadan adaya ilerle, konuyu adım adım öğren"
+5. Resimli ders: "Kısa, resimli konu anlatımı"
+6. Soru ekranı: "Soru, dinleme, yazma ve cümle kurma"
+7. Türkiye turu: "Türkiye'yi gezerek İngilizce öğren"
+8. Oyunlar: "12 küçük oyunla kelimeleri pekiştir"
+9. Bubu'nun evi: "Bubu'nun evini çinilerle döşe"
 
-Not: Görüntülerdeki seri, çini ve ilerleme örnek veridir. Kilit ekranı widget'ı görüntüsü bu sette yok; iPhone'dan ayrıca alınıp başa konabilir.
+Not: 2 ile 9 arasındaki görüntülerdeki seri, çini ve ilerleme örnek veridir. 1. görüntü gerçek iPhone ekran görüntüsüdür (921x2000'den büyütüldü).
 
 ## Uygulama gizliliği (App Privacy) formu
 
