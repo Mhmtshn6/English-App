@@ -29,6 +29,9 @@ class TourKeys {
   static final nav = GlobalKey(debugLabel: 'tour-nav');
   static final navNotes = GlobalKey(debugLabel: 'tour-nav-notes');
   static final navHouse = GlobalKey(debugLabel: 'tour-nav-house');
+  static final navGames = GlobalKey(debugLabel: 'tour-nav-games');
+  static final navSettings = GlobalKey(debugLabel: 'tour-nav-settings');
+  static final grammar = GlobalKey(debugLabel: 'tour-grammar');
 }
 
 /// Tanıtımı gösterir; bitince ya da geçilince tamamlanır.
@@ -301,6 +304,12 @@ List<TourStep> homeTourSteps(String ghost) => [
     mood: GhostMood.party,
   ),
   TourStep(
+    TourKeys.grammar,
+    'Dilbilgisi',
+    'Her konu bir evren: önce kısa bir ders, sonra sorular, dinleme ve '
+        'yazma. Adaları sırayla geçersin; canın biterse biraz dinlenirim.',
+  ),
+  TourStep(
     TourKeys.groups,
     'Diğer çalışma yolları',
     'Hızlı tur, quiz, dinleme, yazma, zorlandıkların ve kelime paketleri burada. '
@@ -320,9 +329,16 @@ List<TourStep> homeTourSteps(String ghost) => [
     mood: GhostMood.party,
   ),
   TourStep(
-    TourKeys.nav,
-    'Alt menü',
-    "Not defterim ve $ghost'nun evi yanında Ayarlar: kelimeler, tema, "
-        'kilit ekranı ve Bize yaz.',
+    TourKeys.navGames,
+    'Oyunlar',
+    'Eşleştirme, hafıza, balon, koşu gibi küçük oyunlar. Kelimeler '
+        'seviyene göre gelir; bilemediklerin Zorlandıklarım listene düşer.',
+    mood: GhostMood.party,
+  ),
+  TourStep(
+    TourKeys.navSettings,
+    'Ayarlar',
+    'Kelime sayısı, tema, kilit ekranı, bildirimler ve Bize yaz burada. '
+        'Bu tanıtımı da buradan tekrar izleyebilirsin.',
   ),
 ];

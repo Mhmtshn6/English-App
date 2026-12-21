@@ -19,3 +19,25 @@ Kod tarafındaki iç ad (`namespace`) `com.kelimekilit.kelime_kilidi` olarak kal
 ## Notlar
 - Siteden kurulan test APK'sı eski paket adıyla (`com.kelimekilit.kelime_kilidi`) kurulmuş olabilir; yeni paket adı ayrı bir uygulama sayılır, yeni APK'yı elle kur, eskisini sil.
 - Reklam videoları `C:\Users\mehme\app-promo-reels\` altında; mağaza görseli için de bakılabilir.
+
+## Mağaza kaydı metinleri (Play)
+
+Kısa açıklama (74/80):
+
+```
+Kilit ekranında kelime, dilbilgisi evrenleri ve küçük oyunlarla İngilizce.
+```
+
+Uzun açıklama (2022/4000): App Store açıklamasıyla aynı metin (docs/APP_STORE.md, "Açıklama"). Not: mağaza metinlerinde "reklamsız" ya da "tamamen ücretsiz" deme; reklam ileride eklenecek.
+
+Sürüm notları (1.0.7):
+
+```
+Dilbilgisi artık 18 evren ve 184 adadan oluşuyor: her adada kısa ders, sorular, dinleme, yazma ve cümle sıralama var.
+Evrenlerin sonunda 10 soruluk final testi var; canlar sayesinde sırayla ilerliyorsun.
+Konu anlatımlarında "Anladın mı?" adımı ve daha basit ek anlatımlar eklendi.
+Ders ve soru ekranlarına küçük resimler ve hafif animasyonlar geldi.
+Dilbilgisi cümleleri doğal sesle okunuyor.
+Tanıtım turu Dilbilgisi ve Oyunlar bölümlerini de anlatıyor.
+Oyun sonu ve bazı uyarı pencereleri düzeltildi.
+```

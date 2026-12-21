@@ -257,7 +257,10 @@ class HomeScreen extends StatelessWidget {
                     ],
 
                     const SizedBox(height: 8),
-                    const GrammarCard(),
+                    KeyedSubtree(
+                      key: TourKeys.grammar,
+                      child: const GrammarCard(),
+                    ),
                     // ---- Diğer çalışma yolları (tek satır) ----
                     const SizedBox(height: 8),
                     Card(
@@ -344,9 +347,9 @@ class HomeScreen extends StatelessWidget {
                   if (m.$1 != _cardMode(s.settings.goal) &&
                       m.$1 != StudyMode.typing)
                     _ModeRow(m.$2, m.$3, m.$4, () {
-                    Navigator.pop(ctx);
-                    _study(context, m.$1, s.studyGroup);
-                  }),
+                      Navigator.pop(ctx);
+                      _study(context, m.$1, s.studyGroup);
+                    }),
                 _ModeRow(
                   Icons.mic_none_rounded,
                   'Sesli pratik (Beta)',

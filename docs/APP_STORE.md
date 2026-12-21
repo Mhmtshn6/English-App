@@ -22,13 +22,13 @@ Aşağıdaki metinleri App Store Connect'e kopyala-yapıştır yapabilirsin. Kar
 Addaki ve alt başlıktaki kelimeleri tekrar etme, Apple onları zaten sayıyor. Virgülden sonra boşluk bırakma.
 
 ```
-yds,ielts,yökdil,vocabulary,sözlük,widget,ezber,kart,quiz,telaffuz,dil,tekrar,english,toefl,çeviri
+yds,ielts,yökdil,vocabulary,grammar,dilbilgisi,widget,ezber,kart,quiz,telaffuz,tekrar,english,toefl
 ```
 
 ## Tanıtım metni (170 karakter, inceleme beklemeden değişebilir)
 
 ```
-Telefona günde 80 kez bakıyorsun. Her bakışta bir İngilizce kelime öğren: kilit ekranı widget'ı, YDS ve IELTS paketleri, gerçek insan sesiyle telaffuz.
+Telefona günde 80 kez bakıyorsun. Her bakışta bir İngilizce kelime öğren: kilit ekranı widget'ı, dilbilgisi evrenleri, küçük oyunlar, gerçek insan sesi.
 ```
 
 ## Açıklama
@@ -55,6 +55,17 @@ AKILLI TEKRAR
 • Dinle ve seç: kulağını eğit
 • Ters quiz ve yazma: İngilizcesini sen bul
 
+DİLBİLGİSİ EVRENLERİ
+• 18 konu evreni: am/is/are'dan geçmiş ve gelecek zamanlara, koşul cümlelerine ve edilgene kadar
+• Her adada kısa ders, şıklı sorular, dinleme, yazma ve cümle sıralama
+• "Anlamadım" dersen Bubu aynı konuyu daha basit anlatır
+• Yanlışların tekrar sorulur; evren sonunda 10 soruluk final testi
+• Dilbilgisi anlatım ve örnek cümleleri yapay zekâ sesiyle okunur
+
+12 KÜÇÜK OYUN
+• Kelime eşleştirme, hafıza kartları, balon, kelime yağmuru, koşu, uçan Bubu ve daha fazlası
+• Kelimeler seviyene göre gelir; bilemediklerin Zorlandıklarım listene düşer
+
 3.300'DEN FAZLA KELİME
 • A1'den C1'e seviye paketleri
 • YDS / YÖKDİL ve IELTS paketleri
@@ -67,7 +78,7 @@ GERÇEK İNSAN SESİ
 • Binlerce örnek cümle ve Türkçe çevirisi
 
 SENİ TAKİP ETMEZ
-• Hesap yok, reklam yok, takip yok
+• Hesap yok, takip yok
 • Tüm ilerlemen yalnızca telefonunda kalır
 
 Sınava hazırlanıyorsan sınav tarihini gir: Bi Bak geri sayımı tutar ve en uygun çalışma yolunu öne çıkarır.
@@ -76,7 +87,7 @@ Sınava hazırlanıyorsan sınav tarihini gir: Bi Bak geri sayımı tutar ve en 
 ## Bu sürümdeki yenilikler
 
 ```
-İlk sürüm! Kilit ekranı ve ana ekran widget'ları, 3.300+ kelime, YDS ve IELTS paketleri, gerçek insan sesiyle telaffuz.
+Yeni: 18 dilbilgisi evreni (ders, soru, dinleme, yazma), küçük resimler ve animasyonlar, daha kapsamlı tanıtım turu, oyun sonu ekranı düzeni.
 ```
 
 ## Ekran görüntüleri (iPhone 6.9", 1320 × 2868)

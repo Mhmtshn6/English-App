@@ -223,6 +223,10 @@ class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
                   ? TourKeys.navNotes
                   : i == 2
                   ? TourKeys.navHouse
+                  : i == 3
+                  ? TourKeys.navGames
+                  : i == 4
+                  ? TourKeys.navSettings
                   : null,
               icon: Icon(dests[i].$1),
               selectedIcon: Icon(dests[i].$2),
