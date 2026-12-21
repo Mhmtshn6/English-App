@@ -271,6 +271,8 @@ final modalsWorld = GrammarWorld(
         _w("You ___ smoke here. (yasak)", [
           "mustn't",
           "must not",
+          "can't",
+          "cannot",
         ], tr: "Burada sigara içemezsin."),
         _w("He ___ to work on Saturdays. (zorunda)", [
           "has",

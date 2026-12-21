@@ -41,3 +41,5 @@ Dilbilgisi cümleleri doğal sesle okunuyor.
 Tanıtım turu Dilbilgisi ve Oyunlar bölümlerini de anlatıyor.
 Oyun sonu ve bazı uyarı pencereleri düzeltildi.
 ```
+
+Görseller: `C:\Users\mehme\Desktop\Magaza-Gorselleri\Play-telefon-1080x2160\` (8 telefon ekran görüntüsü), `Play-ozel-gorsel\ozel-gorsel-1024x500.png` (öne çıkan görsel), `ikon-512.png`.

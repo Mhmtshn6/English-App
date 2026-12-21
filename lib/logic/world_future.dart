@@ -300,7 +300,7 @@ final futureWorld = GrammarWorld(
         'be',
       ], tr: 'Harika bir aşçı olacak.'),
       _w('I am ___ to sleep early.', ['going'], tr: 'Erken uyuyacağım.'),
-      _w('___ you marry me?', ['will'], tr: 'Benimle evlenir misin?'),
+      _w('___ you marry me?', ['will', 'would'], tr: 'Benimle evlenir misin?'),
       _w('___ we dance?', ['shall'], tr: 'Dans edelim mi?'),
     ]),
     GrammarIsland(
