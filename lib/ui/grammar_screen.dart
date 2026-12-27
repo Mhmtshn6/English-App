@@ -8,6 +8,7 @@ import '../logic/grammar_data.dart';
 import '../logic/grammar_world.dart';
 import 'world_screen.dart';
 import '../logic/stats.dart';
+import 'bubu_intro.dart';
 import 'games/quiz_games.dart';
 import 'ghost.dart';
 import 'island_art.dart';
@@ -56,6 +57,8 @@ class _GrammarScreenState extends State<GrammarScreen> {
   /// Ekran buğulanır, Bubu aşağıdan uçarak gelir ve kalınan yeri söyler.
   Future<void> _welcome() async {
     if (!mounted) return;
+    // İlk girişte bölümü tanıtır; "kaldığın ada" sonraki girişlerde.
+    if (await maybeIntro(context, 'grammar') || !mounted) return;
     final s = AppScope.read(context);
     if (s.grammarLives == 0) return;
     GrammarWorld? world;

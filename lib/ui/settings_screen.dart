@@ -386,7 +386,10 @@ class _SettingsScreenState extends State<SettingsScreen>
                   subtitle: const Text('Bubu ekranları bölüm bölüm anlatır'),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   // Ana sekme bunu görünce Ana sayfaya geçip tanıtımı başlatır.
-                  onTap: () => s.updateSettings((x) => x.tourSeen = false),
+                  onTap: () => s.updateSettings((x) {
+                    x.tourSeen = false;
+                    x.seenIntros.clear();
+                  }),
                 ),
                 if (Updater.supported) const _UpdateTile(),
               ],

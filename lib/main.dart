@@ -14,6 +14,7 @@ import 'ui/onboarding_screen.dart';
 import 'ui/settings_screen.dart';
 import 'ui/theme.dart';
 import 'ui/tour.dart';
+import 'ui/bubu_intro.dart';
 import 'logic/companion.dart';
 import 'ui/stats_screen.dart';
 import 'ui/games_screen.dart';
@@ -24,10 +25,7 @@ Future<void> main() async {
   final state = AppState();
   await state.load();
   await Speech.init(await SharedPreferences.getInstance());
-  await Usage.start(
-    enabled: state.settings.shareStats,
-    info: state.usageInfo,
-  );
+  await Usage.start(enabled: state.settings.shareStats, info: state.usageInfo);
   _countErrors();
   runApp(KelimeApp(state: state));
 }
@@ -166,10 +164,42 @@ class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await Future<void>.delayed(const Duration(milliseconds: 350));
       if (!mounted) return;
-      await runTour(context, homeTourSteps(ghostName));
+      final go = await showBubuIntro(
+        context,
+        title: 'Merhaba, ben $ghostName!',
+        text:
+            'Kelimeleri birlikte öğreneceğiz. Sana yarım dakikada etrafı '
+            'gezdireyim mi?',
+        button: 'Gezdir beni',
+        skip: 'Kendim bakarım',
+      );
+      if (go == true && mounted) {
+        await runTour(context, homeTourSteps(ghostName));
+        if (!mounted) return;
+        await showBubuIntro(
+          context,
+          title: 'Hazırsın!',
+          text:
+              'Her gün birkaç dakika yeter. Ben buradayım, sen geldikçe '
+              'büyürüm.',
+          button: 'Başlayalım',
+        );
+      }
+      // Tanıtım sayfayı aşağı kaydırır; bitince en üste dön.
+      final top = TourKeys.board.currentContext;
+      if (top != null && top.mounted) await Scrollable.ensureVisible(top);
       await _state.updateSettings((x) => x.tourSeen = true);
       _touring = false;
+      if (mounted) maybeShowJourney(context);
     });
+  }
+
+  /// Sekme değiştirir; bölüme ilk girişse Bubu tanıtır.
+  void _select(int i) {
+    setState(() => _tab = i);
+    const ids = {1: 'notes', 2: 'house', 3: 'games', 4: 'settings'};
+    final id = ids[i];
+    if (id != null && !_touring) maybeIntro(context, id);
   }
 
   @override
@@ -187,7 +217,7 @@ class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final pages = [
-      HomeScreen(openGames: () => setState(() => _tab = 3)),
+      HomeScreen(openGames: () => _select(3)),
       const NotesScreen(),
       const StatsScreen(),
       const GamesScreen(),
@@ -227,7 +257,7 @@ class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
             NavigationRail(
               key: TourKeys.nav,
               selectedIndex: _tab,
-              onDestinationSelected: (i) => setState(() => _tab = i),
+              onDestinationSelected: _select,
               labelType: NavigationRailLabelType.all,
               destinations: [
                 for (final d in dests)
@@ -252,19 +282,10 @@ class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
       bottomNavigationBar: NavigationBar(
         key: TourKeys.nav,
         selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
+        onDestinationSelected: _select,
         destinations: [
           for (var i = 0; i < dests.length; i++)
             NavigationDestination(
-              key: i == 1
-                  ? TourKeys.navNotes
-                  : i == 2
-                  ? TourKeys.navHouse
-                  : i == 3
-                  ? TourKeys.navGames
-                  : i == 4
-                  ? TourKeys.navSettings
-                  : null,
               icon: Icon(dests[i].$1),
               selectedIcon: Icon(dests[i].$2),
               label: dests[i].$3,

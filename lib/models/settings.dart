@@ -11,6 +11,9 @@ class AppSettings {
   bool introSeen;
   // Ana sayfa bölüm tanıtımı izlendi mi
   bool tourSeen;
+
+  /// Bubu'nun tanıttığı bölümler.
+  Set<String> seenIntros;
   // Hızlı tur (30 saniye) rekoru
   int quickBest;
   // Hatırlatma saati kullanıcının çalıştığı saate göre kendiliğinden ayarlansın
@@ -118,6 +121,7 @@ class AppSettings {
     this.onboarded = false,
     this.introSeen = false,
     this.tourSeen = false,
+    Set<String>? seenIntros,
     this.quickBest = 0,
     this.smartReminder = true,
     this.reviewAsks = 0,
@@ -147,6 +151,7 @@ class AppSettings {
     this.widgetMinutes = 0,
   }) : levels = levels ?? {'A1', 'A2'},
        gameBest = gameBest ?? {},
+       seenIntros = seenIntros ?? {},
        grammarWrong = grammarWrong ?? [];
 
   factory AppSettings.fromJson(Map<String, dynamic> j) => AppSettings(
@@ -160,6 +165,7 @@ class AppSettings {
     onboarded: (j['onboarded'] ?? false) as bool,
     introSeen: (j['introSeen'] ?? false) as bool,
     tourSeen: (j['tourSeen'] ?? false) as bool,
+    seenIntros: {...(j['seenIntros'] as List? ?? const []).cast<String>()},
     quickBest: (j['quickBest'] ?? 0) as int,
     smartReminder: (j['smartReminder'] ?? true) as bool,
     reviewAsks: (j['reviewAsks'] ?? 0) as int,
@@ -201,6 +207,7 @@ class AppSettings {
     'onboarded': onboarded,
     'introSeen': introSeen,
     'tourSeen': tourSeen,
+    'seenIntros': seenIntros.toList(),
     'quickBest': quickBest,
     'smartReminder': smartReminder,
     'reviewAsks': reviewAsks,

@@ -26,11 +26,8 @@ class TourKeys {
   static final board = GlobalKey(debugLabel: 'tour-board');
   static final task = GlobalKey(debugLabel: 'tour-task');
   static final nav = GlobalKey(debugLabel: 'tour-nav');
-  static final navNotes = GlobalKey(debugLabel: 'tour-nav-notes');
-  static final navHouse = GlobalKey(debugLabel: 'tour-nav-house');
-  static final navGames = GlobalKey(debugLabel: 'tour-nav-games');
-  static final navSettings = GlobalKey(debugLabel: 'tour-nav-settings');
   static final grammar = GlobalKey(debugLabel: 'tour-grammar');
+  static final card = GlobalKey(debugLabel: 'tour-card');
 }
 
 /// Tanıtımı gösterir; bitince ya da geçilince tamamlanır.
@@ -142,12 +139,21 @@ class _TourOverlayState extends State<_TourOverlay> {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () {},
-              // Çocuksuz CustomPaint boyutsuz kalır; tüm ekranı kaplasın.
-              child: SizedBox.expand(
-                child: CustomPaint(
-                  painter: _HolePainter(
-                    hole: _moving ? null : hole,
-                    ring: Cini.of(context).onFieldTurquoise,
+              // Kutu bölümden bölüme kayarak geçer.
+              child: TweenAnimationBuilder<Rect?>(
+                tween: RectTween(end: hole),
+                duration: Duration(
+                  milliseconds: MediaQuery.of(context).disableAnimations
+                      ? 0
+                      : 420,
+                ),
+                curve: Curves.easeInOutCubic,
+                builder: (context, r, _) => SizedBox.expand(
+                  child: CustomPaint(
+                    painter: _HolePainter(
+                      hole: r,
+                      ring: Cini.of(context).onFieldTurquoise,
+                    ),
                   ),
                 ),
               ),
@@ -159,13 +165,27 @@ class _TourOverlayState extends State<_TourOverlay> {
               width: width,
               top: top,
               bottom: bottom,
-              child: _Bubble(
-                step: step,
-                index: _i,
-                count: widget.steps.length,
-                last: last,
-                onNext: () => _show(_i + 1),
-                onSkip: widget.onDone,
+              child: TweenAnimationBuilder<double>(
+                key: ValueKey(_i),
+                tween: Tween(begin: 0, end: 1),
+                duration: Duration(
+                  milliseconds: MediaQuery.of(context).disableAnimations
+                      ? 0
+                      : 320,
+                ),
+                curve: Curves.easeOutBack,
+                builder: (context, v, child) => Opacity(
+                  opacity: v.clamp(0, 1),
+                  child: Transform.scale(scale: .85 + .15 * v, child: child),
+                ),
+                child: _Bubble(
+                  step: step,
+                  index: _i,
+                  count: widget.steps.length,
+                  last: last,
+                  onNext: () => _show(_i + 1),
+                  onSkip: widget.onDone,
+                ),
               ),
             ),
         ],
@@ -241,7 +261,7 @@ class _Bubble extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Ghost(size: 52, mood: step.mood),
+              Ghost.of(context, size: 72, mood: step.mood),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -263,10 +283,24 @@ class _Bubble extends StatelessWidget {
           const SizedBox(height: 6),
           Row(
             children: [
-              Text(
-                '${index + 1} / $count',
-                style: t.textTheme.labelMedium?.copyWith(
-                  color: t.colorScheme.onSurfaceVariant,
+              // İlerleme noktaları.
+              Semantics(
+                label: '${index + 1} / $count',
+                child: Row(
+                  children: [
+                    for (var i = 0; i < count; i++)
+                      Container(
+                        width: i == index ? 18 : 7,
+                        height: 7,
+                        margin: const EdgeInsets.only(right: 5),
+                        decoration: BoxDecoration(
+                          color: i == index
+                              ? t.colorScheme.primary
+                              : t.colorScheme.outlineVariant,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                  ],
                 ),
               ),
               const Spacer(),
@@ -286,11 +320,11 @@ class _Bubble extends StatelessWidget {
   }
 }
 
-/// Ana sayfa tanıtımı: Bubu bölümleri sırayla anlatır.
+/// Ana sayfa tanıtımı: kısa tutulur; öteki bölümleri Bubu ilk girişte anlatır.
 List<TourStep> homeTourSteps(String ghost) => [
   TourStep(
     TourKeys.board,
-    'Günlük panon',
+    'Günlük hedefin',
     'Her cevap çubuğu doldurur. Hedefe ulaşınca serin büyür. '
         'Bana dokunursan gardırobumu açarım.',
   ),
@@ -298,40 +332,26 @@ List<TourStep> homeTourSteps(String ghost) => [
     TourKeys.task,
     'Sıradaki iş',
     'Ne yapacağını düşünme: büyük düğme hep sıradaki işi açar. Günün görevi '
-        've günün kelimesi altında; altındaki kelime kartını hemen '
-        'çevirebilirsin.',
+        've günün kelimesi de burada.',
+    mood: GhostMood.party,
+  ),
+  TourStep(
+    TourKeys.card,
+    'Kelime kartın',
+    'En sevdiğim yer! Karta dokun, anlamını gör, ne kadar bildiğini söyle. '
+        'Zorlandıklarını ben tekrar getiririm.',
     mood: GhostMood.party,
   ),
   TourStep(
     TourKeys.grammar,
-    'Dilbilgisi ve kısayollar',
+    'Kısayollar',
     'Kelime çalışmak, dilbilgisi ya da oyun istersen bu üç düğme doğrudan '
         'götürür.',
   ),
   TourStep(
-    TourKeys.navNotes,
-    'Not defterim',
-    'Kelimeleri ve cümleleri not al: yazı yaz, resim ekle ya da kalemle çiz. '
-        'Hepsi yalnızca telefonunda kalır.',
-  ),
-  TourStep(
-    TourKeys.navHouse,
-    "$ghost'nun evi",
-    'Görevde bir kelimeyi bilince o kelime bir çini olur ve odayı döşer. '
-        'Oda oda ilerle; istatistiklerin de burada.',
-    mood: GhostMood.party,
-  ),
-  TourStep(
-    TourKeys.navGames,
-    'Oyunlar',
-    'Eşleştirme, hafıza, balon, koşu gibi küçük oyunlar. Kelimeler '
-        'seviyene göre gelir; bilemediklerin Zorlandıklarım listene düşer.',
-    mood: GhostMood.party,
-  ),
-  TourStep(
-    TourKeys.navSettings,
-    'Ayarlar',
-    'Kelime sayısı, tema, kilit ekranı, bildirimler ve Bize yaz burada. '
-        'Bu tanıtımı da buradan tekrar izleyebilirsin.',
+    TourKeys.nav,
+    'Öteki bölümler',
+    'Not defterin, evim, oyunlar ve ayarlar burada. Birine ilk girdiğinde '
+        'sana orayı da anlatırım.',
   ),
 ];

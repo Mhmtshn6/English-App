@@ -202,36 +202,40 @@ class HomeScreen extends StatelessWidget {
                     const SizedBox(height: 12),
 
                     // ---- Kelime kartı: uygulamanın asıl işi, hep açık ----
-                    const HomeCard(),
+                    KeyedSubtree(key: TourKeys.card, child: const HomeCard()),
                     const SizedBox(height: 12),
 
                     // ---- Üç kısayol ----
-                    Row(
-                      children: [
-                        _Shortcut(
-                          Icons.style_outlined,
-                          'Kelime çalış',
-                          () => _moreWays(context),
-                        ),
-                        const SizedBox(width: 10),
-                        _Shortcut(
-                          key: TourKeys.grammar,
-                          Icons.spellcheck_rounded,
-                          'Dilbilgisi',
-                          () => Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              settings: const RouteSettings(name: grammarRoute),
-                              builder: (_) => const GrammarScreen(),
+                    KeyedSubtree(
+                      key: TourKeys.grammar,
+                      child: Row(
+                        children: [
+                          _Shortcut(
+                            Icons.style_outlined,
+                            'Kelime çalış',
+                            () => _moreWays(context),
+                          ),
+                          const SizedBox(width: 10),
+                          _Shortcut(
+                            Icons.spellcheck_rounded,
+                            'Dilbilgisi',
+                            () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                settings: const RouteSettings(
+                                  name: grammarRoute,
+                                ),
+                                builder: (_) => const GrammarScreen(),
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: 10),
-                        _Shortcut(
-                          Icons.sports_esports_outlined,
-                          'Oyna',
-                          openGames,
-                        ),
-                      ],
+                          const SizedBox(width: 10),
+                          _Shortcut(
+                            Icons.sports_esports_outlined,
+                            'Oyna',
+                            openGames,
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -420,7 +424,7 @@ class _Shortcut extends StatelessWidget {
   final IconData icon;
   final String label;
   final VoidCallback onTap;
-  const _Shortcut(this.icon, this.label, this.onTap, {super.key});
+  const _Shortcut(this.icon, this.label, this.onTap);
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
