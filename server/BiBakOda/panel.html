@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bi Bak · Rapor</title>
+<style>
+:root{--bg:#f5f6fb;--card:#fff;--ink:#171b2e;--dim:#667;--line:#e3e6f0;--a:#4f63d8;--b:#e8735c;--g:#1f9d7a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1326;--card:#171e38;--ink:#eef0fa;--dim:#9aa3c4;--line:#27304f;--a:#8ea2ff;--b:#ff8d74;--g:#4fd1ab}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 18px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+h1{font-size:18px;margin:0 auto 0 0}h2{font-size:15px;margin:0 0 10px}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+button{cursor:pointer}button.on{background:var(--a);color:#fff;border-color:var(--a)}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px}
+main{padding:0 18px 40px;display:grid;gap:14px}
+.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+.big{font-size:28px;font-weight:800}.dim{color:var(--dim)}
+table{border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600;cursor:pointer}
+tr.row{cursor:pointer}tr.row:hover{background:color-mix(in srgb,var(--a) 12%,transparent)}
+.bar{height:8px;border-radius:4px;background:var(--a);display:inline-block;vertical-align:middle}
+.chart{display:flex;align-items:flex-end;gap:2px;height:150px}
+.col{flex:1;min-width:3px;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.col i{display:block;background:var(--a);border-radius:3px 3px 0 0}.col b{display:block;background:var(--b)}
+.axis{display:flex;justify-content:space-between;color:var(--dim);font-size:12px;margin-top:4px}
+#login{max-width:340px;margin:18vh auto;display:grid;gap:10px}
+.warn{color:var(--b)}
+</style>
+</head>
+<body>
+<form id="login" class="card">
+  <h1>Bi Bak · Rapor</h1>
+  <input id="pw" type="password" placeholder="Panel şifresi" autocomplete="current-password">
+  <button>Giriş</button>
+  <div id="err" class="warn"></div>
+</form>
+
+<div id="app" hidden>
+<header>
+  <h1>Bi Bak · Rapor</h1>
+  <select id="range"><option value="1">Bugün</option><option value="7">Son 7 gün</option><option value="30" selected>Son 30 gün</option><option value="90">Son 90 gün</option><option value="400">Tümü</option></select>
+  <select id="os"><option value="">Tüm cihazlar</option></select>
+  <select id="ver"><option value="">Tüm sürümler</option></select>
+  <button id="reload">Yenile</button>
+  <button id="csv">CSV indir</button>
+</header>
+<nav id="tabs"></nav>
+<main id="view"></main>
+</div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SCREENS = {
+  'tab.home':'Ana sayfa','tab.notes':'Notlarım','tab.house':'Bubu evi (sekme)','tab.games':'Oyunlar listesi','tab.settings':'Ayarlar',
+  intro:'İlk tanıtım',onboarding:'Kurulum soruları',grammar:'Dilbilgisi',world:'Evren haritası',lesson:'Konu anlatımı',
+  study:'Kelime çalışma',task:'Günün görevi',quick:'Hızlı tur',speak:'Sesli pratik',words:'Kelime listesi',packs:'Kelime paketleri',
+  placement:'Seviye testi',house:'Bubu evi',journey:'Türkiye turu',route:'Rota',cityquiz:'Şehir soruları',noteeditor:'Not yazma',draw:'Çizim',
+  room:'Canlı oda lobisi','game:room':'Canlı oda maçı','game:puzzle':'Kelime bulmaca','game:daily':'Günün kelimesi','game:daily_practice':'Günün kelimesi (pratik)',
+  'game:balloon':'Balon','game:city':'Şehir bilmecesi','game:fly':'Uçuş','game:hunt':'Kelime avı','game:listen':'Dinleme','game:match':'Eşleştirme',
+  'game:memory':'Hafıza','game:rain':'Kelime yağmuru','game:run':'Koşu','game:scramble':'Harfleri diz','game:sentence':'Cümle kurma','game:tower':'Kule',other:'Diğer',root:'Açılış'
+};
+/* Ada kodu → ad (lib/logic/grammar_world.dart'tan üretildi). */
+const ISLANDS = {"be_1":"Present Simple: To Be › 1. Am, Is, Are","be_2":"Present Simple: To Be › 2. Not and Questions","be_3":"Present Simple: To Be › 3. Wh- Words","be_4":"Present Simple: To Be › 4. Short Answers","be_5":"Present Simple: To Be › 5. Age, Jobs and Feelings","be_6":"Present Simple: To Be › 6. Be Mix","be_7":"Present Simple: To Be › 7. Listening","be_8":"Present Simple: To Be › 8. Writing","be_9":"Present Simple: To Be › 9. Word Order","be_10":"Present Simple: To Be › 10. Final Test","present_simple_1":"Present Simple: Verbs › 1. Introduction","present_simple_2":"Present Simple: Verbs › 2. I, You, We, They","present_simple_3":"Present Simple: Verbs › 3. He, She, It","present_simple_4":"Present Simple: Verbs › 4. -es and -ies","present_simple_5":"Present Simple: Verbs › 5. Negatives","present_simple_6":"Present Simple: Verbs › 6. Questions","present_simple_7":"Present Simple: Verbs › 7. Adverbs of Frequency","present_simple_8":"Present Simple: Verbs › 8. Listening","present_simple_9":"Present Simple: Verbs › 9. Writing","present_simple_10":"Present Simple: Verbs › 10. Word Order","present_simple_11":"Present Simple: Verbs › 11. Final Test","nouns_1":"Articles and Plurals › 1. A or An","nouns_2":"Articles and Plurals › 2. The","nouns_3":"Articles and Plurals › 3. Plurals","nouns_4":"Articles and Plurals › 4. Some or A","nouns_5":"Articles and Plurals › 5. Irregular Plurals","nouns_6":"Articles and Plurals › 6. Article Mix","nouns_7":"Articles and Plurals › 7. Listening","nouns_8":"Articles and Plurals › 8. Writing","nouns_9":"Articles and Plurals › 9. Word Order","nouns_10":"Articles and Plurals › 10. Final Test","possessives_1":"Demonstratives and Possessives › 1. This and These","possessives_2":"Demonstratives and Possessives › 2. My and Your","possessives_3":"Demonstratives and Possessives › 3. Apostrophe S","possessives_4":"Demonstratives and Possessives › 4. That and Those","possessives_5":"Demonstratives and Possessives › 5. His, Her, Their","possessives_6":"Demonstratives and Possessives › 6. Mine and Yours","possessives_7":"Demonstratives and Possessives › 7. Listening","possessives_8":"Demonstratives and Possessives › 8. Writing","possessives_9":"Demonstratives and Possessives › 9. Word Order","possessives_10":"Demonstratives and Possessives › 10. Final Test","place_time_1":"Prepositions and Imperatives › 1. Where Is It?","place_time_2":"Prepositions and Imperatives › 2. In, On, At","place_time_3":"Prepositions and Imperatives › 3. Imperatives","place_time_4":"Prepositions and Imperatives › 4. Next to, Between, Behind","place_time_5":"Prepositions and Imperatives › 5. Movement","place_time_6":"Prepositions and Imperatives › 6. Time Mix","place_time_7":"Prepositions and Imperatives › 7. Listening","place_time_8":"Prepositions and Imperatives › 8. Writing","place_time_9":"Prepositions and Imperatives › 9. Word Order","place_time_10":"Prepositions and Imperatives › 10. Final Test","have_can_1":"Have, Can, There Is › 1. Have and Has","have_can_2":"Have, Can, There Is › 2. Can","have_can_3":"Have, Can, There Is › 3. There Is, There Are","have_can_4":"Have, Can, There Is › 4. Don't Have and Do You Have?","have_can_5":"Have, Can, There Is › 5. Could","have_can_6":"Have, Can, There Is › 6. There Was, There Were","have_can_7":"Have, Can, There Is › 7. Listening","have_can_8":"Have, Can, There Is › 8. Writing","have_can_9":"Have, Can, There Is › 9. Word Order","have_can_10":"Have, Can, There Is › 10. Final Test","present_continuous_1":"Present Continuous › 1. Right Now","present_continuous_2":"Present Continuous › 2. Am, Is, Are","present_continuous_3":"Present Continuous › 3. -ing Spelling","present_continuous_4":"Present Continuous › 4. Not Now","present_continuous_5":"Present Continuous › 5. Asking Now","present_continuous_6":"Present Continuous › 6. Now or Always?","present_continuous_7":"Present Continuous › 7. These Days","present_continuous_8":"Present Continuous › 8. Listening","present_continuous_9":"Present Continuous › 9. Writing","present_continuous_10":"Present Continuous › 10. Word Order","present_continuous_11":"Present Continuous › 11. Final Test","past_simple_1":"Past Simple › 1. Introduction","past_simple_2":"Past Simple › 2. Was / Were","past_simple_3":"Past Simple › 3. Regular Verbs","past_simple_4":"Past Simple › 4. Spelling Rules","past_simple_5":"Past Simple › 5. Irregular Verbs","past_simple_6":"Past Simple › 6. Negatives","past_simple_7":"Past Simple › 7. Questions","past_simple_8":"Past Simple › 8. Listening","past_simple_9":"Past Simple › 9. Writing","past_simple_10":"Past Simple › 10. Word Order","past_simple_11":"Past Simple › 11. Final Test","past_continuous_1":"Past Continuous › 1. Was Doing","past_continuous_2":"Past Continuous › 2. When and While","past_continuous_3":"Past Continuous › 3. Story Time","past_continuous_4":"Past Continuous › 4. Negatives and Questions","past_continuous_5":"Past Continuous › 5. Past Simple or Continuous","past_continuous_6":"Past Continuous › 6. Spelling and Forms","past_continuous_7":"Past Continuous › 7. Listening","past_continuous_8":"Past Continuous › 8. Writing","past_continuous_9":"Past Continuous › 9. Word Order","past_continuous_10":"Past Continuous › 10. Final Test","future_1":"Future › 1. Looking Ahead","future_2":"Future › 2. Will","future_3":"Future › 3. Quick Decisions","future_4":"Future › 4. Going To","future_5":"Future › 5. Plans and Signs","future_6":"Future › 6. Predictions","future_7":"Future › 7. Offers","future_8":"Future › 8. Listening","future_9":"Future › 9. Writing","future_10":"Future › 10. Word Order","future_11":"Future › 11. Final Test","quantity_1":"Countables and Quantity › 1. Countable or Not","quantity_2":"Countables and Quantity › 2. Some and Any","quantity_3":"Countables and Quantity › 3. Much, Many, A Few","quantity_4":"Countables and Quantity › 4. How Much, How Many","quantity_5":"Countables and Quantity › 5. Too and Enough","quantity_6":"Countables and Quantity › 6. Containers","quantity_7":"Countables and Quantity › 7. Listening","quantity_8":"Countables and Quantity › 8. Writing","quantity_9":"Countables and Quantity › 9. Word Order","quantity_10":"Countables and Quantity › 10. Final Test","comparison_1":"Comparatives and Superlatives › 1. Comparatives","comparison_2":"Comparatives and Superlatives › 2. Superlatives","comparison_3":"Comparatives and Superlatives › 3. Good, Better, Best","comparison_4":"Comparatives and Superlatives › 4. Spelling Rules","comparison_5":"Comparatives and Superlatives › 5. Less and Least","comparison_6":"Comparatives and Superlatives › 6. Comparison Mix","comparison_7":"Comparatives and Superlatives › 7. Listening","comparison_8":"Comparatives and Superlatives › 8. Writing","comparison_9":"Comparatives and Superlatives › 9. Word Order","comparison_10":"Comparatives and Superlatives › 10. Final Test","present_perfect_1":"Present Perfect › 1. Have You Ever?","present_perfect_2":"Present Perfect › 2. For and Since","present_perfect_3":"Present Perfect › 3. Just, Already, Yet","present_perfect_4":"Present Perfect › 4. Irregular V3","present_perfect_5":"Present Perfect › 5. Negatives and Questions","present_perfect_6":"Present Perfect › 6. Gone or Been","present_perfect_7":"Present Perfect › 7. Listening","present_perfect_8":"Present Perfect › 8. Writing","present_perfect_9":"Present Perfect › 9. Word Order","present_perfect_10":"Present Perfect › 10. Final Test","modals_1":"Modals and Used To › 1. Must and Have To","modals_2":"Modals and Used To › 2. Should","modals_3":"Modals and Used To › 3. Used To","modals_4":"Modals and Used To › 4. Can, May, Might","modals_5":"Modals and Used To › 5. Would Like and Could","modals_6":"Modals and Used To › 6. Modal Mix","modals_7":"Modals and Used To › 7. Listening","modals_8":"Modals and Used To › 8. Writing","modals_9":"Modals and Used To › 9. Word Order","modals_10":"Modals and Used To › 10. Final Test","conditionals_1":"Conditionals › 1. Zero and First","conditionals_2":"Conditionals › 2. Second","conditionals_3":"Conditionals › 3. Which One?","conditionals_4":"Conditionals › 4. When or If","conditionals_5":"Conditionals › 5. Unless","conditionals_6":"Conditionals › 6. If I Were You","conditionals_7":"Conditionals › 7. Listening","conditionals_8":"Conditionals › 8. Writing","conditionals_9":"Conditionals › 9. Word Order","conditionals_10":"Conditionals › 10. Final Test","passive_1":"Passive Voice › 1. Present Passive","passive_2":"Passive Voice › 2. Past Passive","passive_3":"Passive Voice › 3. Active or Passive","passive_4":"Passive Voice › 4. Past Participle","passive_5":"Passive Voice › 5. Negatives and Questions","passive_6":"Passive Voice › 6. By Whom","passive_7":"Passive Voice › 7. Listening","passive_8":"Passive Voice › 8. Writing","passive_9":"Passive Voice › 9. Word Order","passive_10":"Passive Voice › 10. Final Test","verb_patterns_1":"Verb Patterns › 1. To + Verb","verb_patterns_2":"Verb Patterns › 2. Verb + -ing","verb_patterns_3":"Verb Patterns › 3. -ed or -ing","verb_patterns_4":"Verb Patterns › 4. Like, Love, Enjoy","verb_patterns_5":"Verb Patterns › 5. Verb + Object + To","verb_patterns_6":"Verb Patterns › 6. Stop, Remember, Try","verb_patterns_7":"Verb Patterns › 7. Listening","verb_patterns_8":"Verb Patterns › 8. Writing","verb_patterns_9":"Verb Patterns › 9. Word Order","verb_patterns_10":"Verb Patterns › 10. Final Test","relatives_tags_1":"Relative Clauses and Question Tags › 1. Who, Which, Where","relatives_tags_2":"Relative Clauses and Question Tags › 2. Question Tags","relatives_tags_3":"Relative Clauses and Question Tags › 3. Which Is Right?","relatives_tags_4":"Relative Clauses and Question Tags › 4. That or Nothing","relatives_tags_5":"Relative Clauses and Question Tags › 5. More Question Tags","relatives_tags_6":"Relative Clauses and Question Tags › 6. Relative and Tag Mix","relatives_tags_7":"Relative Clauses and Question Tags › 7. Listening","relatives_tags_8":"Relative Clauses and Question Tags › 8. Writing","relatives_tags_9":"Relative Clauses and Question Tags › 9. Word Order","relatives_tags_10":"Relative Clauses and Question Tags › 10. Final Test"};
+const isl = id => ISLANDS[id] || id;
+const label = k => {
+  if (SCREENS[k]) return SCREENS[k];
+  if (k.startsWith('island:')) return isl(k.slice(7));
+  if (k.startsWith('islandinfo:')) return 'Ada girişi: ' + isl(k.slice(11));
+  if (k.startsWith('lesson:')) return 'Konu anlatımı: ' + isl(k.slice(7));
+  if (k.startsWith('game:')) return 'Oyun: ' + k.slice(5);
+  return k;
+};
+const dur = s => s < 60 ? s + ' sn' : s < 3600 ? Math.round(s/60) + ' dk' : (s/3600).toFixed(1) + ' sa';
+const pct = (a,b) => b ? Math.round(100*a/b) + '%' : '–';
+const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const plus = (s,n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate()+n); return iso(d); };
+const sum = o => Object.values(o||{}).reduce((a,b)=>a+b,0);
+const add = (m,k,n=1) => m.set(k,(m.get(k)||0)+n);
+const short = id => '#' + id.slice(0,6).toUpperCase();
+
+let all = [], pass = '', tab = 'ozet', device = null, sortKey = 'last', sortDir = -1, search = '';
+const TABS = [['ozet','Özet'],['donus','Geri dönüş'],['ekran','Ekranlar'],['takilma','Takılınan yerler'],['gramer','Dilbilgisi'],['oyun','Oyunlar'],['kelime','Zor kelimeler'],['cihaz','Cihazlar']];
+
+async function load() {
+  const h = btoa(String.fromCharCode(...new TextEncoder().encode(pass)));
+  const r = await fetch('panel/veri', {headers:{'X-Sifre':h}, cache:'no-store'});
+  if (!r.ok) throw new Error(r.status === 401 ? 'Şifre yanlış.' : r.status === 503 ? 'Sunucuda şifre dosyası yok ya da şifre 10 harften kısa (data/panel-sifre.txt).' : r.status === 429 ? 'Çok sık denedin, bir dakika bekle.' : 'Hata ' + r.status);
+  all = (await r.json()).devices;
+  for (const [sel, key] of [['#os','os'],['#ver','v']]) {
+    const el = $(sel), cur = el.value;
+    el.length = 1;
+    [...new Set(all.map(d => d[key]))].sort().forEach(v => el.add(new Option(v, v)));
+    el.value = cur;
+  }
+  render();
+}
+
+/* Seçili aralığa ve süzgeçlere göre toplamlar. */
+function data() {
+  const today = iso(new Date()), n = +$('#range').value, from = plus(today, 1-n);
+  const list = all.filter(d => (!$('#os').value || d.os === $('#os').value) && (!$('#ver').value || d.v === $('#ver').value));
+  const t = {today, from, n, list, active:[], sessions:0, sec:0, secs:new Map(), opens:new Map(), users:new Map(), exits:new Map(), ev:new Map(), evUsers:new Map(), hours:new Map(), daily:new Map()};
+  for (const d of list) {
+    let sec = 0, sessions = 0, days = 0, last = '', lastDate = '';
+    const seen = new Set(), seenEv = new Set();
+    for (const [date, day] of Object.entries(d.days)) {
+      if (date >= from) {
+        days++; sessions += day.sessions; sec += sum(day.sec);
+        if (!t.daily.has(date)) t.daily.set(date, {active:0, fresh:0, sec:0});
+        const x = t.daily.get(date); x.active++; x.sec += sum(day.sec); if (d.first === date) x.fresh++;
+        for (const [k,v] of Object.entries(day.sec)) { add(t.secs,k,v); seen.add(k); }
+        for (const [k,v] of Object.entries(day.open)) { add(t.opens,k,v); seen.add(k); }
+        for (const [k,v] of Object.entries(day.ev)) { add(t.ev,k,v); seenEv.add(k); }
+        for (const [k,v] of Object.entries(day.hours)) add(t.hours,k,v);
+      }
+      if (date >= lastDate) { lastDate = date; last = day.last; }
+    }
+    seen.forEach(k => add(t.users,k));
+    seenEv.forEach(k => add(t.evUsers,k));
+    d.stat = {sec, sessions, days, last, lastDate, streak: streak(d)};
+    if (days) { t.active.push(d); t.sessions += sessions; t.sec += sec; if (last) add(t.exits,last); }
+  }
+  return t;
+}
+
+/* Son girişten geriye doğru art arda gün sayısı. */
+function streak(d) {
+  const days = Object.keys(d.days).sort();
+  let n = 0, at = days.at(-1);
+  while (at && d.days[at]) { n++; at = plus(at,-1); }
+  return n;
+}
+
+const card = (title, value, note='') => `<div class="card"><div class="dim">${esc(title)}</div><div class="big">${esc(value)}</div><div class="dim">${esc(note)}</div></div>`;
+const box = (title, body) => `<section class="card"><h2>${esc(title)}</h2>${body}</section>`;
+function table(head, rows, empty='Henüz veri yok.') {
+  if (!rows.length) return `<div class="dim">${empty}</div>`;
+  return `<table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+const bar = (v,max) => `<span class="bar" style="width:${max ? Math.max(2,Math.round(140*v/max)) : 0}px"></span>`;
+function chart(points, title) {
+  const max = Math.max(1, ...points.map(p => p.v));
+  return box(title, `<div class="chart">${points.map(p => `<div class="col" title="${esc(p.tip)}"><i style="height:${100*(p.v-(p.w||0))/max}%"></i><b style="height:${100*(p.w||0)/max}%"></b></div>`).join('')}</div><div class="axis"><span>${esc(points[0]?.x||'')}</span><span>en yüksek ${max}</span><span>${esc(points.at(-1)?.x||'')}</span></div>`);
+}
+const range = (t) => { let from = t.from; if (t.n > 90) from = [...t.daily.keys()].sort()[0] || t.today; const out = []; for (let d = from; d <= t.today; d = plus(d,1)) out.push(d); return out; };
+
+/* n. günde geri dönenler: o güne ulaşabilecek yaştaki cihazlar içinde. */
+function retention(list, today, n) {
+  const old = list.filter(d => plus(d.first,n) <= today);
+  return [old.filter(d => d.days[plus(d.first,n)]).length, old.length];
+}
+
+const VIEWS = {
+  ozet(t) {
+    const on = (k) => t.list.filter(d => Object.keys(d.days).some(x => x >= plus(t.today,1-k))).length;
+    const [r1,a1] = retention(t.list,t.today,1), [r7,a7] = retention(t.list,t.today,7);
+    const days = range(t);
+    const hours = [...Array(24).keys()].map(h => { const k = String(h).padStart(2,'0'); const v = t.hours.get(k)||0; return {x:k+':00', v, tip:`${k}:00 · ${v} giriş`}; });
+    const count = key => { const m = new Map(); t.active.forEach(d => add(m, d[key] ?? d.info[key] ?? '–')); return [...m].sort((a,b)=>b[1]-a[1]).map(([k,v]) => [esc(k || '–'), v, bar(v, t.active.length)]); };
+    return `<div class="cards">
+      ${card('Toplam cihaz', t.list.length, 'bugün kuran: ' + t.list.filter(d=>d.first===t.today).length)}
+      ${card('Bugün giren', on(1))}
+      ${card('Son 7 gün giren', on(7))}
+      ${card('Son 30 gün giren', on(30))}
+      ${card('Ortalama süre', t.active.length ? dur(Math.round(t.sec/Math.max(1,[...t.daily.values()].reduce((a,x)=>a+x.active,0)))) : '–', 'bir cihaz, bir gün')}
+      ${card('Giriş sayısı', t.sessions, 'seçili aralıkta')}
+      ${card('Ertesi gün dönen', pct(r1,a1), r1+' / '+a1+' cihaz')}
+      ${card('7. gün dönen', pct(r7,a7), r7+' / '+a7+' cihaz')}
+    </div>
+    ${chart(days.map(d => { const x = t.daily.get(d)||{active:0,fresh:0}; return {x:d, v:x.active, w:x.fresh, tip:`${d}: ${x.active} aktif, ${x.fresh} yeni`}; }), 'Günlük aktif cihaz (turuncu: o gün kuranlar)')}
+    ${chart(days.map(d => { const v = Math.round((t.daily.get(d)?.sec||0)/60); return {x:d, v, tip:`${d}: ${v} dk`}; }), 'Günlük toplam süre (dakika)')}
+    ${chart(hours, 'Günün hangi saatinde giriliyor')}
+    ${box('Telefon türü', table(['Tür','Cihaz',''], count('os')))}
+    ${box('Sürüm', table(['Sürüm','Cihaz',''], count('v')))}
+    ${box('Seviye seçimi', table(['Seviyeler','Cihaz',''], count('levels')))}`;
+  },
+  donus(t) {
+    const steps = [1,2,3,7,14,30];
+    const cohorts = [...new Set(t.list.map(d=>d.first))].filter(f => f >= t.from).sort().reverse();
+    const rows = cohorts.map(f => { const g = t.list.filter(d=>d.first===f); return [esc(f), g.length, ...steps.map(n => { const [a,b] = retention(g,t.today,n); return b ? `${a} <span class="dim">(${pct(a,b)})</span>` : '<span class="dim">–</span>'; })]; });
+    const days = new Map(), run = new Map();
+    t.list.forEach(d => { add(days, Math.min(Object.keys(d.days).length, 8)); add(run, Math.min(d.stat.streak, 8)); });
+    const dist = m => [1,2,3,4,5,6,7,8].map(k => [k === 8 ? '8+ gün' : k + ' gün', m.get(k)||0, bar(m.get(k)||0, t.list.length)]);
+    return box('Kurulum gününe göre geri dönüş', table(['Kurduğu gün','Cihaz', ...steps.map(n => n + '. gün')], rows))
+      + box('Toplam kaç farklı gün girdi', table(['Gün','Cihaz',''], dist(days)))
+      + box('Son girişinde üst üste kaç gündü', table(['Seri','Cihaz',''], dist(run)));
+  },
+  ekran(t) {
+    const keys = [...new Set([...t.secs.keys(), ...t.opens.keys()])].sort((a,b)=>(t.secs.get(b)||0)-(t.secs.get(a)||0));
+    const max = Math.max(1, ...t.secs.values());
+    return box('Nerede vakit geçiyor', table(['Ekran','Toplam süre','','Açılış','Cihaz','Açılış başı süre'],
+      keys.map(k => [esc(label(k)), dur(t.secs.get(k)||0), bar(t.secs.get(k)||0,max), t.opens.get(k)||0, t.users.get(k)||0, t.opens.get(k) ? dur(Math.round((t.secs.get(k)||0)/t.opens.get(k))) : '–'])));
+  },
+  takilma(t) {
+    const exits = [...t.exits].sort((a,b)=>b[1]-a[1]);
+    const gone = t.list.filter(d => d.stat.lastDate && d.stat.lastDate <= plus(t.today,-7));
+    const g = new Map(); gone.forEach(d => add(g, d.stat.last || '–'));
+    const unfinished = [...t.opens].filter(([k]) => k.startsWith('game:') || k.startsWith('island:')).map(([k,opens]) => {
+      const key = k.startsWith('island:') ? 'wi_' + k.slice(7) : k.slice(5);
+      let done = t.ev.get('done:'+key)||0;
+      if (key === 'daily') done += (t.ev.get('done:daily_lost')||0) + (t.ev.get('done:daily_practice')||0);
+      return {k, opens, done, left: Math.max(0, opens-done)};
+    }).filter(x => x.k !== 'game:room').sort((a,b)=>b.left/b.opens-a.left/a.opens || b.opens-a.opens);
+    const ev = [...t.ev].filter(([k]) => k.startsWith('err:') || k === 'lives.out').sort((a,b)=>b[1]-a[1]);
+    return box('Uygulamadan en son hangi ekranda çıkılıyor', table(['Ekran','Cihaz',''], exits.map(([k,v]) => [esc(label(k)), v, bar(v, exits[0]?.[1])])))
+      + box('7 gündür girmeyenler en son neredeydi (' + gone.length + ' cihaz)', table(['Ekran','Cihaz'], [...g].sort((a,b)=>b[1]-a[1]).map(([k,v]) => [esc(label(k)), v])))
+      + box('Açılıp bitirilmeyen oyun ve adalar', table(['Yer','Açılış','Bitirme','Yarıda','Yarıda oranı'], unfinished.map(x => [esc(label(x.k)), x.opens, x.done, x.left, pct(x.left,x.opens)])))
+      + box('Hatalar ve canı biten', table(['Olay','Kez','Cihaz'], ev.map(([k,v]) => [esc(k === 'lives.out' ? 'Dilbilgisi canı bitti' : 'Hata: ' + k.slice(4)), v, t.evUsers.get(k)||0])));
+  },
+  gramer(t) {
+    const ids = new Set();
+    for (const k of t.ev.keys()) { const m = k.match(/^(?:q\.ok|q\.no|isl\.pass|isl\.fail):(.+)$/); if (m) ids.add(m[1]); }
+    for (const k of t.opens.keys()) if (k.startsWith('island:')) ids.add(k.slice(7));
+    const rows = [...ids].map(id => { const ok = t.ev.get('q.ok:'+id)||0, no = t.ev.get('q.no:'+id)||0; return {id, ok, no, open: t.opens.get('island:'+id)||0, users: t.users.get('island:'+id)||0, pass: t.ev.get('isl.pass:'+id)||0, fail: t.ev.get('isl.fail:'+id)||0, sec: t.secs.get('island:'+id)||0}; })
+      .sort((a,b) => (b.no/(b.ok+b.no||1)) - (a.no/(a.ok+a.no||1)));
+    const qs = [...t.ev].filter(([k]) => k.startsWith('qtext:')).sort((a,b)=>b[1]-a[1]).slice(0,100);
+    return box('Adalar (en çok yanlış yapılan üstte)', table(['Ada','Açılış','Cihaz','Geçti','Kaldı','Doğru','Yanlış','Yanlış oranı','Süre'], rows.map(r => [esc(isl(r.id)), r.open, r.users, r.pass, r.fail, r.ok, r.no, pct(r.no, r.ok+r.no), dur(r.sec)])))
+      + box('En çok yanlış yapılan sorular', table(['Ada','Soru','Yanlış','Cihaz'], qs.map(([k,v]) => { const s = k.slice(6), i = s.indexOf(' '); return [esc(isl(s.slice(0,i))), esc(s.slice(i+1)), v, t.evUsers.get(k)||0]; })));
+  },
+  oyun(t) {
+    const keys = [...t.opens.keys()].filter(k => k.startsWith('game:')).sort((a,b)=>t.opens.get(b)-t.opens.get(a));
+    return box('Oyunlar', table(['Oyun','Açılış','','Cihaz','Bitirme','Toplam süre'], keys.map(k => { const key = k.slice(5); const done = (t.ev.get('done:'+key)||0) + (key === 'daily' ? (t.ev.get('done:daily_lost')||0) + (t.ev.get('done:daily_practice')||0) : 0); return [esc(label(k)), t.opens.get(k), bar(t.opens.get(k), t.opens.get(keys[0])), t.users.get(k)||0, key === 'room' ? '–' : done, dur(t.secs.get(k)||0)]; })));
+  },
+  kelime(t) {
+    const ok = t.ev.get('ans.ok')||0, no = t.ev.get('ans.no')||0;
+    const words = [...t.ev].filter(([k]) => k.startsWith('w.no:')).sort((a,b)=>b[1]-a[1]).slice(0,200);
+    return `<div class="cards">${card('Doğru cevap', ok)}${card('Yanlış cevap', no)}${card('Doğruluk', pct(ok,ok+no))}</div>`
+      + box('En çok bilinemeyen kelimeler', table(['Kelime','Yanlış','Cihaz'], words.map(([k,v]) => [esc(k.slice(5)), v, t.evUsers.get(k)||0])));
+  },
+  cihaz(t) {
+    if (device) return detail(device, t);
+    const cols = [['id','Cihaz'],['os','Tür'],['v','Sürüm'],['first','Kurulum'],['lastDate','Son giriş'],['days','Gün'],['streak','Üst üste'],['sessions','Giriş'],['sec','Süre'],['learned','Öğrenilen'],['last','En son ekran']];
+    const value = (d,k) => k in d.stat ? (k === 'last' ? label(d.stat.last) : d.stat[k]) : k === 'learned' ? +d.info.learned || 0 : d[k];
+    const rows = t.list.filter(d => !search || (short(d.id)+' '+d.os+' '+d.first+' '+label(d.stat.last)).toLowerCase().includes(search))
+      .sort((a,b) => { const x = value(a, sortKey === 'last' ? 'lastDate' : sortKey), y = value(b, sortKey === 'last' ? 'lastDate' : sortKey); return (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
+    return box('Cihazlar (' + rows.length + ') · satıra dokun, gün gün gör', `<p><input id="search" placeholder="Ara: numara, tür, tarih, ekran" value="${esc(search)}"></p>`
+      + `<table><thead><tr>${cols.map(([k,h]) => `<th data-sort="${k}">${h}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,500).map(d => `<tr class="row" data-id="${esc(d.id)}">${cols.map(([k]) => `<td>${k === 'id' ? short(d.id) : k === 'sec' ? dur(d.stat.sec) : esc(value(d,k))}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
+  }
+};
+
+function detail(id, t) {
+  const d = t.list.find(x => x.id === id);
+  if (!d) { device = null; return VIEWS.cihaz(t); }
+  const info = {levels:'Seviyeler',goal:'Hedef',dailyGoal:'Günlük hedef',streak:'Seri',bestStreak:'En iyi seri',learned:'Öğrenilen kelime',games:'Oynanan oyun',custom:'Eklediği kelime sayısı',reminders:'Hatırlatıcı (1 açık)',lock:'Kilit ekranı (1 açık)',palette:'Tema'};
+  const dates = Object.keys(d.days).sort().reverse();
+  const calendar = [...Array(30).keys()].reverse().map(i => { const day = plus(t.today,-i); const v = d.days[day] ? Math.max(1, Math.round(sum(d.days[day].sec)/60)) : 0; return {x:day, v, tip:`${day}: ${v ? v + ' dk' : 'girmedi'}`}; });
+  return `<p><button id="back">← Cihazlar</button></p>
+    <div class="cards">${card('Cihaz', short(d.id), d.os + ' · ' + d.v)}${card('Kurulum', d.first)}${card('Girdiği gün', dates.length, 'son seri: ' + streak(d))}${card('Toplam süre', dur(dates.reduce((a,x)=>a+sum(d.days[x].sec),0)))}</div>
+    ${chart(calendar, 'Son 30 gün (dakika, boş: girmedi)')}
+    ${box('Durumu', table(['Bilgi','Değer'], Object.entries(d.info).map(([k,v]) => [esc(info[k]||k), esc(v || '–')])))}
+    ${dates.map(date => { const day = d.days[date]; const wrong = Object.entries(day.ev).filter(([k]) => k.startsWith('w.no:')).map(([k,v]) => k.slice(5) + (v>1?' ×'+v:''));
+      return box(`${date} · ${day.sessions} giriş · ${dur(sum(day.sec))}`,
+        table(['Saat','Ekran','Süre'], day.trail.map(([at,s,sec]) => [esc(at), esc(label(s)), dur(+sec)]))
+        + `<p class="dim">Doğru ${day.ev['ans.ok']||0} · Yanlış ${day.ev['ans.no']||0}${wrong.length ? ' · Bilemedikleri: ' + esc(wrong.slice(0,40).join(', ')) : ''}</p>`); }).join('')}`;
+}
+
+function render() {
+  const t = data();
+  $('#tabs').innerHTML = TABS.map(([k,h]) => `<button data-tab="${k}" class="${k===tab?'on':''}">${h}</button>`).join('');
+  $('#view').innerHTML = VIEWS[tab](t);
+}
+
+function csv() {
+  data();
+  const head = ['cihaz','tur','surum','kurulum','tarih','giris','saniye','dogru','yanlis','son_ekran'];
+  const rows = [head];
+  all.forEach(d => Object.entries(d.days).forEach(([date,x]) => rows.push([d.id,d.os,d.v,d.first,date,x.sessions,sum(x.sec),x.ev['ans.ok']||0,x.ev['ans.no']||0,label(x.last)])));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(c => '"' + String(c).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""') + '"').join(';')).join('\r\n')], {type:'text/csv'}));
+  a.download = 'bibak-' + iso(new Date()) + '.csv';
+  a.click();
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-tab],[data-id],[data-sort],#back');
+  if (!el) return;
+  if (el.dataset.tab) { tab = el.dataset.tab; device = null; }
+  else if (el.dataset.id) { device = el.dataset.id; scrollTo(0,0); }
+  else if (el.dataset.sort) { sortDir = sortKey === el.dataset.sort ? -sortDir : -1; sortKey = el.dataset.sort; }
+  else device = null;
+  render();
+});
+document.addEventListener('input', e => {
+  if (e.target.id !== 'search') return;
+  search = e.target.value.toLowerCase(); render();
+  const s = $('#search'); s.focus(); s.setSelectionRange(s.value.length, s.value.length);
+});
+['#range','#os','#ver'].forEach(s => $(s).addEventListener('change', render));
+$('#reload').onclick = () => load().catch(e => alert(e.message));
+$('#csv').onclick = csv;
+$('#login').onsubmit = async e => {
+  e.preventDefault();
+  pass = $('#pw').value; $('#err').textContent = '';
+  try { await load(); $('#login').hidden = true; $('#app').hidden = false; }
+  catch (x) { $('#err').textContent = x.message; }
+};
+</script>
+</body>
+</html>

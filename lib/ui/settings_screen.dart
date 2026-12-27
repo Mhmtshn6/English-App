@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../app_state.dart';
+import '../services/usage.dart';
 import '../logic/groups.dart';
 import '../models/settings.dart';
 import '../platform/lock_bridge.dart';
@@ -216,6 +217,26 @@ class _SettingsScreenState extends State<SettingsScreen>
                       'Android\'de kilit ekranı kartı, iPhone\'da kilit ekranı widget\'ı.',
                     ),
                   ),
+              ],
+            ),
+
+            // ---------------- Gizlilik ----------------
+            const _Header('Gizlilik'),
+            _Group(
+              children: [
+                SwitchListTile(
+                  secondary: const Icon(Icons.insights_outlined),
+                  title: const Text('Kullanım verisi paylaş'),
+                  subtitle: const Text(
+                    'Hangi bölümlerin kullanıldığı, rastgele bir numarayla. '
+                    'Ad ve yazdıkların gitmez. Kapatınca sunucudaki kayıt silinir.',
+                  ),
+                  value: st.shareStats,
+                  onChanged: (v) async {
+                    await s.updateSettings((x) => x.shareStats = v);
+                    await Usage.setEnabled(v, info: s.usageInfo);
+                  },
+                ),
               ],
             ),
 

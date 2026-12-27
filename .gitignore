@@ -48,3 +48,8 @@ app.*.map.json
 .widget_preview/
 
 # Yerel ayarlar
+
+# Oda sunucusu derleme ciktilari
+server/**/bin/
+server/**/obj/
+server/**/data/

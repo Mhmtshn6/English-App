@@ -7,6 +7,7 @@ import '../app_state.dart';
 import '../logic/grammar_world.dart';
 import '../logic/pictures.dart';
 import '../services/speech.dart';
+import '../services/usage.dart';
 import 'common.dart';
 import 'ghost.dart';
 import 'games/game_common.dart';
@@ -172,6 +173,9 @@ class _IslandGameState extends State<IslandGame> {
   Future<void> _resolve(bool ok, String right) async {
     final s = AppScope.read(context);
     s.markGrammar(stepId(_st), ok);
+    final at = '${widget.world.id}_${widget.index + 1}';
+    Usage.event('${ok ? 'q.ok' : 'q.no'}:$at');
+    if (!ok) Usage.event('qtext:$at ${stepId(_st)}');
     if (ok) {
       if (_i >= _review) _score++;
       s.gameCorrect();
@@ -209,6 +213,9 @@ class _IslandGameState extends State<IslandGame> {
     final rec = await s.gameFinished(key, _score);
     if (!mounted) return;
     final passed = _score >= islandPass(_isl);
+    Usage.event(
+      '${passed ? 'isl.pass' : 'isl.fail'}:${widget.world.id}_${widget.index + 1}',
+    );
     final again = await showDialog<bool>(
       context: context,
       barrierDismissible: false,

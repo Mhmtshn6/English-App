@@ -14,8 +14,8 @@ Aşağıdaki metinleri App Store Connect'e kopyala-yapıştır yapabilirsin. Kar
 | **İkincil kategori** | Başvuru Kaynakları | |
 | **Yaş sınırı** | 4+ | |
 | **Fiyat** | Ücretsiz | |
-| **Gizlilik URL'si** | `https://msahinweb.store/oyunlar/kelime-kilidi/gizlilik.html` | |
-| **Destek URL'si** | `https://msahinweb.store/oyunlar/kelime-kilidi/` | |
+| **Gizlilik URL'si** | `https://bibak.msahinweb.store/gizlilik.html` | |
+| **Destek URL'si** | `https://bibak.msahinweb.store/` | |
 
 ## Anahtar kelimeler (100 karakter)
 
@@ -78,7 +78,7 @@ GERÇEK İNSAN SESİ
 • Binlerce örnek cümle ve Türkçe çevirisi
 
 SENİ TAKİP ETMEZ
-• Hesap yok, takip yok
+• Hesap yok, reklam takibi yok
 • Tüm ilerlemen yalnızca telefonunda kalır
 
 Sınava hazırlanıyorsan sınav tarihini gir: Bi Bak geri sayımı tutar ve en uygun çalışma yolunu öne çıkarır.
@@ -109,7 +109,13 @@ Not: 2 ile 9 arasındaki görüntülerdeki seri, çini ve ilerleme örnek veridi
 ## Uygulama gizliliği (App Privacy) formu
 
 - **"Veri topluyor musunuz?" → Hayır.** Uygulama hiçbir veriyi geliştiriciye göndermiyor.
-- Takip (ATT) yok, reklam SDK'sı yok, analiz SDK'sı yok.
+- Takip (ATT) yok, reklam SDK'sı yok, üçüncü taraf analiz SDK'sı yok.
+- **1.0.8 itibarıyla veri beyanı:** kendi sunucumuza kullanım ölçümü gidiyor. App Privacy'de
+  "Identifiers > Device ID" (rastgele numara) ve "Usage Data > Product Interaction",
+  "Diagnostics > Other Diagnostic Data": amaç Analytics, kimliğe bağlı DEĞİL, takip YOK.
+- Play Veri güvenliği: "Uygulama etkinliği > Uygulama etkileşimleri", "Cihaz veya diğer
+  kimlikler", "Uygulama bilgileri ve performansı > Teşhis"; aktarımda şifreli, kullanıcı
+  kapatıp silebiliyor.
 - Sesli pratik, Apple'ın cihaz içi konuşma tanımasını kullanıyor. Ses geliştiriciye gönderilmiyor,
   bu yüzden "Veri toplanmıyor" beyanı geçerli. Mikrofon ve konuşma tanıma izin metinleri Info.plist'te.
 

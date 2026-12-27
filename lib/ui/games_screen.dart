@@ -13,6 +13,8 @@ import 'games/hunt_game.dart';
 import 'games/listen_game.dart';
 import 'games/match_game.dart';
 import 'games/memory_game.dart';
+import 'games/puzzle_game.dart';
+import 'games/room_screen.dart';
 import 'games/rain_game.dart';
 import 'games/run_game.dart';
 import 'games/scramble_game.dart';
@@ -58,6 +60,14 @@ class GamesScreen extends StatelessWidget {
         s.hasGameBest(key) ? 'Rekor: ${fmt(s.gameBest(key))}' : 'Henüz oynamadın';
 
     final games = <_GameInfo>[
+      _GameInfo(
+        'puzzle',
+        Icons.grid_on_rounded,
+        'Kelime bulmaca',
+        'İlk harften kelimeyi bul, tek ya da iki kişi.',
+        () => const PuzzleGame(),
+        (s) => rec('puzzle', (v) => '$v puan'),
+      ),
       _GameInfo(
         'match',
         Icons.compare_arrows_rounded,
@@ -258,7 +268,10 @@ GridView.count(
               physics: const NeverScrollableScrollPhysics(),
               mainAxisSpacing: 10,
               crossAxisSpacing: 10,
-              childAspectRatio: 1.02,
+              // Dar telefonda ve büyük yazıda kartlar uzar, yazı taşmaz.
+              childAspectRatio:
+                  (MediaQuery.sizeOf(context).width < 400 ? .84 : 1.02) /
+                  MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.4),
               children: [
                 for (final (i, g) in list.indexed)
                   Material(
@@ -290,25 +303,38 @@ GridView.count(
                               ),
                               child: Icon(g.icon, size: 26, color: Colors.white),
                             ),
-                            const Spacer(),
-                            Text(
-                              g.name,
-                              style: t.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              g.desc,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: t.textTheme.bodySmall,
-                            ),
                             const SizedBox(height: 6),
-                            Text(
-                              g.record(s),
-                              style: t.textTheme.labelSmall?.copyWith(
-                                color: t.colorScheme.onSurfaceVariant,
+                            Expanded(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    g.name,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: t.textTheme.titleSmall?.copyWith(
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Flexible(
+                                    child: Text(
+                                      g.desc,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: t.textTheme.bodySmall,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    g.record(s),
+                                    maxLines: 1,
+                                    style: t.textTheme.labelSmall?.copyWith(
+                                      color: t.colorScheme.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ],
@@ -394,6 +420,49 @@ GridView.count(
                       ),
                     ],
                   ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Card(
+              margin: EdgeInsets.zero,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      'Arkadaşınla kapış',
+                      style: t.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'İki telefonda Kelime bulmaca: biri oda kurar, öteki '
+                      'numarayla katılır.',
+                      style: t.textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 8,
+                      children: [
+                        FilledButton.icon(
+                          onPressed: () =>
+                              _open(context, const RoomScreen(host: true)),
+                          icon: const Icon(Icons.add_rounded, size: 18),
+                          label: const Text('Oda kur'),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: () =>
+                              _open(context, const RoomScreen(host: false)),
+                          icon: const Icon(Icons.login_rounded, size: 18),
+                          label: const Text('Odaya katıl'),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
             ),

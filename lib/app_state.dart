@@ -15,6 +15,9 @@ import 'logic/companion.dart';
 import 'logic/confusables.dart';
 import 'logic/placement.dart';
 import 'logic/daily_task.dart';
+import 'logic/dictionary.dart';
+import 'logic/game_words.dart';
+import 'services/usage.dart';
 import 'logic/groups.dart';
 import 'logic/picker.dart';
 import 'logic/special_days.dart';
@@ -52,6 +55,9 @@ class AppState extends ChangeNotifier {
   List<PackInfo> packIndex = [];
   List<Word> _allWords = [];
   List<Word> get words => _allWords;
+
+  /// Yalnızca kelime bulmacada çıkan ek kelimeler (öğrenme listesine girmez).
+  List<Word> puzzleExtra = [];
   Map<String, Word> _byId = {};
   Map<String, CardState> cards = {};
   Stats stats = Stats();
@@ -93,6 +99,7 @@ class AppState extends ChangeNotifier {
         .map((e) => Word.fromJson(e as Map<String, dynamic>, custom: true))
         .toList();
     await _loadPacks();
+    await _loadPuzzleWords();
     await _loadTaskPool();
     try {
       cityWords = await loadCityWords();
@@ -171,6 +178,20 @@ class AppState extends ChangeNotifier {
   }
 
   bool get packServerConfigured => packBaseUrl.isNotEmpty;
+
+  Future<void> _loadPuzzleWords() async {
+    final raw = await rootBundle.loadString('assets/puzzle_words.txt');
+    puzzleExtra = [
+      for (final line in const LineSplitter().convert(raw))
+        if (line.split(':') case [final en, final tr])
+          Word(id: 'pz_$en', en: en, tr: tr, lvl: puzzleWordLevel),
+    ];
+    final dict = await rootBundle.loadString('assets/dictionary.txt');
+    Dictionary.words = {
+      ...const LineSplitter().convert(dict),
+      for (final w in puzzleExtra) w.en,
+    };
+  }
 
   Future<void> _loadPacks() async {
     // Uygulamayla gelen paket listesi
@@ -948,6 +969,12 @@ class AppState extends ChangeNotifier {
       }
     }
     cards[wordId] = Srs.apply(before, g, when.millisecondsSinceEpoch);
+    Usage.event(g == Grade.know ? 'ans.ok' : 'ans.no');
+    final seen = _byId[wordId];
+    // Yalnızca uygulamanın kendi kelimeleri; kullanıcının eklediği gitmez.
+    if (g != Grade.know && seen != null && !seen.custom) {
+      Usage.event('w.no:${seen.en}');
+    }
     final events = stats.record(g, when, dailyGoal: settings.dailyGoal);
     _noteStudyTime();
     final answered = _byId[wordId];
@@ -980,6 +1007,21 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// Kullanım raporundaki cihaz özeti: sayılar ve ayar seçimleri.
+  Map<String, dynamic> usageInfo() => {
+    'levels': (settings.levels.toList()..sort()).join(','),
+    'goal': settings.goal,
+    'dailyGoal': settings.dailyGoal,
+    'streak': streak,
+    'bestStreak': stats.bestStreak,
+    'learned': learnedCount,
+    'games': settings.gamesPlayed,
+    'custom': customWords.length,
+    'reminders': settings.reminders ? 1 : 0,
+    'lock': settings.lockEnabled ? 1 : 0,
+    'palette': settings.palette,
+  };
+
   // ---------- Oyunlar ----------
   int gameBest(String key) => settings.gameBest[key] ?? 0;
   bool hasGameBest(String key) => settings.gameBest.containsKey(key);
@@ -994,6 +1036,7 @@ class AppState extends ChangeNotifier {
     final isBest = (old == null && (score > 0 || !higherBetter)) ||
         (old != null && (higherBetter ? score > old : score < old));
     if (isBest) settings.gameBest[key] = score;
+    Usage.event('done:$key');
     settings.gamesPlayed++;
     _checkBadges();
     await _save();
@@ -1058,6 +1101,7 @@ class AppState extends ChangeNotifier {
   Future<int> loseLife() async {
     final (n, _, ad) = _lives();
     final left = n > 0 ? n - 1 : 0;
+    if (n > 0 && left == 0) Usage.event('lives.out');
     await updateSettings(
       (x) => x.grammarLives = '$left|${now.millisecondsSinceEpoch}|$ad',
     );

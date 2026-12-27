@@ -9,6 +9,9 @@ import 'stats.dart';
 /// Oyunların kelime kaynağı: kullanıcının seviyesindeki ve gördüğü kelimeler,
 /// yetmezse tüm kelimeler. Cümleler, görev ve şehir kelimeleri, kendi
 /// eklediklerin ve boşluklu/tireli ifadeler oyunlara girmez.
+/// Yalnızca bulmacada kullanılan ek kelimelerin seviye etiketi.
+const puzzleWordLevel = 'BULMACA';
+
 class GameWords {
   static final _pure = RegExp(r'^[a-z]+$');
   static const _cefr = ['A1', 'A2', 'B1', 'B2', 'C1'];
@@ -33,6 +36,24 @@ class GameWords {
       all.add(w);
     }
     return all;
+  }
+
+  /// Kelime bulmaca havuzu: yarışma gibi seviye ayrımı yok, eldeki bütün
+  /// kelimeler (görev ve şehir kelimeleri dahil). Kendi eklediklerin girmez.
+  static List<Word> puzzlePool(AppState s) {
+    final seenEn = <String>{};
+    return [
+      for (final w in [...s.words, ...s.puzzleExtra])
+        if (!w.custom &&
+            !s.isSentence(w.id) &&
+            w.en.length >= 4 &&
+            w.en.length <= 6 &&
+            _pure.hasMatch(w.en) &&
+            w.tr.trim().isNotEmpty &&
+            w.tr.length <= 22 &&
+            seenEn.add(w.en))
+          w,
+    ];
   }
 
   static bool _isSeen(AppState s, Word w) => !(s.cards[w.id]?.isNew ?? true);

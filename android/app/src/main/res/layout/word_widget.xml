@@ -10,10 +10,13 @@
 
     <TextView
         android:id="@+id/w_word"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
         android:gravity="center"
-        android:maxLines="2"
+        android:maxLines="1"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="13sp"
+        android:autoSizeMaxTextSize="26sp"
         android:fontFamily="@font/alegreya"
         android:textColor="#FFFFFF"
         android:textSize="26sp"

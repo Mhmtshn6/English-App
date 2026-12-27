@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../app_state.dart';
+import '../../logic/dictionary.dart';
 import '../../logic/game_words.dart';
 import '../../models/word.dart';
 import '../../services/speech.dart';
@@ -124,13 +125,18 @@ class _DailyWordGameState extends State<DailyWordGame> {
   Future<void> _enter() async {
     final t = _target;
     if (_over || t == null) return;
-    if (_cur.length < cols) {
+    final why = _cur.length < cols
+        ? '5 harf gerekli'
+        : (_cur != t.en && !Dictionary.knows(_cur)
+              ? 'Sözlükte böyle bir kelime yok'
+              : null);
+    if (why != null) {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          const SnackBar(
-            content: Text('5 harf gerekli'),
-            duration: Duration(milliseconds: 900),
+          SnackBar(
+            content: Text(why),
+            duration: const Duration(milliseconds: 900),
           ),
         );
       return;

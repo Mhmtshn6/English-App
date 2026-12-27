@@ -455,9 +455,12 @@ struct WordWidgetView: View {
 
         case .accessoryRectangular:
             HStack(spacing: 6) {
-                GhostView(vitality: entry.vitality)
-                    .frame(width: 24)
-                    .widgetAccentable()
+                // Uzun kelime ya da anlamda hayalet çekilir, yazıya yer kalır.
+                if max(word?.en.count ?? 0, word?.tr.count ?? 0) <= 9 {
+                    GhostView(vitality: entry.vitality)
+                        .frame(width: 24)
+                        .widgetAccentable()
+                }
                 lockText
                 if let w = word { AnswerButtons(wordId: w.id, compact: true) }
             }
@@ -469,12 +472,13 @@ struct WordWidgetView: View {
                 Text(word?.en ?? "Bi Bak")
                     .font(.system(size: 24, weight: .bold, design: .serif))
                     .foregroundStyle(Cini.frit)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.55)
+                    .lineLimit((word?.en.contains(" ") ?? false) ? 2 : 1)
+                    .minimumScaleFactor(0.5)
                 Text(word?.tr ?? "Başlamak için aç")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Cini.turquoise)
                     .lineLimit(2)
+                    .minimumScaleFactor(0.7)
                 Spacer(minLength: 0)
                 SmallFooter(wordId: word?.id, today: entry.todayCount, goal: entry.goal)
             }
@@ -488,7 +492,7 @@ struct WordWidgetView: View {
                         .font(.system(size: 28, weight: .bold, design: .serif))
                         .foregroundStyle(Cini.frit)
                         .lineLimit(1)
-                        .minimumScaleFactor(0.6)
+                        .minimumScaleFactor(0.5)
                     if let pos = word?.pos, !pos.isEmpty {
                         Text(pos).font(.caption).foregroundStyle(Cini.muted)
                     }
@@ -497,6 +501,7 @@ struct WordWidgetView: View {
                     .font(.headline)
                     .foregroundStyle(Cini.turquoise)
                     .lineLimit(2)
+                    .minimumScaleFactor(0.7)
                 Spacer(minLength: 0)
                 HStack(spacing: 8) {
                     DayPanel(today: entry.todayCount, goal: entry.goal)
@@ -516,10 +521,11 @@ struct WordWidgetView: View {
                     .font(.system(.headline, design: .serif))
                     .widgetAccentable()
                     .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                    .minimumScaleFactor(0.6)
                 Text(word?.tr ?? "Uygulamayı aç, ilk kelimeni öğren")
                     .font(.subheadline.weight(.semibold))
-                    .lineLimit(1)
+                    .lineLimit(entry.vitality < 0.75 ? 1 : 2)
+                    .minimumScaleFactor(0.7)
                 if entry.vitality < 0.75 {
                     Text("\(ghostName) soluyor · 1 kelime yeter")
                         .font(.caption2.weight(.semibold))

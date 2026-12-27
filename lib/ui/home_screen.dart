@@ -3,16 +3,13 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../models/settings.dart';
 import '../logic/groups.dart';
-import '../platform/lock_bridge.dart';
 import 'common.dart';
 import 'ghost.dart';
 import 'home_card.dart';
-import 'idiom_card.dart';
+import 'lives.dart';
 import 'speak_screen.dart';
 import '../logic/companion.dart';
-import 'ios_widget_guide.dart';
 import 'today_path.dart';
-import 'daily_word_card.dart';
 import 'grammar_screen.dart';
 import 'packs_screen.dart';
 import 'quick_screen.dart';
@@ -20,8 +17,8 @@ import 'study_screen.dart';
 import 'tour.dart';
 
 class HomeScreen extends StatelessWidget {
-  final VoidCallback openSettings;
-  const HomeScreen({super.key, required this.openSettings});
+  final VoidCallback openGames;
+  const HomeScreen({super.key, required this.openGames});
 
   void _study(BuildContext context, StudyMode m, WordGroup group) =>
       Navigator.of(context).push(
@@ -85,13 +82,6 @@ class HomeScreen extends StatelessWidget {
     final atRisk = s.stats.streakAtRisk(s.now);
     final exam = s.daysToExam;
     final bulk = s.bulkProgress;
-    final recommended = s.settings.online && bulk == null
-        ? s.missingRecommended
-        : const <String>[];
-    // Pano en fazla 20 karo: büyük hedeflerde her karo birden çok cevap sayar.
-    final per = goal <= 20 ? 1 : (goal / 20).ceil();
-    final tiles = (goal / per).ceil();
-    final glazed = (today / per).floor().clamp(0, tiles);
 
     return Scaffold(
       backgroundColor: t.colorScheme.surface,
@@ -132,36 +122,53 @@ class HomeScreen extends StatelessWidget {
                               color: atRisk ? c.onFieldWarn : c.onFieldBole,
                               label: 'Günlük seri: ${s.streak} gün',
                             ),
-                            const SizedBox(width: 8),
-                            _Counter(
-                              icon: Icons.ac_unit_rounded,
-                              value: s.stats.freezes,
-                              color: c.onFieldTurquoise,
-                              label: 'Seri dondurucu: ${s.stats.freezes}',
-                            ),
+                            if (s.stats.freezes > 0) ...[
+                              const SizedBox(width: 8),
+                              _Counter(
+                                icon: Icons.ac_unit_rounded,
+                                value: s.stats.freezes,
+                                color: c.onFieldTurquoise,
+                                label: 'Seri dondurucu: ${s.stats.freezes}',
+                              ),
+                            ],
                           ],
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 10),
                         GestureDetector(
                           onTap: () => showWardrobe(context),
                           child: GhostSays(
                             _bubuSays(s, atRisk),
-                            size: 64,
+                            size: 48,
                             onField: true,
                           ),
                         ),
-                        const SizedBox(height: 14),
-                        Text(
-                          today >= goal
-                              ? 'Bugünkü pano tamam'
-                              : 'Bugün $today / $goal',
-                          style: t.textTheme.headlineMedium?.copyWith(
-                            fontWeight: FontWeight.w800,
-                            color: c.onField,
-                          ),
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(5),
+                                child: LinearProgressIndicator(
+                                  value: (today / goal).clamp(0.0, 1.0),
+                                  minHeight: 10,
+                                  color: c.onFieldTurquoise,
+                                  backgroundColor: c.onFieldMuted.withValues(
+                                    alpha: .25,
+                                  ),
+                                  semanticsLabel: 'Günlük hedef',
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Text(
+                              today >= goal ? 'Tamam ✓' : '$today / $goal',
+                              style: t.textTheme.titleSmall?.copyWith(
+                                color: c.onField,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 10),
-                        TilePanel(total: tiles, filled: glazed),
                       ],
                     ),
                   ),
@@ -177,7 +184,6 @@ class HomeScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // ---- Paket indirme durumu / önerisi ----
                     if (bulk != null) ...[
                       _Banner(
                         icon: Icons.download_rounded,
@@ -186,94 +192,46 @@ class HomeScreen extends StatelessWidget {
                         progress: bulk.$2 == 0 ? null : bulk.$1 / bulk.$2,
                       ),
                       const SizedBox(height: 12),
-                    ] else if (recommended.isNotEmpty) ...[
-                      _Banner(
-                        icon: Icons.inventory_2_outlined,
-                        title: s.settings.goal.isEmpty
-                            ? 'Daha fazla kelime indir'
-                            : '${AppSettings.goalName(s.settings.goal)} paketlerin hazır değil',
-                        sub:
-                            '${recommended.length} paket önerildi, bir kere iner sonra internetsiz çalışır',
-                        action: 'İndir',
-                        onAction: () => s.downloadPacks(recommended),
-                      ),
-                      const SizedBox(height: 12),
                     ],
 
-                    // ---- Bugünün yolu (şehir, görev) ve kelime kartları ----
-                    // Günlük görev bitince kelime kartları üste çıkar.
-                    if (s.todayTask.complete) ...[
-                      const DailyWordCard(),
-                      const SizedBox(height: 8),
-                      const IdiomCard(),
-                      const SizedBox(height: 8),
-                      const HomeCard(),
-                      const SizedBox(height: 12),
-                    ],
+                    // ---- Sıradaki iş ----
                     KeyedSubtree(
                       key: TourKeys.task,
                       child: const TodayPathCard(),
                     ),
-                    if (!s.todayTask.complete) ...[
-                      const SizedBox(height: 12),
-                      const DailyWordCard(),
-                      const SizedBox(height: 8),
-                      const IdiomCard(),
-                      const SizedBox(height: 8),
-                      const HomeCard(),
-                    ],
                     const SizedBox(height: 12),
 
-                    if ((LockBridge.lockScreenSupported || LockBridge.isIOS) &&
-                        !s.settings.lockEnabled) ...[
-                      const SizedBox(height: 8),
-                      Card(
-                        color: t.colorScheme.secondaryContainer,
-                        child: ListTile(
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 4,
-                          ),
-                          leading: Icon(
-                            Icons.lock_outline_rounded,
-                            color: t.colorScheme.onSecondaryContainer,
-                          ),
-                          title: Text(
-                            LockBridge.isIOS
-                                ? 'Kilit ekranına kelime widget\'ı ekle'
-                                : 'Kilit ekranında kelime göster',
-                          ),
-                          subtitle: Text(
-                            LockBridge.isIOS
-                                ? 'Telefona her baktığında bir kelime.'
-                                : 'Kilit ekranı bildiriminde bir kelime, oradan cevapla.',
-                          ),
-                          trailing: const Icon(Icons.chevron_right_rounded),
-                          onTap: LockBridge.isIOS
-                              ? () => showIosWidgetGuide(context)
-                              : openSettings,
-                        ),
-                      ),
-                    ],
+                    // ---- Kelime kartı: uygulamanın asıl işi, hep açık ----
+                    const HomeCard(),
+                    const SizedBox(height: 12),
 
-                    const SizedBox(height: 8),
-                    KeyedSubtree(
-                      key: TourKeys.grammar,
-                      child: const GrammarCard(),
-                    ),
-                    // ---- Diğer çalışma yolları (tek satır) ----
-                    const SizedBox(height: 8),
-                    Card(
-                      key: TourKeys.groups,
-                      child: ListTile(
-                        leading: const Icon(Icons.apps_rounded),
-                        title: const Text('Diğer çalışma yolları'),
-                        subtitle: const Text(
-                          'Hızlı tur, quiz, dinle ve kelime paketleri',
+                    // ---- Üç kısayol ----
+                    Row(
+                      children: [
+                        _Shortcut(
+                          Icons.style_outlined,
+                          'Kelime çalış',
+                          () => _moreWays(context),
                         ),
-                        trailing: const Icon(Icons.chevron_right_rounded),
-                        onTap: () => _moreWays(context),
-                      ),
+                        const SizedBox(width: 10),
+                        _Shortcut(
+                          key: TourKeys.grammar,
+                          Icons.spellcheck_rounded,
+                          'Dilbilgisi',
+                          () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              settings: const RouteSettings(name: grammarRoute),
+                              builder: (_) => const GrammarScreen(),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        _Shortcut(
+                          Icons.sports_esports_outlined,
+                          'Oyna',
+                          openGames,
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -284,12 +242,6 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
-
-  /// Ana sayfadaki kart çalışması modu (hedefe göre cümle ya da kart).
-  static StudyMode _cardMode(String goal) =>
-      _modes(goal).first.$1 == StudyMode.cloze
-      ? StudyMode.cloze
-      : StudyMode.cards;
 
   /// Diğer çalışma yolları: hızlı tur, diğer modlar, paketler.
   void _moreWays(BuildContext context) {
@@ -344,8 +296,7 @@ class HomeScreen extends StatelessWidget {
                   },
                 ),
                 for (final m in _modes(s.settings.goal))
-                  if (m.$1 != _cardMode(s.settings.goal) &&
-                      m.$1 != StudyMode.typing)
+                  if (m.$1 != StudyMode.typing)
                     _ModeRow(m.$2, m.$3, m.$4, () {
                       Navigator.pop(ctx);
                       _study(context, m.$1, s.studyGroup);
@@ -404,7 +355,10 @@ class HomeScreen extends StatelessWidget {
           : 'Bugünkü görev tamam! ${s.house.roomName}: ${s.house.tilesInRoom}/${HouseRules.tilesPerRoom} çini. Harikasın.';
     }
     if (task.progress == 0) {
-      return 'Bugünün görevi hazır: 3 kelime, 2 cümle. Hepsini bilirsek evimize ${task.ids.length} çini. Hadi!';
+      // Sözü, aşağıdaki karttaki sıradaki işle aynı olsun.
+      return s.journeyTodayDone || s.journeyComplete
+          ? 'Sırada günün görevi. Hadi!'
+          : 'Hadi, önce bugünün şehrini geçelim!';
     }
     return 'Görevde ${task.doneCount}/${task.ids.length} kelime çini oldu. Devam!';
   }
@@ -462,6 +416,39 @@ class _Counter extends StatelessWidget {
   }
 }
 
+class _Shortcut extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  const _Shortcut(this.icon, this.label, this.onTap, {super.key});
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    return Expanded(
+      child: Card(
+        margin: EdgeInsets.zero,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 16),
+            child: Column(
+              children: [
+                Icon(icon, size: 30, color: t.colorScheme.primary),
+                const SizedBox(height: 6),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(label, style: t.textTheme.titleSmall),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _ModeRow extends StatelessWidget {
   final IconData icon;
   final String title, sub;
@@ -485,15 +472,11 @@ class _Banner extends StatelessWidget {
   final IconData icon;
   final String title, sub;
   final double? progress;
-  final String? action;
-  final VoidCallback? onAction;
   const _Banner({
     required this.icon,
     required this.title,
     required this.sub,
     this.progress,
-    this.action,
-    this.onAction,
   });
 
   @override
@@ -529,11 +512,9 @@ class _Banner extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (action != null)
-                  FilledButton(onPressed: onAction, child: Text(action!)),
               ],
             ),
-            if (progress != null || (action == null)) ...[
+            ...[
               const SizedBox(height: 10),
               ClipRRect(
                 borderRadius: BorderRadius.circular(4),

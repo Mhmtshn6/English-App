@@ -10,10 +10,15 @@ import 'feedback_sheet.dart';
 import 'ghost.dart';
 
 /// Davet bağlantısı: Android'de Play sayfası, diğerlerinde uygulama sitesi.
-String get inviteLink =>
-    !kIsWeb && defaultTargetPlatform == TargetPlatform.android
-    ? 'https://play.google.com/store/apps/details?id=com.msahinweb.bibak'
-    : siteUrl;
+String get inviteLink {
+  if (kIsWeb) return siteUrl;
+  return switch (defaultTargetPlatform) {
+    TargetPlatform.android =>
+      'https://play.google.com/store/apps/details?id=com.msahinweb.bibak',
+    TargetPlatform.iOS => 'https://apps.apple.com/app/id6842641599',
+    _ => siteUrl,
+  };
+}
 
 /// Mutlu bir anda (rekor, oda bitti, şehir geçildi) seyrek olarak sorulur:
 /// "Bi Bak'ı beğendin mi?" Evet → puan ver, arkadaşlarına öner. Hayır → üzgün

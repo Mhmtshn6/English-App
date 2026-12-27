@@ -107,7 +107,7 @@ Future<void> showGameEnd(
   required String title,
   String? line,
   bool record = false,
-  required VoidCallback onAgain,
+  VoidCallback? onAgain,
   VoidCallback? onRevive,
   String backLabel = 'Oyunlar',
 }) async {
@@ -149,13 +149,14 @@ Future<void> showGameEnd(
                 ),
                 const SizedBox(height: 8),
               ],
-              FilledButton(
-                onPressed: () {
-                  Navigator.pop(c);
-                  onAgain();
-                },
-                child: const Text('Tekrar'),
-              ),
+              if (onAgain != null)
+                FilledButton(
+                  onPressed: () {
+                    Navigator.pop(c);
+                    onAgain();
+                  },
+                  child: const Text('Tekrar'),
+                ),
               const SizedBox(height: 4),
               TextButton(
                 onPressed: () {

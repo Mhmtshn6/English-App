@@ -25,7 +25,6 @@ class TourStep {
 class TourKeys {
   static final board = GlobalKey(debugLabel: 'tour-board');
   static final task = GlobalKey(debugLabel: 'tour-task');
-  static final groups = GlobalKey(debugLabel: 'tour-groups');
   static final nav = GlobalKey(debugLabel: 'tour-nav');
   static final navNotes = GlobalKey(debugLabel: 'tour-nav-notes');
   static final navHouse = GlobalKey(debugLabel: 'tour-nav-house');
@@ -292,28 +291,22 @@ List<TourStep> homeTourSteps(String ghost) => [
   TourStep(
     TourKeys.board,
     'Günlük panon',
-    'Her cevap bir karoyu sırlar. Hedefi doldurunca serin büyür. '
+    'Her cevap çubuğu doldurur. Hedefe ulaşınca serin büyür. '
         'Bana dokunursan gardırobumu açarım.',
   ),
   TourStep(
     TourKeys.task,
-    'Bugünün yolu',
-    'Her gün üç adım: Türkiye yolculuğunda bugünün şehri, günün görevi ve '
-        'kelime çalışması. Altındaki düğme sıradaki adımı açar; görevi '
-        'bitirince şehri geçer, evime çini koyarız.',
+    'Sıradaki iş',
+    'Ne yapacağını düşünme: büyük düğme hep sıradaki işi açar. Günün görevi '
+        've günün kelimesi altında; altındaki kelime kartını hemen '
+        'çevirebilirsin.',
     mood: GhostMood.party,
   ),
   TourStep(
     TourKeys.grammar,
-    'Dilbilgisi',
-    'Her konu bir evren: önce kısa bir ders, sonra sorular, dinleme ve '
-        'yazma. Adaları sırayla geçersin; canın biterse biraz dinlenirim.',
-  ),
-  TourStep(
-    TourKeys.groups,
-    'Diğer çalışma yolları',
-    'Hızlı tur, quiz, dinleme, yazma, zorlandıkların ve kelime paketleri burada. '
-        'İstediğin an buradan seçersin.',
+    'Dilbilgisi ve kısayollar',
+    'Kelime çalışmak, dilbilgisi ya da oyun istersen bu üç düğme doğrudan '
+        'götürür.',
   ),
   TourStep(
     TourKeys.navNotes,

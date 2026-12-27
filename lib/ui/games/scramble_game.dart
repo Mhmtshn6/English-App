@@ -256,13 +256,13 @@ class _ScrambleGameState extends State<ScrambleGame> {
             ],
           ),
           const SizedBox(height: 26),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 10,
+            runSpacing: 8,
             children: [
               OutlinedButton(onPressed: _clear, child: const Text('Temizle')),
-              const SizedBox(width: 10),
               OutlinedButton(onPressed: _hint, child: const Text('İlk harf')),
-              const SizedBox(width: 10),
               TextButton(onPressed: _ok ? null : _skip, child: const Text('Geç')),
             ],
           ),

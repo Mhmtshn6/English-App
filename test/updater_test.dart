@@ -12,7 +12,7 @@ void main() {
     expect(u.build, 3);
     expect(
       u.apk.toString(),
-      'https://msahinweb.store/oyunlar/kelime-kilidi/kelime-kilidi-apk.bin',
+      'https://bibak.msahinweb.store/kelime-kilidi-apk.bin',
     );
     expect(UpdateInfo.parse({'version': '1'}, base), isNull);
   });

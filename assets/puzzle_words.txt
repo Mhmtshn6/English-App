@@ -1,0 +1,2246 @@
+able:yapabilen
+acid:asit
+aged:yaşlı
+area:alan
+army:ordu
+aunt:teyze, hala
+baby:bebek
+back:sırt, arka
+bake:fırında pişirmek
+bald:kel
+bank:banka
+barn:ahır
+base:taban
+bath:banyo
+bean:fasulye
+bear:ayı
+beat:yenmek, vurmak
+beef:sığır eti
+bell:zil
+belt:kemer
+bend:eğmek
+bike:bisiklet
+bill:fatura
+bird:kuş
+bite:ısırmak
+blow:üflemek
+boat:tekne
+body:vücut
+boil:kaynamak
+bold:cesur
+bone:kemik
+boot:bot, çizme
+born:doğmuş
+boss:patron
+bowl:kase
+burn:yanmak
+bush:çalı
+busy:meşgul
+cage:kafes
+calm:sakin
+camp:kamp
+card:kart
+care:bakım, özen
+cart:el arabası
+cash:nakit
+cave:mağara
+chef:aşçı
+chin:çene
+city:şehir
+clay:kil
+clip:ataş
+club:kulüp
+coal:kömür
+coat:palto
+coin:madeni para
+cold:soğuk
+comb:tarak
+cook:pişirmek
+cool:serin
+copy:kopyalamak
+cord:kordon
+corn:mısır
+cost:maliyet
+crab:yengeç
+crew:mürettebat
+crop:ekin
+crow:karga
+cube:küp
+cure:tedavi
+cute:sevimli
+damp:nemli
+dare:cesaret etmek
+dark:karanlık
+dawn:şafak
+dear:sevgili
+deep:derin
+deer:geyik
+desk:çalışma masası
+dial:tuşlamak
+dice:zar
+diet:beslenme düzeni
+dirt:kir
+dish:tabak, yemek
+dive:dalmak
+doll:oyuncak bebek
+door:kapı
+dove:güvercin
+drag:sürüklemek
+draw:çizmek
+drop:düşürmek
+drum:davul
+duck:ördek
+dull:sıkıcı
+dust:toz
+duty:görev
+each:her biri
+earn:kazanmak
+east:doğu
+easy:kolay
+edge:kenar
+exam:sınav
+exit:çıkış
+face:yüz
+fact:gerçek
+fail:başarısız olmak
+fair:adil
+fall:düşmek
+farm:çiftlik
+fast:hızlı
+fear:korku
+feed:beslemek
+feel:hissetmek
+file:dosya
+fill:doldurmak
+film:film
+find:bulmak
+fine:iyi
+fire:ateş
+firm:şirket
+flag:bayrak
+flat:düz, daire
+flow:akmak
+foam:köpük
+fold:katlamak
+food:yiyecek
+foot:ayak
+fork:çatal
+form:biçim, form
+free:özgür, bedava
+frog:kurbağa
+fuel:yakıt
+full:dolu
+fund:fon
+fuse:sigorta
+gain:kazanç
+game:oyun
+gate:giriş kapısı
+gear:vites, donanım
+gift:hediye
+girl:kız
+glad:memnun
+glow:parlamak
+glue:yapıştırıcı
+goal:hedef
+goat:keçi
+gold:altın
+golf:golf
+gray:gri
+grow:büyümek
+hail:dolu yağışı
+hair:saç
+half:yarım
+hall:salon
+hand:el
+hang:asmak
+hard:zor, sert
+harm:zarar
+hate:nefret etmek
+head:baş
+heal:iyileşmek
+heap:yığın
+hear:duymak
+heat:ısı
+heel:topuk
+help:yardım
+herb:ot, baharat
+hero:kahraman
+hide:saklanmak
+hill:tepe
+hire:işe almak
+hold:tutmak
+hole:delik
+home:ev
+hook:kanca
+hope:umut
+horn:boynuz, korna
+host:ev sahibi
+hour:saat
+huge:kocaman
+hunt:avlamak
+hurt:incitmek
+idea:fikir
+iron:demir, ütü
+item:öğe
+jail:hapishane
+jazz:caz
+join:katılmak
+joke:şaka
+jump:zıplamak
+jury:jüri
+keen:istekli
+keep:tutmak, saklamak
+kick:tekmelemek
+kind:nazik, tür
+king:kral
+kite:uçurtma
+knee:diz
+knit:örgü örmek
+knot:düğüm
+know:bilmek
+lace:dantel
+lack:eksiklik
+lady:hanımefendi
+lake:göl
+lamb:kuzu
+lamp:lamba
+land:kara, arazi
+lane:şerit
+last:son
+late:geç
+lazy:tembel
+leaf:yaprak
+leak:sızıntı
+lean:yaslanmak
+left:sol
+lend:ödünç vermek
+lens:mercek
+life:hayat
+lift:kaldırmak
+lime:misket limonu
+line:çizgi
+link:bağlantı
+lion:aslan
+list:liste
+live:yaşamak
+load:yük
+loaf:somun ekmek
+loan:kredi
+lock:kilit
+long:uzun
+loop:döngü
+lose:kaybetmek
+loud:yüksek sesli
+love:sevmek
+luck:şans
+lung:akciğer
+mail:posta
+main:ana
+make:yapmak
+male:erkek
+mall:alışveriş merkezi
+many:birçok
+mark:işaret
+mask:maske
+meal:öğün
+mean:anlamına gelmek
+meat:et
+meet:buluşmak
+melt:erimek
+menu:menü
+mess:dağınıklık
+mild:ılıman, hafif
+milk:süt
+mind:zihin
+mint:nane
+miss:özlemek, kaçırmak
+mist:sis, pus
+moon:ay
+more:daha fazla
+moss:yosun
+move:hareket etmek
+myth:efsane
+nail:çivi, tırnak
+name:isim
+near:yakın
+neat:düzenli
+neck:boyun
+need:ihtiyaç
+nest:yuva
+news:haber
+next:sonraki
+nice:hoş
+node:düğüm noktası
+none:hiçbiri
+noon:öğle
+nose:burun
+note:not
+oath:yemin
+obey:itaat etmek
+once:bir kez
+only:sadece
+open:açık
+oven:fırın
+over:üzerinde
+pace:tempo
+pack:paketlemek
+page:sayfa
+pain:ağrı
+pair:çift
+pale:solgun
+palm:avuç içi
+pant:solumak
+park:park
+part:parça
+pass:geçmek
+past:geçmiş
+path:patika
+pear:armut
+peel:soymak
+pick:seçmek
+pile:küme, yığın
+pill:hap
+pine:çam
+pink:pembe
+pipe:boru
+plan:plan
+play:oynamak
+plot:olay örgüsü
+plum:erik
+poem:şiir
+poet:şair
+pole:direk
+pond:gölet
+pool:havuz
+poor:fakir
+port:liman
+pose:poz
+post:gönderi
+pour:dökmek
+pray:dua etmek
+pull:çekmek
+pump:pompa
+pure:saf
+push:itmek
+quit:bırakmak
+race:yarış
+rack:raf
+raft:sal
+rage:öfke
+rain:yağmur
+rare:nadir
+rate:oran
+read:okumak
+real:gerçek
+rent:kiralamak
+rest:dinlenmek
+rice:pirinç
+rich:zengin
+ride:binmek
+ring:yüzük
+ripe:olgun
+rise:yükselmek
+risk:risk
+road:yol
+roar:kükremek
+rock:kaya
+role:rol
+roof:çatı
+room:oda
+root:kök
+rope:halat
+rose:gül
+rude:kaba
+rule:kural
+rush:acele etmek
+rust:pas
+safe:güvenli
+sail:yelken
+sale:indirim, satış
+salt:tuz
+same:aynı
+sand:kum
+save:kurtarmak, biriktirmek
+scar:yara izi
+seal:fok, mühür
+seat:koltuk
+seed:tohum
+seek:aramak
+sell:satmak
+send:göndermek
+ship:gemi
+shoe:ayakkabı
+shop:dükkan
+show:göstermek
+shut:kapatmak
+sick:hasta
+side:taraf
+sign:işaret, tabela
+silk:ipek
+sing:şarkı söylemek
+sink:lavabo, batmak
+size:beden, boyut
+skin:deri, cilt
+slim:ince
+slip:kaymak
+slow:yavaş
+snow:kar
+soap:sabun
+sock:çorap
+soft:yumuşak
+soil:toprak
+sold:satılmış
+some:biraz
+song:şarkı
+soon:yakında
+sort:sıralamak
+soul:ruh
+soup:çorba
+sour:ekşi
+spin:döndürmek
+spot:nokta, yer
+star:yıldız
+stay:kalmak
+stem:gövde, sap
+step:adım
+stir:karıştırmak
+stop:durmak
+such:böyle
+suit:takım elbise
+sure:emin
+surf:sörf yapmak
+swan:kuğu
+swim:yüzmek
+tail:kuyruk
+take:almak
+tale:masal
+talk:konuşmak
+tall:uzun boylu
+tame:evcil
+tank:depo
+tape:bant
+task:görev
+team:takım
+tear:gözyaşı, yırtmak
+tell:söylemek
+tent:çadır
+term:dönem, terim
+test:sınav, deneme
+than:-den daha
+that:şu, o
+them:onları
+then:sonra
+thin:ince
+this:bu
+tide:gelgit
+tidy:derli toplu
+tile:fayans, çini
+time:zaman
+tiny:minik
+tire:lastik
+toad:kara kurbağası
+tone:ton
+tool:alet
+tour:tur
+town:kasaba
+trap:tuzak
+tray:tepsi
+tree:ağaç
+trim:budamak
+trip:gezi
+true:doğru
+tube:tüp
+tune:ezgi
+turn:dönmek
+twin:ikiz
+type:tür
+ugly:çirkin
+unit:birim
+upon:üzerine
+used:kullanılmış
+user:kullanıcı
+vase:vazo
+vast:engin
+verb:fiil
+very:çok
+vest:yelek
+view:manzara
+vine:asma
+vote:oy vermek
+wage:ücret
+wait:beklemek
+wake:uyanmak
+walk:yürümek
+wall:duvar
+want:istemek
+warm:ılık
+warn:uyarmak
+wash:yıkamak
+wave:dalga
+weak:zayıf
+wear:giymek
+weed:yabani ot
+week:hafta
+well:iyi, kuyu
+west:batı
+wide:geniş
+wife:eş, karı
+wild:vahşi
+will:irade
+wind:rüzgar
+wing:kanat
+wipe:silmek
+wire:tel
+wise:bilge
+wish:dilek
+wolf:kurt
+wood:odun, tahta
+wool:yün
+word:kelime
+work:çalışmak
+worm:solucan
+wrap:sarmak
+yard:avlu
+yarn:iplik
+year:yıl
+zero:sıfır
+zone:bölge
+about:hakkında
+above:yukarısında
+actor:oyuncu
+adapt:uyum sağlamak
+admit:itiraf etmek
+adult:yetişkin
+after:sonra
+again:tekrar
+agent:temsilci
+agree:katılmak, anlaşmak
+ahead:ileride
+alarm:alarm
+album:albüm
+alert:tetikte
+alike:benzer
+alive:hayatta
+allow:izin vermek
+alone:yalnız
+along:boyunca
+angel:melek
+anger:öfke
+angle:açı
+angry:kızgın
+ankle:ayak bileği
+apart:ayrı
+apply:başvurmak
+apron:önlük
+argue:tartışmak
+arise:ortaya çıkmak
+armor:zırh
+aroma:güzel koku
+arrow:ok
+aside:kenara
+asset:varlık
+avoid:kaçınmak
+awake:uyanık
+award:ödül
+aware:farkında
+awful:berbat
+bacon:pastırma
+badge:rozet
+baker:fırıncı
+basic:temel
+basin:leğen
+basis:dayanak
+beach:plaj
+beard:sakal
+beast:canavar
+begin:başlamak
+being:varlık
+below:aşağısında
+bench:bank, sıra
+berry:çilek türü meyve
+birth:doğum
+black:siyah
+blade:bıçak ağzı
+blame:suçlamak
+blank:boş
+blast:patlama
+blaze:alev
+bleed:kanamak
+blend:karıştırmak
+bless:kutsamak
+blind:kör
+block:engellemek
+bloom:çiçek açmak
+board:tahta, kurul
+boast:övünmek
+bonus:ikramiye
+boost:artırmak
+booth:kabin
+bound:bağlı
+brain:beyin
+brake:fren
+branch:dal
+brand:marka
+brass:pirinç alaşımı
+brave:cesur
+bread:ekmek
+break:kırmak
+breed:yetiştirmek
+brick:tuğla
+bride:gelin
+brief:kısa
+bring:getirmek
+broad:geniş
+brook:dere
+broom:süpürge
+brown:kahverengi
+brush:fırça
+build:inşa etmek
+bunch:demet
+burst:patlamak
+buyer:alıcı
+cabin:kulübe
+cable:kablo
+camel:deve
+candy:şeker
+canoe:kano
+cargo:kargo
+carry:taşımak
+carve:oymak
+catch:yakalamak
+cause:sebep
+cease:son vermek
+chain:zincir
+chair:sandalye
+chalk:tebeşir
+charm:çekicilik
+chart:grafik
+chase:kovalamak
+cheap:ucuz
+cheat:kopya çekmek
+check:kontrol etmek
+cheek:yanak
+cheer:tezahürat etmek
+chess:satranç
+chest:göğüs
+chief:şef
+child:çocuk
+chill:serinlik
+chips:patates kızartması
+choir:koro
+choke:boğulmak
+chord:akor
+claim:iddia etmek
+class:sınıf
+clean:temiz
+clear:net, açık
+clerk:memur
+click:tıklamak
+cliff:uçurum
+climb:tırmanmak
+clock:saat
+close:kapatmak
+cloth:kumaş
+cloud:bulut
+clown:palyaço
+coach:antrenör
+coast:sahil
+cocoa:kakao
+color:renk
+coral:mercan
+couch:kanepe
+cough:öksürmek
+could:-ebilirdi
+count:saymak
+court:mahkeme
+cover:örtmek
+crack:çatlak
+craft:zanaat
+crane:vinç, turna
+crash:çarpışma
+crawl:emeklemek
+crazy:çılgın
+cream:krema
+creek:çay, dere
+crime:suç
+crisp:gevrek
+cross:geçmek
+crowd:kalabalık
+crown:taç
+cruel:zalim
+crumb:kırıntı
+crush:ezmek
+crust:ekmek kabuğu
+curly:kıvırcık
+curry:köri
+curve:kıvrım
+cycle:döngü
+daily:günlük
+dairy:süt ürünleri
+daisy:papatya
+dance:dans etmek
+death:ölüm
+debut:ilk gösteri
+delay:gecikme
+delta:delta
+dense:yoğun
+depth:derinlik
+diary:günlük, ajanda
+dirty:kirli
+ditch:hendek
+dough:hamur
+doubt:şüphe
+dozen:düzine
+draft:taslak
+drain:süzmek
+drama:tiyatro oyunu
+dream:rüya
+dress:elbise
+drift:sürüklenmek
+drill:matkap
+drink:içmek
+drive:araba sürmek
+drown:boğulmak
+dryer:kurutucu
+dusty:tozlu
+dwarf:cüce
+eager:hevesli
+eagle:kartal
+early:erken
+earth:dünya, toprak
+eight:sekiz
+elbow:dirsek
+elder:yaşça büyük
+elect:seçmek
+empty:boş
+enemy:düşman
+enjoy:keyif almak
+enter:girmek
+entry:giriş
+equal:eşit
+erase:silmek
+error:hata
+essay:kompozisyon
+event:etkinlik
+every:her
+exact:kesin
+exist:var olmak
+extra:fazladan
+fable:fabl
+faint:bayılmak
+fairy:peri
+faith:inanç
+false:yanlış
+fancy:süslü
+fatal:ölümcül
+fault:kusur
+favor:iyilik
+feast:ziyafet
+fence:çit
+ferry:feribot
+fever:ateş, humma
+fiber:lif
+field:tarla, alan
+fifth:beşinci
+fifty:elli
+fight:kavga etmek
+final:son
+first:ilk
+flame:alev
+flash:flaş
+fleet:filo
+flesh:ten, et
+float:yüzmek, süzülmek
+flock:sürü
+flood:sel
+floor:zemin
+flour:un
+fluid:sıvı
+flute:flüt
+focus:odaklanmak
+foggy:sisli
+force:güç
+forty:kırk
+found:kurmak
+frame:çerçeve
+fraud:dolandırıcılık
+fresh:taze
+front:ön
+frost:don, kırağı
+frown:kaş çatmak
+fruit:meyve
+funny:komik
+gauge:gösterge
+ghost:hayalet
+giant:dev
+glass:cam, bardak
+globe:küre
+gloom:kasvet
+glory:şan
+glove:eldiven
+grace:zarafet
+grade:not
+grain:tahıl
+grand:görkemli
+grant:hibe
+grape:üzüm
+graph:grafik
+grasp:kavramak
+grass:çimen
+grate:rendelemek
+grave:mezar
+great:harika
+greed:açgözlülük
+green:yeşil
+greet:selamlamak
+grief:keder
+grill:ızgara
+grind:öğütmek
+groom:damat
+group:grup
+growl:hırlamak
+guard:muhafız
+guess:tahmin etmek
+guest:misafir
+guide:rehber
+guilt:suçluluk
+habit:alışkanlık
+happy:mutlu
+harsh:sert, acımasız
+haste:acele
+hatch:yumurtadan çıkmak
+heart:kalp
+heavy:ağır
+hedge:çalı çit
+hello:merhaba
+hobby:hobi
+honey:bal
+honor:onur
+horse:at
+hotel:otel
+house:ev
+human:insan
+humid:nemli
+humor:mizah
+hurry:acele etmek
+ideal:ideal
+image:görüntü
+imply:ima etmek
+index:dizin
+inner:iç
+input:girdi
+issue:sorun
+ivory:fildişi
+jeans:kot pantolon
+jelly:jöle
+jewel:mücevher
+joint:eklem
+judge:yargıç
+juice:meyve suyu
+juicy:sulu
+kneel:diz çökmek
+knife:bıçak
+knock:kapıyı çalmak
+label:etiket
+labor:emek
+large:büyük
+laser:lazer
+later:daha sonra
+laugh:gülmek
+layer:katman
+learn:öğrenmek
+lease:kira sözleşmesi
+least:en az
+leave:ayrılmak
+legal:yasal
+lemon:limon
+level:seviye
+light:ışık, hafif
+limit:sınır
+linen:keten
+liver:karaciğer
+local:yerel
+logic:mantık
+loose:bol, gevşek
+lorry:kamyon
+lower:daha alçak
+loyal:sadık
+lucky:şanslı
+lunch:öğle yemeği
+magic:sihir
+major:başlıca
+maker:üretici
+maple:akçaağaç
+march:yürüyüş, mart
+marry:evlenmek
+marsh:bataklık
+match:maç, kibrit
+mayor:belediye başkanı
+medal:madalya
+media:medya
+melon:kavun
+mercy:merhamet
+merge:birleşmek
+merit:değer
+merry:neşeli
+metal:metal
+meter:metre
+might:güç
+minor:küçük, önemsiz
+minus:eksi
+model:model
+money:para
+month:ay
+moral:ahlaki
+motor:motor
+mount:binmek, monte etmek
+mouse:fare
+mouth:ağız
+movie:film
+muddy:çamurlu
+mural:duvar resmi
+music:müzik
+naive:saf, toy
+nasty:iğrenç
+naval:denizle ilgili
+nerve:sinir
+never:asla
+newly:yeni olarak
+niece:kız yeğen
+night:gece
+noble:soylu
+noise:gürültü
+noisy:gürültülü
+north:kuzey
+novel:roman
+nurse:hemşire
+nylon:naylon
+ocean:okyanus
+offer:teklif etmek
+often:sık sık
+olive:zeytin
+onion:soğan
+opera:opera
+orbit:yörünge
+order:sipariş, düzen
+organ:organ
+other:diğer
+outer:dış
+owner:sahip
+paint:boya
+panel:panel
+panic:panik
+paper:kağıt
+party:parti
+pasta:makarna
+paste:macun
+patch:yama
+pause:duraklamak
+peace:barış
+peach:şeftali
+pearl:inci
+pedal:pedal
+penny:kuruş
+perch:tünemek
+phase:aşama
+phone:telefon
+photo:fotoğraf
+piano:piyano
+piece:parça
+pilot:pilot
+pinch:çimdiklemek
+pitch:saha, ses perdesi
+place:yer
+plain:sade
+plane:uçak
+plant:bitki
+plate:tabak
+plaza:meydan
+pluck:yolmak, koparmak
+plumb:tesisat döşemek
+plump:tombul
+point:nokta
+polar:kutupsal
+porch:veranda
+pouch:kese
+pound:sterlin
+power:güç
+press:basmak
+price:fiyat
+pride:gurur
+prime:asıl, asal
+print:yazdırmak
+prior:önceki
+prize:ödül
+proof:kanıt
+proud:gururlu
+prove:kanıtlamak
+prune:budamak
+pulse:nabız
+punch:yumruk
+pupil:öğrenci, göz bebeği
+puppy:yavru köpek
+purse:cüzdan
+queen:kraliçe
+query:sorgu
+quest:arayış
+queue:kuyruk, sıra
+quick:hızlı
+quiet:sessiz
+quilt:yorgan
+quite:oldukça
+quote:alıntı
+radio:radyo
+raise:kaldırmak, büyütmek
+rally:miting
+ranch:büyük çiftlik
+range:aralık
+rapid:süratli
+ratio:oran
+razor:jilet
+reach:ulaşmak
+react:tepki vermek
+ready:hazır
+realm:diyar
+rebel:asi
+refer:atıfta bulunmak
+reign:hüküm sürmek
+relax:rahatlamak
+reply:cevap vermek
+rider:binici
+ridge:sırt, tepe
+right:sağ, doğru
+rigid:katı
+rinse:durulamak
+risky:riskli
+rival:rakip
+river:nehir
+roast:fırında kızartmak
+robot:robot
+rocky:kayalık
+rough:pürüzlü, kaba
+round:yuvarlak
+route:güzergah
+royal:kraliyetle ilgili
+rugby:ragbi
+ruler:cetvel, hükümdar
+rural:kırsal
+salad:salata
+salon:kuaför salonu
+sandy:kumlu
+sauce:sos
+scale:ölçek, terazi
+scare:korkutmak
+scarf:atkı
+scary:korkunç
+scene:sahne
+scent:koku
+scold:azarlamak
+scoop:kepçe
+scope:kapsam
+score:skor
+scout:izci
+scrap:hurda
+scrub:ovalamak
+sense:duyu
+serve:servis etmek
+seven:yedi
+shade:gölge
+shake:sallamak
+shall:-ecek
+shame:utanç
+shape:şekil
+share:paylaşmak
+shark:köpek balığı
+sharp:keskin
+shave:tıraş olmak
+sheep:koyun
+sheer:sırf
+sheet:çarşaf
+shelf:raf
+shell:kabuk
+shift:vardiya
+shine:parlamak
+shiny:parlak
+shirt:gömlek
+shock:şok
+shoot:ateş etmek
+shore:kıyı
+short:kısa
+shout:bağırmak
+shove:itip kakmak
+shrug:omuz silkmek
+sigh:iç çekmek
+sight:görüş
+silly:aptalca
+since:-den beri
+siren:siren
+skate:paten yapmak
+skill:beceri
+skirt:etek
+skull:kafatası
+slate:arduvaz
+sleep:uyumak
+slice:dilim
+slide:kaymak
+slope:yamaç
+small:küçük
+smart:akıllı
+smell:koklamak
+smile:gülümsemek
+smoke:duman
+snack:atıştırmalık
+snail:salyangoz
+snake:yılan
+sneak:gizlice sokulmak
+sneer:küçümsemek
+solar:güneşle ilgili
+solid:katı, sağlam
+solve:çözmek
+sorry:üzgün
+sound:ses
+south:güney
+space:uzay, boşluk
+spare:yedek
+spark:kıvılcım
+speak:konuşmak
+spear:mızrak
+speed:hız
+spell:hecelemek
+spend:harcamak
+spice:baharat
+spicy:baharatlı
+spike:sivri uç
+spill:dökülmek
+spine:omurga
+spite:garez
+split:bölmek
+spoil:şımartmak, bozmak
+spoon:kaşık
+sport:spor
+spray:sprey
+spread:yaymak
+squad:ekip
+stack:yığın
+staff:personel
+stage:sahne, aşama
+stain:leke
+stair:basamak
+stake:kazık
+stale:bayat
+stalk:sap
+stall:tezgah
+stamp:pul, damga
+stand:ayakta durmak
+stare:dik dik bakmak
+start:başlamak
+state:durum
+steak:biftek
+steal:çalmak
+steam:buhar
+steel:çelik
+steep:dik
+steer:direksiyon kırmak
+stern:sert
+stick:çubuk
+stiff:sert, tutuk
+still:hâlâ, durgun
+sting:sokmak
+stock:stok
+stone:taş
+stool:tabure
+store:mağaza
+storm:fırtına
+story:hikaye
+stout:tıknaz
+stove:ocak, soba
+strap:kayış
+straw:saman, pipet
+stray:başıboş
+strip:şerit
+study:ders çalışmak
+stuff:eşya
+style:tarz
+sugar:şeker
+suite:süit
+sunny:güneşli
+super:süper
+surge:ani yükseliş
+swamp:bataklık
+swarm:arı sürüsü
+swear:yemin etmek
+sweat:ter
+sweep:süpürmek
+sweet:tatlı
+swell:şişmek
+swift:çevik
+swing:salıncak
+sword:kılıç
+syrup:şurup
+table:masa
+taste:tat
+teach:öğretmek
+tease:takılmak
+tenth:onuncu
+thank:teşekkür etmek
+theft:hırsızlık
+their:onların
+theme:tema
+there:orada
+these:bunlar
+thick:kalın
+thief:hırsız
+thigh:uyluk
+thing:şey
+think:düşünmek
+third:üçüncü
+thorn:diken
+those:şunlar
+three:üç
+throw:atmak
+thumb:baş parmak
+tiger:kaplan
+tight:sıkı, dar
+timer:zamanlayıcı
+tired:yorgun
+title:başlık
+toast:kızarmış ekmek
+today:bugün
+token:jeton, simge
+tooth:diş
+topic:konu
+torch:meşale, fener
+total:toplam
+touch:dokunmak
+tough:dayanıklı, zorlu
+towel:havlu
+tower:kule
+toxic:zehirli
+trace:iz
+track:parkur, iz
+trade:ticaret
+trail:patika
+train:tren
+trait:özellik
+trash:çöp
+treat:ikram, davranmak
+trend:eğilim
+trial:deneme, duruşma
+tribe:kabile
+trick:numara, hile
+troop:birlik
+truck:kamyon
+truly:gerçekten
+trunk:gövde, bagaj
+trust:güvenmek
+truth:hakikat
+tulip:lale
+tummy:karın
+tutor:özel öğretmen
+twice:iki kez
+twist:bükmek
+uncle:amca, dayı
+under:altında
+union:birlik
+unite:birleştirmek
+unity:birlik, bütünlük
+until:-e kadar
+upper:üst
+upset:üzgün
+urban:kentsel
+usage:kullanım
+usual:alışılmış
+utter:tam, düpedüz
+vague:belirsiz
+valid:geçerli
+valley:vadi
+value:değer
+vapor:buğu
+vault:kasa dairesi
+venue:mekan
+verse:dize
+video:video
+villa:villa
+virus:virüs
+visit:ziyaret etmek
+vital:hayati
+vivid:canlı
+vocal:sesle ilgili
+voice:ses
+voter:seçmen
+wagon:vagon
+waist:bel
+waste:israf
+watch:izlemek
+water:su
+weary:bitkin
+weave:dokumak
+wedge:kama
+weigh:tartmak
+weird:tuhaf
+whale:balina
+wheat:buğday
+wheel:tekerlek
+where:nerede
+which:hangi
+while:iken
+white:beyaz
+whole:bütün
+whose:kimin
+widow:dul kadın
+width:genişlik
+witch:cadı
+woman:kadın
+world:dünya
+worry:endişelenmek
+worse:daha kötü
+worst:en kötü
+worth:değer
+would:-erdi
+wound:yara
+wrist:el bileği
+write:yazmak
+wrong:yanlış
+yacht:yat
+yield:ürün vermek
+young:genç
+youth:gençlik
+zebra:zebra
+absent:yok, devamsız
+accept:kabul etmek
+access:erişim
+across:karşısında
+acting:oyunculuk
+action:eylem
+active:aktif
+actual:asıl, gerçek
+admire:hayran olmak
+advice:tavsiye
+advise:tavsiye etmek
+affair:mesele
+affect:etkilemek
+afford:maddi gücü yetmek
+afraid:korkmuş
+agency:ajans
+agenda:gündem
+almost:neredeyse
+always:her zaman
+amount:miktar
+animal:hayvan
+annual:yıllık
+answer:cevap
+anyone:herhangi biri
+appeal:başvuru, çekicilik
+appear:görünmek
+around:etrafında
+arrest:tutuklamak
+arrive:varmak
+artist:sanatçı
+asleep:uykuda
+assist:yardım etmek
+assume:varsaymak
+assure:güvence vermek
+attach:eklemek
+attack:saldırmak
+attend:katılmak
+author:yazar
+autumn:sonbahar
+avenue:cadde
+backup:yedek
+bakery:fırın
+banana:muz
+banner:pankart
+barely:güçlükle
+barrel:fıçı
+basket:sepet
+battle:savaş
+beauty:güzellik
+become:olmak
+before:önce
+behave:davranmak
+behind:arkasında
+belief:inanç
+belong:ait olmak
+beside:yanında
+better:daha iyi
+beyond:ötesinde
+binder:klasör
+bitter:acı
+bleach:çamaşır suyu
+border:sınır
+boring:sıkıcı
+borrow:ödünç almak
+bother:rahatsız etmek
+bottle:şişe
+bottom:alt
+bounce:sekmek
+breath:nefes
+breeze:esinti
+bridge:köprü
+bright:parlak
+broken:kırık
+bronze:bronz
+bubble:kabarcık
+bucket:kova
+budget:bütçe
+buffet:açık büfe
+bullet:mermi
+bundle:demet
+burden:yük
+bureau:büro
+burger:hamburger
+butter:tereyağı
+button:düğme
+camera:kamera
+campus:yerleşke
+cancel:iptal etmek
+candle:mum
+cannon:top
+canvas:tuval
+carbon:karbon
+career:kariyer
+carpet:halı
+carrot:havuç
+carton:karton kutu
+castle:kale
+casual:gündelik
+cattle:sığır
+caught:yakalanmış
+cellar:kiler
+cement:çimento
+center:merkez
+cereal:tahıl gevreği
+chance:şans
+change:değiştirmek
+chapel:küçük kilise
+charge:ücret, şarj etmek
+cheese:peynir
+cherry:kiraz
+choice:seçim
+choose:seçmek
+chorus:nakarat
+chubby:tombul
+church:kilise
+cinema:sinema
+circle:daire
+circus:sirk
+clever:zeki
+client:müşteri
+clinic:klinik
+closet:gömme dolap
+cloudy:bulutlu
+clumsy:sakar
+coffee:kahve
+collar:yaka
+colony:koloni
+column:sütun
+combat:çatışma
+comedy:komedi
+coming:gelecek
+common:yaygın
+copper:bakır
+corner:köşe
+costly:pahalı
+cotton:pamuk
+county:ilçe
+couple:çift
+coupon:kupon
+course:ders, kurs
+cousin:kuzen
+crayon:pastel boya
+create:yaratmak
+credit:kredi
+creepy:ürkütücü
+crisis:kriz
+critic:eleştirmen
+cruise:gemi gezisi
+crunch:çıtırdatmak
+crutch:koltuk değneği
+cuddle:sarılmak
+curfew:sokağa çıkma yasağı
+cursor:imleç
+custom:gelenek
+cutter:kesici
+damage:hasar
+danger:tehlike
+daring:gözü pek
+deadly:ölümcül
+dealer:satıcı
+debate:tartışma
+decade:on yıl
+decent:düzgün
+decide:karar vermek
+defeat:yenmek
+defend:savunmak
+define:tanımlamak
+degree:derece
+delete:silmek
+demand:talep
+denial:inkar
+dental:dişle ilgili
+depart:ayrılmak
+depend:bağlı olmak
+deputy:yardımcı
+desert:çöl
+design:tasarım
+desire:arzu
+detail:ayrıntı
+detect:saptamak
+device:cihaz
+devote:adamak
+dialog:diyalog
+differ:farklı olmak
+dinner:akşam yemeği
+direct:doğrudan
+dismay:dehşet
+divide:bölmek
+doctor:doktor
+dollar:dolar
+domain:alan
+donate:bağışlamak
+donkey:eşek
+double:iki kat
+dragon:ejderha
+drawer:çekmece
+driver:sürücü
+during:sırasında
+easily:kolayca
+eating:yeme
+editor:editör
+effect:etki
+effort:çaba
+eighty:seksen
+either:ikisinden biri
+eleven:on bir
+embark:gemiye binmek
+emerge:ortaya çıkmak
+empire:imparatorluk
+employ:istihdam etmek
+enable:olanak sağlamak
+endure:katlanmak
+energy:enerji
+engage:meşgul etmek
+engine:motor
+enough:yeterli
+ensure:sağlamak
+entire:tüm
+escape:kaçmak
+estate:mülk
+evolve:evrilmek
+exceed:aşmak
+except:hariç
+excuse:bahane
+exotic:egzotik
+expand:genişletmek
+expect:beklemek
+expert:uzman
+export:ihracat
+expose:açığa çıkarmak
+extend:uzatmak
+extent:boyut, kapsam
+fabric:kumaş
+facial:yüzle ilgili
+factor:etken
+fairly:oldukça
+fallen:düşmüş
+family:aile
+famine:kıtlık
+famous:ünlü
+farmer:çiftçi
+father:baba
+faucet:musluk
+fellow:arkadaş, adam
+female:kadın, dişi
+fierce:sert, vahşi
+figure:rakam, şekil
+filter:süzgeç
+finger:parmak
+finish:bitirmek
+fiscal:mali
+fisher:balıkçı
+flavor:lezzet
+flight:uçuş
+flower:çiçek
+fluffy:kabarık
+folder:dosya
+follow:takip etmek
+forbid:yasaklamak
+forest:orman
+forget:unutmak
+formal:resmi
+format:biçim
+former:eski
+fossil:fosil
+foster:teşvik etmek
+freeze:donmak
+fridge:buzdolabı
+friend:arkadaş
+fright:korku
+frozen:donmuş
+fruity:meyveli
+future:gelecek
+galaxy:gökada
+gallon:galon
+gamble:kumar oynamak
+garage:garaj
+garden:bahçe
+garlic:sarımsak
+gather:toplamak
+gentle:kibar, yumuşak
+gifted:yetenekli
+ginger:zencefil
+glance:göz atmak
+global:küresel
+glossy:parlak
+golden:altın renkli
+gossip:dedikodu
+govern:yönetmek
+gravel:çakıl
+greasy:yağlı
+grocer:bakkal
+ground:yer, zemin
+growth:büyüme
+guilty:suçlu
+guitar:gitar
+hammer:çekiç
+handle:sap, ele almak
+happen:olmak
+harbor:liman
+hardly:neredeyse hiç
+hassle:zahmet
+hazard:tehlike
+health:sağlık
+heater:ısıtıcı
+heaven:cennet
+height:yükseklik
+helmet:kask
+herbal:bitkisel
+hidden:gizli
+hiking:doğa yürüyüşü
+hinder:engellemek
+hockey:hokey
+hollow:içi boş
+honest:dürüst
+horror:dehşet, korku
+hostel:hostel
+humble:alçakgönüllü
+hunger:açlık
+hunter:avcı
+hurdle:engel
+icicle:buz sarkıtı
+ignore:görmezden gelmek
+impact:etki
+import:ithalat
+impose:dayatmak
+income:gelir
+indeed:gerçekten
+indoor:kapalı alanda
+infant:bebek
+inform:bilgilendirmek
+injure:yaralamak
+injury:yaralanma
+insect:böcek
+inside:içeride
+insist:ısrar etmek
+insult:hakaret
+insure:sigortalamak
+intend:niyet etmek
+intent:niyet
+invent:icat etmek
+invest:yatırım yapmak
+invite:davet etmek
+island:ada
+itself:kendisi
+jacket:ceket
+jigsaw:yapboz
+jockey:jokey
+jogger:koşu yapan kişi
+jungle:orman, balta girmemiş
+junior:kıdemsiz
+kettle:su ısıtıcısı
+kidnap:kaçırmak
+kidney:böbrek
+kindly:nazikçe
+kitten:yavru kedi
+knight:şövalye
+ladder:merdiven
+lament:ağıt yakmak
+laptop:dizüstü bilgisayar
+lately:son zamanlarda
+latest:en yeni
+latter:sonraki
+launch:başlatmak
+lawyer:avukat
+leader:lider
+league:lig
+legend:efsane
+length:uzunluk
+lesson:ders
+letter:mektup, harf
+likely:muhtemel
+limber:esnek
+linger:oyalanmak
+liquid:sıvı
+listen:dinlemek
+little:küçük, az
+lively:canlı
+lizard:kertenkele
+locate:yerini bulmak
+locker:kilitli dolap
+lonely:yalnız hisseden
+loosen:gevşetmek
+lounge:dinlenme salonu
+lovely:güzel, hoş
+lumber:kereste
+luxury:lüks
+magnet:mıknatıs
+mainly:başlıca
+makeup:makyaj
+mammal:memeli
+manage:yönetmek
+manner:tavır
+manual:el kitabı
+marble:mermer
+margin:kenar boşluğu
+marine:denizle ilgili
+market:pazar
+master:usta
+matter:mesele
+mature:olgun
+meadow:çayır
+medium:orta
+melody:ezgi
+member:üye
+memory:hafıza
+mental:zihinsel
+mentor:akıl hocası
+merely:yalnızca
+method:yöntem
+middle:orta
+mighty:kudretli
+mingle:karışmak
+minute:dakika
+mirror:ayna
+mitten:parmaksız eldiven
+mobile:hareketli
+modern:modern
+modest:alçakgönüllü
+modify:değiştirmek
+moment:an
+monkey:maymun
+mother:anne
+motion:hareket
+motive:güdü
+muffin:küçük kek
+muscle:kas
+museum:müze
+mutter:mırıldanmak
+mutual:karşılıklı
+myself:kendim
+napkin:peçete
+narrow:dar
+nation:ulus
+native:yerli
+nature:doğa
+nearby:yakında
+nearly:neredeyse
+neatly:düzenlice
+needle:iğne
+nephew:erkek yeğen
+nibble:kemirmek
+nimble:çevik
+nobody:hiç kimse
+noodle:erişte
+normal:normal
+notice:fark etmek
+notion:kavram
+novice:acemi
+number:sayı
+nutmeg:küçük hindistan cevizi
+object:nesne
+obtain:elde etmek
+occupy:işgal etmek
+occur:meydana gelmek
+office:ofis
+offset:dengelemek
+online:çevrimiçi
+oppose:karşı çıkmak
+option:seçenek
+orange:portakal
+orchid:orkide
+origin:köken
+orphan:yetim
+outfit:kıyafet
+outlet:priz, satış yeri
+output:çıktı
+oyster:istiridye
+packet:paket
+paddle:kürek
+palace:saray
+pantry:kiler
+parade:geçit töreni
+parcel:koli
+pardon:affetmek
+parent:ebeveyn
+parrot:papağan
+partly:kısmen
+pastry:hamur işi
+patent:patent
+patrol:devriye
+patron:müdavim
+pebble:çakıl taşı
+pencil:kurşun kalem
+people:insanlar
+pepper:biber
+period:dönem
+permit:izin vermek
+person:kişi
+phrase:ifade
+pickle:turşu
+picnic:piknik
+pigeon:güvercin
+pillow:yastık
+pirate:korsan
+placid:dingin
+planet:gezegen
+plaque:plaket
+player:oyuncu
+please:lütfen
+pledge:söz vermek
+plenty:bolluk
+pliers:pense
+plunge:dalmak
+pocket:cep
+poetry:şiir sanatı
+poison:zehir
+police:polis
+policy:politika
+polite:kibar
+ponder:düşünüp taşınmak
+poster:afiş
+potato:patates
+powder:toz, pudra
+praise:övmek
+prayer:dua
+prefer:tercih etmek
+pretty:güzel
+prince:prens
+prison:cezaevi
+profit:kâr
+prompt:hızlı, anında
+proper:uygun
+proven:kanıtlanmış
+public:kamu
+puddle:su birikintisi
+pulley:makara
+punish:cezalandırmak
+puppet:kukla
+pursue:peşinden gitmek
+puzzle:bulmaca
+quaint:şirin ve eski
+quiver:titremek
+rabbit:tavşan
+racket:raket
+radish:turp
+raffle:çekiliş
+raisin:kuru üzüm
+random:rastgele
+rarely:nadiren
+rather:daha doğrusu
+rattle:çıngırak
+reader:okuyucu
+really:gerçekten
+reason:neden
+recall:hatırlamak
+recent:yakın zamandaki
+recipe:yemek tarifi
+reckon:sanmak
+record:kayıt
+reduce:azaltmak
+refuse:reddetmek
+regard:saymak, gözüyle bakmak
+region:bölge
+regret:pişman olmak
+reject:geri çevirmek
+relate:ilişkilendirmek
+relief:rahatlama
+remain:kalmak
+remedy:çare
+remind:hatırlatmak
+remote:uzak, kumanda
+remove:kaldırmak
+render:hale getirmek
+rental:kiralık
+repair:onarmak
+repeat:tekrar etmek
+report:rapor
+rescue:kurtarmak
+resent:içerlemek
+resign:istifa etmek
+resist:direnmek
+resort:tatil yeri
+result:sonuç
+resume:devam etmek
+retail:perakende
+retain:elinde tutmak
+retire:emekli olmak
+return:dönmek
+reveal:açığa vurmak
+review:inceleme
+revise:gözden geçirmek
+revive:canlandırmak
+reward:ödül
+rhythm:ritim
+ribbon:kurdele
+riddle:bilmece
+ripple:dalgacık
+ritual:ritüel
+robust:sağlam
+rocket:roket
+rotate:döndürmek
+rubber:kauçuk, silgi
+rubble:moloz
+rudder:dümen
+ruffle:dağıtmak
+rugged:engebeli
+rumble:gümbürdemek
+rumour:söylenti
+runner:koşucu
+saddle:eyer
+safely:güvenle
+safety:güvenlik
+sailor:denizci
+salary:maaş
+salmon:somon
+sample:örnek
+sandal:sandalet
+saucer:fincan tabağı
+savage:vahşi
+saving:birikim
+saying:özdeyiş
+scarce:kıt
+scheme:plan, düzen
+school:okul
+scorch:kavurmak
+scrape:kazımak
+scream:çığlık atmak
+screen:ekran
+screw:vida
+script:senaryo
+sculpt:heykel yapmak
+search:aramak
+season:mevsim
+second:ikinci, saniye
+secret:sır
+sector:sektör
+secure:güvenli
+seldom:seyrek
+select:seçmek
+seller:satıcı
+senior:kıdemli
+sensor:algılayıcı
+serial:dizi
+series:seri
+sermon:vaaz
+settle:yerleşmek
+severe:şiddetli
+sewing:dikiş
+shabby:eski püskü
+shadow:gölge
+shaggy:pösteki gibi
+shaken:sarsılmış
+shield:kalkan
+shiver:titremek
+shower:duş
+shrewd:kurnaz
+shrill:tiz
+shrimp:karides
+shrine:türbe
+shrink:küçülmek
+shrub:çalı
+siesta:öğle uykusu
+signal:sinyal
+silent:sessiz
+silver:gümüş
+simple:basit
+simply:sadece
+singer:şarkıcı
+single:tek
+sister:kız kardeş
+sketch:taslak çizim
+skinny:sıska
+sleeve:kol, elbise kolu
+sleigh:kızak
+slight:hafif, az
+slogan:slogan
+sloppy:özensiz
+slowly:yavaşça
+smooth:pürüzsüz
+snatch:kapmak
+sneeze:hapşırmak
+sniff:koklamak
+snooze:kestirmek
+soccer:futbol
+social:toplumsal
+socket:priz
+sodium:sodyum
+soften:yumuşatmak
+solely:yalnızca
+solemn:ağırbaşlı
+sorrow:üzüntü
+spades:maça
+speech:konuşma
+sphere:küre
+spider:örümcek
+spiral:sarmal
+spirit:ruh
+splash:su sıçratmak
+spoken:sözlü
+sponge:sünger
+spooky:ürkütücü
+sprain:burkmak
+spring:ilkbahar
+sprint:hızlı koşu
+sprout:filizlenmek
+square:kare
+squash:ezmek
+squeak:gıcırdamak
+squeal:ciyaklamak
+squint:gözlerini kısmak
+stable:istikrarlı
+staple:zımba teli
+starch:nişasta
+starve:açlıktan ölmek
+static:durağan
+statue:heykel
+status:durum
+steady:sabit, düzenli
+stench:pis koku
+stereo:müzik seti
+sticky:yapışkan
+stitch:dikiş atmak
+stocky:tıknaz
+stormy:fırtınalı
+strain:zorlanma
+strand:tel, iplik
+strait:boğaz
+streak:çizgi
+stream:akarsu
+street:sokak
+stress:stres
+strict:sıkı, katı
+stride:uzun adım
+strike:grev, vurmak
+string:ip
+stripe:şerit
+strive:çabalamak
+stroke:okşamak, felç
+stroll:gezinmek
+strong:güçlü
+struck:vurulmuş
+stubby:küt
+studio:stüdyo
+stuffy:havasız
+sturdy:dayanıklı
+submit:teslim etmek
+subtle:ince, belli belirsiz
+suburb:banliyö
+subway:metro
+sudden:ani
+suffer:acı çekmek
+suffix:son ek
+suitor:talip
+summer:yaz
+summit:zirve
+sunset:gün batımı
+superb:muhteşem
+supper:akşam yemeği
+supply:tedarik etmek
+surely:elbette
+survey:anket
+suture:dikiş
+swerve:aniden sapmak
+switch:anahtar
+symbol:sembol
+system:sistem
+tablet:tablet
+tackle:ele almak
+tactic:taktik
+tailor:terzi
+talent:yetenek
+tamper:kurcalamak
+tangle:dolaştırmak
+target:hedef
+tariff:tarife
+tassel:püskül
+tavern:meyhane
+temper:öfke huyu
+temple:tapınak
+tenant:kiracı
+tender:yumuşak
+tennis:tenis
+terror:dehşet
+thanks:teşekkürler
+theory:teori
+thirst:susuzluk
+thirty:otuz
+thread:iplik
+threat:tehdit
+thrift:tutumluluk
+thrill:heyecan
+thrive:gelişmek
+throat:boğaz
+throne:taht
+throng:kalabalık
+thrown:atılmış
+thrust:itmek
+ticket:bilet
+tickle:gıdıklamak
+timber:kereste
+timely:vaktinde
+timid:ürkek
+tingle:karıncalanmak
+tinker:kurcalayıp onarmak
+tissue:kağıt mendil
+toddle:paytak yürümek
+toffee:karamela
+toilet:tuvalet
+tomato:domates
+tongue:dil
+topple:devrilmek
+torrid:kavurucu
+toward:-e doğru
+trader:tüccar
+tragic:trajik
+trance:kendinden geçme
+travel:seyahat etmek
+tremor:sarsıntı
+trench:siper, hendek
+trendy:moda
+tribal:kabileye ait
+tricky:aldatıcı
+trifle:önemsiz şey
+triple:üç katı
+trophy:kupa
+trough:yalak
+trowel:mala
+truant:okul kaçağı
+truce:ateşkes
+tumble:yuvarlanmak
+tundra:tundra
+tunnel:tünel
+turkey:hindi
+turnip:şalgam
+turtle:kaplumbağa
+tuxedo:smokin
+twelve:on iki
+twenty:yirmi
+twitch:seğirmek
+tycoon:kodaman
+typist:daktilograf
+tyrant:zorba
+unable:yapamayan
+unborn:doğmamış
+uneven:düzgün olmayan
+unfair:haksız
+unfold:açmak, gelişmek
+unique:eşsiz
+united:birleşik
+unkind:kaba
+unlike:-den farklı
+unload:yük boşaltmak
+unlock:kilidini açmak
+unrest:huzursuzluk
+unsafe:güvensiz
+unsure:emin olmayan
+untidy:dağınık
+unveil:örtüsünü açmak
+upbeat:iyimser
+update:güncellemek
+uphill:yokuş yukarı
+uphold:desteklemek
+uproar:yaygara
+uproot:kökünden sökmek
+uptake:alım
+upward:yukarı doğru
+urchin:sokak çocuğu
+urgent:acil
+useful:yararlı
+utmost:en fazla
+vacant:boş
+vacuum:elektrik süpürgesi
+vanish:ortadan kaybolmak
+vanity:kendini beğenmişlik
+varied:çeşitli
+vastly:büyük ölçüde
+veiled:örtülü
+velvet:kadife
+vendor:satıcı
+veneer:kaplama
+verbal:sözlü
+verify:doğrulamak
+versus:-e karşı
+vessel:gemi, damar
+viable:uygulanabilir
+victim:kurban
+victor:galip
+viewer:izleyici
+vigour:dinçlik
+violin:keman
+virtue:erdem
+vision:görme, vizyon
+visual:görsel
+volume:hacim, ses düzeyi
+voyage:deniz yolculuğu
+waddle:paytak paytak yürümek
+waffle:gofret
+waiter:garson
+waken:uyandırmak
+wallet:cüzdan
+wallow:yuvarlanmak
+walnut:ceviz
+walrus:mors
+wander:dolaşmak
+warden:bekçi
+warmth:sıcaklık
+washer:pul, rondela
+wasted:boşa gitmiş
+waxing:büyüyen ay
+weaken:zayıflatmak
+wealth:servet
+weapon:silah
+weasel:gelincik
+weaver:dokumacı
+weekly:haftalık
+weight:ağırlık
+wholly:tamamen
+wicked:kötü
+widely:yaygın olarak
+widen:genişletmek
+wiggle:kıpırdatmak
+willow:söğüt
+window:pencere
+windy:rüzgarlı
+winner:kazanan
+winter:kış
+wiring:elektrik tesisatı
+wisdom:bilgelik
+wisely:akıllıca
+within:içinde
+wizard:büyücü
+wobble:sallanmak
+wonder:merak etmek
+wooden:ahşap
+woolly:yünlü
+worker:işçi
+worthy:değerli
+wreath:çelenk
+wrench:İngiliz anahtarı
+wretch:zavallı
+writer:yazar
+yearly:yıllık
+yellow:sarı
+yogurt:yoğurt
+zigzag:zikzak
+zipper:fermuar
+zombie:zombi

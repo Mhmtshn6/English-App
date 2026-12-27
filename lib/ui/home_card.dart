@@ -72,20 +72,25 @@ class _HomeCardState extends State<HomeCard> {
               ],
             ),
             const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 4,
-              children: [
-                for (final g in WordGroup.values)
-                  ChoiceChip(
-                    label: Text('${g.title} (${s.groupWords(g).length})'),
-                    selected: g == group,
-                    onSelected: (_) {
-                      setState(() => _revealed = false);
-                      s.updateSettings((x) => x.studyGroup = g.id);
-                    },
-                  ),
-              ],
+            // Tek satır: kart ilk bakışta görünsün, gruplar yana kayar.
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (final g in WordGroup.values)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ChoiceChip(
+                        label: Text('${g.title} (${s.groupWords(g).length})'),
+                        selected: g == group,
+                        onSelected: (_) {
+                          setState(() => _revealed = false);
+                          s.updateSettings((x) => x.studyGroup = g.id);
+                        },
+                      ),
+                    ),
+                ],
+              ),
             ),
             const SizedBox(height: 12),
             if (w == null)

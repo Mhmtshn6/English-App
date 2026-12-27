@@ -33,6 +33,8 @@ class AppSettings {
   String palette;
   // İnternet
   bool online;
+  // İsimsiz kullanım verisi paylaşılsın mı
+  bool shareStats;
   String packBaseUrl; // boşsa varsayılan sunucu
   // Hatırlatıcı
   bool reminders;
@@ -133,6 +135,7 @@ class AppSettings {
     this.themeMode = ThemeMode.system,
     this.palette = 'lacivert',
     this.online = true,
+    this.shareStats = true,
     this.packBaseUrl = '',
     this.reminders = true,
     this.reminderHour = 20,
@@ -177,6 +180,7 @@ class AppSettings {
     themeMode: ThemeMode.values[(j['theme'] ?? 0) as int],
     palette: (j['palette'] ?? 'lacivert') as String,
     online: (j['online'] ?? true) as bool,
+    shareStats: (j['shareStats'] ?? true) as bool,
     packBaseUrl: (j['packBaseUrl'] ?? '') as String,
     reminders: (j['reminders'] ?? true) as bool,
     reminderHour: (j['reminderHour'] ?? 20) as int,
@@ -214,6 +218,7 @@ class AppSettings {
     'theme': themeMode.index,
     'palette': palette,
     'online': online,
+    'shareStats': shareStats,
     'packBaseUrl': packBaseUrl,
     'reminders': reminders,
     'reminderHour': reminderHour,

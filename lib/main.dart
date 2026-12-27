@@ -4,6 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_state.dart';
 import 'services/speech.dart';
+import 'services/usage.dart';
+import 'ui/usage_observer.dart';
 import 'ui/journey_screen.dart';
 import 'ui/update_sheet.dart';
 import 'ui/home_screen.dart';
@@ -22,7 +24,27 @@ Future<void> main() async {
   final state = AppState();
   await state.load();
   await Speech.init(await SharedPreferences.getInstance());
+  await Usage.start(
+    enabled: state.settings.shareStats,
+    info: state.usageInfo,
+  );
+  _countErrors();
   runApp(KelimeApp(state: state));
+}
+
+/// Çökme ve hata sayısı: yalnızca hatanın türü gider, mesajı gitmez.
+void _countErrors() {
+  final old = FlutterError.onError;
+  FlutterError.onError = (d) {
+    Usage.event('err:${d.exception.runtimeType}');
+    old?.call(d);
+  };
+  final dispatcher = WidgetsBinding.instance.platformDispatcher;
+  final oldAsync = dispatcher.onError;
+  dispatcher.onError = (e, st) {
+    Usage.event('err:${e.runtimeType}');
+    return oldAsync?.call(e, st) ?? false;
+  };
 }
 
 class KelimeApp extends StatefulWidget {
@@ -39,6 +61,8 @@ class _KelimeAppState extends State<KelimeApp> {
   late AppPalette _palette = widget.state.palette;
   late bool _onboarded = widget.state.settings.onboarded;
   late bool _intro = widget.state.settings.introSeen;
+
+  final _usage = UsageObserver();
 
   @override
   void initState() {
@@ -69,11 +93,17 @@ class _KelimeAppState extends State<KelimeApp> {
 
   @override
   Widget build(BuildContext context) {
+    if (!_intro) {
+      UsageObserver.root = 'intro';
+    } else if (!_onboarded) {
+      UsageObserver.root = 'onboarding';
+    }
     return AppScope(
       state: widget.state,
       child: MaterialApp(
         title: 'Bi Bak',
         debugShowCheckedModeBanner: false,
+        navigatorObservers: [_usage],
         themeMode: _mode,
         theme: themeFor(_palette, Brightness.light),
         darkTheme: themeFor(_palette, Brightness.dark),
@@ -157,12 +187,19 @@ class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final pages = [
-      HomeScreen(openSettings: () => setState(() => _tab = 4)),
+      HomeScreen(openGames: () => setState(() => _tab = 3)),
       const NotesScreen(),
       const StatsScreen(),
       const GamesScreen(),
       const SettingsScreen(),
     ];
+    UsageObserver.root = const [
+      'tab.home',
+      'tab.notes',
+      'tab.house',
+      'tab.games',
+      'tab.settings',
+    ][_tab];
     const dests = [
       (Icons.home_outlined, Icons.home_rounded, 'Ana sayfa'),
       (Icons.edit_note_outlined, Icons.edit_note_rounded, 'Notlarım'),

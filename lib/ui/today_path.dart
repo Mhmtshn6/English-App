@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../logic/game_words.dart';
 import '../logic/journey.dart';
+import '../logic/stats.dart';
 import 'common.dart';
+import 'games/daily_word_game.dart';
 import 'journey_screen.dart';
 import 'quick_screen.dart';
 import 'task_screen.dart';
 
-/// Ana sayfanın tek ana kartı: bugünün yolu. Üç adım (şehir, görev, çalışma),
-/// altında sıradaki adım için tek büyük düğme. Yeni biri "ne yapayım?" diye
+/// Ana sayfanın tek ana kartı: sıradaki iş (şehir, görev) için tek büyük
+/// düğme, altında öteki iş küçük satır olarak. Yeni biri "ne yapayım?" diye
 /// düşünmez, $ghostName'nun söylediğini yapar.
 class TodayPathCard extends StatelessWidget {
   /// Üçüncü adım (kelime çalışma). Çalışacak kelime yoksa null.
@@ -28,6 +31,9 @@ class TodayPathCard extends StatelessWidget {
     final goal = s.settings.dailyGoal;
     final today = s.todayCount;
     final plate = s.journeyPlate;
+    final word = GameWords.dailyRecord(s);
+    final wordDone =
+        word != null && word.day == dayKey(s.now) && word.state.isNotEmpty;
 
     final steps = <_Step>[
       _Step(
@@ -63,35 +69,74 @@ class TodayPathCard extends StatelessWidget {
     final next = steps.indexWhere((e) => !e.done);
     final allDone = next < 0;
 
+    final step = allDone ? null : steps[next];
     return Card(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              allDone ? 'Bugünün yolu tamam!' : 'Bugünün yolu',
-              style: t.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
+            Row(
+              children: [
+                Icon(
+                  step?.icon ?? Icons.check_circle_rounded,
+                  size: 32,
+                  color: step == null ? c.green : t.colorScheme.primary,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        step?.title ?? 'Bugünün yolu tamam!',
+                        style: t.textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      Text(
+                        step?.sub ?? 'İstersen bir tur daha yap.',
+                        style: t.textTheme.bodyMedium?.copyWith(
+                          color: t.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 10),
-            for (var i = 0; i < steps.length; i++)
-              _StepRow(step: steps[i], highlight: i == next, c: c),
-            const SizedBox(height: 14),
             FilledButton.icon(
               style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(56),
+                minimumSize: const Size.fromHeight(48),
               ),
-              onPressed: allDone
-                  ? () => _push(context, const QuickRoundScreen())
-                  : steps[next].onTap,
+              onPressed:
+                  step?.onTap ??
+                  () => _push(context, const QuickRoundScreen()),
               icon: Icon(
                 allDone ? Icons.bolt_rounded : Icons.play_arrow_rounded,
               ),
-              label: Text(
-                allDone ? 'Bir tur daha: Hızlı tur' : steps[next].label,
-              ),
+              label: Text(step?.label ?? 'Hızlı tur'),
+            ),
+            const SizedBox(height: 4),
+            // Öteki işler de görünsün: tek satır, dokununca açılır.
+            for (final other in steps)
+              if (other != step)
+                _Row(
+                  other.done ? Icons.check_circle_rounded : other.icon,
+                  other.done ? c.green : null,
+                  other.title,
+                  other.sub,
+                  other.onTap,
+                ),
+            _Row(
+              wordDone ? Icons.check_circle_rounded : Icons.grid_view_rounded,
+              wordDone && word.state == 'won' ? c.green : null,
+              'Günün kelimesi',
+              !wordDone
+                  ? '5 harf, 6 hak'
+                  : (word.state == 'won' ? 'Buldun ✓' : 'Yarın yenisi'),
+              () => _push(context, const DailyWordGame()),
             ),
           ],
         ),
@@ -117,61 +162,30 @@ class _Step {
   });
 }
 
-class _StepRow extends StatelessWidget {
-  final _Step step;
-  final bool highlight;
-  final Cini c;
-  const _StepRow({
-    required this.step,
-    required this.highlight,
-    required this.c,
-  });
+class _Row extends StatelessWidget {
+  final IconData icon;
+  final Color? color;
+  final String title, info;
+  final VoidCallback onTap;
+  const _Row(this.icon, this.color, this.title, this.info, this.onTap);
 
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
+    final muted = t.colorScheme.onSurfaceVariant;
     return InkWell(
-      borderRadius: BorderRadius.circular(12),
-      onTap: step.onTap,
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 3),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          color: highlight
-              ? t.colorScheme.primaryContainer.withValues(alpha: 0.45)
-              : null,
-          border: highlight
-              ? Border.all(color: t.colorScheme.primary, width: 1.5)
-              : null,
-        ),
+      borderRadius: BorderRadius.circular(8),
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 44),
         child: Row(
           children: [
-            Icon(
-              step.done ? Icons.check_circle_rounded : step.icon,
-              color: step.done ? c.green : t.colorScheme.onSurfaceVariant,
-            ),
+            Icon(icon, size: 22, color: color ?? muted),
             const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    step.title,
-                    style: t.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      decoration: step.done ? TextDecoration.lineThrough : null,
-                    ),
-                  ),
-                  Text(
-                    step.sub,
-                    style: t.textTheme.bodySmall?.copyWith(
-                      color: t.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            Expanded(child: Text(title, style: t.textTheme.titleSmall)),
+            const SizedBox(width: 8),
+            Text(info, style: t.textTheme.bodySmall?.copyWith(color: muted)),
+            Icon(Icons.chevron_right_rounded, size: 20, color: muted),
           ],
         ),
       ),

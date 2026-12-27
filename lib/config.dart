@@ -8,5 +8,15 @@
 /// yeni sürüme güncellenebilsin.
 const siteUrl = String.fromEnvironment(
   'SITE_URL',
-  defaultValue: 'https://msahinweb.store/oyunlar/kelime-kilidi/',
+  defaultValue: 'https://bibak.msahinweb.store/',
 );
+
+/// Canlı oda sunucusu (server/BiBakOda). Yerelde denerken
+/// `--dart-define=ROOM_URL=http://localhost:5120`.
+const roomUrl = String.fromEnvironment(
+  'ROOM_URL',
+  defaultValue: 'https://bibak.msahinweb.store',
+);
+
+/// pubspec.yaml sürümüyle aynı tutulur (kullanım raporunda görünür).
+const appVersion = '1.0.8';
